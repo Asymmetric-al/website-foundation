@@ -37,7 +37,7 @@ export const getCanonicalPageUrl = (page: Page) => {
 
 export const getPageMetadata = (
   page: Page,
-  metadataBase: URL | null
+  hasMetadataBase: boolean
 ): Metadata => {
   const title = page.seo?.title?.trim() ?? "";
   const description = page.seo?.description?.trim() ?? "";
@@ -56,11 +56,10 @@ export const getPageMetadata = (
       title: resolvedTitle,
       description: resolvedDescription,
       url: canonical ?? undefined,
-      images: metadataBase === null ? [] : [socialImage],
+      images: hasMetadataBase ? [socialImage] : [],
     },
-    twitter:
-      metadataBase === null
-        ? { card: "summary" }
-        : { card: "summary_large_image", images: [socialImage] },
+    twitter: hasMetadataBase
+      ? { card: "summary_large_image", images: [socialImage] }
+      : { card: "summary" },
   };
 };

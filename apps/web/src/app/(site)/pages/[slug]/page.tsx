@@ -29,7 +29,7 @@ export const generateMetadata = async (
 ): Promise<Metadata> => {
   const [{ slug }, { metadataBase }] = await Promise.all([params, parent]);
 
-  return getPageMetadata(await readPage(slug), metadataBase);
+  return getPageMetadata(await readPage(slug), metadataBase !== null);
 };
 
 export default async function PublishedPage({ params }: PublishedPageProps) {

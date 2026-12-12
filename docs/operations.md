@@ -2,6 +2,13 @@
 
 ## Environment and deployment
 
+In this Windows workspace, Bun 1.4.5 is also installed side by side with the older standalone executable. If `bun --version` in your shell returns the older release, select the pinned binary for that shell:
+
+```powershell
+$env:Path = (Join-Path $env:USERPROFILE '.bun/versions/1.4.5') + ';' + $env:Path
+bun --revision
+```
+
 Development and local review use a single Next.js web server bound to loopback and a project-local SQLite file. Bun installs workspaces and drives scripts. Node executes Next.js, Payload and the browser tooling. Use the verified Windows sequence in the [stack record](stack.md) if an existing Bun installation is locked. On other machines, follow the official pinned installation route. [Bun installation](https://bun.com/docs/installation)
 
 The CI workflow performs a frozen install, lint/format and negative enforcement probe, doctor, OKF checks, setup, type checks, a production build, browser tests and deterministic Lighthouse checks. It uploads browser failure traces and the Lighthouse JSON. The build task caches framework outputs by code, environment input files and public indexing settings. Remote caching is disabled. Server database files, browser profiles, local credentials and logs belong outside source control and remote caches.
