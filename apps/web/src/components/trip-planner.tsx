@@ -17,12 +17,18 @@ import { contact } from "@/lib/contact";
 import { trips } from "@/lib/trips";
 
 interface PlannerProps {
+  purpose?: string;
   initial?: string;
   notes?: string;
   shortlist: boolean;
 }
 
-export const TripPlanner = ({ initial, notes, shortlist }: PlannerProps) => {
+export const TripPlanner = ({
+  initial,
+  notes,
+  shortlist,
+  purpose,
+}: PlannerProps) => {
   const snapshot = useSavedSnapshot();
 
   const saved = new Set(shortlist ? snapshot?.split(",") : []);
@@ -36,30 +42,82 @@ export const TripPlanner = ({ initial, notes, shortlist }: PlannerProps) => {
   );
 
   const prompt = comparing
-    ? `Could you compare ${names} for our group? We’d like to understand the longest walking day, overnight stops and cost of each option.`
+    ? `Could you compare ${names} for our group? How much time would we need for each trip, what experience would you recommend and what would the price include?`
     : selected[0]?.question;
 
   return (
     <EnquiryForm
       key={snapshot === null ? "pending" : "ready"}
+      purpose={purpose}
       ready={snapshot !== null}
       initial={
-        initial ?? (comparing ? "comparing routes in Nepal" : selected[0]?.name)
+        initial ?? (comparing ? "comparing these trips" : selected[0]?.name)
       }
       notes={notes ?? prompt}
     />
   );
 };
 
+const fieldsFor = (purpose?: string) => {
+  if (purpose === "partner") {
+    return {
+      subject: "Travel partnership",
+      label: "Organisation",
+      hint: "Agency, club or group name",
+      details: "What would you like us to arrange?",
+      example: "Group size, preferred dates and what you’d like us to arrange",
+    };
+  }
+
+  if (purpose === "community") {
+    return {
+      subject: "Community work",
+      label: "Project or topic",
+      hint: "Schooling, training or another topic",
+      details: "Your question",
+      example: "Which projects are active in Bhotkhola?",
+    };
+  }
+
+  if (purpose === "guide") {
+    return {
+      subject: "Guide enquiry",
+      label: "Trip or destination",
+      hint: "A route or region",
+      details: "Questions for the guide",
+      example: "Route experience or languages",
+    };
+  }
+
+  const custom = purpose === "custom";
+
+  return {
+    subject: custom ? "Custom trip" : "Trip enquiry",
+    label: "Trip or destination",
+    hint: "A route, region or custom trip",
+    details: "Anything else?",
+    example: custom
+      ? "Days available, room preferences and budget per person with currency"
+      : "Your experience, preferred pace or questions",
+  };
+};
+
 const EnquiryForm = ({
   initial,
   notes,
   ready,
+  purpose,
 }: {
+  purpose?: string;
   initial?: string;
   notes?: string;
   ready: boolean;
 }) => {
+  const partner = purpose === "partner";
+  const community = purpose === "community";
+
+  const fields = fieldsFor(purpose);
+
   const [message, setMessage] = useState("");
   const [feedback, setFeedback] = useState("");
   const preview = useRef<HTMLHeadingElement>(null);
@@ -72,15 +130,38 @@ const EnquiryForm = ({
       return value === null || value instanceof File ? "" : value.trim();
     };
 
+    const request = () => {
+      if (partner) {
+        return [
+          `Organisation: ${text("trip")}`,
+          `Role: ${text("dates")}`,
+          `Country: ${text("group")}`,
+          "I would like to discuss working together.",
+        ];
+      }
+
+      if (community) {
+        return [`I would like to learn more about ${text("trip")}.`];
+      }
+
+      return [
+        `I’m interested in ${text("trip")}.`,
+        `Travel dates: ${text("dates")}`,
+        `Group size: ${text("group")}`,
+      ];
+    };
+
     const lines = [
       "Hello Frontier Treks,",
       "",
-      `I’m interested in ${text("trip")}.`,
-      `Travel dates: ${text("dates")}`,
-      `Group size: ${text("group")}`,
+      ...request(),
       text("notes"),
       "",
-      "Could you send a suggested itinerary, available dates and a quote?",
+      ...(partner || community || purpose === "guide"
+        ? []
+        : [
+            "Could you send a suggested itinerary, available dates and a quote?",
+          ]),
       "",
       text("name"),
     ];
@@ -93,9 +174,11 @@ const EnquiryForm = ({
   const copy = async () => {
     try {
       await navigator.clipboard.writeText(message);
-      setFeedback("Enquiry copied.");
+      setFeedback("Enquiry copied. Paste it into a new email to send it.");
     } catch {
-      setFeedback("Select the message above to copy it manually.");
+      setFeedback(
+        "Couldn’t copy the message. Select the text above and copy it manually."
+      );
     }
   };
 
@@ -116,7 +199,7 @@ const EnquiryForm = ({
         <fieldset disabled={!ready}>
           <FieldGroup>
             <Field>
-              <FieldLabel>Trip or destination</FieldLabel>
+              <FieldLabel>{fields.label}</FieldLabel>
               <Input
                 ref={route}
                 required
@@ -124,36 +207,49 @@ const EnquiryForm = ({
                 maxLength={90}
                 name="trip"
                 defaultValue={initial}
-                placeholder="A route, region or custom trip"
+                placeholder={fields.hint}
               />
               <FieldError />
             </Field>
-            <div className="field-row">
-              <Field>
-                <FieldLabel>Travel dates</FieldLabel>
-                <Input
-                  required
-                  pattern=".*\S.*"
-                  name="dates"
-                  maxLength={70}
-                  placeholder="Month or flexible"
-                />
-                <FieldError />
-              </Field>
-              <Field>
-                <FieldLabel>Group size</FieldLabel>
-                <Input
-                  required
-                  max={999}
-                  name="group"
-                  type="number"
-                  min={1}
-                  step={1}
-                  defaultValue="2"
-                />
-                <FieldError />
-              </Field>
-            </div>
+            {!community && (
+              <div className="field-row">
+                <Field>
+                  <FieldLabel>
+                    {partner ? "Your role" : "Travel dates"}
+                  </FieldLabel>
+                  <Input
+                    required
+                    pattern=".*\S.*"
+                    name="dates"
+                    maxLength={70}
+                    placeholder={partner ? "Job title" : "October or flexible"}
+                  />
+                  <FieldError />
+                </Field>
+                <Field>
+                  <FieldLabel>{partner ? "Country" : "Group size"}</FieldLabel>
+                  {partner ? (
+                    <Input
+                      required
+                      name="group"
+                      maxLength={60}
+                      pattern=".*\S.*"
+                    />
+                  ) : (
+                    <Input
+                      required
+                      max={999}
+                      name="group"
+                      type="number"
+                      min={1}
+                      step={1}
+                      defaultValue="2"
+                    />
+                  )}
+                  <FieldError />
+                </Field>
+              </div>
+            )}
             <Field>
               <FieldLabel>Your name</FieldLabel>
               <Input
@@ -167,20 +263,20 @@ const EnquiryForm = ({
             </Field>
             <Field>
               <FieldLabel>
-                Anything else? <span>(Optional)</span>
+                {fields.details} <span>(Optional)</span>
               </FieldLabel>
               <Textarea
                 rows={notes !== undefined && notes.length > 135 ? 7 : 4}
                 name="notes"
                 defaultValue={notes}
-                maxLength={500}
-                placeholder="Your experience, preferred pace or questions"
+                maxLength={2000}
+                placeholder={fields.example}
               />
               <FieldError />
             </Field>
           </FieldGroup>
         </fieldset>
-        <p>Review your enquiry here, then send it from your email app.</p>
+        <p>You can edit your draft after reviewing it. Nothing is sent here.</p>
         <Button disabled={!ready} type="submit" className="cta">
           Review enquiry <ArrowRight />
         </Button>
@@ -191,13 +287,14 @@ const EnquiryForm = ({
             Your enquiry
           </h2>
           <p>
-            Send to <strong>{contact.email}</strong> from your email app.
+            Send this from your email app or copy it into a new email to{" "}
+            <strong>{contact.email}</strong>.
           </p>
           <pre>{message}</pre>
           <div className="detail-actions">
             <a
               className="cta"
-              href={`mailto:${contact.email}?subject=Trip%20enquiry&body=${encodeURIComponent(message)}`}
+              href={`mailto:${contact.email}?subject=${encodeURIComponent(fields.subject)}&body=${encodeURIComponent(message)}`}
             >
               <Mail size={18} />
               Open email app

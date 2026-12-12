@@ -1,9 +1,12 @@
 import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
 
 import { chromium } from "playwright-core";
 
+import { stories } from "../apps/web/src/lib/company.ts";
 import { redirects } from "../apps/web/src/lib/redirects.ts";
 import { regionPath, regionalNotes } from "../apps/web/src/lib/regions.ts";
+import { trips, tripPath } from "../apps/web/src/lib/trips.ts";
 
 const origin = new URL(process.argv[2] ?? "http://127.0.0.1:3100");
 const canonical = process.argv.at(3);
@@ -30,7 +33,31 @@ try {
       links.map((link) => link.getAttribute("href") ?? "")
     );
 
-  assert.equal(new Set(routes).size, 12);
+  assert.equal(new Set(routes).size, 54);
+  assert.deepEqual(new Set(routes), new Set(trips.map(tripPath)));
+
+  const register = readFileSync(
+    new URL("../docs/source-routes.csv", import.meta.url),
+    "utf-8"
+  )
+    .trim()
+    .split(/\r?\n/u)
+    .slice(1);
+
+  const destinations = new Map(
+    redirects.map((rule) => [rule.source, rule.destination])
+  );
+
+  for (const line of register) {
+    const [source, target] = line.split(",");
+
+    if (source !== "/" && target !== "omitted") {
+      assert.equal(destinations.get(source), target, source);
+    }
+  }
+
+  assert.equal(register.filter((line) => line.includes(",/trips/")).length, 54);
+  assert.equal(new Set(trips.map((trip) => trip.question)).size, 54);
 
   const publicPaths = [
     "/",
@@ -38,6 +65,7 @@ try {
     "/plan",
     "/pages/about",
     "/pages/travel-guide",
+    ...stories.map((story) => `/discover/${story.slug}`),
     ...regionalNotes.map((note) => regionPath(note.name)),
     ...routes,
   ];
@@ -69,6 +97,9 @@ try {
       "/trips?region=Everest",
       "/plan?trip=mera-peak",
       "/plan?shortlist=1",
+      "/plan?purpose=partner",
+      "/plan?purpose=community",
+      "/plan?purpose=custom",
     ],
     async (path) => {
       const response = await page.goto(path);
@@ -83,6 +114,13 @@ try {
         assert.match(brief.headers()["content-type"], /^application\/pdf/u);
       }
 
+      const copy = await page.locator("body").textContent();
+      assert.ok(
+        !(copy ?? "").includes(
+          ["Landscape illustrations", "created with AI."].join(" ")
+        ),
+        path
+      );
       const title = await page.title();
       assert.ok(title.includes("Frontier Treks"), path);
 
@@ -168,7 +206,13 @@ try {
     redirects.map(async (rule) => {
       const response = await request.get(rule.source, { maxRedirects: 0 });
       assert.equal(response.status(), 308, rule.source);
-      assert.equal(response.headers().location, rule.destination);
+      const { location } = response.headers();
+      assert.ok(location, rule.source);
+      assert.equal(
+        new URL(location, origin).href,
+        new URL(rule.destination, origin).href,
+        rule.source
+      );
     })
   );
 
@@ -176,6 +220,7 @@ try {
     [
       "/trips/missing",
       "/regions/missing",
+      "/discover/missing",
       "/preview/about",
       "/pages/missing",
     ].map(async (path) => {

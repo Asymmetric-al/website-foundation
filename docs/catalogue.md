@@ -1,0 +1,23 @@
+# Frontier Treks content register
+
+[Replacement routes](source-routes.csv) records 111 English source paths, including the homepage, category listings, article aliases, people and named offers. Prefix the first column with [the operator origin](https://frontiertreks.com/). The second column names the replacement path or an omission. The [redirect module](../apps/web/src/lib/redirects.ts) also maps each trip’s inquiry and booking aliases to the selected route in the planner. The [route check](../scripts/check-routes.mjs) reconciles the register, the 54 unique trip links and questions, redirects, sharing images, metadata and sitemap.
+
+## Scope and decisions
+
+Read the operator’s English navigation, package pages, destination and activity indexes, individual offers, company pages and supporting articles on 12 December 2026. Cross-checked the local reconstruction as a path inventory only. The [packages page](https://frontiertreks.com/packages.html) reports 54 results. All 54 detail paths returned HTTP 200 and the published durations match the catalogue. Contact forms were inspected without submitting. Access to a page says nothing about current availability. No approved editorial sign-off, current licence checks, permit verification or confirmed prices were supplied.
+
+| Scope | Replacement and evidence |
+| --- | --- |
+| 21 treks | [Trekking notes](trek-evidence.md) distinguish the two Manaslu routes, Nar Phu approaches, Everest variants and other walking plans. |
+| 12 climbs | [Climbing records](../apps/web/src/lib/climbs.ts) retain the two Lobuche and two Island approaches, Mera, Tent, Chulu East and West, Naya Kanga, Pisang, Yala and Singu Chuli. The longer Lobuche itinerary visits Gokyo and Everest Base Camp, and the longer Island route crosses Kongma La. The two Lobuche summaries disagree with the summit stages at 6,199 and 6,119 m. Naya Kanga gives 5,844 and 5,884 m. Singu Chuli gives 6,501 and 6,510 m. Leave these heights open. Check elevations and dates with the operator before release. |
+| 20 expeditions | [Expedition notes](expedition-evidence.md) include the Karakoram, Tibet and Muztagh Ata. The original 7,000 m category contains Ama Dablam below that height. Avoid presenting those categories as reliable altitude bands. |
+| One helicopter tour | [Everest flight](https://frontiertreks.com/everest-heli-tours.html) is listed as a one-day moderate trip. The airline route, 7,010 m maximum, breakfast locations and season descriptions are unsuitable as promises. Show the mode and request current terms. Its inclusion list is empty. |
+| Company and other activities | [Purpose evidence](purpose-evidence.md) covers company, guides, faith, Reaching Himalayas Center, partnerships, outbound enquiries and historical material. The operator’s [Bhotkhola heading](https://frontiertreks.com/bhotkhola-trek.html) has no dated programme. Treat Mardi Himal, homestays, wildlife, sightseeing, flights, medical camps and fellowship visits as discussions with hosts, without implying a departure or access. |
+| Legacy content | Both legal paths, the team index and some supporting pages have little more than a heading or promotional suggestions. Their topics lead to the team, guide or planning notes. The six single-extension blog pages and five categories were checked along with malformed double-extension links. Visa and arrival notices date from 2020–21. Discard filler, recycled text, spam and test testimonials. Language links do not establish a maintained translation or approved locale. |
+| Enquiries | General, custom, partner and community requests draft different messages. Only the visitor sends from their email account. Trip-specific booking links express interest. No transaction, paid departure, promised response time, private document collection or donation processing. |
+
+## Maintaining the catalogue
+
+Change a trip once in the relevant typed collection. Keep its source basename and public slug stable. Use the published length as a comparison, mark incompatible heights or missing grades for confirmation, and retain material caveats. Suggested questions are editorial. Examples of costs are partial, not contracts. Keep the source register independent of implementation changes. Update the affected evidence file and check every redirect, region link, filter and planner path after changes.
+
+About and Travel Guide are published Payload articles. The [additional editorial pages](../apps/web/src/lib/company.ts) and route collections are code-reviewed content. Editing a seed never replaces a live editor’s work. See [CMS](cms.md) for revisions and recovery. No raw captures or old assets are shipped.

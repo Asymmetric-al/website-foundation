@@ -18,16 +18,22 @@ Keep application layout and content rendered on the server. Use client boundarie
 
 ## Assets
 
-The new [wordmark](../apps/web/src/components/site-navigation.tsx) and [icon](<../apps/web/src/app/(site)/icon.png>) are design proposals. [WebP landscapes and the mobile AVIF crop](../apps/web/public/images) are generated illustrations of the regions. The footer discloses this distinction. Never use them as route maps, evidence of current conditions or images of employees. The [knowledge bundle](../knowledge/index.md) tracks editorial authority and outstanding rights.
+The new [wordmark](../apps/web/src/components/site-navigation.tsx) and [icon](<../apps/web/src/app/(site)/icon.png>) are design proposals. [WebP landscapes and the mobile AVIF crop](../apps/web/public/images) are generated illustrations of the regions. Keep provenance in the [asset record](../knowledge/organization/brand-and-assets.md). No image-production statement belongs in the site footer. Never use them as route maps, evidence of current conditions or images of employees. The [knowledge bundle](../knowledge/index.md) tracks editorial authority and outstanding rights.
 
 ## Region and editorial work
 
 Give travellers two entry points. The finder serves a known constraint. A darker strip of five landscape crops leads to place-specific writing and a question for the team. Keep image labels on the shaded edge. Use the same question in the planner. Distinguish the route grade from the highest point. On article pages, pair one landscape with a descriptive alternative and one published reading suggestion. Keep foreground and background inversion instantaneous between the hero and interior navigation to maintain contrast.
 
-Use the [communication kit](../collateral/README.md) for mark variants, examples and export sizes. Preserve the generated landscape disclosure on every shared image.
+Use the [communication kit](../collateral/README.md) for mark variants, examples and export sizes. Retain the production credits on the separate social artwork.
 
 ## Comparing routes
 
 Use the same labelled length, high point and grade on a trip and in the shortlist. Align numeric columns with tabular figures. On a phone keep each landscape and title together and place the three values beneath them. The compact detail crop lets travellers see the first action earlier. Return focus to an adjacent route after removal or to the finder link when the list empties.
 
 Write each prompt as a question a visitor can edit. Name the place and a concrete choice such as allowing a day at Kyanjin. Avoid implying a service is included or a departure confirmed. Keep the group brief usable offline and keep itinerary answers out of shared URLs.
+
+## Full directory and enquiry flows
+
+Use grouped activity links above long lists. Three landscape cards introduce each large group, then aligned rows keep the remaining routes scannable. Order by duration within a group. Smaller results keep the image grid. Reserve the white surface and underline for editable search. All labels should fit at 320px and card facts align even with two-line titles.
+
+Keep the UI SDK carousel as the single live region. No auto-play. Hover movement requires a fine pointer and full motion preference. Keep image transitions to 240ms with the same ease-out curve. Keyboard focus and reduced motion retain clear colour and outline feedback. The editorial article layout pairs a short opening with one image, a readable column and related destinations. The eight new generated WebP illustrations are atmospheric. People in the walking scene do not represent named guides.

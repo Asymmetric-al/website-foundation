@@ -8,7 +8,7 @@ import { RouteFacts } from "@/components/route-facts";
 import { SaveTrip } from "@/components/saved-trips";
 import { TripGrid } from "@/components/trip-card";
 import { routeMetadata } from "@/lib/page-metadata";
-import { regionPath } from "@/lib/regions";
+import { regionPath, locationName } from "@/lib/regions";
 import { findTrip, photoPath, planPath, tripPath, trips } from "@/lib/trips";
 
 interface TripProps {
@@ -35,11 +35,17 @@ export const generateMetadata = async (props: TripProps) => {
 export default async function TripPage(props: TripProps) {
   const trip = await readTrip(props);
 
-  const related = trips.filter(
-    (candidate) =>
-      candidate.slug !== trip.slug &&
-      (candidate.region === trip.region || candidate.activity === trip.activity)
-  );
+  const related = trips
+    .filter(
+      (candidate) =>
+        candidate.slug !== trip.slug &&
+        (candidate.region === trip.region ||
+          candidate.activity === trip.activity)
+    )
+    .toSorted(
+      (a, b) =>
+        Number(b.region === trip.region) - Number(a.region === trip.region)
+    );
 
   return (
     <article className="site-width detail">
@@ -55,7 +61,7 @@ export default async function TripPage(props: TripProps) {
         <div>
           <Link className="place" href={regionPath(trip.region)}>
             <MapPin size={16} />
-            {trip.region} region, Nepal <ArrowUpRight size={15} />
+            {locationName(trip.region)} <ArrowUpRight size={15} />
           </Link>
           <h1>{trip.name}</h1>
           <RouteFacts trip={trip} />
@@ -93,6 +99,41 @@ export default async function TripPage(props: TripProps) {
               </li>
             ))}
           </ol>
+          <div className="trip-terms">
+            <h2>Before you go</h2>
+            <p>{trip.preparation}</p>
+            {trip.caveat !== undefined && (
+              <p className="trip-caveat">{trip.caveat}</p>
+            )}
+            <h2>What to check in your quote</h2>
+            <p>
+              These are examples from the published itinerary. Confirm the full
+              list and price for your departure.
+            </p>
+            <div className="cost-pair">
+              {[
+                { label: "Listed inclusions", items: trip.includes },
+                { label: "Usually extra", items: trip.excludes },
+              ].map(({ label, items }) => (
+                <div key={label}>
+                  <h3>{label}</h3>
+                  {items.length ? (
+                    <ul>
+                      {items.map((item) => (
+                        <li key={item}>{item}</li>
+                      ))}
+                    </ul>
+                  ) : (
+                    <p>
+                      {trip.activity === "Helicopter tour"
+                        ? "Ask which stops and meals the fare covers."
+                        : "Ask for an itemised quote."}
+                    </p>
+                  )}
+                </div>
+              ))}
+            </div>
+          </div>
         </section>
         <aside>
           <div className="eyebrow">{trip.activity}</div>
@@ -100,7 +141,7 @@ export default async function TripPage(props: TripProps) {
           <dl className="plan-facts">
             <div>
               <dt>Region</dt>
-              <dd>{trip.region}, Nepal</dd>
+              <dd>{locationName(trip.region)}</dd>
             </div>
             <div>
               <dt>Price</dt>
@@ -108,9 +149,9 @@ export default async function TripPage(props: TripProps) {
             </div>
           </dl>
           <p>
-            The grade is a broad comparison. Ask about daily walking times,
-            sleeping heights and rest days. Confirm what the quote covers, from
-            permits and transport to meals and guide services.
+            {trip.activity === "Helicopter tour"
+              ? "Check the flight plan with the operator before booking."
+              : "Grades are broad comparisons. Ask for the longest day, sleeping heights and rest days for your group."}
           </p>
           <Link className="route-question" href={planPath(trip)}>
             <span>
@@ -120,7 +161,7 @@ export default async function TripPage(props: TripProps) {
           </Link>
           <a
             className="text-link"
-            href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${trip.landmark}, Nepal`)}`}
+            href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${trip.landmark}, ${locationName(trip.region)}`)}`}
           >
             Find {trip.landmark} on Google Maps <ArrowUpRight size={18} />
           </a>

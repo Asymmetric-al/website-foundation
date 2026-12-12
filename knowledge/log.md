@@ -1,5 +1,9 @@
 # Knowledge bundle changes
 
+## 2026-12-13
+
+- **Catalogue expansion** — Mapped [54 trips and visitor purposes](website/audiences-and-content.md), distinguished [company and community claims](organization/identity-and-wording.md), recorded [artwork provenance](organization/brand-and-assets.md) and reconciled the [migration inventory](website/migration-and-search.md).
+
 ## 2026-12-12
 
 - **Creation** — Captured the [preparation scope](preparation/scope.md) and [evidence coverage](preparation/source-coverage.md) from the task brief and read-only reference audits.

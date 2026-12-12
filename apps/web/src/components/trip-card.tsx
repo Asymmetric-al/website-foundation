@@ -17,12 +17,12 @@ export const TripFacts = ({ trip }: { trip: Trip }) => (
   <ul className="trip-facts">
     <li>
       <CalendarDays aria-hidden="true" />
-      {trip.days} days
+      {trip.days} {trip.days === 1 ? "day" : "days"}
     </li>
     <li>
       <Mountain aria-hidden="true" />
       <span className="sr-only">High point </span>
-      {trip.altitude}
+      {trip.altitude === "Confirm" ? "Ask for height" : trip.altitude}
     </li>
     <li>
       <ChartNoAxesColumnIncreasing aria-hidden="true" />

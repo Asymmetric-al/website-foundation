@@ -36,6 +36,19 @@ export const PageArticle = async ({
         </div>
       )}
       <RichText className="rich-text" data={page.body} />
+      {page.slug === "about" && (
+        <nav aria-label="Our work" className="article-links">
+          <Link href="/discover/team">Meet the guides</Link>
+          <Link href="/discover/community">Community work</Link>
+          <Link href="/discover/partnerships">Travel partnerships</Link>
+        </nav>
+      )}
+      {page.slug === "travel-guide" && (
+        <nav aria-label="More planning" className="article-links">
+          <Link href="/discover/planning-notes">Custom trips and stays</Link>
+          <Link href="/discover/beyond-nepal">Beyond Nepal</Link>
+        </nav>
+      )}
       {related && (
         <aside className="mb-8 border-t pt-6">
           <p className="eyebrow">Related reading</p>

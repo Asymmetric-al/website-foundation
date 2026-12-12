@@ -3,7 +3,7 @@ type: Project Scope
 title: Build brief
 description: Defines the work that belongs to the full website build and the evidence it inherits from preparation.
 tags: [handoff, creative, delivery]
-generated: { by: "codex/gpt-6.3-astra", at: "2026-12-12T15:48:02Z" }
+generated: { by: "codex/gpt-6.3-astra", at: "2026-12-12T17:01:00Z" }
 sources:
   - id: brief
     resource: /references/preparation-brief.txt
@@ -16,7 +16,7 @@ Start with repository file `docs/build-handoff.md` for the currently implemented
 
 ## Frontier Treks build
 
-The user requested a new implementation drawing inspiration from the Frontier Treks reconstruction. The local branch includes five regional guides with editable enquiry prompts, a 12-trip catalog, route details, a local route comparison, a printable group worksheet, an email planner and two illustrated CMS articles with reciprocal reading suggestions. The build handoff records technical ownership, visibility rules and pending approvals. The reference archive, legacy scripts, third-party artwork, testimonials and sample contact information are excluded.
+The user requested a new implementation drawing inspiration from the Frontier Treks reconstruction. The local branch includes twelve destination guides with editable enquiry prompts, a 54-trip catalog, route details, a local route comparison, a printable group worksheet, an email planner and two illustrated CMS articles with reciprocal reading suggestions. Five discovery articles extend these with guide profiles, service, partnerships, custom trips and other countries. See docs/catalogue.md and docs/source-routes.csv for the live source comparison. The build handoff records technical ownership, visibility rules and pending approvals. The reference archive, legacy scripts, third-party artwork, testimonials and sample contact information are excluded.
 
 ## Inputs to settle
 

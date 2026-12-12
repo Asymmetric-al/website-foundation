@@ -1,6 +1,7 @@
 import type { MetadataRoute } from "next";
 
 import { listPublicPages } from "@/cms/pages";
+import { stories } from "@/lib/company";
 import { getCanonicalPageUrl } from "@/lib/page-metadata";
 import { regionPath, regionalNotes } from "@/lib/regions";
 import { canIndexSite, getSiteOrigin } from "@/lib/site";
@@ -21,6 +22,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     "/",
     "/trips",
     "/plan",
+    ...stories.map((story) => `/discover/${story.slug}`),
     ...trips.map(tripPath),
     ...regionalNotes.map((note) => regionPath(note.name)),
   ];
