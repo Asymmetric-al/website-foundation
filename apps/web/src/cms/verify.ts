@@ -119,6 +119,12 @@ const publishedTitle = `Published revision ${slug}`;
 const laterDraftTitle = `New draft ${slug}`;
 const publicPath = `/pages/${slug}`;
 const previewPath = `/preview/${slug}`;
+const relatedSlug = `reading-${randomUUID()}`;
+const relatedTitle = `Published reading ${relatedSlug}`;
+const privateTitle = `Unpublished reading ${randomUUID()}`;
+const relatedHref = `href="/pages/${relatedSlug}"`;
+const illustrationAlt = `Boudha stupa ${slug}`;
+const revisedAlt = `Langtang Valley ${slug}`;
 
 const body = {
   root: {
@@ -167,30 +173,95 @@ const invalidPage = await request("/api/pages", {
 
 assert.equal(invalidPage.status, 400, "The editor must reject invalid slugs.");
 
-const createdDraft = await requestOK("/api/pages?draft=true", {
-  cookie,
-  body: JSON.stringify({
-    _status: "draft",
-    body,
-    isFixture: CMS_VERIFY_CANONICAL_ORIGIN === undefined,
-    slug,
-    summary: "Local workflow proof",
-    title: draftTitle,
-  }),
-  method: "POST",
-});
+const createDraft = async (
+  pageSlug: string,
+  title: string,
+  isFixture: boolean
+) => {
+  const response = await requestOK("/api/pages?draft=true", {
+    cookie,
+    body: JSON.stringify({
+      _status: "draft",
+      body,
+      isFixture,
+      slug: pageSlug,
+      summary: "Local workflow proof",
+      title,
+    }),
+    method: "POST",
+  });
 
-const created: unknown = await createdDraft.json();
+  const created: unknown = await response.json();
+  assert.ok(
+    isDraftResponse(created),
+    "Payload did not return an ID for the draft."
+  );
 
-assert.ok(
-  isDraftResponse(created),
-  "Payload did not return an ID for the draft."
+  return created.doc.id;
+};
+
+const assertImage = (html: string, key: string, alt: string) => {
+  const images = html.match(/<img\b[^>]*>/gu) ?? [];
+  assert.ok(
+    images.some(
+      (tag) =>
+        tag.includes(`alt="${alt}"`) &&
+        tag.replaceAll("%2F", "/").includes(`/images/${key}.webp`)
+    ),
+    `Expected the ${key} illustration with its saved alt text.`
+  );
+};
+
+const id = await createDraft(
+  slug,
+  draftTitle,
+  CMS_VERIFY_CANONICAL_ORIGIN === undefined
 );
 
-const { id } = created.doc;
 const apiPath = `/api/pages/${id}`;
 
+let relatedPath: string | undefined;
+
+const rejectMedia = async (invalid: {
+  illustration: string;
+  illustrationAlt?: string;
+}) => {
+  const rejected = await request(apiPath, {
+    cookie,
+    body: JSON.stringify({ _status: "published", ...invalid }),
+    method: "PATCH",
+  });
+
+  assert.equal(
+    rejected.status,
+    400,
+    "Invalid artwork should block publication."
+  );
+  assert.match(await rejected.text(), /illustration/iu);
+};
+
 try {
+  const relatedID = await createDraft(relatedSlug, privateTitle, false);
+  relatedPath = `/api/pages/${relatedID}`;
+  const media = { illustration: "boudha", illustrationAlt };
+
+  await rejectMedia({
+    ...media,
+    illustration: "https://example.test/unknown.webp",
+  });
+  await rejectMedia({ ...media, illustrationAlt: "   " });
+  await rejectMedia({ illustration: "boudha" });
+
+  await requestOK(`${apiPath}?draft=true`, {
+    cookie,
+    body: JSON.stringify({
+      _status: "draft",
+      ...media,
+      relatedReading: relatedID,
+    }),
+    method: "PATCH",
+  });
+
   const draftPublicPage = await request(publicPath);
   const anonymousPreview = await request(previewPath);
 
@@ -213,6 +284,10 @@ try {
     draftHTML.includes(draftTitle),
     "The signed-in preview should show the first draft."
   );
+  assertImage(draftHTML, "boudha", illustrationAlt);
+  assert.ok(
+    !draftHTML.includes(privateTitle) && !draftHTML.includes(relatedHref)
+  );
 
   const adminPage = await requestOK(`/admin/collections/pages/${id}`, {
     cookie,
@@ -225,15 +300,29 @@ try {
     "The editor should show a direct preview link."
   );
 
+  await requestOK(relatedPath, {
+    cookie,
+    body: JSON.stringify({ _status: "published", title: relatedTitle }),
+    method: "PATCH",
+  });
   await requestOK(apiPath, {
     cookie,
-    body: JSON.stringify({ _status: "published", title: publishedTitle }),
+    body: JSON.stringify({
+      _status: "published",
+      title: publishedTitle,
+      ...media,
+      relatedReading: relatedID,
+    }),
     method: "PATCH",
   });
   const publishedPage = await requestOK(publicPath);
   const publishedHTML = await publishedPage.text();
 
   assert.ok(publishedHTML.includes(publishedTitle));
+  assertImage(publishedHTML, "boudha", illustrationAlt);
+  assert.ok(
+    publishedHTML.includes(relatedHref) && publishedHTML.includes(relatedTitle)
+  );
 
   if (CMS_VERIFY_CANONICAL_ORIGIN !== undefined) {
     const canonical = new URL(publicPath, CMS_VERIFY_CANONICAL_ORIGIN).href;
@@ -269,9 +358,21 @@ try {
     assert.equal(seededFixture.status, 404);
   }
 
+  await requestOK(`${relatedPath}?draft=true`, {
+    cookie,
+    body: JSON.stringify({ _status: "draft", title: privateTitle }),
+    method: "PATCH",
+  });
+
+  const revision = {
+    title: laterDraftTitle,
+    illustration: "langtang",
+    illustrationAlt: revisedAlt,
+  };
+
   await requestOK(`${apiPath}?draft=true`, {
     cookie,
-    body: JSON.stringify({ _status: "draft", title: laterDraftTitle }),
+    body: JSON.stringify({ _status: "draft", ...revision }),
     method: "PATCH",
   });
   const publicAfterDraft = await requestOK(publicPath, { cookie });
@@ -283,13 +384,26 @@ try {
     publicHTML.includes(publishedTitle) && !publicHTML.includes(laterDraftTitle)
   );
   assert.ok(previewHTML.includes(laterDraftTitle));
+  assertImage(publicHTML, "boudha", illustrationAlt);
+  assert.ok(!publicHTML.includes(revisedAlt));
+  assertImage(previewHTML, "langtang", revisedAlt);
+
+  for (const html of [publicHTML, previewHTML]) {
+    assert.ok(html.includes(relatedHref) && html.includes(relatedTitle));
+    assert.ok(
+      !html.includes(privateTitle),
+      "A related draft title must stay private."
+    );
+  }
 
   const publicAPI = await requestOK(apiPath);
   const publicDocument = await publicAPI.text();
 
   assert.ok(
     publicDocument.includes(publishedTitle) &&
-      !publicDocument.includes(laterDraftTitle)
+      !publicDocument.includes(laterDraftTitle) &&
+      !publicDocument.includes(privateTitle) &&
+      !publicDocument.includes(revisedAlt)
   );
 
   const anonymousDraft = await request(`${apiPath}?draft=true`);
@@ -308,8 +422,44 @@ try {
     403,
     "Anonymous version listing should be denied."
   );
+
+  await requestOK(apiPath, {
+    cookie,
+    body: JSON.stringify({ _status: "published", ...revision }),
+    method: "PATCH",
+  });
+  const revised = await requestOK(publicPath);
+  const revisedHTML = await revised.text();
+  assert.ok(revisedHTML.includes(laterDraftTitle));
+  assertImage(revisedHTML, "langtang", revisedAlt);
+  assert.ok(revisedHTML.includes(relatedHref));
+
+  await requestOK(relatedPath, {
+    cookie,
+    body: JSON.stringify({ _status: "published", isFixture: true }),
+    method: "PATCH",
+  });
+
+  const checkFixture = async (path: string) => {
+    const response = await requestOK(path, { cookie });
+    const html = await response.text();
+    assert.ok(
+      !html.includes(relatedHref) &&
+        !html.includes(relatedTitle) &&
+        !html.includes(privateTitle),
+      "A fixture must never appear as related reading."
+    );
+  };
+
+  await Promise.all([checkFixture(publicPath), checkFixture(previewPath)]);
 } finally {
-  await requestOK(apiPath, { cookie, method: "DELETE" });
+  try {
+    await requestOK(apiPath, { cookie, method: "DELETE" });
+  } finally {
+    if (relatedPath !== undefined) {
+      await requestOK(relatedPath, { cookie, method: "DELETE" });
+    }
+  }
 }
 
 process.stdout.write(

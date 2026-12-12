@@ -18,6 +18,7 @@ import {
   NavigationMenuList,
   NavigationMenuTrigger,
 } from "@/components/ui/navigation-menu";
+import { regionPath } from "@/lib/regions";
 import { activities, regions } from "@/lib/trips";
 
 import { useSavedTrips } from "./saved-trips";
@@ -33,7 +34,9 @@ const links = [
 ];
 
 const filterHref = (key: string, value: string) =>
-  `/trips?${key}=${encodeURIComponent(value)}`;
+  key === "region"
+    ? regionPath(value)
+    : `/trips?${key}=${encodeURIComponent(value)}`;
 
 export const Wordmark = () => (
   <Link className="wordmark" href="/" aria-label="Frontier Treks home">

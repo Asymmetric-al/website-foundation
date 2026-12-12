@@ -9,7 +9,7 @@ export const pagePath = (slug: string) => `/pages/${encodeURIComponent(slug)}`;
 export const noIndexMetadata = { index: false, follow: false };
 
 export const socialImage = {
-  url: "/social-image",
+  url: "/frontier-share.png",
   width: 1200,
   height: 630,
   alt: "Frontier Treks",
@@ -74,6 +74,19 @@ export const routeMetadata = (
   return {
     title,
     description,
+    openGraph: {
+      title,
+      description,
+      images: [socialImage],
+      type: "website",
+      url: origin === null ? undefined : new URL(path, origin),
+    },
+    twitter: {
+      card: "summary_large_image",
+      title,
+      description,
+      images: [socialImage],
+    },
     alternates:
       origin === null ? undefined : { canonical: new URL(path, origin) },
   };

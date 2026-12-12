@@ -19,3 +19,9 @@ Keep application layout and content rendered on the server. Use client boundarie
 ## Assets
 
 The new [wordmark](../apps/web/src/components/site-navigation.tsx) and [icon](<../apps/web/src/app/(site)/icon.png>) are design proposals. [WebP landscapes and the mobile AVIF crop](../apps/web/public/images) are generated illustrations of the regions. The footer discloses this distinction. Never use them as route maps, evidence of current conditions or images of employees. The [knowledge bundle](../knowledge/index.md) tracks editorial authority and outstanding rights.
+
+## Region and editorial work
+
+Give travellers two entry points. The finder serves a known constraint. A darker strip of five landscape crops leads to place-specific writing and a question for the team. Keep image labels on the shaded edge. Use the same question in the planner. Distinguish the route grade from the highest point. On article pages, pair one landscape with a descriptive alternative and one published reading suggestion. Keep foreground and background inversion instantaneous between the hero and interior navigation to maintain contrast.
+
+Use the [communication kit](../collateral/README.md) for mark variants, examples and export sizes. Preserve the generated landscape disclosure on every shared image.

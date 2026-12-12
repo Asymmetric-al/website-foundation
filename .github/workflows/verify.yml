@@ -44,6 +44,7 @@ jobs:
           trap 'kill "$server_pid" 2>/dev/null || true' EXIT
           curl --fail --silent --show-error --retry 15 --retry-connrefused --retry-delay 1 http://127.0.0.1:3100/pages/foundation > /dev/null
           CMS_VERIFY_BOOTSTRAP=1 CMS_VERIFY_ORIGIN=http://127.0.0.1:3100 node apps/web/src/cms/verify.ts
+          bun run seo:routes
           bun run seo:audit
       - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
         if: always()

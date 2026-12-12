@@ -1,6 +1,7 @@
 import { ArrowRight } from "lucide-react";
 import Link from "next/link";
 
+import { PageSchema } from "@/components/page-schema";
 import { TripGrid } from "@/components/trip-card";
 import { TripFinder } from "@/components/trip-finder";
 import { Empty, EmptyHeader } from "@/components/ui/empty";
@@ -43,6 +44,11 @@ export default async function Trips({ searchParams }: TripsProps) {
 
   return (
     <section className="catalog site-width">
+      <PageSchema
+        path="/trips"
+        name="Explore trips"
+        description="Trekking, peak climbing and expeditions in Nepal. Prices are quoted for your dates and group size."
+      />
       <div className="catalog-intro">
         <h1>Explore trips</h1>
         <p>Prices are quoted for your dates and group size.</p>

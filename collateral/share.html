@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Frontier Treks | Share artwork</title>
+    <link rel="stylesheet" href="type.css" />
+    <style>
+      body {
+        background: #ecf0ed;
+        margin: 0;
+        display: grid;
+        gap: 48px;
+      }
+      article {
+        position: relative;
+        isolation: isolate;
+        background: #142e37;
+        color: white;
+      }
+      .landscape,
+      article::before {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        z-index: -2;
+      }
+      article::before {
+        content: "";
+        z-index: -1;
+        background:
+          linear-gradient(90deg, #0a223972, transparent 66%),
+          linear-gradient(0deg, #081e2cda, transparent 34%);
+      }
+      .identity {
+        position: absolute;
+        left: var(--inset);
+        top: var(--inset);
+        width: 312px;
+        height: auto;
+      }
+      h1,
+      h2,
+      p {
+        margin: 0;
+      }
+      h1,
+      h2 {
+        font-weight: 640;
+        letter-spacing: -0.065em;
+        margin-left: -0.056em;
+        line-height: 0.98;
+      }
+      header {
+        position: absolute;
+        left: var(--inset);
+      }
+      small {
+        position: absolute;
+        right: var(--inset);
+        bottom: 34px;
+        font-size: 19px;
+        font-weight: 500;
+      }
+      #site {
+        --inset: 62px;
+        width: 1200px;
+        height: 630px;
+      }
+      #site .landscape {
+        object-position: 67% center;
+      }
+      #site header {
+        bottom: 74px;
+      }
+      h1 {
+        font-size: 158px;
+      }
+      h1::after {
+        content: "";
+        display: inline-block;
+        width: 0.15em;
+        height: 0.15em;
+        border-radius: 50%;
+        background: #ff723c;
+        margin-left: 0.065em;
+      }
+      #site p {
+        margin-top: 32px;
+        font-size: 35px;
+        font-weight: 470;
+        letter-spacing: -0.032em;
+      }
+      #trip {
+        --inset: 68px;
+        width: 1080px;
+        height: 1350px;
+      }
+      #trip .landscape {
+        object-position: 80% center;
+      }
+      #trip::before {
+        background:
+          linear-gradient(0deg, #081e2c 0%, transparent 32%),
+          linear-gradient(45deg, #081e2c 5%, transparent 62%),
+          linear-gradient(180deg, #081e2c88, transparent 19%);
+      }
+      #trip header {
+        bottom: 233px;
+      }
+      #trip header p {
+        display: flex;
+        align-items: center;
+        gap: 22px;
+        font-size: 26px;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.13em;
+        margin-bottom: 28px;
+      }
+      #trip header p::before {
+        content: "";
+        background: #ff723c;
+        width: 60px;
+        height: 5px;
+      }
+      h2 {
+        font-size: 128px;
+      }
+      #trip footer {
+        position: absolute;
+        inset: auto var(--inset) 62px;
+        border-top: 2px solid #ffffff70;
+        padding-top: 32px;
+        display: flex;
+        justify-content: space-between;
+        align-items: baseline;
+        font-weight: 500;
+        letter-spacing: -0.02em;
+        font-size: 34px;
+      }
+      #trip small {
+        position: static;
+        font-size: 24px;
+        letter-spacing: 0;
+      }
+    </style>
+  </head>
+  <body>
+    <article id="site">
+      <img
+        class="landscape"
+        src="../apps/web/public/images/khumbu.webp"
+        alt="A trekker in orange looks towards a snow peak."
+      />
+      <img
+        class="identity"
+        src="identity/wordmark-white.svg"
+        alt="Frontier Treks"
+      />
+      <header>
+        <h1>Nepal</h1>
+        <p>Treks, climbs &amp; expeditions</p>
+      </header>
+      <small>AI-generated illustration</small>
+    </article>
+
+    <article id="trip">
+      <img
+        class="landscape"
+        src="../apps/web/public/images/khumbu.webp"
+        alt="A trekker follows a ridge above low cloud."
+      />
+      <img
+        class="identity"
+        src="identity/wordmark-white.svg"
+        alt="Frontier Treks"
+      />
+      <header>
+        <p>Trekking in Nepal</p>
+        <h2>Everest<br />Base Camp</h2>
+      </header>
+      <footer>
+        <p>From Lukla to the Khumbu Glacier</p>
+        <small>AI-generated illustration</small>
+      </footer>
+    </article>
+  </body>
+</html>

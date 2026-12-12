@@ -159,7 +159,19 @@ export interface Page {
   title: string;
   slug: string;
   summary: string;
+  /**
+   * Choose a local illustration or leave the page text-only.
+   */
+  illustration?: ('boudha' | 'langtang' | 'gokyo' | 'mustang') | null;
+  /**
+   * Describe the scene in a short sentence before publishing.
+   */
+  illustrationAlt?: string | null;
   body: LexicalRichText<LexicalNodes_06BCAF51>;
+  /**
+   * The link appears only while the other page is published.
+   */
+  relatedReading?: (number | null) | Page;
   seo?: {
     title?: string | null;
     description?: string | null;
@@ -325,7 +337,10 @@ export interface PagesSelect<T extends boolean = true> {
   title?: T;
   slug?: T;
   summary?: T;
+  illustration?: T;
+  illustrationAlt?: T;
   body?: T;
+  relatedReading?: T;
   seo?:
     | T
     | {

@@ -31,7 +31,9 @@ test("navigate the homepage and choose a featured route", async ({
   await nav.focus();
   await nav.press("Enter");
   await expect(
-    page.getByRole("link", { name: "Annapurna", exact: true })
+    page
+      .getByRole("navigation", { name: isMobile ? "Mobile" : "Main" })
+      .getByRole("link", { name: "Annapurna", exact: true })
   ).toBeVisible();
   await page.keyboard.press("Escape");
   await expect(nav).toBeFocused();
@@ -126,4 +128,17 @@ test("recover from an empty search and read the published guide", async ({
     page.getByRole("heading", { level: 1, name: "Nepal travel guide" })
   ).toBeVisible();
   await verifyPage(page);
+});
+
+test("a regional guide carries a specific question through to the draft", async ({
+  page,
+}) => {
+  await page.goto("/annapurna-region.html");
+  await expect(page).toHaveURL(/\/regions\/annapurna$/u);
+  await verifyPage(page);
+  await page.getByRole("link", { name: "Start with this question" }).click();
+  await expect(page.getByLabel("Trip or destination")).toHaveValue("Annapurna");
+  await expect(page.getByLabel("Anything else?")).toHaveValue(/Ghandruk/u);
+  await page.goto("/inquiry/mera-peak-climbing.html");
+  await expect(page.getByLabel("Trip or destination")).toHaveValue("Mera Peak");
 });

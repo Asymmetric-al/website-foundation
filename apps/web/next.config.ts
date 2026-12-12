@@ -1,6 +1,7 @@
 import { withPayload } from "@payloadcms/next/withPayload";
 import type { NextConfig } from "next";
 
+import { redirects } from "./src/lib/redirects.ts";
 import { canIndexSite } from "./src/lib/site.ts";
 
 const privateRoutes = ["/admin/:path*", "/api/:path*", "/preview/:path*"];
@@ -21,7 +22,7 @@ const config: NextConfig = {
           },
         ];
 
-    return await Promise.resolve(rules);
+    return await Promise.resolve([...redirects, ...rules]);
   },
   async headers() {
     const privateHeaders = privateRoutes.map((source) => ({

@@ -1,6 +1,8 @@
 import type { Access, CollectionConfig } from "payload";
 
 import { canIndexSite } from "../../lib/site";
+import type { Page } from "../../payload-types";
+import { hasAltText, illustrations } from "../illustrations";
 import { getPagePreviewPath, isPageSlug } from "../page-slug";
 
 const signedInEditor: Access = ({ req }) => req.user?.collection === "users";
@@ -51,7 +53,45 @@ export const Pages: CollectionConfig = {
         "Use up to 100 lowercase letters, numbers, and single hyphens.",
     },
     { name: "summary", type: "textarea", required: true },
+    {
+      name: "illustration",
+      type: "select",
+      options: illustrations,
+      admin: {
+        description: "Choose a local illustration or leave the page text-only.",
+      },
+    },
+    {
+      name: "illustrationAlt",
+      label: "Illustration alt text",
+      type: "text",
+      admin: {
+        description:
+          "Describe the scene in a short sentence before publishing.",
+      },
+      validate: (
+        value: string | null | undefined,
+        { siblingData }: { siblingData: Partial<Page> }
+      ) =>
+        siblingData.illustration === undefined ||
+        siblingData.illustration === null ||
+        hasAltText(value) ||
+        "Add alt text for the selected illustration.",
+    },
     { name: "body", type: "richText", required: true },
+    {
+      name: "relatedReading",
+      type: "relationship",
+      relationTo: "pages",
+      maxDepth: 0,
+      filterOptions: ({ id }) => ({
+        isFixture: { equals: false },
+        ...(id !== undefined && { id: { not_equals: id } }),
+      }),
+      admin: {
+        description: "The link appears only while the other page is published.",
+      },
+    },
     {
       name: "seo",
       label: "SEO",

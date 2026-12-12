@@ -3,7 +3,7 @@ type: Project Scope
 title: Build brief
 description: Defines the work that belongs to the full website build and the evidence it inherits from preparation.
 tags: [handoff, creative, delivery]
-generated: { by: "codex/gpt-6.3-astra", at: "2026-12-12T10:24:20Z" }
+generated: { by: "codex/gpt-6.3-astra", at: "2026-12-12T15:35:41Z" }
 sources:
   - id: brief
     resource: /references/preparation-brief.txt
@@ -16,7 +16,7 @@ Start with repository file `docs/build-handoff.md` for the currently implemented
 
 ## Frontier Treks build
 
-The user requested a new implementation drawing inspiration from the Frontier Treks reconstruction. The local branch includes a 12-trip catalog, route details, saved trips, an email planner and two CMS articles. The build handoff records technical ownership, visibility rules and pending approvals. The reference archive, legacy scripts, third-party artwork, testimonials and sample contact information are excluded.
+The user requested a new implementation drawing inspiration from the Frontier Treks reconstruction. The local branch includes five regional guides with editable enquiry prompts, a 12-trip catalog, route details, saved trips, an email planner and two illustrated CMS articles with reciprocal reading suggestions. The build handoff records technical ownership, visibility rules and pending approvals. The reference archive, legacy scripts, third-party artwork, testimonials and sample contact information are excluded.
 
 ## Inputs to settle
 
@@ -25,6 +25,6 @@ The user requested a new implementation drawing inspiration from the Frontier Tr
 
 ## Follow-up delivery
 
-Review the new implementation, content, assets and accessible journeys with the site owner. Any migration, creative council and live release require separate authorization. Capture each reviewed candidate's code revision, content or seed revision, OKF and documentation revision, and preview build identifier or reproducible local check evidence.[^brief]
+Review the new implementation, content, assets and accessible journeys with the site owner. Two implementation passes replace the proposed creative council. Production migration and live release still need operator approval. Capture each reviewed candidate's code revision, content or seed revision, OKF and documentation revision, and preview build identifier or reproducible local check evidence.[^brief]
 
 [^brief]: [Preparation brief record](../references/preparation-brief.txt).

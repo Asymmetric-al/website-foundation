@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 40" width="64" height="40" fill="#142e37" role="img" aria-labelledby="title">
+  <title id="title">Frontier Treks</title>
+  <g id="mountain">
+    <path d="M1 37 23 9l5 6L38 1l25 36H52L38 11 19 37h-8l11-15-1-2-14 17Z"/>
+    <path d="m24 37 14-19 10 19-11-9-7 9Z"/>
+    <circle cx="14" cy="8" r="4.2" fill="#ff723c"/>
+  </g>
+</svg>

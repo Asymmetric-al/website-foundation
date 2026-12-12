@@ -2,11 +2,13 @@ import { ArrowRight, ArrowUpRight } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 
+import { PageSchema } from "@/components/page-schema";
 import { TripGrid } from "@/components/trip-card";
 import { TripFinder } from "@/components/trip-finder";
 import { TripHero } from "@/components/trip-hero";
 import { routeMetadata } from "@/lib/page-metadata";
-import { trips } from "@/lib/trips";
+import { regionPath, regionalNotes } from "@/lib/regions";
+import { trips, photoPath } from "@/lib/trips";
 
 export const metadata = routeMetadata(
   "/",
@@ -17,6 +19,11 @@ export const metadata = routeMetadata(
 export default function HomePage() {
   return (
     <>
+      <PageSchema
+        name="Frontier Treks"
+        description="Trekking, peak climbing and expeditions in Nepal with a team based in Boudha, Kathmandu."
+        path="/"
+      />
       <TripHero slides={[trips[0], trips[1], trips[2], trips[5]]} />
       <div className="site-width finder-home">
         <TripFinder />
@@ -29,6 +36,36 @@ export default function HomePage() {
           </Link>
         </div>
         <TripGrid items={trips.slice(1, 4)} />
+      </section>
+      <section id="regions" className="regions-band">
+        <div className="site-width">
+          <div className="regions-title">
+            <div>
+              <span className="eyebrow">Nepal field guide</span>
+              <h2>Which valley calls to you?</h2>
+            </div>
+            <p>
+              Follow a glacier, cross a pass or take time among the villages.
+              Explore five regions with our Kathmandu team.
+            </p>
+          </div>
+          <div className="region-shelf">
+            {regionalNotes.map((note) => (
+              <Link href={regionPath(note.name)} key={note.name}>
+                <Image
+                  src={photoPath(note.image)}
+                  alt=""
+                  fill
+                  sizes="(max-width:680px) 90vw, 23vw"
+                />
+                <span>
+                  {note.name}
+                  <ArrowUpRight size={20} />
+                </span>
+              </Link>
+            ))}
+          </div>
+        </div>
       </section>
       <section className="base-story site-width">
         <div className="story-image">
@@ -43,9 +80,10 @@ export default function HomePage() {
           <div className="eyebrow">Our home in Nepal</div>
           <h2>Meet us in Kathmandu</h2>
           <p>
-            Our office is in Boudha, across the valley from the first foothills.
-            Tell us how far you like to walk, what you’d like to see and who’s
-            coming along. We’ll help you find a route that fits.
+            In Boudha, we plan the walk around the people coming along. A family
+            looking for time in Ghandruk and a team bound for a summit need
+            different days on the trail. Talk with us about village stays,
+            walking pace and climbing experience.
           </p>
           <Link className="text-link" href="/pages/about">
             About Frontier Treks <ArrowUpRight size={18} />

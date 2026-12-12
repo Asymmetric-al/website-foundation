@@ -13,3 +13,8 @@ Internal editorial and brand templates,Guide organization staff where required,R
 Frontier Treks wordmark,Site identity,Travellers,proposal,Design guide,apps/web/src/components/site-navigation.tsx,JSX,PNG icon,Owner approval pending,Review with operator
 DM Sans,Site typography,Travellers,packaged,Fontsource,apps/web/package.json,Variable font,WOFF2,See package OFL license,Preserve license
 Regional illustrations,Route context,Travellers,proposal,Design guide,apps/web/public/images,Generated imagery,WebP,Illustration only,Review with operator
+Proposed logo set,Light and dark applications,Travellers,proposal,Design guide,collateral/identity,SVG,SVG,Approval pending,Check mark and channel
+Group worksheet,Agree planning questions,Travel groups,proposal,Design guide,collateral/planning-brief.html,HTML,collateral/planning-brief.pdf,Keep answers private,Confirm operator wording
+Social artwork,Share routes,Travellers,proposal,Design guide,collateral/share.html,HTML,JPEG and PNG,Keep AI disclosure,Confirm usage rights
+First reply,Clarify the request,Enquiry staff,proposal,Editorial guidance,collateral/enquiry-reply.txt,Text,Email copy,No automatic sending,Review per enquiry
+Editorial example,Prepare captions,Editors,proposal,Editorial guidance,collateral/editorial.md,Markdown,Plain text,Verify trip facts,Review before distribution

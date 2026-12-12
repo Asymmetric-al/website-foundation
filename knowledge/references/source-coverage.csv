@@ -20,3 +20,5 @@ Target collateral and templates,unavailable,scope and rights unknown,,Confirm ch
 Existing site and URL inventory,linked,public reference,https://frontiertreks.com/,Request an authoritative URL inventory before any migration
 Target service and release authority,unavailable,ownership and approval path unknown,,Confirm owner-controlled CMS hosting domain and publication process
 Target legal privacy and external factual evidence,unavailable,applicable requirements and claims unknown,,Identify the approved policies and supporting evidence with their owners
+Frontier Treks review kit,linked,Original design proposals,collateral/README.md,Operator and rights review
+Selected historic paths,linked,Reconstruction used for visitor intent,apps/web/src/lib/redirects.ts,Reconcile with authorized crawl

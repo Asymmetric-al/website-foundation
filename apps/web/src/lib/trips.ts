@@ -1,10 +1,6 @@
-export const regions = [
-  "Everest",
-  "Annapurna",
-  "Langtang",
-  "Manaslu",
-  "Mustang",
-];
+import { regionalNotes } from "./regions";
+
+export const regions = regionalNotes.map(({ name }) => name);
 
 export const activities = ["Trekking", "Peak climbing", "Expedition"];
 
@@ -23,6 +19,7 @@ export interface Trip {
   days: number;
   altitude: string;
   grade: string;
+  landmark: string;
   image: string;
   heroImage?: string;
   summary: string;
@@ -38,6 +35,7 @@ export const trips: Trip[] = [
     days: 15,
     altitude: "5,545 m",
     grade: "Moderate",
+    landmark: "Everest Base Camp, Khumbu",
     image: "khumbu",
     summary:
       "Follow the Dudh Koshi from the footbridges below Lukla to the Khumbu Glacier. The walk to base camp ends on the ice’s edge, but the wide view of Everest comes from Kala Patthar.",
@@ -64,6 +62,7 @@ export const trips: Trip[] = [
     days: 12,
     altitude: "4,130 m",
     grade: "Moderate",
+    landmark: "Annapurna Base Camp",
     image: "sanctuary",
     heroImage: "sanctuary-wide",
     summary:
@@ -91,6 +90,7 @@ export const trips: Trip[] = [
     days: 17,
     altitude: "6,476 m",
     grade: "Difficult",
+    landmark: "Mera Peak",
     image: "mera",
     heroImage: "mera-wide",
     summary:
@@ -118,6 +118,7 @@ export const trips: Trip[] = [
     days: 17,
     altitude: "5,160 m",
     grade: "Moderate",
+    landmark: "Samagaon",
     image: "manaslu",
     summary:
       "The roar of the Budhi Gandaki follows you through the lower gorge. Beyond the villages of the upper valley, Larkya La connects the two sides of the Manaslu range.",
@@ -144,6 +145,7 @@ export const trips: Trip[] = [
     days: 17,
     altitude: "5,368 m",
     grade: "Difficult",
+    landmark: "Gokyo Lakes",
     image: "gokyo",
     summary:
       "Take the western fork beyond Namche to the lakes of Gokyo. The route links two glacier valleys and crosses Cho La on the way to Everest Base Camp.",
@@ -170,6 +172,7 @@ export const trips: Trip[] = [
     days: 16,
     altitude: "3,806 m",
     grade: "Moderate",
+    landmark: "Lo Manthang",
     image: "mustang",
     heroImage: "mustang-wide",
     summary:
@@ -197,6 +200,7 @@ export const trips: Trip[] = [
     days: 30,
     altitude: "6,812 m",
     grade: "Difficult",
+    landmark: "Ama Dablam",
     image: "ama-dablam",
     summary:
       "For much of the walk through the Khumbu, Ama Dablam stands apart from the rest of the skyline. This expedition turns off the valley trail toward its southwest ridge.",
@@ -223,6 +227,7 @@ export const trips: Trip[] = [
     days: 20,
     altitude: "5,416 m",
     grade: "Moderate",
+    landmark: "Thorong La",
     image: "annapurna",
     summary:
       "Follow the Marsyangdi upstream through pine and apple country. The far side of Thorong La feels like another world, all bare rock and open sky above Mustang.",
@@ -249,6 +254,7 @@ export const trips: Trip[] = [
     days: 10,
     altitude: "5,000 m",
     grade: "Moderate",
+    landmark: "Kyanjin Gompa",
     image: "langtang",
     summary:
       "A river path north of Kathmandu leads from a wooded gorge to the open pastures of Kyanjin. White summits rise directly above the village roofs.",
@@ -275,6 +281,7 @@ export const trips: Trip[] = [
     days: 16,
     altitude: "6,189 m",
     grade: "Difficult",
+    landmark: "Imja Tse",
     image: "island-peak",
     summary:
       "Island Peak, or Imja Tse, rises from a sea of broken ice. Its approach follows the Imja Valley east from the main Everest route.",
@@ -301,6 +308,7 @@ export const trips: Trip[] = [
     days: 10,
     altitude: "3,210 m",
     grade: "Moderate",
+    landmark: "Poon Hill",
     image: "poon-hill",
     summary:
       "A foothill walk through stone villages and rhododendron woods. The first sunlight on Dhaulagiri is the reason to get up early in Ghorepani.",
@@ -327,6 +335,7 @@ export const trips: Trip[] = [
     days: 59,
     altitude: "8,849 m",
     grade: "Difficult",
+    landmark: "Mount Everest",
     image: "everest",
     summary:
       "A long expedition on the Nepal side of Everest, with a walk through the Khumbu followed by weeks based on the glacier. Designed for experienced high-altitude climbers.",

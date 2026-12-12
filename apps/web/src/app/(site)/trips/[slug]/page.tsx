@@ -3,9 +3,11 @@ import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 
+import { PageSchema } from "@/components/page-schema";
 import { SaveTrip } from "@/components/saved-trips";
 import { TripFacts, TripGrid } from "@/components/trip-card";
 import { routeMetadata } from "@/lib/page-metadata";
+import { regionPath } from "@/lib/regions";
 import { findTrip, photoPath, planPath, tripPath, trips } from "@/lib/trips";
 
 interface TripProps {
@@ -40,15 +42,20 @@ export default async function TripPage(props: TripProps) {
 
   return (
     <article className="site-width detail">
+      <PageSchema
+        path={tripPath(trip)}
+        name={trip.name}
+        description={trip.summary}
+      />
       <Link className="text-link" href="/trips">
         <ArrowLeft size={17} /> All trips
       </Link>
       <div className="detail-intro">
         <div>
-          <div className="place">
+          <Link className="place" href={regionPath(trip.region)}>
             <MapPin size={16} />
-            {trip.region} region, Nepal
-          </div>
+            {trip.region} region, Nepal <ArrowUpRight size={15} />
+          </Link>
           <h1>{trip.name}</h1>
           <TripFacts trip={trip} />
           <p>{trip.summary}</p>
@@ -95,28 +102,24 @@ export default async function TripPage(props: TripProps) {
               <dd>{trip.region}, Nepal</dd>
             </div>
             <div>
-              <dt>High point</dt>
-              <dd>{trip.altitude}</dd>
-            </div>
-            <div>
-              <dt>Trip length</dt>
-              <dd>{trip.days} days</dd>
-            </div>
-            <div>
               <dt>Price</dt>
               <dd>On request</dd>
             </div>
           </dl>
           <p>
-            Ask for the current itinerary, meeting point and a quote covering
-            accommodation, transport, meals, permits and guide services.
+            The grade is a broad comparison. Ask about daily walking times,
+            sleeping heights and rest days. Confirm what the quote covers, from
+            permits and transport to meals and guide services.
           </p>
           <a
             className="text-link"
-            href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${trip.name}, Nepal`)}`}
+            href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${trip.landmark}, Nepal`)}`}
           >
-            View on Google Maps <ArrowUpRight size={18} />
+            Find {trip.landmark} on Google Maps <ArrowUpRight size={18} />
           </a>
+          <Link className="text-link" href={regionPath(trip.region)}>
+            {trip.region} field guide <ArrowUpRight size={18} />
+          </Link>
           <Link className="text-link" href="/pages/travel-guide">
             Travel guide <ArrowUpRight size={18} />
           </Link>

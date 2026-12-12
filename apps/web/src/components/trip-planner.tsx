@@ -14,7 +14,13 @@ import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { contact } from "@/lib/contact";
 
-export const TripPlanner = ({ initial }: { initial?: string }) => {
+export const TripPlanner = ({
+  initial,
+  notes,
+}: {
+  initial?: string;
+  notes?: string;
+}) => {
   const [message, setMessage] = useState("");
   const [feedback, setFeedback] = useState("");
   const preview = useRef<HTMLHeadingElement>(null);
@@ -122,6 +128,7 @@ export const TripPlanner = ({ initial }: { initial?: string }) => {
             <Textarea
               rows={4}
               name="notes"
+              defaultValue={notes}
               maxLength={500}
               placeholder="Your experience, preferred pace or questions"
             />
