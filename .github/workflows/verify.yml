@@ -39,13 +39,16 @@ jobs:
       - run: bun run test
       - name: Audit production review route
         run: |
-          bun run start --port 3100 > /tmp/website-review.log 2>&1 &
+          # Playwright can still be closing its disposable server on 3100.
+          audit_port=3101
+          origin="http://127.0.0.1:$audit_port"
+          bun run start --port "$audit_port" > /tmp/website-review.log 2>&1 &
           server_pid=$!
           trap 'kill "$server_pid" 2>/dev/null || true' EXIT
-          curl --fail --silent --show-error --retry 15 --retry-connrefused --retry-delay 1 http://127.0.0.1:3100/pages/foundation > /dev/null
-          CMS_VERIFY_BOOTSTRAP=1 CMS_VERIFY_ORIGIN=http://127.0.0.1:3100 node apps/web/src/cms/verify.ts
-          bun run seo:routes
-          bun run seo:audit
+          curl --fail --silent --show-error --retry 15 --retry-all-errors --retry-delay 1 --max-time 10 "$origin/pages/foundation" > /dev/null
+          CMS_VERIFY_BOOTSTRAP=1 CMS_VERIFY_ORIGIN="$origin" node apps/web/src/cms/verify.ts
+          bun run seo:routes "$origin"
+          bun run seo:audit "$origin/"
       - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
         if: always()
         with:
