@@ -1,6 +1,7 @@
 import { ArrowRight } from "lucide-react";
 import Link from "next/link";
 
+import { CatalogueViews } from "@/components/catalogue-views";
 import { PageSchema } from "@/components/page-schema";
 import { TripDirectory } from "@/components/trip-directory";
 import { TripFinder } from "@/components/trip-finder";
@@ -24,6 +25,7 @@ interface TripsProps {
 
 export default async function Trips({ searchParams }: TripsProps) {
   const query = await searchParams;
+  const compact = query.view === "list";
   const term = [query.q].flat().at(0)?.trim().slice(0, 70) ?? "";
   const region = selected(query.region, regions);
   const activity = selected(query.activity, activities);
@@ -75,13 +77,16 @@ export default async function Trips({ searchParams }: TripsProps) {
         description="Himalayan treks, climbs, expeditions and flights. Compare routes by destination, length and activity. Ask for a quote for your group."
       />
       <div className="catalog-intro">
-        <h1>Explore trips</h1>
+        <h1>
+          Explore <em className="field-voice">trips</em>
+        </h1>
         <p>
           Save trips to compare them. Ask for a quote for your dates and group
           size.
         </p>
       </div>
       <TripFinder
+        compact={compact}
         search={term}
         key={`${term}/${region}/${activity}/${duration}`}
         values={{ region, activity, duration }}
@@ -90,6 +95,12 @@ export default async function Trips({ searchParams }: TripsProps) {
         <h2>
           {results.length} {results.length === 1 ? "trip" : "trips"}
         </h2>
+        {results.length > 0 && (
+          <CatalogueViews
+            compact={compact}
+            filters={{ q: term, region, activity, duration }}
+          />
+        )}
         {(term || region || activity || duration) && (
           <Link className="text-link" href="/trips">
             Clear filters
@@ -97,7 +108,7 @@ export default async function Trips({ searchParams }: TripsProps) {
         )}
       </div>
       {results.length ? (
-        <TripDirectory items={results} />
+        <TripDirectory compact={compact} items={results} />
       ) : (
         <Empty className="empty-state">
           <EmptyHeader>

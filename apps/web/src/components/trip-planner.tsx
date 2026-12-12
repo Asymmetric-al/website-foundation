@@ -184,6 +184,10 @@ const EnquiryForm = ({
 
   return (
     <div className="planner-panel">
+      <ol className="form-progress" aria-label="Enquiry steps">
+        <li aria-current={message ? "false" : "step"}>1. Details</li>
+        <li aria-current={message ? "step" : "false"}>2. Review &amp; send</li>
+      </ol>
       <noscript>
         Please email or call the office above. The draft editor needs
         JavaScript.

@@ -19,3 +19,5 @@ Social artwork,Share routes,Travellers,proposal,Design guide,collateral/share.ht
 First reply,Clarify the request,Enquiry staff,proposal,Editorial guidance,collateral/enquiry-reply.txt,Text,Email copy,No automatic sending,Review per enquiry
 Editorial example,Prepare captions,Editors,proposal,Editorial guidance,collateral/editorial.md,Markdown,Plain text,Verify trip facts,Review before distribution
 Expanded editorial scenes,Destination and activity context,Travellers and partners,proposal,Design guide,apps/web/public/images,Generated illustrations,WebP,Not documentary evidence,Review alpine valley plateau ridge walking map canyon and lakes
+Newsreader italic,Editorial emphasis,Travellers,packaged,Fontsource,apps/web/package.json,Variable font,WOFF2,SIL OFL 1.1,Preserve license
+Contour pattern,Decorative background,Travellers,proposal,Design guide,apps/web/public/contours.svg,SVG,SVG,No geographic accuracy,Review with operator

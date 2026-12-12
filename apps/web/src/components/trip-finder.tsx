@@ -39,13 +39,16 @@ const filters = [
 ];
 
 export const TripFinder = ({
+  compact = false,
   values,
   search,
 }: {
+  compact?: boolean;
   values?: Record<string, string>;
   search?: string;
 }) => (
   <form action="/trips" className="finder" aria-label="Find a trip">
+    {compact && <input type="hidden" name="view" value="list" />}
     {search !== undefined && (
       <div className="query">
         <label htmlFor="trip-name">Trip name</label>

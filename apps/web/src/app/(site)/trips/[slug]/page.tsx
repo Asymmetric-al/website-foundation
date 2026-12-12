@@ -3,6 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 
+import { LandscapeViewer } from "@/components/landscape-viewer";
 import { PageSchema } from "@/components/page-schema";
 import { RouteFacts } from "@/components/route-facts";
 import { SaveTrip } from "@/components/saved-trips";
@@ -86,11 +87,18 @@ export default async function TripPage(props: TripProps) {
             alt=""
             preload
           />
+          <LandscapeViewer title={trip.name} src={photoPath(trip.image)} />
         </div>
       </div>
+      <nav className="trail-index" aria-label="On this trip">
+        <a href="#route">Route highlights</a>
+        <a href="#preparation">Preparation</a>
+        <a href="#costs">Costs</a>
+        <a href="#related">More trips</a>
+      </nav>
       <div className="itinerary">
         <section>
-          <h2>Along the route</h2>
+          <h2 id="route">Along the route</h2>
           <ol>
             {trip.stages.map(([place, description]) => (
               <li key={place}>
@@ -100,12 +108,12 @@ export default async function TripPage(props: TripProps) {
             ))}
           </ol>
           <div className="trip-terms">
-            <h2>Before you go</h2>
+            <h2 id="preparation">Before you go</h2>
             <p>{trip.preparation}</p>
             {trip.caveat !== undefined && (
               <p className="trip-caveat">{trip.caveat}</p>
             )}
-            <h2>What to check in your quote</h2>
+            <h2 id="costs">What to check in your quote</h2>
             <p>
               These are examples from the published itinerary. Confirm the full
               list and price for your departure.
@@ -174,7 +182,7 @@ export default async function TripPage(props: TripProps) {
         </aside>
       </div>
       <section>
-        <h2>More to explore</h2>
+        <h2 id="related">More to explore</h2>
         <TripGrid items={related.slice(0, 3)} />
       </section>
     </article>

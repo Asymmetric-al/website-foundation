@@ -24,6 +24,10 @@ export default function HomePage() {
     "upper-mustang",
   ].flatMap((slug) => trips.filter((trip) => trip.slug === slug));
 
+  const featured = trips.filter((t) =>
+    ["manaslu-circuit", "gokyo-lakes", "ama-dablam"].includes(t.slug)
+  );
+
   return (
     <>
       <PageSchema
@@ -37,18 +41,22 @@ export default function HomePage() {
       </div>
       <section className="site-width featured">
         <div className="section-heading">
-          <h2>Featured trips</h2>
+          <h2>
+            Three ways into the <em>Himalayas</em>
+          </h2>
           <Link href="/trips" className="text-link">
             View all trips <ArrowRight size={18} />
           </Link>
         </div>
-        <TripGrid items={features.slice(1)} />
+        <TripGrid items={featured} editorial />
       </section>
       <section id="regions" className="regions-band">
         <div className="site-width">
           <div className="regions-title">
             <div>
-              <h2>Where would you like to go?</h2>
+              <h2>
+                Choose your <em>region</em>
+              </h2>
             </div>
             <p>
               From the stone steps of Ghorepani to the ice of the Baltoro
@@ -62,12 +70,13 @@ export default function HomePage() {
                   src={photoPath(note.image)}
                   alt=""
                   fill
-                  sizes="(max-width:680px) 90vw, 23vw"
+                  sizes="(max-width:900px) 85vw, 43vw"
                 />
-                <span>
+                <span className="panel-label">
                   {note.name}
                   <ArrowUpRight size={20} />
                 </span>
+                <span className="panel-caption">{note.headline}</span>
               </Link>
             ))}
           </div>
@@ -94,7 +103,9 @@ export default function HomePage() {
           />
         </div>
         <div>
-          <h2>Meet us in Kathmandu</h2>
+          <h2>
+            Meet us in <em>Kathmandu</em>
+          </h2>
           <p>
             If you had an extra day, would you spend it in Ghandruk or use it to
             break up a long walk? Talk to our team in Boudha about your group’s
@@ -118,7 +129,9 @@ export default function HomePage() {
       </section>
       <section className="guide-promo">
         <div className="site-width">
-          <h2>Before you set out</h2>
+          <h2>
+            Before you <em>set out</em>
+          </h2>
           <Link className="cta" href="/pages/travel-guide">
             Read the travel guide <ArrowRight size={20} />
           </Link>

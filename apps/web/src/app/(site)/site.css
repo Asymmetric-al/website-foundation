@@ -4,7 +4,7 @@
 
 :root {
   color-scheme: light;
-  --background: #f9f9f6;
+  --background: #faf9f5;
   --foreground: #14272d;
   --popover: white;
   --popover-foreground: var(--foreground);
@@ -27,7 +27,7 @@
   --sun: #ff723c;
   --orange: #ce4514;
   --heading: clamp(2.25rem, 3.5vw, 3.35rem);
-  --hero-height: clamp(42rem, 50.25vw, 55rem);
+  --hero-height: clamp(44rem, 52vw, 56rem);
 }
 
 @theme inline {
@@ -274,8 +274,8 @@ body:has(.hero) .header-cta:hover {
 .nav-panel {
   position: absolute;
   inset: 0 auto auto 0;
-  width: 15rem;
-  padding: 0.6rem;
+  width: min(32rem, 90vw);
+  padding: 0.85rem;
   max-height: var(--panel-height);
   overflow-y: auto;
 }
@@ -291,7 +291,7 @@ body:has(.hero) .header-cta:hover {
   gap: 0.65rem;
   cursor: pointer;
 }
-.menu-popup a:last-child {
+.nav-options a:last-child {
   font-weight: 700;
   border-top: 1px solid var(--border);
   margin-top: 0.4rem;
@@ -437,10 +437,10 @@ body:has(.hero) .header-cta:hover {
 }
 .hero-copy :is(h1, h2) {
   font-size: clamp(5.4rem, 7.38vw, 8.55rem);
-  font-weight: 620;
+  font-weight: 650;
   letter-spacing: -0.043em;
   line-height: 0.96;
-  margin: 1.35rem 0 1.7rem -0.055em;
+  margin: 1.4rem 0 1.1rem -0.04em;
 }
 .trip-facts {
   display: flex;
@@ -520,28 +520,6 @@ body:has(.hero) .header-cta:hover {
 .hero-controls button:hover {
   background: white;
   color: var(--foreground);
-}
-.counter {
-  display: flex;
-  text-shadow: 0 1px 5px #061926;
-  align-items: center;
-  gap: 0.85rem;
-  font-size: 0.88rem;
-  font-weight: 600;
-  font-variant-numeric: tabular-nums;
-  margin-right: 1rem;
-}
-.progress {
-  display: flex;
-  width: 6.5rem;
-}
-.progress i {
-  flex: 1;
-  height: 2px;
-  background: #ffffff65;
-}
-.progress .current {
-  background: white;
 }
 .hero :focus-visible,
 body:has(.hero) .site-header .header-actions > :focus-visible,
@@ -1300,14 +1278,7 @@ body:has(.hero) .wordmark:focus-visible,
     width: 2.75rem;
     height: 2.75rem;
   }
-  .counter {
-    font-size: 0.8rem;
-    gap: 0.65rem;
-    margin-right: auto;
-  }
-  .progress {
-    width: 4.8rem;
-  }
+
   .hero .scene-khumbu {
     object-position: 73% center;
   }
@@ -1515,38 +1486,6 @@ body:has(.hero) .wordmark:focus-visible,
   color: #e0eaec;
   font-size: 1.04rem;
 }
-.region-shelf {
-  display: grid;
-  gap: 0.8rem;
-  grid-template-columns: repeat(5, minmax(0, 1fr));
-}
-.region-shelf a {
-  position: relative;
-  isolation: isolate;
-  display: flex;
-  align-items: end;
-  aspect-ratio: 0.66;
-  border-radius: 0.9rem;
-  overflow: hidden;
-}
-.region-shelf a:focus-visible {
-  outline-color: white;
-}
-.region-shelf img {
-  z-index: -1;
-}
-
-.region-shelf span {
-  width: 100%;
-  padding: 4.5rem 1rem 1.2rem;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  letter-spacing: -0.04em;
-  font-size: clamp(1.2rem, 1.65vw, 1.6rem);
-  font-weight: 650;
-  background: linear-gradient(transparent, #03121be8);
-}
 .region-page .detail-intro h2 {
   font-size: 1.65rem;
 }
@@ -1574,34 +1513,8 @@ body:has(.hero) .wordmark:focus-visible,
   .regions-title {
     display: grid;
   }
-  .region-shelf {
-    grid-template-columns: repeat(6, 1fr);
-  }
-  .region-shelf a {
-    grid-column: span 2;
-    aspect-ratio: 1.1;
-  }
-  .region-shelf a:nth-child(-n + 2) {
-    grid-column: span 3;
-    aspect-ratio: 1.5;
-  }
 }
 @media (max-width: 680px) {
-  .region-shelf {
-    display: grid;
-    grid-template-columns: 1fr;
-  }
-  .region-shelf a,
-  .region-shelf a:nth-child(-n + 2) {
-    grid-column: 1;
-    aspect-ratio: 3;
-  }
-  .region-shelf span {
-    padding: 1rem 1.3rem;
-    min-height: 100%;
-    background: linear-gradient(90deg, #051922ba, transparent 125%);
-    font-size: 1.55rem;
-  }
   .detail-intro h1 {
     font-size: clamp(2.5rem, 10vw, 3.5rem);
   }
@@ -1918,12 +1831,10 @@ body:has(.hero) .wordmark:focus-visible,
 }
 
 @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
-  .card-photo img,
-  .region-shelf img {
+  .card-photo img {
     transition: transform 240ms var(--quick-out);
   }
-  .trip-card a:hover img,
-  .region-shelf a:hover img {
+  .trip-card a:hover img {
     transform: scale(1.032);
   }
   .cta:hover svg,
@@ -2047,13 +1958,6 @@ body:has(.hero) .wordmark:focus-visible,
   }
   .directory section + section {
     margin-top: 1rem;
-  }
-}
-@media (min-width: 961px) {
-  .nav-panel:has(a:nth-child(10)) {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    width: 24rem;
   }
 }
 

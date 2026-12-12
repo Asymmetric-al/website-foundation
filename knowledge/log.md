@@ -2,6 +2,7 @@
 
 ## 2026-12-13
 
+- **Field guide** — Recorded [display type and contour artwork](organization/brand-and-assets.md#build-assets) and their use restrictions.
 - **Catalogue expansion** — Mapped [54 trips and visitor purposes](website/audiences-and-content.md), distinguished [company and community claims](organization/identity-and-wording.md), recorded [artwork provenance](organization/brand-and-assets.md) and reconciled the [migration inventory](website/migration-and-search.md).
 
 ## 2026-12-12

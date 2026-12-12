@@ -1,15 +1,22 @@
 import { ArrowDown, ArrowUpRight } from "lucide-react";
+import Image from "next/image";
 import Link from "next/link";
 
 import { RouteFacts } from "@/components/route-facts";
 import { SaveTrip } from "@/components/saved-trips";
 import { TripGrid } from "@/components/trip-card";
 import { activities } from "@/lib/regions";
-import { tripPath } from "@/lib/trips";
+import { photoPath, tripPath } from "@/lib/trips";
 import type { Trip } from "@/lib/trips";
 
-export const TripDirectory = ({ items }: { items: Trip[] }) => {
-  if (items.length <= 8) {
+export const TripDirectory = ({
+  items,
+  compact = false,
+}: {
+  items: Trip[];
+  compact?: boolean;
+}) => {
+  if (!compact && items.length <= 8) {
     return <TripGrid items={items} />;
   }
 
@@ -41,28 +48,31 @@ export const TripDirectory = ({ items }: { items: Trip[] }) => {
             <h2>{activity}</h2>
             {routes.length > 1 && <span>Shortest first</span>}
           </div>
-          {routes.length <= 3 ? (
-            <TripGrid items={routes} />
-          ) : (
-            <>
-              <TripGrid items={routes.slice(0, 3)} />
-              <div className="directory-list">
-                {routes.slice(3).map((trip) => (
-                  <article key={trip.slug}>
-                    <Link href={tripPath(trip)}>
-                      <div>
-                        <span>{trip.region}</span>
-                        <h3>
-                          {trip.name} <ArrowUpRight aria-hidden size={17} />
-                        </h3>
-                      </div>
-                      <RouteFacts trip={trip} />
-                    </Link>
-                    <SaveTrip slug={trip.slug} name={trip.name} />
-                  </article>
-                ))}
-              </div>
-            </>
+          {!compact && <TripGrid items={routes.slice(0, 3)} />}
+          {(compact || routes.length > 3) && (
+            <div className="directory-list">
+              {routes.slice(compact ? 0 : 3).map((trip) => (
+                <article key={trip.slug}>
+                  <Link href={tripPath(trip)}>
+                    <div>
+                      <Image
+                        className="row-scene"
+                        width={110}
+                        height={78}
+                        src={photoPath(trip.image)}
+                        alt=""
+                      />
+                      <span>{trip.region}</span>
+                      <h3>
+                        {trip.name} <ArrowUpRight aria-hidden size={17} />
+                      </h3>
+                    </div>
+                    <RouteFacts trip={trip} />
+                  </Link>
+                  <SaveTrip slug={trip.slug} name={trip.name} />
+                </article>
+              ))}
+            </div>
           )}
         </section>
       ))}

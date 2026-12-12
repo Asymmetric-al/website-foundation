@@ -3,6 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 
+import { LandscapeViewer } from "@/components/landscape-viewer";
 import { PageSchema } from "@/components/page-schema";
 import { stories } from "@/lib/company";
 import { routeMetadata } from "@/lib/page-metadata";
@@ -51,6 +52,7 @@ export default async function StoryPage(props: StoryProps) {
             preload
             sizes="(max-width:800px) 96vw, 47vw"
           />
+          <LandscapeViewer title={story.title} src={photoPath(story.image)} />
         </div>
       </header>
       <div className="story-columns">

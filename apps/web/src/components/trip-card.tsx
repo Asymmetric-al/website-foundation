@@ -31,7 +31,13 @@ export const TripFacts = ({ trip }: { trip: Trip }) => (
   </ul>
 );
 
-export const TripCard = ({ trip }: { trip: Trip }) => (
+export const TripCard = ({
+  trip,
+  editorial,
+}: {
+  trip: Trip;
+  editorial?: boolean;
+}) => (
   <article>
     <Card className="trip-card">
       <Link href={tripPath(trip)}>
@@ -49,6 +55,9 @@ export const TripCard = ({ trip }: { trip: Trip }) => (
             {trip.name}
             <ArrowUpRight aria-hidden="true" size={22} />
           </h3>
+          {editorial === true && (
+            <p className="card-abstract">{trip.summary}</p>
+          )}
           <TripFacts trip={trip} />
         </CardHeader>
       </Link>
@@ -57,10 +66,16 @@ export const TripCard = ({ trip }: { trip: Trip }) => (
   </article>
 );
 
-export const TripGrid = ({ items }: { items: Trip[] }) => (
-  <div className="trip-grid">
+export const TripGrid = ({
+  items,
+  editorial = false,
+}: {
+  items: Trip[];
+  editorial?: boolean;
+}) => (
+  <div className={editorial ? "trip-grid editorial" : "trip-grid"}>
     {items.map((trip) => (
-      <TripCard trip={trip} key={trip.slug} />
+      <TripCard trip={trip} key={trip.slug} editorial={editorial} />
     ))}
   </div>
 );

@@ -1,9 +1,32 @@
 "use client";
 
-import { Heart } from "lucide-react";
+import {
+  Toast,
+  ToastTitle,
+  ToastRegion,
+  ToastClose,
+  createToaster,
+} from "@ui-sdk/react/toast";
+import { Heart, X } from "lucide-react";
 import { useSyncExternalStore } from "react";
 
 import { Toggle } from "@/components/ui/toggle";
+
+const notifySaved = createToaster({ duration: 3200 });
+
+export const SavedFeedback = () => (
+  <ToastRegion toaster={notifySaved} className="saved-feedback">
+    {() => (
+      <Toast className="saved-message">
+        <Heart size={19} aria-hidden />
+        <ToastTitle />
+        <ToastClose aria-label="Dismiss notification">
+          <X size={16} />
+        </ToastClose>
+      </Toast>
+    )}
+  </ToastRegion>
+);
 
 const storageKey = "frontier-treks.saved";
 const eventName = "frontier-shortlist-change";
@@ -66,6 +89,7 @@ export const SaveTrip = ({
       onRemove?.();
     }
 
+    notifySaved((pressed ? "Saved " : "Removed ") + name, { id: "shortlist" });
     window.dispatchEvent(new Event(eventName));
   };
 

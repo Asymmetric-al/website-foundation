@@ -1,6 +1,7 @@
 "use client";
 
 import { ArrowUpRight, Heart, Menu } from "lucide-react";
+import Image from "next/image";
 import Link from "next/link";
 import { useState } from "react";
 
@@ -25,16 +26,31 @@ import { useSavedTrips } from "./saved-trips";
 const menus = [
   {
     title: "Destinations",
+    feature: {
+      image: "canyon",
+      title: "Upper Mustang",
+      href: "/trips/upper-mustang",
+    },
     filter: "region",
     options: [...regions, "Beyond Nepal"],
   },
   {
     title: "Activities",
+    feature: {
+      image: "ridge",
+      title: "Climb Mera Peak",
+      href: "/trips/mera-peak",
+    },
     filter: "activity",
     options: [...activities, "Homestays, tours & custom trips"],
   },
   {
     title: "About us",
+    feature: {
+      image: "walking",
+      title: "Meet your guides",
+      href: "/discover/team",
+    },
     filter: "company",
     options: ["Frontier Treks", "Our team", "Community work", "Partnerships"],
   },
@@ -77,16 +93,32 @@ const DesktopMenu = () => (
         <NavigationMenuItem key={menu.title} value={menu.filter}>
           <NavigationMenuTrigger>{menu.title}</NavigationMenuTrigger>
           <NavigationMenuContent>
-            {menu.options.map((option) => (
-              <NavigationMenuLink
-                key={option}
-                href={filterHref(menu.filter, option)}
-              >
-                {option}
+            <div className="nav-options">
+              {menu.options.map((option) => (
+                <NavigationMenuLink
+                  key={option}
+                  href={filterHref(menu.filter, option)}
+                >
+                  {option}
+                </NavigationMenuLink>
+              ))}
+              <NavigationMenuLink href="/trips">
+                All trips <ArrowUpRight size={16} />
               </NavigationMenuLink>
-            ))}
-            <NavigationMenuLink href="/trips">
-              All trips <ArrowUpRight size={16} />
+            </div>
+            <NavigationMenuLink
+              className="nav-feature"
+              href={menu.feature.href}
+            >
+              <Image
+                alt=""
+                src={`/images/${menu.feature.image}.webp`}
+                fill
+                sizes="210px"
+              />
+              <span>
+                {menu.feature.title} <ArrowUpRight size={17} />
+              </span>
             </NavigationMenuLink>
           </NavigationMenuContent>
         </NavigationMenuItem>

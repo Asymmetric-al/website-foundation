@@ -2,6 +2,14 @@
 
 Use the [repository verification skill](../.agents/skills/foundation-verify/SKILL.md) to repeat the checks from clean source. Local development uses the pinned Bun and Node runtimes. Browser checks target Chromium.
 
+## Field guide · 13 December 2026
+
+See the [design changes](design.md#field-guide-interactions) and [library checks](skills-and-tools.md#design-library-access). Based on 7d2a23a. Git trees identify the tested app source (1dc3228be2cf), public assets (015d1a4882c6) and tests (51511fce74f2). No schema changes. Used Node 24.22.3 and Bun 1.4.5.
+
+- An isolated Linux export used frozen dependencies and the existing migration and seed for About, Travel guide and the development fixture. Production build 2-ovtNKw6a_8K703FK38R passed Ultracite, TSRS, TypeScript and 31 Chromium cases with the seven platform skips described below. Windows build xcZl8_jOkHZbJ6zgXimsj passed the same 31 cases including all six new interaction cases. Use `bun run test tests/field-guide.spec.ts` against the production server for those cases.
+- Checked all four filmstrip selections at 320, 768, 1024 and 1440 CSS pixels. The initial check caught a selection styling error. The filmstrip now follows the SDK’s aria-selected state. Confirmed zero thumbnail transition duration at 320 with reduced motion. Reviewed the expanded navigation, regional panels, route index, image viewer, planner, community story and page ending in Chromium. Keyboard checks include opening, dismissal, return focus and filtered list selection. Axe found no applicable violations on the filtered list. No email was sent.
+- Review crawler verified 76 public routes, 26 images and 218 redirects. The decorative SVG also returned 200. Review mode excluded all sitemap entries. Mobile Lighthouse on the loopback homepage measured performance 97, accessibility 100, best practices 100 and SEO 66. Only the crawlability audit failed, as expected with preview noindex. LCP was 2.0 seconds, total blocking time 170 ms and CLS 0. These are lab observations. This check did not test public indexing, physical devices or assistive speech output.
+
 ## Complete catalogue · 13 December 2026
 
 See the [content register](catalogue.md) for the 111 English source URLs and mapping decisions. The [original](pass-1.md) and [second](pass-2.md) assessments predate this expansion. These are local results on the expanded application based on c05b72a. No remote release was tested.

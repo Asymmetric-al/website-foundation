@@ -1,4 +1,5 @@
 import { FileDown, Mail, MapPin, Phone } from "lucide-react";
+import Image from "next/image";
 
 import { TripPlanner } from "@/components/trip-planner";
 import { contact } from "@/lib/contact";
@@ -133,6 +134,13 @@ export default async function Plan({ searchParams }: PlanProps) {
           {purpose?.intro ??
             "Tell our Kathmandu team where you’d like to go, when you can travel and who’s coming with you."}
         </p>
+        <Image
+          className="planner-photo"
+          alt=""
+          src="/images/map.webp"
+          width={760}
+          height={320}
+        />
         <address>
           <a href={`mailto:${contact.email}`}>
             <Mail size={18} />

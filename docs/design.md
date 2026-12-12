@@ -1,12 +1,12 @@
 # Design guidance
 
-The design takes its scale from a mountain panorama. An orange accent ties the trekker’s jacket to the main action, map pins and wayfinding. Dark slate anchors navigation and search. Use the locally bundled variable DM Sans for readable labels and closely spaced display titles. Place key facts in the same order on the feature, cards and route pages.
+The design takes its scale from a mountain panorama. An orange accent ties the trekker’s jacket to the main action, map pins and wayfinding. Dark slate anchors navigation and search. Use locally bundled DM Sans for facts, labels and most headings. Use Newsreader italic for the second line of a feature, a place name or an editorial question. Keep measurements and controls upright. Place key facts in the same order on the feature, cards and route pages.
 
 ## Implementation
 
 The semantic Tailwind tokens in [site.css](<../apps/web/src/app/(site)/site.css>) govern surfaces, text, actions, borders and focus. Preserve a functional reading order as the visual layout adapts. Start with semantic HTML for reading and navigation.
 
-Use the `ui-sdk-nova` shadcn base for application-owned interactive primitives. Open the installed UI SDK documentation index and the relevant component page before composing components. Preserve the UI SDK CSS layer ahead of Tailwind and use its popup lifecycle, naming and focus behavior. Use the supported UI SDK notification primitive for future notifications. Confirm registry licenses, dependencies and primitive assumptions before importing. Document any isolated Base UI fallback with its compatibility evidence.
+Use the `ui-sdk-nova` shadcn base for application-owned interactive primitives. Open the installed UI SDK documentation index and the relevant component page before composing components. Preserve the UI SDK CSS layer ahead of Tailwind and use its popup lifecycle, naming and focus behavior. The shared UI SDK toast region reports shortlist changes. Keep the toggle state and the saved page usable after it disappears. Confirm registry licenses, dependencies and primitive assumptions before importing. Document any isolated Base UI fallback with its compatibility evidence.
 
 Keep application layout and content rendered on the server. Use client boundaries for interactive controls. Contrast, keyboard access, zoom, text wrapping, pointer targets and reduced motion are design checks. Evaluate overlays at narrow widths and at zoom. Load a brand font or imagery after provenance, licensing and a design purpose are established.
 
@@ -34,6 +34,20 @@ Write each prompt as a question a visitor can edit. Name the place and a concret
 
 ## Full directory and enquiry flows
 
-Use grouped activity links above long lists. Three landscape cards introduce each large group, then aligned rows keep the remaining routes scannable. Order by duration within a group. Smaller results keep the image grid. Reserve the white surface and underline for editable search. All labels should fit at 320px and card facts align even with two-line titles.
+Use grouped activity links above long lists. In Highlights, up to three landscape cards introduce each group before the aligned rows. Eight or fewer results keep the image grid. List shows every result in rows, ordered by duration within each activity. Carry the filters between views and preserve the layout on search. Reserve the white surface and underline for editable search. All labels should fit at 320px and card facts align even with two-line titles.
 
-Keep the UI SDK carousel as the single live region. No auto-play. Hover movement requires a fine pointer and full motion preference. Keep image transitions to 240ms with the same ease-out curve. Keyboard focus and reduced motion retain clear colour and outline feedback. The editorial article layout pairs a short opening with one image, a readable column and related destinations. The eight new generated WebP illustrations are atmospheric. People in the walking scene do not represent named guides.
+Keep the UI SDK carousel as the single live region. No auto-play. Hover movement requires a fine pointer and full motion preference. Keep card zoom at 240ms. The five regional landscape links expand into reserved space on focus or fine-pointer hover. Use the slower 390ms transition only with a fine pointer and full motion. At smaller widths use native scroll snap. Keep the other seven places directly linked. Keyboard focus and reduced motion retain clear colour and outline feedback. The editorial article layout pairs a short opening with one image, a readable column and related destinations. The eight new generated WebP illustrations are atmospheric. People in the walking scene do not represent named guides.
+
+## Field guide interactions
+
+The [field guide styles](<../apps/web/src/app/(site)/field-guide.css>) extend the site tokens. The [contours](../apps/web/public/contours.svg) are original decorative lines, with no geographic meaning. Reserve them for open space in the regional strip, catalogue and footer. [Library access notes](skills-and-tools.md#design-library-access) record which sources were available.
+
+| Before | After | Why |
+| --- | --- | --- |
+| The opening counter gave a position without a destination. The next section repeated trips. | Four named UI SDK carousel tabs show available scenes. Three different trips follow with short route descriptions. | A visitor can go straight to a climb or discover a different valley. [Gallery 2](https://pro.reactbits.dev/docs/blocks/gallery/gallery-2) informed the filmstrip. |
+| Destination links had equal visual weight throughout. | Pair the desktop menu with one illustrated suggestion. Expand a landscape within a fixed-height strip on the homepage. | A place can lead the search without hiding the direct links. See [Navigation 16](https://pro.reactbits.dev/docs/blocks/navigation/navigation-16), [Accordion Gallery](https://reactbits.dev/components/accordion-gallery) and [Gallery 4](https://pro.reactbits.dev/docs/blocks/gallery/gallery-4). |
+| The same grid served both browsing and comparison. | Offer a shareable list with aligned facts and a desktop image on focus or hover. | A route stays in place as the visitor compares its neighbours. The [Hover Preview](https://pro.reactbits.dev/docs/components/hover-preview) idea fits inside the row without following the cursor. |
+| A traveller had to scroll to find quote details and could only see a crop of each scene. | Jump to route notes, preparation, costs or nearby options. Open the landscape in a labelled dialog and return focus on dismissal. | Keep reading position and avoid covering a detail with an overlay that the visitor never requested. See [UI Kit image popup](https://shadcnuikit.com/components/image-popup). |
+| The planner explained the handoff in prose. | Mark Details and Review & send separately. Retain the editable question and copy option. | The traveller can see what comes next and choose whether to open their email app. |
+
+Use the installed shadcn UI SDK wrappers for focus, selected state, announcements and dismissal. Keep one source of truth for the filmstrip in the SDK’s `aria-selected` state. The site implements these patterns locally. Avoid cursor-only content, autoplay, scroll interception and GPU-heavy effects over trip information.

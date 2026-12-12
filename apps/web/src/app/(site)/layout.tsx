@@ -4,6 +4,7 @@ import { headers } from "next/headers";
 import Link from "next/link";
 import type { ReactNode } from "react";
 
+import { SavedFeedback } from "@/components/saved-trips";
 import { SiteNavigation, Wordmark } from "@/components/site-navigation";
 import { contact } from "@/lib/contact";
 import {
@@ -14,12 +15,21 @@ import {
 import { canIndexSite, getSiteOrigin } from "@/lib/site";
 
 import "./site.css";
+import "./field-guide.css";
 
 const dmSans = localFont({
   src: "../../../node_modules/@fontsource-variable/dm-sans/files/dm-sans-latin-wght-normal.woff2",
   weight: "100 1000",
   display: "swap",
   variable: "--font-frontier",
+});
+
+const newsreader = localFont({
+  src: "../../../node_modules/@fontsource-variable/newsreader/files/newsreader-latin-wght-italic.woff2",
+  weight: "200 800",
+  style: "italic",
+  display: "swap",
+  variable: "--font-field",
 });
 
 export const generateMetadata = async (): Promise<Metadata> => {
@@ -53,7 +63,10 @@ export default function SiteLayout({
   children,
 }: Readonly<{ children: ReactNode }>) {
   return (
-    <html lang="en" className={dmSans.variable}>
+    <html
+      lang="en"
+      className={[dmSans.variable, newsreader.variable].join(" ")}
+    >
       <body>
         <a className="skip-link" href="#main-content">
           Skip to content
@@ -63,6 +76,14 @@ export default function SiteLayout({
           {children}
         </main>
         <footer className="site-footer">
+          <div className="site-width footer-invite">
+            <h2>
+              Where will you <em>go next?</em>
+            </h2>
+            <Link className="cta" href="/plan?purpose=custom">
+              Design a custom trip <span aria-hidden="true">↗</span>
+            </Link>
+          </div>
           <div className="site-width">
             <div className="footer-columns">
               <div>
@@ -100,6 +121,7 @@ export default function SiteLayout({
             </div>
           </div>
         </footer>
+        <SavedFeedback />
       </body>
     </html>
   );

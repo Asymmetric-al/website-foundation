@@ -3,6 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 
+import { LandscapeViewer } from "@/components/landscape-viewer";
 import { PageSchema } from "@/components/page-schema";
 import { TripDirectory } from "@/components/trip-directory";
 import { routeMetadata } from "@/lib/page-metadata";
@@ -65,6 +66,7 @@ export default async function RegionPage(props: RegionProps) {
             sizes="(max-width:960px) 92vw, 48vw"
             preload
           />
+          <LandscapeViewer title={note.name} src={photoPath(note.image)} />
         </div>
       </div>
       <section className="regional-routes">
