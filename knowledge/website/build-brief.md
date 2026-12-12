@@ -3,7 +3,7 @@ type: Project Scope
 title: Build brief
 description: Defines the work that belongs to the full website build and the evidence it inherits from preparation.
 tags: [handoff, creative, delivery]
-generated: { by: "codex/gpt-6.3-astra", at: "2026-12-12T15:35:41Z" }
+generated: { by: "codex/gpt-6.3-astra", at: "2026-12-12T15:48:02Z" }
 sources:
   - id: brief
     resource: /references/preparation-brief.txt
@@ -16,12 +16,12 @@ Start with repository file `docs/build-handoff.md` for the currently implemented
 
 ## Frontier Treks build
 
-The user requested a new implementation drawing inspiration from the Frontier Treks reconstruction. The local branch includes five regional guides with editable enquiry prompts, a 12-trip catalog, route details, saved trips, an email planner and two illustrated CMS articles with reciprocal reading suggestions. The build handoff records technical ownership, visibility rules and pending approvals. The reference archive, legacy scripts, third-party artwork, testimonials and sample contact information are excluded.
+The user requested a new implementation drawing inspiration from the Frontier Treks reconstruction. The local branch includes five regional guides with editable enquiry prompts, a 12-trip catalog, route details, a local route comparison, a printable group worksheet, an email planner and two illustrated CMS articles with reciprocal reading suggestions. The build handoff records technical ownership, visibility rules and pending approvals. The reference archive, legacy scripts, third-party artwork, testimonials and sample contact information are excluded.
 
 ## Inputs to settle
 
 - Confirm the [organization and protected wording](../organization/identity-and-wording.md), [brand and asset permissions](../organization/brand-and-assets.md), [priority audiences and actions](audiences-and-content.md), [existing-site and locale situation](migration-and-search.md), and accountable owners for public content and services.[^brief]
-- Decide final creative direction, information architecture, key page families and journeys, copy and editorial rules, approved assets and collateral, and any production CMS or integrations. Record the evidence, decision owner, and revision where the next agent can retrieve them.[^brief]
+- Review the implemented route and editorial journeys, imagery, wording, and communication kit with the operator. Resolve production CMS ownership and integration requirements. Record the evidence, decision owner, and revision where the next agent can retrieve them.[^brief]
 
 ## Follow-up delivery
 

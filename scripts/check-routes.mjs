@@ -63,11 +63,26 @@ try {
   const assets = new Set(["/frontier-share.png", "/images/khumbu-mobile.avif"]);
 
   await Array.fromAsync(
-    [...publicPaths, "/saved", "/trips?region=Everest", "/plan?trip=mera-peak"],
+    [
+      ...publicPaths,
+      "/saved",
+      "/trips?region=Everest",
+      "/plan?trip=mera-peak",
+      "/plan?shortlist=1",
+    ],
     async (path) => {
       const response = await page.goto(path);
       assert.ok(response);
       assert.equal(response.status(), 200, path);
+
+      if (path === "/plan") {
+        assert.equal(await page.getByLabel("Your name").isDisabled(), true);
+        assert.ok(await page.locator("address a[href^='mailto:']").isVisible());
+        const brief = await request.get("/planning-brief.pdf");
+        assert.equal(brief.status(), 200);
+        assert.match(brief.headers()["content-type"], /^application\/pdf/u);
+      }
+
       const title = await page.title();
       assert.ok(title.includes("Frontier Treks"), path);
 
@@ -95,7 +110,9 @@ try {
       const link = head.locator("link[rel=canonical]");
 
       if (indexed) {
-        assert.equal(await link.getAttribute("href"), canonical + base);
+        const href = await link.getAttribute("href");
+        assert.ok(href !== null && href !== "", path);
+        assert.equal(new URL(href).href, canonical + base, path);
       } else {
         assert.equal(await link.count(), 0);
       }

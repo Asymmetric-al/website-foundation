@@ -11,7 +11,7 @@ Working proposals for operator review. The [identity record](../knowledge/organi
 | Small space beside the printed name | [Mountain](identity/mountain.svg) | Transparent SVG |
 | Website link preview | [Share artwork](share.html), `#site` | [1200 × 630 PNG](../apps/web/public/frontier-share.png) |
 | Trip post | [Share artwork](share.html), `#trip` | [1080 × 1350 JPEG](everest-base-camp.jpg) |
-| Group planning | [Planning brief](planning-brief.html) | [One-page A4 PDF](planning-brief.pdf) |
+| Group planning | [Planning brief](planning-brief.html) | [One-page A4 PDF](../apps/web/public/planning-brief.pdf) |
 | First reply | [Plain-text email](enquiry-reply.txt) | Copy into a reply and replace every bracketed prompt. Keep only unanswered questions. |
 | Guide or social caption | [Editorial template and example](editorial.md) | Copy the relevant fields into a draft. Keep the review record internal. |
 

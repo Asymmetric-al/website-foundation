@@ -8,3 +8,4 @@
 
 - **Build** — Recorded the [Frontier Treks brief](website/build-brief.md#frontier-treks-build), [operator evidence](organization/identity-and-wording.md), [working design](organization/brand-and-assets.md#build-assets) and [visitor journeys](website/audiences-and-content.md).
 - **Regional discovery** — Connected [regional questions](website/build-brief.md), [redirect proposals](website/migration-and-search.md) and the [communication kit](organization/brand-and-assets.md#build-assets).
+- **Group planning** — Added the [comparison handoff](website/audiences-and-content.md#implemented-journeys), [worksheet location](organization/brand-and-assets.md#build-assets) and [search treatment](website/migration-and-search.md).

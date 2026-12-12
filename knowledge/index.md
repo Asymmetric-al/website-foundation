@@ -8,6 +8,8 @@ description: Frontier Treks editorial evidence, proposed visual identity, visito
 
 Start with [identity and protected wording](organization/identity-and-wording.md) and the [build brief](website/build-brief.md) for this branch. Preparation documents record how the reusable foundation was assembled. Public references support the working copy. Organizational sign-off remains open.
 
+For the current visitor experience see [implemented journeys](website/audiences-and-content.md#implemented-journeys). Find working identity files, print and social material through [build assets](organization/brand-and-assets.md#build-assets).
+
 ## Start here
 
 - [Preparation](preparation/index.md) — Scope, source authority, evidence coverage, and maintenance.

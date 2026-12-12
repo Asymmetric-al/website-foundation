@@ -13,7 +13,7 @@ bun run dev
 
 Setup creates `apps/web/.env.local` with a generated `PAYLOAD_SECRET` if the file is missing. Keep the secret at least 32 characters long. The SQLite file defaults to `apps/web/.data/payload.sqlite`. To use a different database, set `PAYLOAD_DATABASE_URL` to an absolute file URL such as `file:///C:/local-data/foundation.sqlite` on Windows or `file:///home/me/local-data/foundation.sqlite` on Linux.
 
-Setup runs `bun run cms:migrate` and `bun run cms:seed`. Apply migrations before starting Next.js against a new database. The same database can be used with `bun run build` and `bun run start`. Seeding creates the published `foundation` fixture once and preserves any edits on repeat runs.
+Setup runs `bun run cms:migrate` and `bun run cms:seed`. Apply migrations before starting Next.js against a new database. The same database can be used with `bun run build` and `bun run start`. On a blank database seeding publishes About and the travel guide with their illustrations and reciprocal links. It creates the published `foundation` fixture once and preserves any edits on repeat runs.
 
 Open `/admin` at the address printed by Next.js and use Payload’s first-user form to create a local editor.
 
@@ -56,7 +56,7 @@ To exercise the indexing-enabled path, use an isolated database and build with `
 
 ## Schema boundaries
 
-The slice uses a bounded page schema with Lexical text and link content, an editor account collection, and an embedded SQLite adapter. Media uploads, page-builder blocks, navigation globals, and localization depend on the target's approved content model. Before accepting uploads, confirm the storage owner and model descriptions, meaningful alt text, decorative use, source, rights and image dimensions. Document recovery for both database and file storage. Plan public link validation and redirects against the real URL inventory.
+The editorial site uses a bounded page schema with Lexical text and link content, an editor account collection, and an embedded SQLite adapter. Media uploads, page-builder blocks, navigation globals, and localization depend on the target's approved content model. Before accepting uploads, confirm the storage owner and model descriptions, meaningful alt text, decorative use, source, rights and image dimensions. Document recovery for both database and file storage. Plan public link validation and redirects against the real URL inventory.
 
 ## Change the schema
 

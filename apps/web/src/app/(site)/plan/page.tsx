@@ -1,4 +1,4 @@
-import { Mail, MapPin, Phone } from "lucide-react";
+import { FileDown, Mail, MapPin, Phone } from "lucide-react";
 
 import { TripPlanner } from "@/components/trip-planner";
 import { contact } from "@/lib/contact";
@@ -13,7 +13,7 @@ export const metadata = routeMetadata(
 );
 
 interface PlanProps {
-  searchParams: Promise<{ trip?: string; region?: string }>;
+  searchParams: Promise<{ trip?: string; region?: string; shortlist?: string }>;
 }
 
 export default async function Plan({ searchParams }: PlanProps) {
@@ -21,6 +21,8 @@ export default async function Plan({ searchParams }: PlanProps) {
   const trip = findTrip(query.trip);
 
   const region = regionalNotes.find((note) => note.name === query.region);
+
+  const shortlist = !trip && !region && query.shortlist === "1";
 
   return (
     <section className="site-width planner">
@@ -48,19 +50,23 @@ export default async function Plan({ searchParams }: PlanProps) {
       <section className="next-steps">
         <h2>What happens next?</h2>
         <p>
-          Review the draft and send it from your own inbox. Ask for a day-by-day
-          plan and an itemised price. Your dates stay open until you agree on
-          arrangements with the team.
+          Use the reply to compare walking times, overnight stops and what the
+          price includes. Sending an enquiry leaves you free to change your
+          plans.
         </p>
         <p>
           The form keeps your details on this page. If you use webmail, copy the
           message and the address above.
         </p>
+        <a className="text-link worksheet" href="/planning-brief.pdf" download>
+          <FileDown size={20} /> Group planning sheet (PDF, 1 page)
+        </a>
       </section>
       <TripPlanner
-        key={trip?.slug ?? region?.name}
+        key={trip?.slug ?? region?.name ?? (shortlist ? "saved" : "custom")}
+        shortlist={shortlist}
         initial={trip?.name ?? region?.name}
-        notes={trip ? undefined : region?.question}
+        notes={trip?.question ?? region?.question}
       />
     </section>
   );

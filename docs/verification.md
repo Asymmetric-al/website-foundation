@@ -2,7 +2,7 @@
 
 Use the [repository verification skill](../.agents/skills/foundation-verify/SKILL.md) to repeat the checks from clean source. Local development uses the pinned Bun and Node runtimes. Browser checks target Chromium.
 
-Current results are in the [first implementation record](pass-1.md).
+Current results are in the [second implementation record](pass-2.md#delivery-evidence). The [first implementation record](pass-1.md) preserves the earlier baseline.
 
 ## Original Frontier Treks branch (historical)
 

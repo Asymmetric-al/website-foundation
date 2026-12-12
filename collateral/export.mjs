@@ -37,7 +37,7 @@ try {
 
   await openArtwork("planning-brief.html");
   await page.pdf({
-    path: "collateral/planning-brief.pdf",
+    path: "apps/web/public/planning-brief.pdf",
     preferCSSPageSize: true,
     printBackground: true,
     tagged: true,

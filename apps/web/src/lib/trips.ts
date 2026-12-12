@@ -20,6 +20,7 @@ export interface Trip {
   altitude: string;
   grade: string;
   landmark: string;
+  question: string;
   image: string;
   heroImage?: string;
   summary: string;
@@ -35,6 +36,8 @@ export const trips: Trip[] = [
     days: 15,
     altitude: "5,545 m",
     grade: "Moderate",
+    question:
+      "How do you split the walk from Namche to base camp, and is there time for Kala Patthar?",
     landmark: "Everest Base Camp, Khumbu",
     image: "khumbu",
     summary:
@@ -62,6 +65,8 @@ export const trips: Trip[] = [
     days: 12,
     altitude: "4,130 m",
     grade: "Moderate",
+    question:
+      "How many nights would we spend inside the sanctuary, and where does the walk start?",
     landmark: "Annapurna Base Camp",
     image: "sanctuary",
     heroImage: "sanctuary-wide",
@@ -90,6 +95,8 @@ export const trips: Trip[] = [
     days: 17,
     altitude: "6,476 m",
     grade: "Difficult",
+    question:
+      "What glacier experience do you expect for Mera, and which equipment is included?",
     landmark: "Mera Peak",
     image: "mera",
     heroImage: "mera-wide",
@@ -118,6 +125,8 @@ export const trips: Trip[] = [
     days: 17,
     altitude: "5,160 m",
     grade: "Moderate",
+    question:
+      "Where would we stay before Larkya La, and how long is the crossing day?",
     landmark: "Samagaon",
     image: "manaslu",
     summary:
@@ -145,6 +154,8 @@ export const trips: Trip[] = [
     days: 17,
     altitude: "5,368 m",
     grade: "Difficult",
+    question:
+      "How many extra days does the route through Gokyo and Cho La add to the base camp walk?",
     landmark: "Gokyo Lakes",
     image: "gokyo",
     summary:
@@ -172,6 +183,8 @@ export const trips: Trip[] = [
     days: 16,
     altitude: "3,806 m",
     grade: "Moderate",
+    question:
+      "Which stretches to Lo Manthang are on foot, and how are permits arranged?",
     landmark: "Lo Manthang",
     image: "mustang",
     heroImage: "mustang-wide",
@@ -200,6 +213,8 @@ export const trips: Trip[] = [
     days: 30,
     altitude: "6,812 m",
     grade: "Difficult",
+    question:
+      "What recent climbs would you want to discuss before a southwest ridge attempt?",
     landmark: "Ama Dablam",
     image: "ama-dablam",
     summary:
@@ -227,6 +242,8 @@ export const trips: Trip[] = [
     days: 20,
     altitude: "5,416 m",
     grade: "Moderate",
+    question:
+      "Where do we join the trail, and how much time is set aside before Thorong La?",
     landmark: "Thorong La",
     image: "annapurna",
     summary:
@@ -254,6 +271,8 @@ export const trips: Trip[] = [
     days: 10,
     altitude: "5,000 m",
     grade: "Moderate",
+    question:
+      "Could we spend an extra day walking from Kyanjin, and what would it add to the cost?",
     landmark: "Kyanjin Gompa",
     image: "langtang",
     summary:
@@ -281,6 +300,8 @@ export const trips: Trip[] = [
     days: 16,
     altitude: "6,189 m",
     grade: "Difficult",
+    question:
+      "What training and equipment would I need before the climb from the Imja Valley?",
     landmark: "Imja Tse",
     image: "island-peak",
     summary:
@@ -308,6 +329,8 @@ export const trips: Trip[] = [
     days: 10,
     altitude: "3,210 m",
     grade: "Moderate",
+    question:
+      "Where do we stay before the sunrise walk, and how early do we leave Ghorepani?",
     landmark: "Poon Hill",
     image: "poon-hill",
     summary:
@@ -335,6 +358,8 @@ export const trips: Trip[] = [
     days: 59,
     altitude: "8,849 m",
     grade: "Difficult",
+    question:
+      "Which previous expeditions would you like to review, and how is support at base camp arranged?",
     landmark: "Mount Everest",
     image: "everest",
     summary:

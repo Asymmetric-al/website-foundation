@@ -4,8 +4,9 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 
 import { PageSchema } from "@/components/page-schema";
+import { RouteFacts } from "@/components/route-facts";
 import { SaveTrip } from "@/components/saved-trips";
-import { TripFacts, TripGrid } from "@/components/trip-card";
+import { TripGrid } from "@/components/trip-card";
 import { routeMetadata } from "@/lib/page-metadata";
 import { regionPath } from "@/lib/regions";
 import { findTrip, photoPath, planPath, tripPath, trips } from "@/lib/trips";
@@ -57,7 +58,7 @@ export default async function TripPage(props: TripProps) {
             {trip.region} region, Nepal <ArrowUpRight size={15} />
           </Link>
           <h1>{trip.name}</h1>
-          <TripFacts trip={trip} />
+          <RouteFacts trip={trip} />
           <p>{trip.summary}</p>
           <div className="detail-actions">
             <Link className="cta" href={planPath(trip)}>
@@ -111,6 +112,12 @@ export default async function TripPage(props: TripProps) {
             sleeping heights and rest days. Confirm what the quote covers, from
             permits and transport to meals and guide services.
           </p>
+          <Link className="route-question" href={planPath(trip)}>
+            <span>
+              Ask the team <ArrowUpRight size={17} />
+            </span>
+            {trip.question}
+          </Link>
           <a
             className="text-link"
             href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${trip.landmark}, Nepal`)}`}

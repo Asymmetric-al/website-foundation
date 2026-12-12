@@ -9,8 +9,8 @@ The new site addresses English-speaking visitors comparing routes in Nepal. The 
 | `/` | Discover a featured trip and start filtering | Eligible at the root when indexing is enabled |
 | `/trips` and `/trips/[slug]` | Find and compare routes, then review one route | Self-canonical. Search and filter combinations canonicalize to the catalog. |
 | /regions/[region] | Choose between the five regions and reach matching routes | Self-canonical with a regional introduction and planning question |
-| `/plan` | Prepare an email enquiry or reach the office directly | Canonicalize preselected trips to the planner |
-| `/saved` | Browser-local shortlist | Noindex, excluded from the sitemap |
+| `/plan` | Prepare an email enquiry or reach the office directly | Canonicalize trip, region and shortlist requests to the planner |
+| `/saved` | Browser-local route comparison | Noindex, excluded from the sitemap |
 | `/pages/foundation` | Labeled, editable CMS fixture | Noindex, absent from the sitemap, unavailable on an indexing-enabled build |
 | `/pages/[slug]` | Published About and travel guide articles | A self-canonical HTTPS URL, route metadata and sitemap inclusion with indexing enabled |
 | `/preview/[slug]` | A signed-in editor reviews a saved draft | Authenticated, noindex, absent from sitemap. Anonymous request returns 404. |
@@ -32,7 +32,7 @@ Route intent includes comparing trip duration, identifying a high point, reading
 
 ## Local audit
 
-Run `bun run build && bun run test` after setup and Chromium installation. The Playwright suite checks raw HTTP plus JavaScript-rendered output, redirects, missing routes, extraction of actual internal links, icon/social responses, and page/sitemap indexing. Use the [route sweep](../scripts/check-routes.mjs) on a clean seed with `bun run seo:routes` at port 3100. For an index-enabled loopback build, supply both the local HTTP URL and the configured HTTPS canonical origin as arguments. The sweep expects exactly 22 eligible pages in public mode and none in review mode. Update its inventory with every new publication. [Permanent redirects](../apps/web/src/lib/redirects.ts) cover selected matching routes, regional introductions, enquiry and booking intent and previous share artwork. A historic booking URL opens an enquiry, with no transaction implied.
+Run `bun run build && bun run test` after setup and Chromium installation. The Playwright suite checks raw HTTP plus JavaScript-rendered output, redirects, missing routes, extraction of actual internal links, icon/social responses, and page/sitemap indexing. Use the [route sweep](../scripts/check-routes.mjs) on a clean seed with `bun run seo:routes` at port 3100. For an index-enabled loopback build, supply both the local HTTP URL and the configured HTTPS canonical origin as arguments. The sweep expects exactly 22 eligible pages in public mode and none in review mode. Update its inventory with every new publication. [Permanent redirects](../apps/web/src/lib/redirects.ts) cover selected matching routes, regional introductions, enquiry and booking intent and previous share artwork. A historic booking URL opens an enquiry, with no transaction implied. The crawler requires absolute canonical links and compares parsed URLs so an origin and its root slash are equivalent. It verifies the planner email fallback and the group PDF with scripting disabled.
 
 Start the production build on `127.0.0.1:3100` and run `bun run seo:audit`. Lighthouse uses the installed Chromium binary and writes `artifacts/lighthouse.json`. CI asserts deterministic page title, description, viewport and HTTP status audits. Performance measurements are recorded for comparison. The intentional preview noindex affects SEO scoring. Repeat runs under the same conditions when evaluating a change. [Lighthouse overview](https://developer.chrome.com/docs/lighthouse/overview)
 

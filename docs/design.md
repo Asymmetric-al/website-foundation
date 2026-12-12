@@ -25,3 +25,9 @@ The new [wordmark](../apps/web/src/components/site-navigation.tsx) and [icon](<.
 Give travellers two entry points. The finder serves a known constraint. A darker strip of five landscape crops leads to place-specific writing and a question for the team. Keep image labels on the shaded edge. Use the same question in the planner. Distinguish the route grade from the highest point. On article pages, pair one landscape with a descriptive alternative and one published reading suggestion. Keep foreground and background inversion instantaneous between the hero and interior navigation to maintain contrast.
 
 Use the [communication kit](../collateral/README.md) for mark variants, examples and export sizes. Preserve the generated landscape disclosure on every shared image.
+
+## Comparing routes
+
+Use the same labelled length, high point and grade on a trip and in the shortlist. Align numeric columns with tabular figures. On a phone keep each landscape and title together and place the three values beneath them. The compact detail crop lets travellers see the first action earlier. Return focus to an adjacent route after removal or to the finder link when the list empties.
+
+Write each prompt as a question a visitor can edit. Name the place and a concrete choice such as allowing a day at Kyanjin. Avoid implying a service is included or a departure confirmed. Keep the group brief usable offline and keep itinerary answers out of shared URLs.
