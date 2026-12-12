@@ -110,15 +110,8 @@ const NavigationMenuContent = ({
   />
 );
 
-const NavigationMenuLink = ({
-  className,
-  ...props
-}: React.ComponentProps<typeof NavigationMenuPrimitive.NavigationMenuLink>) => (
-  <NavigationMenuPrimitive.NavigationMenuLink
-    className={cn("transition-colors", className)}
-    {...props}
-  />
-);
+// Header links must inherit the new foreground as soon as the backdrop changes.
+const { NavigationMenuLink } = NavigationMenuPrimitive;
 
 export {
   NavigationMenu,

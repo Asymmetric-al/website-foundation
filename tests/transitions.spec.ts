@@ -1,0 +1,371 @@
+import { expect, test } from "@playwright/test";
+import type { Page } from "@playwright/test";
+
+const tripURL = "/trips/poon-hill";
+const indexURL = "/trips?region=Annapurna";
+
+const openIndex = async (page: Page) => {
+  await page.goto(indexURL);
+
+  const card = page.locator('.trip-card a[href="/trips/poon-hill"]');
+  await card.evaluate((el) => {
+    el.scrollIntoView({ block: "center" });
+  });
+  await card.evaluate(async (el) => {
+    await el.querySelector("img")?.decode();
+  });
+
+  return card;
+};
+
+const recordMotion = async (page: Page) => {
+  await page.evaluate(() => {
+    document.addEventListener("animationstart", (event) => {
+      if (!event.pseudoElement.startsWith("::view-transition")) {
+        return;
+      }
+
+      const style = getComputedStyle(
+        document.documentElement,
+        event.pseudoElement
+      );
+
+      if (
+        style.animationDuration
+          .split(",")
+          .some((duration) => duration.trim() !== "0s")
+      ) {
+        performance.mark(`moving:${event.pseudoElement}`);
+      }
+    });
+  });
+};
+
+const movingImages = async (page: Page) =>
+  await page.evaluate(() =>
+    performance
+      .getEntriesByType("mark")
+      .map((mark) => mark.name)
+      .filter((name) => name.startsWith("moving:::view-transition-group(trip-"))
+  );
+
+test("the selected photograph travels alone and history restores the catalogue", async ({
+  page,
+}) => {
+  await page.emulateMedia({ reducedMotion: "no-preference" });
+  const card = await openIndex(page);
+
+  await recordMotion(page);
+  const before = await page.evaluate(() => scrollY);
+
+  await card.click();
+  await expect(page).toHaveURL(tripURL);
+  await expect(
+    page.getByRole("heading", { level: 1, name: "Poon Hill" })
+  ).toBeInViewport();
+  await expect
+    .poll(async () => await movingImages(page))
+    .toEqual(["moving:::view-transition-group(trip-poon-hill)"]);
+  await page.goBack();
+  await expect(page).toHaveURL(indexURL);
+  await expect(card).toBeInViewport();
+  await expect
+    .poll(async () => await page.evaluate(() => scrollY))
+    .toBeCloseTo(before, 0);
+  await page.goForward();
+  await expect(page).toHaveURL(tripURL);
+  await expect(
+    page.getByRole("heading", { level: 1, name: "Poon Hill" })
+  ).toBeInViewport();
+  expect(await movingImages(page)).toHaveLength(1);
+});
+
+test("keyboard and reduced motion both keep route changes immediate", async ({
+  page,
+}) => {
+  const card = await openIndex(page);
+
+  await recordMotion(page);
+  await card.press("Enter");
+  await expect(page).toHaveURL(tripURL);
+  const back = page.locator(".detail>a");
+
+  await expect(back).toBeInViewport();
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await back.click();
+  await expect(page).toHaveURL("/trips");
+  await expect(page.locator(".catalog h1")).toBeInViewport();
+
+  const movement = await page.evaluate(() =>
+    performance
+      .getEntriesByType("mark")
+      .filter((mark) => mark.name.startsWith("moving:"))
+  );
+
+  expect(movement).toEqual([]);
+});
+
+test("the finder, navigation and gallery work without the transition API", async ({
+  page,
+}) => {
+  await page.addInitScript(() => {
+    Object.defineProperty(document, "startViewTransition", {
+      value: undefined,
+    });
+  });
+  await page.goto("/");
+  await page.getByRole("button", { name: "Search trips" }).click();
+  const card = page.locator('.trip-card a[href="/trips/poon-hill"]');
+
+  await card.click();
+
+  const expand = page.getByRole("button", {
+    name: "Expand image for Poon Hill",
+  });
+
+  await expand.press("Enter");
+  await expect(page.getByRole("dialog")).toBeVisible();
+  await page.keyboard.press("Escape");
+  await expect(expand).toBeFocused();
+  await page.getByRole("link", { name: "Enquire about this trip" }).click();
+  await expect(page.getByLabel("Trip or destination")).toHaveValue("Poon Hill");
+});
+
+test("a newer destination wins during a slow navigation", async ({ page }) => {
+  const hold = Promise.withResolvers<undefined>();
+  const requestStarted = Promise.withResolvers<undefined>();
+  await page.route("**/trips/poon-hill**", async (route) => {
+    requestStarted.resolve(undefined);
+    await hold.promise;
+    await route.continue();
+  });
+
+  try {
+    const card = await openIndex(page);
+
+    await page.emulateMedia({ reducedMotion: "no-preference" });
+    await recordMotion(page);
+    await card.click();
+    await requestStarted.promise;
+    await page
+      .locator('.trip-card a[href="/trips/annapurna-base-camp"]')
+      .click();
+    await expect(page).toHaveURL("/trips/annapurna-base-camp");
+    await expect
+      .poll(async () => await movingImages(page))
+      .toEqual(["moving:::view-transition-group(trip-annapurna-base-camp)"]);
+  } finally {
+    hold.resolve(undefined);
+  }
+
+  await expect(
+    page.getByRole("heading", { level: 1, name: "Annapurna Base Camp" })
+  ).toBeVisible();
+  await page.getByRole("link", { name: "Enquire about this trip" }).click();
+  await expect(page.getByLabel("Trip or destination")).toHaveValue(
+    "Annapurna Base Camp"
+  );
+});
+
+test("a delayed regional image keeps the guide usable and holds its space", async ({
+  page,
+}) => {
+  const release = Promise.withResolvers<undefined>();
+  const started = Promise.withResolvers<undefined>();
+
+  await page.goto("/regions/everest");
+  await page.route("**/*poon-hill.webp*", async (route) => {
+    started.resolve(undefined);
+    await release.promise;
+    await route.continue();
+  });
+
+  const cover = page.locator(".region-cover");
+
+  try {
+    await page
+      .getByRole("navigation", { name: "Field guides" })
+      .getByRole("link", { name: /Annapurna/u })
+      .click();
+    await started.promise;
+    await expect(
+      cover.getByRole("heading", { name: "Annapurna" })
+    ).toBeVisible();
+
+    const image = cover.locator("img");
+    const height = await cover.evaluate((node) => node.clientHeight);
+
+    expect(height).toBeGreaterThan(0);
+    release.resolve(undefined);
+    await expect
+      .poll(
+        async () =>
+          await image.evaluate(
+            (node) =>
+              node instanceof HTMLImageElement &&
+              node.complete &&
+              node.naturalWidth > 0
+          )
+      )
+      .toBe(true);
+    expect(await cover.evaluate((node) => node.clientHeight)).toBe(height);
+  } finally {
+    release.resolve(undefined);
+  }
+
+  await cover.getByRole("link", { name: "13 trips" }).click();
+  await expect(
+    page.getByRole("heading", { name: "Trips in Annapurna" })
+  ).toBeInViewport();
+});
+
+test("changing layouts rapidly keeps the selected region and focus", async ({
+  page,
+}) => {
+  await page.goto(indexURL);
+  const views = page.getByRole("navigation", { name: "Results layout" });
+
+  await views.getByText("List", { exact: true }).click();
+  await views.getByText("Highlights").click();
+  await views.getByText("List", { exact: true }).click();
+  await expect(page).toHaveURL(/region=Annapurna&view=list$/u);
+  await expect(page.locator(".directory-list article")).toHaveCount(13);
+  await views.getByText("Highlights").press("Enter");
+  await expect(page).toHaveURL(indexURL);
+  await expect(views.getByText("Highlights")).toBeFocused();
+  await expect(
+    page.getByRole("heading", { name: "Poon Hill", exact: true })
+  ).toBeVisible();
+});
+
+test("the main menu navigates in the existing document", async ({
+  page,
+  isMobile,
+}) => {
+  await page.goto("/");
+  await page.evaluate(() => performance.mark("frontier-start"));
+
+  await page
+    .getByRole("button", { name: isMobile ? "Open menu" : "Destinations" })
+    .click();
+  await page
+    .getByRole("navigation", { name: isMobile ? "Mobile" : "Main" })
+    .getByRole("link", { name: "Langtang", exact: true })
+    .click();
+  await expect(
+    page.getByRole("heading", { name: "Langtang", level: 1 })
+  ).toBeVisible();
+  expect(
+    await page.evaluate(
+      () => performance.getEntriesByName("frontier-start").length
+    )
+  ).toBe(1);
+  await expect(page.getByRole("dialog")).toHaveCount(0);
+});
+
+test("the page stays visible through the handoff", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "no-preference" });
+  await page.goto("/");
+
+  await page.evaluate(() => {
+    const surfaces = new Set<string>();
+    document.addEventListener("animationstart", (event) => {
+      if (event.animationName !== "fade" || !event.pseudoElement) {
+        return;
+      }
+
+      surfaces.add(event.pseudoElement);
+
+      if (surfaces.size !== 2) {
+        return;
+      }
+
+      const sample = () => {
+        const weights = [...surfaces].map((surface) =>
+          Number(getComputedStyle(document.documentElement, surface).opacity)
+        );
+
+        performance.mark("handoff", { detail: Math.max(...weights) });
+
+        if (weights.every((weight) => weight > 0 && weight < 1)) {
+          requestAnimationFrame(sample);
+        }
+      };
+
+      sample();
+    });
+  });
+  await page.locator(".hero-cta").first().click();
+  await expect(page).toHaveURL("/trips/everest-base-camp");
+
+  const samples = await page.evaluate(async () => {
+    await document.activeViewTransition?.finished;
+
+    return performance
+      .getEntriesByName("handoff")
+      .filter((entry) => entry instanceof PerformanceMark)
+      .map((entry) => Number(entry.detail));
+  });
+
+  expect(samples.length).toBeGreaterThan(0);
+  expect(Math.min(...samples)).toBeGreaterThanOrEqual(0.5);
+});
+
+// Clipped cards have the same layout width. Probe both visible edges to
+// distinguish a fully open link from a narrow painted strip.
+const fillsPanel = (panel: Element) => {
+  const { left, width, top, height } = panel.getBoundingClientRect();
+
+  return [0.1, 0.9].every((fraction) =>
+    panel.contains(
+      document.elementFromPoint(left + width * fraction, top + height / 2)
+    )
+  );
+};
+
+test("the expanded destination keeps its hit area on press without resizing the shelf", async ({
+  page,
+  isMobile,
+}) => {
+  test.skip(isMobile, "Touch uses a scrolling shelf.");
+  await page.goto("/#regions");
+  const panel = page.locator("#region-annapurna");
+
+  const widths = await page
+    .locator(".region-shelf a")
+    .evaluateAll((links) => links.map((link) => link.clientWidth));
+
+  expect(await panel.evaluate(fillsPanel)).toBe(false);
+  await panel.hover();
+  await expect.poll(async () => await panel.evaluate(fillsPanel)).toBe(true);
+  expect(
+    await page
+      .locator(".region-shelf a")
+      .evaluateAll((links) => links.map((link) => link.clientWidth))
+  ).toEqual(widths);
+
+  await page.mouse.down();
+
+  try {
+    expect(await panel.evaluate(fillsPanel)).toBe(true);
+  } finally {
+    await page.mouse.up();
+  }
+
+  await expect(page).toHaveURL("/regions/annapurna");
+});
+
+test("All regions returns to the guide just read, including one beyond the first screen", async ({
+  page,
+}) => {
+  await page.goto("/regions/manaslu");
+  await page.getByRole("link", { name: "All regions", exact: true }).click();
+  await expect(page).toHaveURL("/#region-manaslu");
+  const panel = page.locator("#region-manaslu");
+
+  await expect(panel).toBeFocused();
+  await expect(panel).toBeInViewport({ ratio: 0.95 });
+  await expect.poll(async () => await panel.evaluate(fillsPanel)).toBe(true);
+  await panel.press("Enter");
+  await expect(page).toHaveURL("/regions/manaslu");
+});

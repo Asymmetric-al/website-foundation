@@ -1,3 +1,10 @@
+export interface TripElevation {
+  kind: "Base camp" | "Pass" | "Summit" | "Viewpoint";
+  feature: string;
+  metres: number;
+  approximate?: true;
+}
+
 export interface Trip {
   slug: string;
   name: string;
@@ -5,7 +12,7 @@ export interface Trip {
   region: string;
   activity: string;
   days: number;
-  altitude: string;
+  elevation: TripElevation | null;
   grade: string;
   landmark: string;
   question: string;

@@ -4,7 +4,7 @@ title: Audience and content discovery
 description: Frames the evidence needed to choose visitor journeys, page purposes, copy, and content ownership.
 status: draft
 tags: [audiences, content, visitor-purpose]
-generated: { by: "codex/gpt-6.3-astra", at: "2026-12-12T17:01:00Z" }
+generated: { by: "codex/gpt-6.3-astra", at: "2026-12-12T18:21:29Z" }
 sources:
   - id: brief
     resource: /references/preparation-brief.txt
@@ -16,13 +16,13 @@ sources:
 
 # Audience and content discovery
 
-This build serves people comparing trips in Nepal and groups planning a custom route. A first-time trekker can filter by region and length, a climber can compare approaches and high points, and a group can save options on a shared device. A visitor can review an enquiry and choose how to send it. These are working audience assumptions inferred from trip listings. Audience research, locale priorities and offers need confirmation.[^coverage]
+This build serves people comparing trips in Nepal and groups planning a custom route. A first-time trekker can filter by region and length, a climber can compare approaches and named elevations, and a group can save options on a shared device. A visitor can review an enquiry and choose how to send it. These are working audience assumptions inferred from trip listings. Audience research, locale priorities and offers need confirmation.[^coverage]
 
 ## Implemented journeys
 
-- First visit. Explore twelve destinations from the home page or use the trip finder. Each regional guide explains a route choice, leads to actual trips and offers a question to edit.
-- Individual route. Read length, high point, grade and route highlights. The route question asks about a specific decision. Confirm the itinerary, fitness expectations and cost with the operator.
-- Group decision. Heart two or more routes on one device. Saved trips aligns their facts and prepares a comparison for the email draft. The group worksheet is available on the planner. Sharing the planner URL does not share the local list.
+- First visit. Explore twelve destinations from the home page or use the trip finder. The header search links directly to named routes, regional guides and planning pages. Each regional guide explains a route choice, leads to actual trips and offers a question to edit.
+- Individual route. Read length, the named summit, viewpoint, pass or base camp where supported, grade and route highlights. The feature height does not establish a route maximum. Consult the repository’s docs/elevations.md for the comparison of sources and unresolved points. The route question asks about a specific decision. Confirm the itinerary, fitness expectations and cost with the operator.
+- Group decision. Heart two or more routes on one device. Saved trips aligns their facts, descriptions and suggested questions in columns before the traveller decides whether to draft an email. The group worksheet is available on the planner. Sharing the planner URL does not share the local list.
 - Contact. Edit the draft and send it in an email app or copy it. The website makes no reservation. The office contact links remain usable without JavaScript.[^coverage]
 - Beyond the catalogue. Start with the team, community or partner articles under /discover. Guide, community, custom and business questions open different drafts. The business flow asks for an organisation, role and country. The community flow leaves out dates, pricing and party size. Ask about homestays, Bhotkhola, Mardi Himal, wildlife, city visits and fellowship in the context of a tailored itinerary. Obtain local agreement before any visit.[^coverage]
 

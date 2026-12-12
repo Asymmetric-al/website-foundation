@@ -4,6 +4,7 @@ import { cache } from "react";
 
 import { getPublicPage } from "@/cms/pages";
 import { PageArticle } from "@/components/page-article";
+import { PageTurn } from "@/components/page-turn";
 import { getCanonicalPageUrl, getPageMetadata } from "@/lib/page-metadata";
 import { canIndexSite } from "@/lib/site";
 
@@ -55,7 +56,9 @@ export default async function PublishedPage({ params }: PublishedPageProps) {
           {JSON.stringify(schema).replaceAll("<", "\\u003c")}
         </script>
       )}
-      <PageArticle page={page} />
+      <PageTurn key={slug}>
+        <PageArticle page={page} />
+      </PageTurn>
     </>
   );
 }

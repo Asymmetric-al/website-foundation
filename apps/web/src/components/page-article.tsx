@@ -2,13 +2,37 @@ import { RichText } from "@payloadcms/richtext-lexical/react";
 import { ArrowUpRight } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
+import { Suspense, ViewTransition } from "react";
 
 import { hasAltText, illustrationPath } from "@/cms/illustrations";
 import { getRelatedReading } from "@/cms/pages";
 import { PublishingGuide } from "@/components/publishing-guide";
 import type { Page } from "@/payload-types";
 
-export const PageArticle = async ({
+const RelatedReading = async ({ page }: { page: Page }) => {
+  const related = await getRelatedReading(page);
+
+  if (!related) {
+    return null;
+  }
+
+  return (
+    <ViewTransition default="none" enter="slide-up">
+      <aside className="mb-8 border-t pt-6">
+        <p className="eyebrow">Related reading</p>
+        <Link
+          className="text-link"
+          transitionTypes={["reading"]}
+          href={`/pages/${related.slug}`}
+        >
+          {related.title} <ArrowUpRight aria-hidden="true" size={18} />
+        </Link>
+      </aside>
+    </ViewTransition>
+  );
+};
+
+export const PageArticle = ({
   page,
   preview = false,
 }: {
@@ -17,7 +41,6 @@ export const PageArticle = async ({
 }) => {
   const image = illustrationPath(page.illustration);
   const alt = page.illustrationAlt;
-  const related = await getRelatedReading(page);
 
   return (
     <article className="site-width article-page">
@@ -38,29 +61,42 @@ export const PageArticle = async ({
       <RichText className="rich-text" data={page.body} />
       {page.slug === "about" && (
         <nav aria-label="Our work" className="article-links">
-          <Link href="/discover/team">Meet the guides</Link>
-          <Link href="/discover/community">Community work</Link>
-          <Link href="/discover/partnerships">Travel partnerships</Link>
+          <Link transitionTypes={["reading"]} href="/discover/team">
+            Meet the guides
+          </Link>
+          <Link transitionTypes={["reading"]} href="/discover/community">
+            Community work
+          </Link>
+          <Link transitionTypes={["reading"]} href="/discover/partnerships">
+            Travel partnerships
+          </Link>
         </nav>
       )}
       {page.slug === "travel-guide" && (
         <nav aria-label="More planning" className="article-links">
-          <Link href="/discover/planning-notes">Custom trips and stays</Link>
-          <Link href="/discover/beyond-nepal">Beyond Nepal</Link>
+          <Link transitionTypes={["reading"]} href="/discover/planning-notes">
+            Custom trips and stays
+          </Link>
+          <Link transitionTypes={["reading"]} href="/discover/beyond-nepal">
+            Beyond Nepal
+          </Link>
         </nav>
       )}
-      {related && (
-        <aside className="mb-8 border-t pt-6">
-          <p className="eyebrow">Related reading</p>
-          <Link className="text-link" href={`/pages/${related.slug}`}>
-            {related.title} <ArrowUpRight aria-hidden="true" size={18} />
-          </Link>
-        </aside>
+      {Number.isSafeInteger(page.relatedReading) && (
+        <Suspense
+          fallback={
+            <ViewTransition default="none" exit="slide-down">
+              <p className="reading-pending">Loading related reading…</p>
+            </ViewTransition>
+          }
+        >
+          <RelatedReading page={page} />
+        </Suspense>
       )}
       {page.isFixture ? (
         <PublishingGuide />
       ) : (
-        <Link className="cta" href="/plan">
+        <Link className="cta" transitionTypes={["nav-forward"]} href="/plan">
           Plan a trip <ArrowUpRight size={18} />
         </Link>
       )}

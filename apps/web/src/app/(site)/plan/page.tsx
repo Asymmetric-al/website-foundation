@@ -1,5 +1,7 @@
 import { FileDown, Mail, MapPin, Phone } from "lucide-react";
+import Image from "next/image";
 
+import { PageTurn } from "@/components/page-turn";
 import { TripPlanner } from "@/components/trip-planner";
 import { contact } from "@/lib/contact";
 import { routeMetadata } from "@/lib/page-metadata";
@@ -126,55 +128,64 @@ export default async function Plan({ searchParams }: PlanProps) {
   );
 
   return (
-    <section className="site-width planner">
-      <div className="contact-group">
-        <h1>{purpose?.title ?? "Plan a trip"}</h1>
-        <p>
-          {purpose?.intro ??
-            "Tell our Kathmandu team where you’d like to go, when you can travel and who’s coming with you."}
-        </p>
-        <address>
-          <a href={`mailto:${contact.email}`}>
-            <Mail size={18} />
-            {contact.email}
-          </a>
-          <a href={`tel:${contact.phone.replaceAll(" ", "")}`}>
-            <Phone size={18} />
-            {contact.phone}
-          </a>
-          <span>
-            <MapPin size={18} />
-            {contact.address}
-          </span>
-        </address>
-      </div>
-      <section className="next-steps">
-        <h2>What to ask</h2>
-        <p>
-          {purpose?.next ??
-            "Ask for an itinerary and a quote for your group. Check where the trip starts and ends, what the price includes and how much time to allow for transfers."}
-        </p>
-        <p>
-          Your draft stays on this page until you open your email app or copy
-          the message. You decide when to send it.
-        </p>
-        {(!purpose || purpose.key === "custom") && (
-          <a
-            className="text-link worksheet"
-            href="/planning-brief.pdf"
-            download
-          >
-            <FileDown size={20} /> Group planning sheet (PDF, 1 page)
-          </a>
-        )}
+    <PageTurn>
+      <section className="site-width planner">
+        <div className="contact-group">
+          <h1>{purpose?.title ?? "Plan a trip"}</h1>
+          <p>
+            {purpose?.intro ??
+              "Tell our Kathmandu team where you’d like to go, when you can travel and who’s coming with you."}
+          </p>
+          <Image
+            className="planner-photo"
+            alt=""
+            src="/images/map.webp"
+            width={760}
+            height={320}
+          />
+          <address>
+            <a href={`mailto:${contact.email}`}>
+              <Mail size={18} />
+              {contact.email}
+            </a>
+            <a href={`tel:${contact.phone.replaceAll(" ", "")}`}>
+              <Phone size={18} />
+              {contact.phone}
+            </a>
+            <span>
+              <MapPin size={18} />
+              {contact.address}
+            </span>
+          </address>
+        </div>
+        <section className="next-steps">
+          <h2>What to ask</h2>
+          <p>
+            {purpose?.next ??
+              "Ask for an itinerary and a quote for your group. Check where the trip starts and ends, what the price includes and how much time to allow for transfers."}
+          </p>
+          <p>
+            Your draft stays on this page until you open your email app or copy
+            the message. You decide when to send it.
+          </p>
+          {(!purpose || purpose.key === "custom") && (
+            <a
+              className="text-link worksheet"
+              href="/planning-brief.pdf"
+              download
+            >
+              <FileDown size={20} /> Group planning sheet (PDF, 1 page)
+            </a>
+          )}
+        </section>
+        <TripPlanner
+          key={formKey}
+          purpose={purpose?.key}
+          shortlist={shortlist}
+          initial={initial}
+          notes={notes}
+        />
       </section>
-      <TripPlanner
-        key={formKey}
-        purpose={purpose?.key}
-        shortlist={shortlist}
-        initial={initial}
-        notes={notes}
-      />
-    </section>
+    </PageTurn>
   );
 }

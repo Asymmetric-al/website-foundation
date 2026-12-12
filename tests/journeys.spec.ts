@@ -50,6 +50,17 @@ test("navigate the homepage and choose a featured route", async ({
   });
 
   await expect(trek).toBeInViewport();
+  await page.evaluate(() => {
+    document.addEventListener("transitionrun", (event) => {
+      if (
+        event.propertyName === "color" &&
+        event.target instanceof Element &&
+        event.target.closest(".site-header")
+      ) {
+        performance.mark("header-color-transition");
+      }
+    });
+  });
   await page
     .locator(".hero")
     .getByRole("link", { name: "Explore trek" })
@@ -57,6 +68,11 @@ test("navigate the homepage and choose a featured route", async ({
     .click();
   await expect(page).toHaveURL(/\/trips\/everest-base-camp$/u);
   await verifyPage(page);
+  expect(
+    await page.evaluate(() =>
+      performance.getEntriesByName("header-color-transition")
+    )
+  ).toHaveLength(0);
   expect(errors).toEqual([]);
 });
 
@@ -161,7 +177,14 @@ test("compare saved routes and remove them by keyboard", async ({ page }) => {
     .getByRole("banner")
     .getByRole("link", { name: "2 saved trips" })
     .click();
-  await expect(page.getByText("High point", { exact: true })).toHaveCount(2);
+  await expect(page).toHaveTitle("Saved trips | Frontier Treks");
+  await expect(page.getByText("Viewpoint", { exact: true })).toHaveCount(2);
+  await expect(
+    page.getByText("Kala Patthar · 5,545 m", { exact: true })
+  ).toBeVisible();
+  await expect(
+    page.getByText("Poon Hill · 3,210 m", { exact: true })
+  ).toBeVisible();
   await verifyPage(page);
   await page.getByRole("link", { name: "Compare by email" }).click();
   await expect(page).toHaveURL(/\/plan\?shortlist=1$/u);

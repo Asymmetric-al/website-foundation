@@ -1,9 +1,35 @@
 "use client";
 
-import { Heart } from "lucide-react";
+import {
+  Toast,
+  ToastAction,
+  ToastTitle,
+  ToastRegion,
+  ToastClose,
+  createToaster,
+} from "@ui-sdk/react/toast";
+import { Heart, X } from "lucide-react";
+import { useRouter } from "next/navigation";
 import { useSyncExternalStore } from "react";
 
 import { Toggle } from "@/components/ui/toggle";
+
+const notifySaved = createToaster({ duration: 5500 });
+
+export const SavedFeedback = () => (
+  <ToastRegion toaster={notifySaved} className="saved-feedback">
+    {() => (
+      <Toast className="saved-message">
+        <Heart size={19} aria-hidden />
+        <ToastTitle />
+        <ToastAction className="saved-action" />
+        <ToastClose aria-label="Dismiss notification">
+          <X size={16} />
+        </ToastClose>
+      </Toast>
+    )}
+  </ToastRegion>
+);
 
 const storageKey = "frontier-treks.saved";
 const eventName = "frontier-shortlist-change";
@@ -33,6 +59,29 @@ export const useSavedSnapshot = () =>
 export const useSavedTrips = () =>
   (useSavedSnapshot() ?? "").split(",").filter(Boolean);
 
+const updateSaved = (slug: string, pressed: boolean) => {
+  const next = new Set(read().split(",").filter(Boolean));
+
+  if (pressed) {
+    next.add(slug);
+  } else {
+    next.delete(slug);
+  }
+
+  const value = [...next].join(",");
+
+  try {
+    localStorage.setItem(storageKey, value);
+    fallback = undefined;
+  } catch {
+    fallback = value;
+  }
+
+  window.dispatchEvent(new Event(eventName));
+
+  return next.size;
+};
+
 export const SaveTrip = ({
   slug,
   name,
@@ -44,29 +93,33 @@ export const SaveTrip = ({
 }) => {
   const saved = useSavedTrips();
 
+  const router = useRouter();
+
   const toggle = (pressed: boolean) => {
-    const next = new Set(read().split(",").filter(Boolean));
-
-    if (pressed) {
-      next.add(slug);
-    } else {
-      next.delete(slug);
-    }
-
-    const value = [...next].join(",");
-
-    try {
-      localStorage.setItem(storageKey, value);
-      fallback = undefined;
-    } catch {
-      fallback = value;
-    }
+    const count = updateSaved(slug, pressed);
 
     if (!pressed) {
       onRemove?.();
     }
 
-    window.dispatchEvent(new Event(eventName));
+    const action = pressed
+      ? {
+          label: count > 1 ? "Compare" : "View saved",
+          onAction: () => {
+            router.push("/saved");
+          },
+        }
+      : {
+          label: "Undo",
+          onAction: () => {
+            updateSaved(slug, true);
+          },
+        };
+
+    notifySaved((pressed ? "Saved " : "Removed ") + name, {
+      id: "shortlist",
+      action,
+    });
   };
 
   return (

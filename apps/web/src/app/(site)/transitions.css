@@ -1,0 +1,166 @@
+/* Vercel React view-transition recipes. Both snapshots must remain visible
+   through the handoff, including when a slow frame lands at the midpoint. */
+:root {
+  --duration-fade: 180ms;
+  --duration-move: 240ms;
+  --crossfade: var(--duration-fade) cubic-bezier(0.33, 0, 0.42, 1) both fade;
+}
+
+@keyframes fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes slide {
+  from {
+    translate: var(--slide-offset);
+  }
+  to {
+    translate: 0;
+  }
+}
+
+/* Move the detail in and out. Its parent, often a long directory, stays put. */
+::view-transition-old(.fade-out),
+::view-transition-old(.slide-down),
+::view-transition-old(.nav-forward) {
+  animation: var(--crossfade) reverse;
+}
+::view-transition-new(.fade-in),
+::view-transition-new(.nav-back) {
+  animation: var(--crossfade);
+}
+
+::view-transition-new(.nav-forward),
+::view-transition-old(.nav-back) {
+  --slide-offset: 10px;
+}
+::view-transition-old(.nav-back) {
+  animation:
+    var(--crossfade) reverse,
+    var(--duration-fade) ease-out both slide reverse;
+}
+::view-transition-new(.slide-up) {
+  --slide-offset: 0 6px;
+}
+::view-transition-new(.slide-up),
+::view-transition-new(.nav-forward) {
+  animation:
+    var(--crossfade),
+    var(--duration-fade) ease-out both slide;
+}
+
+::view-transition-group(.same-row) {
+  animation-duration: var(--duration-fade);
+  animation-timing-function: ease-out;
+}
+::view-transition-old(.same-row) {
+  display: none;
+}
+::view-transition-new(.same-row) {
+  animation: none;
+  object-fit: none;
+  object-position: left top;
+}
+
+::view-transition-group(persistent-nav) {
+  animation: none;
+  z-index: 100;
+}
+
+/* A scrolled-away header must not reappear at the new page’s origin. */
+::view-transition-old(root),
+::view-transition-old(persistent-nav) {
+  display: none;
+}
+::view-transition-new(root),
+::view-transition-new(persistent-nav) {
+  animation: none;
+}
+
+::view-transition {
+  pointer-events: none;
+}
+.site-header {
+  view-transition-name: persistent-nav;
+}
+body:not(:has(.hero)) .site-header {
+  background: var(--background);
+}
+
+::view-transition-group(.morph),
+::view-transition-group(.guide-caption) {
+  animation-duration: var(--duration-move);
+  animation-timing-function: cubic-bezier(0.455, 0.03, 0.515, 0.955);
+}
+::view-transition-group(.morph) {
+  z-index: 2;
+}
+::view-transition-image-pair(.morph) {
+  overflow: clip;
+  border-radius: 0.9rem;
+}
+::view-transition-old(.morph),
+::view-transition-new(.morph) {
+  animation-duration: var(--duration-fade);
+  height: 100%;
+  width: 100%;
+  object-fit: cover;
+}
+/* Use the destination's final text metrics, never the landscape's zoom.
+   Reserve staggering for the caption. The image stays visible throughout. */
+::view-transition-group(.guide-caption) {
+  z-index: 3;
+}
+::view-transition-old(.guide-caption) {
+  display: none;
+}
+::view-transition-new(.guide-caption) {
+  object-fit: none;
+  object-position: left bottom;
+  animation: 130ms ease-out 110ms both fade;
+}
+:root[data-keyboard]::view-transition-group(*),
+:root[data-keyboard]::view-transition-image-pair(*),
+:root[data-keyboard]::view-transition-new(*),
+:root[data-keyboard]::view-transition-old(*) {
+  animation: none !important;
+}
+:root[data-keyboard]::view-transition-old(*) {
+  display: none;
+}
+:root[data-keyboard]
+  :is(
+    .print-panel figure,
+    .comparison-scroll,
+    .saved-message,
+    .region-shelf a,
+    .region-shelf span
+  ) {
+  animation: none;
+  transition: none;
+  scroll-behavior: auto;
+}
+:root[data-keyboard] [role="dialog"],
+.route-search {
+  animation: none;
+}
+:root[data-keyboard] .print-tabs button::after {
+  transition: none;
+}
+.reading-pending {
+  min-height: 6rem;
+}
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-image-pair(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*),
+  ::view-transition-group(*) {
+    animation-duration: 0s !important;
+    animation-delay: 0s !important;
+  }
+}

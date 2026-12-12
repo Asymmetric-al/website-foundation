@@ -7,6 +7,8 @@ import * as React from "react";
 
 import { Button } from "@/components/ui/button";
 
+const { CarouselIndicator, CarouselIndicatorGroup } = CarouselPrimitive;
+
 const Carousel = ({
   orientation = "horizontal",
   align = "start",
@@ -79,6 +81,8 @@ const CarouselNext = ({
 
 export {
   Carousel,
+  CarouselIndicator,
+  CarouselIndicatorGroup,
   CarouselContent,
   CarouselItem,
   CarouselPrevious,

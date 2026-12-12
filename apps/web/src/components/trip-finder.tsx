@@ -1,6 +1,7 @@
 "use client";
 
 import { CalendarDays, MapPin, MountainSnow, Search } from "lucide-react";
+import Form from "next/form";
 
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -39,13 +40,16 @@ const filters = [
 ];
 
 export const TripFinder = ({
+  compact = false,
   values,
   search,
 }: {
+  compact?: boolean;
   values?: Record<string, string>;
   search?: string;
 }) => (
-  <form action="/trips" className="finder" aria-label="Find a trip">
+  <Form action="/trips" className="finder" aria-label="Find a trip">
+    {compact && <input type="hidden" name="view" value="list" />}
     {search !== undefined && (
       <div className="query">
         <label htmlFor="trip-name">Trip name</label>
@@ -95,5 +99,5 @@ export const TripFinder = ({
       <Search size={20} />
       Search trips
     </Button>
-  </form>
+  </Form>
 );

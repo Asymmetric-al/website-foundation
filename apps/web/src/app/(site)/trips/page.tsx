@@ -1,7 +1,10 @@
 import { ArrowRight } from "lucide-react";
 import Link from "next/link";
+import { ViewTransition } from "react";
 
+import { CatalogueViews } from "@/components/catalogue-views";
 import { PageSchema } from "@/components/page-schema";
+import { PageTurn } from "@/components/page-turn";
 import { TripDirectory } from "@/components/trip-directory";
 import { TripFinder } from "@/components/trip-finder";
 import { Empty, EmptyHeader } from "@/components/ui/empty";
@@ -24,6 +27,7 @@ interface TripsProps {
 
 export default async function Trips({ searchParams }: TripsProps) {
   const query = await searchParams;
+  const compact = query.view === "list";
   const term = [query.q].flat().at(0)?.trim().slice(0, 70) ?? "";
   const region = selected(query.region, regions);
   const activity = selected(query.activity, activities);
@@ -68,50 +72,74 @@ export default async function Trips({ searchParams }: TripsProps) {
   );
 
   return (
-    <section className="catalog site-width">
-      <PageSchema
-        path="/trips"
-        name="Explore trips"
-        description="Himalayan treks, climbs, expeditions and flights. Compare routes by destination, length and activity. Ask for a quote for your group."
-      />
-      <div className="catalog-intro">
-        <h1>Explore trips</h1>
-        <p>
-          Save trips to compare them. Ask for a quote for your dates and group
-          size.
-        </p>
-      </div>
-      <TripFinder
-        search={term}
-        key={`${term}/${region}/${activity}/${duration}`}
-        values={{ region, activity, duration }}
-      />
-      <div className="section-heading">
-        <h2>
-          {results.length} {results.length === 1 ? "trip" : "trips"}
-        </h2>
-        {(term || region || activity || duration) && (
-          <Link className="text-link" href="/trips">
-            Clear filters
-          </Link>
-        )}
-      </div>
-      {results.length ? (
-        <TripDirectory items={results} />
-      ) : (
-        <Empty className="empty-state">
-          <EmptyHeader>
-            <h3>No trips match those filters</h3>
-            <p>
-              Search for part of the name, clear a filter or ask us to plan a
-              route around your dates.
-            </p>
-            <Link href={`/plan?${request.toString()}`} className="text-link">
-              Plan a custom trip <ArrowRight size={18} />
+    <PageTurn>
+      <section className="catalog site-width">
+        <PageSchema
+          path="/trips"
+          name="Explore trips"
+          description="Himalayan treks, climbs, expeditions and flights. Compare routes by destination, length and activity. Ask for a quote for your group."
+        />
+        <div className="catalog-intro">
+          <h1>
+            Explore <em className="field-voice">trips</em>
+          </h1>
+          <p>
+            Save trips to compare them. Ask for a quote for your dates and group
+            size.
+          </p>
+        </div>
+        <TripFinder
+          compact={compact}
+          search={term}
+          key={`${term}/${region}/${activity}/${duration}`}
+          values={{ region, activity, duration }}
+        />
+        <div className="section-heading">
+          <h2>
+            {results.length} {results.length === 1 ? "trip" : "trips"}
+          </h2>
+          {results.length > 0 && (
+            <CatalogueViews
+              compact={compact}
+              filters={{ q: term, region, activity, duration }}
+            />
+          )}
+          {(term || region || activity || duration) && (
+            <Link className="text-link" href="/trips">
+              Clear filters
             </Link>
-          </EmptyHeader>
-        </Empty>
-      )}
-    </section>
+          )}
+        </div>
+        <ViewTransition
+          key={JSON.stringify([compact, term, region, activity, duration])}
+          enter="fade-in"
+          exit="fade-out"
+          default="none"
+        >
+          <div>
+            {results.length ? (
+              <TripDirectory compact={compact} items={results} />
+            ) : (
+              <Empty className="empty-state">
+                <EmptyHeader>
+                  <h3>No trips match those filters</h3>
+                  <p>
+                    Search for part of the name, clear a filter or ask us to
+                    plan a route around your dates.
+                  </p>
+                  <Link
+                    transitionTypes={["nav-forward"]}
+                    href={`/plan?${request.toString()}`}
+                    className="text-link"
+                  >
+                    Plan a custom trip <ArrowRight size={18} />
+                  </Link>
+                </EmptyHeader>
+              </Empty>
+            )}
+          </div>
+        </ViewTransition>
+      </section>
+    </PageTurn>
   );
 }

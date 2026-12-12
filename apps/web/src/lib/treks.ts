@@ -48,7 +48,7 @@ export const treks: Trip[] = [
     region: "Everest",
     activity: "Trekking",
     days: 15,
-    altitude: "5,545 m",
+    elevation: { kind: "Viewpoint", feature: "Kala Patthar", metres: 5545 },
     grade: "Moderate",
     question:
       "How do you split the walk from Namche to base camp, and is there time for Kala Patthar?",
@@ -67,7 +67,7 @@ export const treks: Trip[] = [
       ],
       [
         "The glacier and Kala Patthar",
-        "Walk beside the broken grey ice of the Khumbu to base camp. Above Gorak Shep, the viewpoint on Kala Patthar gives the route its high point before the return to Lukla.",
+        "Walk beside the broken grey ice of the Khumbu to base camp. The walk to the Kala Patthar viewpoint climbs from Gorak Shep.",
       ],
     ],
     preparation:
@@ -88,7 +88,11 @@ export const treks: Trip[] = [
     region: "Annapurna",
     activity: "Trekking",
     days: 12,
-    altitude: "4,130 m",
+    elevation: {
+      kind: "Base camp",
+      feature: "Annapurna Base Camp",
+      metres: 4130,
+    },
     grade: "Moderate",
     question:
       "How many nights would we spend inside the sanctuary, and where does the walk start?",
@@ -125,7 +129,7 @@ export const treks: Trip[] = [
     region: "Manaslu",
     activity: "Trekking",
     days: 17,
-    altitude: "Confirm",
+    elevation: { kind: "Pass", feature: "Larkya La", metres: 5160 },
     grade: "Moderate",
     question:
       "Where would we stay before Larkya La, and how long is the crossing day?",
@@ -155,8 +159,7 @@ export const treks: Trip[] = [
       "Meals on trek",
     ],
     excludes: basicExtras,
-    caveat:
-      "The listing gives two heights for Larkya La, 5,160 m and 5,215 m. Ask which figure the guide uses.",
+    caveat: "Ask for the planned overnight stops on both sides of Larkya La.",
   },
   {
     slug: "gokyo-lakes",
@@ -165,7 +168,7 @@ export const treks: Trip[] = [
     region: "Everest",
     activity: "Trekking",
     days: 17,
-    altitude: "Confirm",
+    elevation: { kind: "Viewpoint", feature: "Kala Patthar", metres: 5545 },
     grade: "Difficult",
     question:
       "How many extra days does the route through Gokyo and Cho La add to the base camp walk?",
@@ -184,7 +187,7 @@ export const treks: Trip[] = [
       ],
       [
         "Across Cho La",
-        "The pass connects the Gokyo side to the upper Khumbu. Rejoin the trail through Lobuche to Gorak Shep and base camp.",
+        "The pass connects the Gokyo side to the upper Khumbu. Rejoin the trail through Lobuche to Gorak Shep for base camp and the Kala Patthar walk.",
       ],
     ],
     preparation:
@@ -192,7 +195,7 @@ export const treks: Trip[] = [
     includes: khumbuCosts,
     excludes: standardExtras,
     caveat:
-      "The advertised high point is lower than the viewpoints described in the route. Confirm the walks above Gokyo and Gorak Shep.",
+      "Confirm whether the walks above Gokyo and Gorak Shep are both included.",
   },
   {
     slug: "upper-mustang",
@@ -201,7 +204,7 @@ export const treks: Trip[] = [
     region: "Mustang",
     activity: "Trekking",
     days: 16,
-    altitude: "3,806 m",
+    elevation: null,
     grade: "Moderate",
     question:
       "Which stretches to Lo Manthang are on foot, and how are permits arranged?",
@@ -238,7 +241,7 @@ export const treks: Trip[] = [
     region: "Annapurna",
     activity: "Trekking",
     days: 20,
-    altitude: "5,416 m",
+    elevation: { kind: "Pass", feature: "Thorong La", metres: 5416 },
     grade: "Moderate",
     question:
       "Where do we join the trail, and how much time is set aside before Thorong La?",
@@ -282,7 +285,7 @@ export const treks: Trip[] = [
     region: "Langtang",
     activity: "Trekking",
     days: 10,
-    altitude: "5,000 m",
+    elevation: null,
     grade: "Moderate",
     question:
       "Could we spend an extra day walking from Kyanjin, and what would it add to the cost?",
@@ -316,7 +319,7 @@ export const treks: Trip[] = [
     region: "Annapurna",
     activity: "Trekking",
     days: 10,
-    altitude: "Confirm",
+    elevation: { kind: "Viewpoint", feature: "Poon Hill", metres: 3210 },
     grade: "Moderate",
     question:
       "Where do we stay before the sunrise walk, and how early do we leave Ghorepani?",
@@ -343,7 +346,7 @@ export const treks: Trip[] = [
     includes: annapurnaLodges,
     excludes: cityExtras,
     caveat:
-      "The listing gives both 2,750 m and 3,210 m. Ask for separate heights for the overnight stop and the Poon Hill viewpoint.",
+      "Ask where to stay in Ghorepani and when to leave for the viewpoint.",
   },
   {
     slug: "three-passes",
@@ -352,7 +355,7 @@ export const treks: Trip[] = [
     region: "Everest",
     activity: "Trekking",
     days: 18,
-    altitude: "Confirm",
+    elevation: { kind: "Viewpoint", feature: "Kala Patthar", metres: 5545 },
     grade: "Moderate",
     question:
       "Which way round would we walk the three passes, and what happens if we miss a crossing?",
@@ -379,7 +382,7 @@ export const treks: Trip[] = [
     includes: khumbuCosts,
     excludes: standardExtras,
     caveat:
-      "The Moderate grade covers three high passes. Ask for the walking hours on each crossing and the height of Kala Patthar, which may be the highest point of the trip.",
+      "The Moderate grade covers three high passes. Ask for walking times on each crossing and where the walk up Kala Patthar turns around.",
   },
   {
     slug: "vip-everest-base-camp",
@@ -388,7 +391,7 @@ export const treks: Trip[] = [
     region: "Everest",
     activity: "Trekking",
     days: 11,
-    altitude: "Confirm",
+    elevation: { kind: "Viewpoint", feature: "Kala Patthar", metres: 5545 },
     grade: "Moderate",
     question:
       "Where does the shared helicopter collect us, and what is the alternative if it cannot fly?",
@@ -419,7 +422,7 @@ export const treks: Trip[] = [
     ],
     excludes: standardExtras,
     caveat:
-      "The advertised high point is below Kala Patthar. Confirm whether you’ll make that climb and which flight takes you on from Lukla.",
+      "Confirm the Kala Patthar walk and which flight takes you on from Lukla.",
   },
   {
     slug: "annapurna-base-camp-via-poon-hill",
@@ -428,7 +431,11 @@ export const treks: Trip[] = [
     region: "Annapurna",
     activity: "Trekking",
     days: 13,
-    altitude: "4,130 m",
+    elevation: {
+      kind: "Base camp",
+      feature: "Annapurna Base Camp",
+      metres: 4130,
+    },
     grade: "Difficult",
     question:
       "Where do we stay after the Poon Hill sunrise walk, and do we sleep at both base camps?",
@@ -464,7 +471,7 @@ export const treks: Trip[] = [
     region: "Annapurna",
     activity: "Trekking",
     days: 19,
-    altitude: "5,416 m",
+    elevation: { kind: "Pass", feature: "Thorong La", metres: 5416 },
     grade: "Moderate",
     question:
       "How much time do we spend in Phu and Nar before Kang La, and does this route also cross Thorong La?",
@@ -504,7 +511,7 @@ export const treks: Trip[] = [
     region: "Annapurna",
     activity: "Trekking",
     days: 19,
-    altitude: "Confirm",
+    elevation: null,
     grade: "Moderate",
     question:
       "The trip title mentions Annapurna Base Camp. Does this route return through Chame, or is there a separate extension into the sanctuary?",
@@ -540,7 +547,7 @@ export const treks: Trip[] = [
     region: "Mustang",
     activity: "Trekking",
     days: 12,
-    altitude: "3,760 m",
+    elevation: null,
     grade: "Moderate",
     question:
       "How much time is set aside for Muktinath, and which flights through Pokhara are in the quote?",
@@ -572,7 +579,7 @@ export const treks: Trip[] = [
     region: "Manaslu",
     activity: "Trekking",
     days: 21,
-    altitude: "Confirm",
+    elevation: { kind: "Pass", feature: "Larkya La", metres: 5160 },
     grade: "Moderate",
     question:
       "Does the longer Manaslu route include both Tsum Valley and the walk to Ganesh Himal Base Camp, and what should we budget for meals?",
@@ -607,7 +614,7 @@ export const treks: Trip[] = [
       "Personal insurance and excess baggage",
     ],
     caveat:
-      "Allow for a possible 22nd day. The itinerary gives two heights for Larkya La and the cost notes name another operator. Ask who will run your trek and confirm the pass height and return date in writing.",
+      "Allow for a possible 22nd day. The cost notes name another operator. Ask who will run your trek and confirm the return date in writing.",
   },
   {
     slug: "makalu-base-camp",
@@ -616,7 +623,12 @@ export const treks: Trip[] = [
     region: "Makalu",
     activity: "Trekking",
     days: 22,
-    altitude: "5,250 m",
+    elevation: {
+      kind: "Base camp",
+      feature: "Makalu Base Camp",
+      metres: 4870,
+      approximate: true,
+    },
     grade: "Moderate",
     question:
       "Where would we camp in the Barun Valley, and does the quote cover both flights through Tumlingtar?",
@@ -647,7 +659,7 @@ export const treks: Trip[] = [
     ],
     excludes: standardExtras,
     caveat:
-      "Check the fare back to Kathmandu. Only the outward flight appears in the list of included costs.",
+      "Only the outward flight appears in the included costs. Check the fare back to Kathmandu and where the exploration walk above base camp ends.",
   },
   {
     slug: "makalu-sherpani-col",
@@ -656,7 +668,7 @@ export const treks: Trip[] = [
     region: "Makalu",
     activity: "Trekking",
     days: 26,
-    altitude: "Confirm",
+    elevation: null,
     grade: "Difficult",
     question:
       "What experience and equipment would you want to review before the crossing from Makalu into the Khumbu?",
@@ -696,7 +708,12 @@ export const treks: Trip[] = [
     region: "Dhaulagiri",
     activity: "Trekking",
     days: 19,
-    altitude: "Confirm",
+    elevation: {
+      kind: "Pass",
+      feature: "French Pass",
+      metres: 5360,
+      approximate: true,
+    },
     grade: "Difficult",
     question:
       "How many nights are spent in tents between Italian Base Camp and Marpha, and what experience do you expect for the crossings?",
@@ -727,7 +744,7 @@ export const treks: Trip[] = [
     ],
     excludes: standardExtras,
     caveat:
-      "The stated maximum is near base camp. The passes are higher, and the overview and daily plan give different heights for French Pass.",
+      "Ask for a route profile for both pass crossings, including the planned camps and walking times.",
   },
   {
     slug: "langtang-gosaikunda-helambu",
@@ -736,7 +753,7 @@ export const treks: Trip[] = [
     region: "Langtang",
     activity: "Trekking",
     days: 16,
-    altitude: "Confirm",
+    elevation: null,
     grade: "Moderate",
     question:
       "Which high walks are planned from Kyanjin before we turn towards the lakes and cross into Helambu?",
@@ -772,7 +789,7 @@ export const treks: Trip[] = [
     region: "Dolpo",
     activity: "Trekking",
     days: 24,
-    altitude: "Confirm",
+    elevation: { kind: "Pass", feature: "Kang La", metres: 5350 },
     grade: "Difficult",
     question:
       "Where are the camping nights between Phoksundo and Dho Tarap, and which permits are included?",
@@ -787,7 +804,7 @@ export const treks: Trip[] = [
       ],
       [
         "Shey Gompa and Saldang",
-        "Beyond the pass the route pauses at Shey Gompa, then continues towards the villages around Saldang.",
+        "Cross Kang La to Shey Gompa, then continue towards the villages around Saldang.",
       ],
       [
         "Jeng La to Dho Tarap",
@@ -803,7 +820,7 @@ export const treks: Trip[] = [
     ],
     excludes: standardExtras,
     caveat:
-      "The daily plan already exceeds the advertised height before Shey Gompa. Ask for the pass heights and overnight elevations.",
+      "Ask how the group will acclimatise before Kang La and where it will camp before crossing Jeng La.",
   },
   {
     slug: "kanchenjunga-circuit",
@@ -812,7 +829,7 @@ export const treks: Trip[] = [
     region: "Kanchenjunga",
     activity: "Trekking",
     days: 23,
-    altitude: "Confirm",
+    elevation: null,
     grade: "Difficult",
     question:
       "How are the visits to the north and south base camps split, and where do we sleep between them?",

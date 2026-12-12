@@ -3,18 +3,31 @@
 import { ArrowRight, MapPin } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
-import { useState } from "react";
 
 import { TripFacts } from "@/components/trip-card";
 import {
   Carousel,
   CarouselContent,
+  CarouselIndicator,
+  CarouselIndicatorGroup,
   CarouselItem,
   CarouselNext,
   CarouselPrevious,
 } from "@/components/ui/carousel";
 import { photoPath, tripPath } from "@/lib/trips";
 import type { Trip } from "@/lib/trips";
+
+const captions = new Map([
+  [
+    "annapurna-base-camp",
+    "Walk from terraced hillsides into the Annapurna Sanctuary.",
+  ],
+  [
+    "upper-mustang",
+    "Follow the Kali Gandaki north to the walls of Lo Manthang.",
+  ],
+  ["mera-peak", "Climb out of the Hinku Valley onto the Mera Glacier."],
+]);
 
 const HeroSlide = ({ trip, first }: { trip: Trip; first: boolean }) => {
   const lastWord = trip.name.lastIndexOf(" ");
@@ -52,13 +65,18 @@ const HeroSlide = ({ trip, first }: { trip: Trip; first: boolean }) => {
           <h2>
             {trip.name.slice(0, split)}
             <br />
-            {trip.name.slice(split + 1)}
+            <em>{trip.name.slice(split + 1)}</em>
           </h2>
           <TripFacts trip={trip} />
           <p className="hero-promise">
-            Guided journeys in Nepal, planned in Kathmandu.
+            {captions.get(trip.slug) ??
+              "Guided journeys in Nepal, planned in Kathmandu."}
           </p>
-          <Link href={tripPath(trip)} className="cta hero-cta">
+          <Link
+            transitionTypes={["nav-forward"]}
+            href={tripPath(trip)}
+            className="cta hero-cta"
+          >
             Explore {trip.activity === "Trekking" ? "trek" : "climb"}{" "}
             <ArrowRight size={20} />
           </Link>
@@ -68,41 +86,37 @@ const HeroSlide = ({ trip, first }: { trip: Trip; first: boolean }) => {
   );
 };
 
-export const TripHero = ({ slides }: { slides: Trip[] }) => {
-  const [page, setPage] = useState(1);
+export const TripHero = ({ slides }: { slides: Trip[] }) => (
+  <Carousel className="hero" aria-label="Himalayan journeys" loop>
+    <h1 className="sr-only">
+      Trekking and climbing in Nepal with Frontier Treks
+    </h1>
+    <CarouselContent>
+      {slides.map((trip, index) => (
+        <HeroSlide first={index === 0} key={trip.slug} trip={trip} />
+      ))}
+    </CarouselContent>
 
-  return (
-    <Carousel
-      className="hero"
-      aria-label="Himalayan journeys"
-      loop
-      onPageChange={setPage}
-    >
-      <h1 className="sr-only">
-        Trekking and climbing in Nepal with Frontier Treks
-      </h1>
-      <CarouselContent>
-        {slides.map((trip, index) => (
-          <HeroSlide first={index === 0} key={trip.slug} trip={trip} />
+    <div className="site-width hero-controls">
+      <CarouselIndicatorGroup
+        className="filmstrip"
+        aria-label="Featured journeys"
+      >
+        {slides.map((slide, index) => (
+          <CarouselIndicator
+            key={slide.slug}
+            page={index + 1}
+            aria-label={`Show ${slide.name}`}
+          >
+            <Image alt="" src={photoPath(slide.image)} fill sizes="70px" />
+            <span aria-hidden className="film-label">
+              {slide.name}
+            </span>
+          </CarouselIndicator>
         ))}
-      </CarouselContent>
-
-      <div className="site-width hero-controls">
-        <span className="counter" aria-hidden="true">
-          {String(page).padStart(2, "0")}
-          <span className="progress">
-            {slides.map((slide, index) => (
-              <i
-                key={slide.slug}
-                className={page === index + 1 ? "current" : undefined}
-              />
-            ))}
-          </span>
-          {String(slides.length).padStart(2, "0")}
-        </span>
-        <CarouselPrevious aria-label="Previous trip" />
-        <CarouselNext aria-label="Next trip" />
-      </div>
-    </Carousel>
-  );
-};
+      </CarouselIndicatorGroup>
+      <CarouselPrevious aria-label="Previous trip" />
+      <CarouselNext aria-label="Next trip" />
+    </div>
+  </Carousel>
+);
