@@ -15,6 +15,16 @@ export const socialImage = {
   alt: "Website foundation",
 };
 
+const loopbackHost = /^(?:localhost|127\.0\.0\.1|\[::1\])(?::[0-9]{1,5})?$/u;
+
+export const getReviewMetadataBase = (host: string | null) => {
+  if (host === null || !loopbackHost.test(host)) {
+    return null;
+  }
+
+  return URL.parse(`http://${host}`);
+};
+
 export const getCanonicalPageUrl = (page: Page) => {
   const origin = getSiteOrigin();
 
@@ -25,7 +35,10 @@ export const getCanonicalPageUrl = (page: Page) => {
   return new URL(pagePath(page.slug), origin).href;
 };
 
-export const getPageMetadata = (page: Page): Metadata => {
+export const getPageMetadata = (
+  page: Page,
+  metadataBase: URL | null
+): Metadata => {
   const title = page.seo?.title?.trim() ?? "";
   const description = page.seo?.description?.trim() ?? "";
   const canonical = getCanonicalPageUrl(page);
@@ -43,8 +56,11 @@ export const getPageMetadata = (page: Page): Metadata => {
       title: resolvedTitle,
       description: resolvedDescription,
       url: canonical ?? undefined,
-      images: [socialImage],
+      images: metadataBase === null ? [] : [socialImage],
     },
-    twitter: { card: "summary_large_image", images: [socialImage] },
+    twitter:
+      metadataBase === null
+        ? { card: "summary" }
+        : { card: "summary_large_image", images: [socialImage] },
   };
 };

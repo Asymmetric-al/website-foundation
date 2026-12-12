@@ -79,6 +79,7 @@ test("preview mode serves raw metadata, crawlable links and real 404s", async ({
   expect(head).toContain('name="description"');
   expect(head).toContain('property="og:title"');
   expect(head).toContain('property="og:image"');
+  expect(head).toContain('name="twitter:image"');
   expect(head).not.toContain('rel="canonical"');
   expect(html).not.toContain('type="application/ld+json"');
 
@@ -122,7 +123,9 @@ test("preview mode serves raw metadata, crawlable links and real 404s", async ({
   );
 
   const assets = await page
-    .locator('link[rel="icon"], meta[property="og:image"]')
+    .locator(
+      'link[rel="icon"], meta[property="og:image"], meta[name="twitter:image"]'
+    )
     .evaluateAll((items) =>
       items.map(
         (item) =>
@@ -130,13 +133,14 @@ test("preview mode serves raw metadata, crawlable links and real 404s", async ({
       )
     );
 
-  expect(assets).toHaveLength(2);
+  expect(assets).toHaveLength(3);
 
   await Promise.all(
     assets.map(async (url) => {
-      const { pathname, search } = new URL(url, page.url());
-      const result = await request.get(pathname + search);
-      expect(result.status(), pathname).toBe(200);
+      const assetUrl = new URL(url, page.url());
+      expect(assetUrl.origin).toBe(new URL(page.url()).origin);
+      const result = await request.get(assetUrl.href);
+      expect(result.status(), assetUrl.pathname).toBe(200);
       expect(result.headers()["content-type"]).toContain("image/");
     })
   );

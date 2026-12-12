@@ -1,9 +1,9 @@
 import { mkdirSync, writeFileSync } from "node:fs";
 import path from "node:path";
 
-import { launch } from "chrome-launcher";
 import lighthouse from "lighthouse";
 import { chromium } from "playwright-core";
+import { launch } from "puppeteer-core";
 
 const target = new URL(
   process.argv[2] ?? "http://127.0.0.1:3100/pages/foundation"
@@ -13,17 +13,22 @@ if (target.protocol !== "http:" || target.hostname !== "127.0.0.1") {
   throw new Error("Use the loopback URL of the production review build.");
 }
 
-const chrome = await launch({
-  chromePath: chromium.executablePath(),
-  chromeFlags: ["--headless", "--no-sandbox"],
-  logLevel: "silent",
+const browser = await launch({
+  executablePath: chromium.executablePath(),
+  args: ["--no-sandbox"],
+  defaultViewport: null,
+  ignoreDefaultArgs: ["--enable-automation"],
 });
 
 try {
-  const result = await lighthouse(target.href, {
-    logLevel: "error",
-    port: chrome.port,
-  });
+  const page = await browser.newPage();
+
+  const result = await lighthouse(
+    target.href,
+    { logLevel: "error" },
+    undefined,
+    page
+  );
 
   if (!result) {
     throw new Error("Lighthouse did not return a report.");
@@ -61,5 +66,5 @@ try {
 
   process.stdout.write(`Report: ${reportPath}\n`);
 } finally {
-  chrome.kill();
+  await browser.close();
 }

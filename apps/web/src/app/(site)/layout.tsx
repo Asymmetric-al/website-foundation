@@ -1,21 +1,42 @@
 import type { Metadata } from "next";
+import { headers } from "next/headers";
 import Link from "next/link";
 import type { ReactNode } from "react";
 
-import { noIndexMetadata, socialImage } from "@/lib/page-metadata";
+import {
+  getReviewMetadataBase,
+  noIndexMetadata,
+  socialImage,
+} from "@/lib/page-metadata";
 import { canIndexSite, getSiteOrigin } from "@/lib/site";
 
 import "./site.css";
 
-const siteOrigin = getSiteOrigin();
+export const generateMetadata = async (): Promise<Metadata> => {
+  const siteOrigin = getSiteOrigin();
 
-export const metadata: Metadata = {
-  title: { default: "Website foundation", template: "%s | Website foundation" },
-  description: "Local review of the website content and publishing foundation.",
-  metadataBase: new URL(siteOrigin ?? "http://127.0.0.1:3000"),
-  robots: noIndexMetadata,
-  openGraph: { images: [socialImage] },
-  twitter: { card: "summary_large_image", images: [socialImage] },
+  let metadataBase = siteOrigin === null ? null : new URL(siteOrigin);
+
+  if (metadataBase === null) {
+    const requestHeaders = await headers();
+    metadataBase = getReviewMetadataBase(requestHeaders.get("host"));
+  }
+
+  return {
+    title: {
+      default: "Website foundation",
+      template: "%s | Website foundation",
+    },
+    description:
+      "Local review of the website content and publishing foundation.",
+    metadataBase,
+    robots: noIndexMetadata,
+    openGraph: metadataBase === null ? undefined : { images: [socialImage] },
+    twitter:
+      metadataBase === null
+        ? undefined
+        : { card: "summary_large_image", images: [socialImage] },
+  };
 };
 
 export default function SiteLayout({

@@ -37,6 +37,15 @@ The script signs in with Payload, creates and removes a disposable fixture, and 
 
 For a disposable database with zero users, set `CMS_VERIFY_BOOTSTRAP=1` instead of supplying credentials. The proof will create a test editor. Use a separate database and discard it after the check.
 
+For example, with a fresh disposable server on port 3100 in PowerShell:
+
+```powershell
+$env:CMS_VERIFY_BOOTSTRAP = '1'
+$env:CMS_VERIFY_ORIGIN = 'http://127.0.0.1:3100'
+node apps/web/src/cms/verify.ts
+Remove-Item Env:CMS_VERIFY_BOOTSTRAP,Env:CMS_VERIFY_ORIGIN
+```
+
 To exercise the indexing-enabled path, use an isolated database and build with `SITE_INDEXABLE=true` and `SITE_URL=https://website.example.test`. Start that build on loopback with the same variables. Run the proof with `CMS_VERIFY_CANONICAL_ORIGIN=https://website.example.test` and the loopback origin. The proof checks sitemap eligibility, the canonical URL, parseable WebPage JSON-LD and fixture exclusion. Rebuild with indexing off to return to local review.
 
 ## Schema boundaries

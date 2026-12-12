@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, ResolvingMetadata } from "next";
 import { notFound } from "next/navigation";
 import { cache } from "react";
 
@@ -23,12 +23,13 @@ const readPage = cache(async (slug: string) => {
   return page;
 });
 
-export const generateMetadata = async ({
-  params,
-}: PublishedPageProps): Promise<Metadata> => {
-  const { slug } = await params;
+export const generateMetadata = async (
+  { params }: PublishedPageProps,
+  parent: ResolvingMetadata
+): Promise<Metadata> => {
+  const [{ slug }, { metadataBase }] = await Promise.all([params, parent]);
 
-  return getPageMetadata(await readPage(slug));
+  return getPageMetadata(await readPage(slug), metadataBase);
 };
 
 export default async function PublishedPage({ params }: PublishedPageProps) {
