@@ -312,6 +312,7 @@
   padding: 0.4rem;
   margin: 1.8rem -0.4rem 1.4rem;
   scroll-snap-type: x proximity;
+  scroll-padding-inline: 0.4rem;
   scrollbar-color: #687d7a var(--paper);
 }
 .shortlist {

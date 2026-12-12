@@ -1,6 +1,7 @@
 import { ArrowDown, ArrowUpRight } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
+import { ViewTransition } from "react";
 
 import { RouteFacts } from "@/components/route-facts";
 import { SaveTrip } from "@/components/saved-trips";
@@ -52,25 +53,35 @@ export const TripDirectory = ({
           {(compact || routes.length > 3) && (
             <div className="directory-list">
               {routes.slice(compact ? 0 : 3).map((trip) => (
-                <article key={trip.slug}>
-                  <Link href={tripPath(trip)}>
-                    <div>
-                      <Image
-                        className="row-scene"
-                        width={110}
-                        height={78}
-                        src={photoPath(trip.image)}
-                        alt=""
-                      />
-                      <span>{trip.region}</span>
-                      <h3>
-                        {trip.name} <ArrowUpRight aria-hidden size={17} />
-                      </h3>
-                    </div>
-                    <RouteFacts trip={trip} />
-                  </Link>
-                  <SaveTrip slug={trip.slug} name={trip.name} />
-                </article>
+                <ViewTransition
+                  key={trip.slug}
+                  name={`row-${trip.slug}`}
+                  default="none"
+                  share={{ rearrange: "same-row", default: "none" }}
+                >
+                  <article>
+                    <Link
+                      transitionTypes={["nav-forward"]}
+                      href={tripPath(trip)}
+                    >
+                      <div>
+                        <Image
+                          className="row-scene"
+                          width={110}
+                          height={78}
+                          src={photoPath(trip.image)}
+                          alt=""
+                        />
+                        <span>{trip.region}</span>
+                        <h3>
+                          {trip.name} <ArrowUpRight aria-hidden size={17} />
+                        </h3>
+                      </div>
+                      <RouteFacts trip={trip} />
+                    </Link>
+                    <SaveTrip slug={trip.slug} name={trip.name} />
+                  </article>
+                </ViewTransition>
               ))}
             </div>
           )}

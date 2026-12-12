@@ -2,7 +2,7 @@
 
 This local branch builds a new English-language Nepal travel site on the [website foundation](https://github.com/Asymmetric-al/website-foundation). The supplied reconstruction informed trip discovery and enquiry use cases. All public templates, artwork and copy here are new. Keep original capture files and third-party assets outside this project.
 
-Read the [current catalogue register](catalogue.md), [path map](source-routes.csv), [journey comparisons](design.md#comparing-journeys), [elevation audit](elevations.md) and [verification record](verification.md). For earlier work see the [first assessment and implementation](pass-1.md), [second assessment and final evidence](pass-2.md) and [communications kit](../collateral/README.md). No council is part of this work.
+Read the [current catalogue register](catalogue.md), [path map](source-routes.csv), [journey comparisons](design.md#comparing-journeys), [motion coverage](design.md#view-transitions), [elevation audit](elevations.md) and [verification record](verification.md). For earlier work see the [first assessment and implementation](pass-1.md), [second assessment and final evidence](pass-2.md) and [communications kit](../collateral/README.md). No council is part of this work.
 
 ## Start the site
 

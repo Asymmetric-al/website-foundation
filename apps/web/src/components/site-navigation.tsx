@@ -75,7 +75,12 @@ const filterHref = (key: string, value: string) =>
     : `/trips?${key}=${encodeURIComponent(value)}`);
 
 export const Wordmark = () => (
-  <Link className="wordmark" href="/" aria-label="Frontier Treks home">
+  <Link
+    className="wordmark"
+    transitionTypes={["nav-back"]}
+    href="/"
+    aria-label="Frontier Treks home"
+  >
     <svg aria-hidden="true" viewBox="0 0 64 40" width="60" fill="currentColor">
       <path d="M1 37 23 9l5 6L38 1l25 36H52L38 11 19 37h-8l11-15-1-2-14 17Z" />
       <path d="m24 37 14-19 10 19-11-9-7 9Z" />
@@ -98,18 +103,30 @@ const DesktopMenu = () => (
               {menu.options.map((option) => (
                 <NavigationMenuLink
                   key={option}
-                  href={filterHref(menu.filter, option)}
+                  render={
+                    <Link
+                      href={filterHref(menu.filter, option)}
+                      transitionTypes={["reading"]}
+                    />
+                  }
                 >
                   {option}
                 </NavigationMenuLink>
               ))}
-              <NavigationMenuLink href="/trips">
+              <NavigationMenuLink
+                render={<Link href="/trips" transitionTypes={["reading"]} />}
+              >
                 All trips <ArrowUpRight size={16} />
               </NavigationMenuLink>
             </div>
             <NavigationMenuLink
               className="nav-feature"
-              href={menu.feature.href}
+              render={
+                <Link
+                  href={menu.feature.href}
+                  transitionTypes={["nav-forward"]}
+                />
+              }
             >
               <Image
                 alt=""
@@ -126,7 +143,11 @@ const DesktopMenu = () => (
       ))}
       {links.map((link) => (
         <NavigationMenuItem key={link.href}>
-          <NavigationMenuLink href={link.href}>{link.title}</NavigationMenuLink>
+          <NavigationMenuLink
+            render={<Link href={link.href} transitionTypes={["reading"]} />}
+          >
+            {link.title}
+          </NavigationMenuLink>
         </NavigationMenuItem>
       ))}
     </NavigationMenuList>
@@ -173,7 +194,12 @@ const MobileMenu = () => {
               {link.title}
             </Link>
           ))}
-          <Link className="cta" href="/plan" onClick={close}>
+          <Link
+            className="cta"
+            transitionTypes={["nav-forward"]}
+            href="/plan"
+            onClick={close}
+          >
             Plan a trip <ArrowUpRight />
           </Link>
         </nav>
@@ -203,7 +229,11 @@ export const SiteNavigation = ({ search }: { search: ReactNode }) => {
             <Heart size={22} strokeWidth={1.8} />
             {saved.length > 0 && <span>{saved.length}</span>}
           </Link>
-          <Link className="cta header-cta" href="/plan">
+          <Link
+            className="cta header-cta"
+            transitionTypes={["nav-forward"]}
+            href="/plan"
+          >
             Plan a trip <ArrowUpRight size={18} />
           </Link>
           <MobileMenu />

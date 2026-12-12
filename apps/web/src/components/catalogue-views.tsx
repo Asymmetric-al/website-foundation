@@ -22,6 +22,7 @@ export const CatalogueViews = ({ compact, filters }: CatalogueViewsProps) => {
     <nav className="catalogue-views" aria-label="Results layout">
       <Link
         href={gallery}
+        transitionTypes={["rearrange"]}
         scroll={false}
         aria-current={compact ? undefined : "page"}
       >
@@ -30,6 +31,7 @@ export const CatalogueViews = ({ compact, filters }: CatalogueViewsProps) => {
       </Link>
       <Link
         href={`/trips?${query.toString()}`}
+        transitionTypes={["rearrange"]}
         scroll={false}
         aria-current={compact ? "page" : undefined}
       >

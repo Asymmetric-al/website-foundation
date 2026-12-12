@@ -2,6 +2,7 @@ import { ArrowUpRight } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 
+import { SharedLandscape } from "@/components/page-turn";
 import { RouteFacts } from "@/components/route-facts";
 import { SaveTrip } from "@/components/saved-trips";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
@@ -47,12 +48,14 @@ export const JourneyPrints = () => (
       >
         <figure>
           <div>
-            <Image
-              src={photoPath(trip.image)}
-              fill
-              sizes="(max-width: 800px) 90vw, 46vw"
-              alt=""
-            />
+            <SharedLandscape name={`trip-${trip.slug}`}>
+              <Image
+                src={photoPath(trip.image)}
+                fill
+                sizes="(max-width: 800px) 90vw, 46vw"
+                alt=""
+              />
+            </SharedLandscape>
           </div>
           <figcaption>{trip.region}, Nepal</figcaption>
         </figure>
@@ -62,7 +65,11 @@ export const JourneyPrints = () => (
           <p>{trip.summary}</p>
           <RouteFacts trip={trip} />
           <div className="detail-actions">
-            <Link className="cta" href={tripPath(trip)}>
+            <Link
+              className="cta"
+              transitionTypes={["nav-forward", `trip-${trip.slug}`]}
+              href={tripPath(trip)}
+            >
               Explore {trip.activity === "Expedition" ? "expedition" : "trek"}{" "}
               <ArrowUpRight size={18} />
             </Link>

@@ -1,6 +1,25 @@
 # Verification notes
 
-Use the [repository verification skill](../.agents/skills/foundation-verify/SKILL.md) to repeat the checks from clean source. Local development uses the pinned Bun and Node runtimes. Browser checks target Chromium.
+Use the [repository verification skill](../.agents/skills/foundation-verify/SKILL.md) to repeat the checks from clean source. Local development uses the pinned Bun and Node runtimes. The default browser checks target Chromium.
+
+## View transitions · 13 December 2026
+
+Local production build `aBICktFHlpXfPHQVyRMCn` on Windows with Bun 1.4.5, Node 24.22.3, Next 16.5.1 and React 19.3.1. App source tree `6f385c7e0882`, tests `4ea6b80c8d4e`, artwork `6c9dce5a8318`. Same catalogue and local editorial content as the preceding review. See [motion decisions and route coverage](design.md#view-transitions).
+
+Follow the [README verification steps](../README.md#verify) through production build and browser installation. For the extended run in PowerShell use the following commands. By default the suite serves a disposable local database. For this run `TEST_ORIGIN` pointed to the already running production build at `http://127.0.0.1:3150`.
+
+```powershell
+bun run playwright install webkit firefox
+$env:MOTION_BROWSERS = "all"
+bun run test --workers=2
+```
+
+- Final production run with no retries had 82 passes and seven profile skips. Six mobile-only sweeps cover all 54 handoffs at 320 CSS pixels. One raw HTTP check runs on desktop only. The crawler verified 76 public routes, 26 images and 218 redirects with zero preview sitemap entries. Local Lighthouse measured 98 performance, 100 accessibility, 100 best practices, 2.0 s LCP, 100 ms total blocking time and zero CLS. SEO was 66 with only the deliberate preview noindex failing. These lab checks do not measure field performance.
+- Five Chromium clips captured the directory and return trip, region guides on touch, interrupted selection with history, reduced motion with gallery dismissal, and reviewing and editing a sample enquiry. The image pair reported 280 ms normally and zero in the reduced-motion recording. Captures are local review artifacts outside version control.
+- The [transition suite](../tests/transitions.spec.ts) runs on both Chromium profiles, desktop Firefox, desktop WebKit and WebKit with iPhone emulation. It observes native animation events, checks that only the chosen picture travels, holds an earlier server response and a guide image separately, and exercises keyboard, reduced motion, history, rapid layout changes and missing browser support. These are Playwright engines and emulated viewports. They do not certify physical devices or Safari itself.
+- Recording review caught crossing text between list and grid, an abandoned photo moving to an unrelated card and a competing background during the photo change. Kept matching rows intact and isolated primary pictures. WebKit exposed early keyboard activation, Firefox reported a nonzero click count for Enter, and Axe caught delayed header contrast. The [journey checks](../tests/journeys.spec.ts) also cover focus, retained enquiry answers and immediate header colour changes.
+- During diagnosis Chromium briefly exposed an empty DOM title while Next replaced the directory metadata on the way to Saved trips. The observed browser tab switched directly between the two titles. Kept this link immediate and check the resolved title before scanning the destination. No client script overrides framework metadata.
+- An isolated SQLite proof on build `8qOCu3RYLhcydrFt0R2DK` verified draft creation, authenticated preview, publication and isolation of a subsequent draft. The only later application change removed the header colour transition. No content, schema or package changes.
 
 ## Journey discovery and elevations · 13 December 2026
 

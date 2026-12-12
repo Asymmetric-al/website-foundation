@@ -9,6 +9,15 @@ import { defineConfig, devices } from "@playwright/test";
 const baseURL = "http://127.0.0.1:3100";
 const externalOrigin = process.env.TEST_ORIGIN;
 
+const motionBrowsers =
+  process.env.MOTION_BROWSERS === "all"
+    ? ["Desktop Firefox", "Desktop Safari", "iPhone 13"].map((name) => ({
+        name,
+        testMatch: "**/transitions.spec.ts",
+        use: devices[name],
+      }))
+    : [];
+
 export default defineConfig({
   testDir: "./tests",
   forbidOnly: Boolean(process.env.CI),
@@ -19,6 +28,7 @@ export default defineConfig({
     trace: "retain-on-failure",
   },
   projects: [
+    ...motionBrowsers,
     { name: "desktop", use: { ...devices["Desktop Chrome"] } },
     { name: "mobile", use: { ...devices["Pixel 7"], reducedMotion: "reduce" } },
   ],

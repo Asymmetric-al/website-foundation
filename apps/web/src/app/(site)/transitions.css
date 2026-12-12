@@ -1,0 +1,175 @@
+/* Vercel React view-transition recipes, tuned for the distances between route illustrations. */
+:root {
+  --duration-exit: 115ms;
+  --duration-enter: 170ms;
+  --duration-move: 280ms;
+}
+
+@keyframes fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes slide {
+  from {
+    translate: var(--slide-offset);
+  }
+  to {
+    translate: 0;
+  }
+}
+
+@keyframes slide-y {
+  from {
+    transform: translateY(var(--slide-y-offset, 10px));
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+
+::view-transition-old(.fade-out) {
+  animation: var(--duration-exit) ease-in both fade reverse;
+}
+::view-transition-new(.fade-in) {
+  animation: var(--duration-enter) var(--quick-out) 85ms both fade;
+}
+
+::view-transition-old(.slide-down) {
+  animation:
+    var(--duration-exit) ease-in both fade reverse,
+    var(--duration-exit) var(--quick-out) both slide-y reverse;
+}
+::view-transition-new(.slide-up) {
+  animation:
+    var(--duration-enter) var(--quick-out) var(--duration-exit) both fade,
+    var(--duration-move) var(--quick-out) both slide-y;
+}
+
+::view-transition-old(.nav-forward) {
+  --slide-offset: -24px;
+  animation:
+    var(--duration-exit) ease-in both fade reverse,
+    var(--duration-move) cubic-bezier(0.4, 0, 0.2, 1) both slide reverse;
+}
+::view-transition-new(.nav-forward) {
+  --slide-offset: 24px;
+  animation:
+    var(--duration-enter) var(--quick-out) 85ms both fade,
+    var(--duration-move) cubic-bezier(0.4, 0, 0.2, 1) both slide;
+}
+
+::view-transition-old(.nav-back) {
+  --slide-offset: 24px;
+  animation:
+    var(--duration-exit) ease-in both fade reverse,
+    var(--duration-move) cubic-bezier(0.4, 0, 0.2, 1) both slide reverse;
+}
+::view-transition-new(.nav-back) {
+  --slide-offset: -24px;
+  animation:
+    var(--duration-enter) var(--quick-out) 85ms both fade,
+    var(--duration-move) cubic-bezier(0.4, 0, 0.2, 1) both slide;
+}
+
+@keyframes via-blur {
+  30% {
+    filter: blur(1.25px);
+  }
+}
+
+::view-transition-group(.same-row) {
+  animation-duration: 180ms;
+}
+::view-transition-old(.same-row) {
+  display: none;
+}
+::view-transition-new(.same-row) {
+  animation: none;
+  object-fit: none;
+  object-position: left top;
+}
+
+::view-transition-group(persistent-nav) {
+  animation: none;
+  z-index: 100;
+}
+
+::view-transition-old(root),
+::view-transition-old(persistent-nav) {
+  display: none;
+}
+::view-transition-new(root),
+::view-transition-new(persistent-nav) {
+  animation: none;
+}
+
+::view-transition {
+  pointer-events: none;
+}
+.site-header {
+  view-transition-name: persistent-nav;
+}
+body:not(:has(.hero)) .site-header {
+  background: var(--background);
+}
+
+::view-transition-group(.morph) {
+  animation-duration: var(--duration-move);
+  z-index: 2;
+  animation-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+}
+::view-transition-image-pair(.morph) {
+  animation-name: via-blur;
+  overflow: clip;
+  border-radius: 0.9rem;
+}
+::view-transition-old(.morph),
+::view-transition-new(.morph) {
+  height: 100%;
+  width: 100%;
+  object-fit: cover;
+}
+:root[data-keyboard]::view-transition-group(*),
+:root[data-keyboard]::view-transition-image-pair(*),
+:root[data-keyboard]::view-transition-new(*),
+:root[data-keyboard]::view-transition-old(*) {
+  animation: none !important;
+}
+:root[data-keyboard]::view-transition-old(*) {
+  display: none;
+}
+:root[data-keyboard]
+  :is(
+    .print-panel figure,
+    .comparison-scroll,
+    .saved-message,
+    .region-shelf a
+  ) {
+  animation: none;
+  transition: none;
+  scroll-behavior: auto;
+}
+:root[data-keyboard] [role="dialog"],
+.route-search {
+  animation: none;
+}
+:root[data-keyboard] .print-tabs button::after {
+  transition: none;
+}
+.reading-pending {
+  min-height: 6rem;
+}
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-image-pair(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*),
+  ::view-transition-group(*) {
+    animation-duration: 0s !important;
+    animation-delay: 0s !important;
+  }
+}

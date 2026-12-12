@@ -72,7 +72,11 @@ const HeroSlide = ({ trip, first }: { trip: Trip; first: boolean }) => {
             {captions.get(trip.slug) ??
               "Guided journeys in Nepal, planned in Kathmandu."}
           </p>
-          <Link href={tripPath(trip)} className="cta hero-cta">
+          <Link
+            transitionTypes={["nav-forward"]}
+            href={tripPath(trip)}
+            className="cta hero-cta"
+          >
             Explore {trip.activity === "Trekking" ? "trek" : "climb"}{" "}
             <ArrowRight size={20} />
           </Link>

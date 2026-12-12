@@ -5,6 +5,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { useRef } from "react";
 
+import { SharedLandscape } from "@/components/page-turn";
 import { RouteFacts } from "@/components/route-facts";
 import { SaveTrip, useSavedSnapshot } from "@/components/saved-trips";
 import { Button } from "@/components/ui/button";
@@ -56,7 +57,11 @@ export const SavedList = () => {
             ? "Save a second route to see the two side by side."
             : "Compare the routes here, then ask the team about daily distances and overnight stops."}
         </p>
-        <Link className="cta" href="/plan?shortlist=1">
+        <Link
+          className="cta"
+          transitionTypes={["nav-forward"]}
+          href="/plan?shortlist=1"
+        >
           {items.length === 1 ? "Ask about this trip" : "Compare by email"}{" "}
           <ArrowRight size={18} />
         </Link>
@@ -94,14 +99,20 @@ export const SavedList = () => {
         <ul className="shortlist">
           {items.map((trip, index) => (
             <li key={trip.slug}>
-              <Link id={`saved-${trip.slug}`} href={tripPath(trip)}>
-                <Image
-                  alt=""
-                  width={550}
-                  height={360}
-                  src={photoPath(trip.image)}
-                  sizes="(max-width:680px) 44vw, 390px"
-                />
+              <Link
+                id={`saved-${trip.slug}`}
+                transitionTypes={["nav-forward", `trip-${trip.slug}`]}
+                href={tripPath(trip)}
+              >
+                <SharedLandscape name={`trip-${trip.slug}`}>
+                  <Image
+                    alt=""
+                    width={550}
+                    height={360}
+                    src={photoPath(trip.image)}
+                    sizes="(max-width:680px) 44vw, 390px"
+                  />
+                </SharedLandscape>
                 <span>
                   {trip.region} · {trip.activity}
                 </span>
@@ -130,7 +141,7 @@ export const SavedList = () => {
           ))}
         </ul>
       </div>
-      <Link className="text-link" href="/trips">
+      <Link className="text-link" transitionTypes={["nav-back"]} href="/trips">
         Find another trip <ArrowRight size={18} />
       </Link>
     </>

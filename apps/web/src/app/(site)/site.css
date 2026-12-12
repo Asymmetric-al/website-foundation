@@ -648,6 +648,12 @@ body:has(.hero) .wordmark:focus-visible,
   position: relative;
   border-radius: 1rem;
   overflow: hidden;
+}
+
+/* Keep the loading colour with the moving image, leaving no empty frame behind. */
+.card-photo img,
+.story-image img,
+.detail-photo img {
   background: #d1d8d6;
 }
 .card-photo {
@@ -1023,7 +1029,7 @@ body:has(.hero) .wordmark:focus-visible,
 .article-page a:not(.cta) {
   text-decoration: underline;
 }
-.planner-panel form:not([hidden]),
+.planner-panel form,
 .review-enquiry {
   display: grid;
   gap: 1.2rem;

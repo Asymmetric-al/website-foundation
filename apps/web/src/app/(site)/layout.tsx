@@ -4,6 +4,7 @@ import { headers } from "next/headers";
 import Link from "next/link";
 import type { ReactNode } from "react";
 
+import { MotionBody } from "@/components/motion-input";
 import { RouteSearch } from "@/components/route-search";
 import { SavedFeedback } from "@/components/saved-trips";
 import { SiteNavigation, Wordmark } from "@/components/site-navigation";
@@ -20,6 +21,7 @@ import { trips, tripPath, photoPath } from "@/lib/trips";
 import "./site.css";
 import "./field-guide.css";
 import "./journeys.css";
+import "./transitions.css";
 
 const searchGroups = [
   {
@@ -149,7 +151,7 @@ export default function SiteLayout({
       lang="en"
       className={[dmSans.variable, newsreader.variable].join(" ")}
     >
-      <body>
+      <MotionBody>
         <a className="skip-link" href="#main-content">
           Skip to content
         </a>
@@ -180,17 +182,39 @@ export default function SiteLayout({
                 <Link href="/trips">All trips</Link>
                 <Link href="/#regions">Regional field guides</Link>
                 <Link href="/saved">Saved trips</Link>
-                <Link href="/pages/travel-guide">Travel guide</Link>
-                <Link href="/pages/about">About us</Link>
-                <Link href="/discover/team">Our team</Link>
-                <Link href="/discover/community">Community work</Link>
-                <Link href="/discover/beyond-nepal">Beyond Nepal</Link>
+                <Link transitionTypes={["reading"]} href="/pages/travel-guide">
+                  Travel guide
+                </Link>
+                <Link transitionTypes={["reading"]} href="/pages/about">
+                  About us
+                </Link>
+                <Link transitionTypes={["reading"]} href="/discover/team">
+                  Our team
+                </Link>
+                <Link transitionTypes={["reading"]} href="/discover/community">
+                  Community work
+                </Link>
+                <Link
+                  transitionTypes={["reading"]}
+                  href="/discover/beyond-nepal"
+                >
+                  Beyond Nepal
+                </Link>
               </nav>
               <div>
-                <Link className="footer-plan" href="/plan">
+                <Link
+                  transitionTypes={["nav-forward"]}
+                  className="footer-plan"
+                  href="/plan"
+                >
                   Plan a trip ↗
                 </Link>
-                <Link href="/discover/planning-notes">Custom itineraries</Link>
+                <Link
+                  transitionTypes={["reading"]}
+                  href="/discover/planning-notes"
+                >
+                  Custom itineraries
+                </Link>
                 <a href={`mailto:${contact.email}`}>{contact.email}</a>
                 <a href={`tel:${contact.phone.replaceAll(" ", "")}`}>
                   {contact.phone}
@@ -199,12 +223,14 @@ export default function SiteLayout({
             </div>
             <div className="fine-print">
               <span>© Frontier Treks</span>
-              <Link href="/discover/partnerships">Business partnerships ↗</Link>
+              <Link transitionTypes={["reading"]} href="/discover/partnerships">
+                Business partnerships ↗
+              </Link>
             </div>
           </div>
         </footer>
         <SavedFeedback />
-      </body>
+      </MotionBody>
     </html>
   );
 }
