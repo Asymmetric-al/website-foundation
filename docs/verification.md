@@ -2,7 +2,24 @@
 
 Use the [repository verification skill](../.agents/skills/foundation-verify/SKILL.md) to repeat the checks from clean source. Local development uses the pinned Bun and Node runtimes. Browser checks target Chromium.
 
-Current results are in the [second implementation record](pass-2.md#delivery-evidence). The [first implementation record](pass-1.md) preserves the earlier baseline.
+## Complete catalogue · 13 December 2026
+
+See the [content register](catalogue.md) for the 111 English source URLs and mapping decisions. The [original](pass-1.md) and [second](pass-2.md) assessments predate this expansion. These are local results on the expanded application based on c05b72a. No remote release was tested.
+
+- Production review build gQceR2keEDenLT8AGczaU on Windows with Node 24.22.3 and Bun 1.4.5. Chromium passed 25 cases. Seven intentional skips avoid duplicating the raw response check on mobile and the six nine-route narrow sweeps on desktop. At 320 CSS pixels, all 54 trips fit and opened their own editable questions. EBC search, recovery to custom planning, guide, partner and community drafts, saving, keyboard removal, and focus on validation and editing were exercised. No mail was sent.
+- Separate Chromium inspection at 1440, 390 and 320 CSS pixels covered home, results, expeditions, team, community, climbing, Pakistan, partner and helicopter pages. The hero had one live region and cycled four slides. The reduced-motion phone reported zero card transition duration. Additional Axe checks of the directory, community, partnership planner and flight produced no applicable tagged violations at 320 and 1440. This does not verify speech output, all devices or complete WCAG conformance.
+- A separate WSL Linux export of the staged application installed frozen dependencies and built with production eligibility at the synthetic origin https://website.example.test. Build ID -MyXWfuBNRmmtkPQh4gPj used clean Payload seeds. HTTP draft, authenticated preview, publication, illustration, private revision, relationship and fixture checks passed. The crawler checked 76 eligible routes, 26 image assets and 218 permanent redirects. The public sitemap had 76 entries. The review version had zero and sent noindex. The crawler also rejects the removed footer wording.
+- Lighthouse on the indexed loopback homepage measured 97 performance, 100 accessibility, 100 best practices and 100 SEO. LCP 1.9 seconds, total blocking time 200 ms, CLS 0. One lab run provides no field or ranking evidence.
+
+## Specialist decisions
+
+| Before | After | Why |
+| --- | --- | --- |
+| Nepal-only comparisons and vague next steps | Copywriter revised route prompts, international context and draft instructions | Visitors can tell who sends the request and what to ask. |
+| Long grid with repeated scenes and a grey search field | Visual review led to eight additional illustrations, activity jumps, aligned rows and a white search surface | The complete list stays searchable without scrolling through 54 large photos. |
+| Two announcement mechanisms and slow hover zoom | Motion review retained the SDK live region, shortened movement and restricted it to suitable input and motion settings | A settled destination should not compete with an earlier custom announcement. |
+| Unqualified emphasis on a funding figure and a generic guide request | Brand review kept the percentage in the evidence record and supplied a specific guide draft | Neither an accounting period nor a per-trip share was substantiated. The explicit request to remove the footer statement governs. Provenance stays in the design guide. |
+| EBC missed the main trek and empty searches discarded filters | Usability review led to expanded abbreviations, retained preferences and larger targets | Search now surfaces the main trek first and a missing combination becomes an editable enquiry. |
 
 ## Original Frontier Treks branch (historical)
 

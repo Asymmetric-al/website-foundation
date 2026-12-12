@@ -59,7 +59,7 @@ const HeroSlide = ({ trip, first }: { trip: Trip; first: boolean }) => {
             Guided journeys in Nepal, planned in Kathmandu.
           </p>
           <Link href={tripPath(trip)} className="cta hero-cta">
-            Explore {trip.activity === "Trekking" ? "trek" : "trip"}{" "}
+            Explore {trip.activity === "Trekking" ? "trek" : "climb"}{" "}
             <ArrowRight size={20} />
           </Link>
         </div>
@@ -87,9 +87,6 @@ export const TripHero = ({ slides }: { slides: Trip[] }) => {
         ))}
       </CarouselContent>
 
-      <span className="sr-only" aria-live="polite" aria-atomic="true">
-        {slides[page - 1].name}, {page} of {slides.length}
-      </span>
       <div className="site-width hero-controls">
         <span className="counter" aria-hidden="true">
           {String(page).padStart(2, "0")}

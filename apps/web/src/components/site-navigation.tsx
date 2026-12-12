@@ -18,25 +18,44 @@ import {
   NavigationMenuList,
   NavigationMenuTrigger,
 } from "@/components/ui/navigation-menu";
-import { regionPath } from "@/lib/regions";
-import { activities, regions } from "@/lib/trips";
+import { regionPath, activities, regions } from "@/lib/regions";
 
 import { useSavedTrips } from "./saved-trips";
 
 const menus = [
-  { title: "Destinations", filter: "region", options: regions },
-  { title: "Activities", filter: "activity", options: activities },
+  {
+    title: "Destinations",
+    filter: "region",
+    options: [...regions, "Beyond Nepal"],
+  },
+  {
+    title: "Activities",
+    filter: "activity",
+    options: [...activities, "Homestays, tours & custom trips"],
+  },
+  {
+    title: "About us",
+    filter: "company",
+    options: ["Frontier Treks", "Our team", "Community work", "Partnerships"],
+  },
 ];
 
-const links = [
-  { title: "Travel guide", href: "/pages/travel-guide" },
-  { title: "About us", href: "/pages/about" },
-];
+const links = [{ title: "Travel guide", href: "/pages/travel-guide" }];
+
+const destinations = new Map([
+  ["Frontier Treks", "/pages/about"],
+  ["Our team", "/discover/team"],
+  ["Community work", "/discover/community"],
+  ["Partnerships", "/discover/partnerships"],
+  ["Homestays, tours & custom trips", "/discover/planning-notes"],
+  ["Beyond Nepal", "/discover/beyond-nepal"],
+]);
 
 const filterHref = (key: string, value: string) =>
-  key === "region"
+  destinations.get(value) ??
+  (key === "region"
     ? regionPath(value)
-    : `/trips?${key}=${encodeURIComponent(value)}`;
+    : `/trips?${key}=${encodeURIComponent(value)}`);
 
 export const Wordmark = () => (
   <Link className="wordmark" href="/" aria-label="Frontier Treks home">
@@ -97,7 +116,7 @@ const MobileMenu = () => {
         <Menu />
       </DialogTrigger>
       <DialogContent className="mobile-drawer">
-        <DialogTitle>Explore Nepal</DialogTitle>
+        <DialogTitle>Explore trips</DialogTitle>
         <nav aria-label="Mobile">
           <Link href="/trips" onClick={close}>
             All trips <ArrowUpRight size={18} />

@@ -12,7 +12,7 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
-import { activities, durations, regions } from "@/lib/trips";
+import { activities, durations, regions } from "@/lib/regions";
 
 const filters = [
   {

@@ -17,6 +17,13 @@ export const metadata = routeMetadata(
 );
 
 export default function HomePage() {
+  const features = [
+    "everest-base-camp",
+    "annapurna-base-camp",
+    "mera-peak",
+    "upper-mustang",
+  ].flatMap((slug) => trips.filter((trip) => trip.slug === slug));
+
   return (
     <>
       <PageSchema
@@ -24,7 +31,7 @@ export default function HomePage() {
         description="Trekking, peak climbing and expeditions in Nepal with a team based in Boudha, Kathmandu."
         path="/"
       />
-      <TripHero slides={[trips[0], trips[1], trips[2], trips[5]]} />
+      <TripHero slides={features} />
       <div className="site-width finder-home">
         <TripFinder />
       </div>
@@ -35,22 +42,21 @@ export default function HomePage() {
             View all trips <ArrowRight size={18} />
           </Link>
         </div>
-        <TripGrid items={trips.slice(1, 4)} />
+        <TripGrid items={features.slice(1)} />
       </section>
       <section id="regions" className="regions-band">
         <div className="site-width">
           <div className="regions-title">
             <div>
-              <span className="eyebrow">Nepal field guide</span>
-              <h2>Which valley calls to you?</h2>
+              <h2>Where would you like to go?</h2>
             </div>
             <p>
-              Follow a glacier, cross a pass or take time among the villages.
-              Explore five regions with our Kathmandu team.
+              From the stone steps of Ghorepani to the ice of the Baltoro
+              Glacier, see where each trail leads and compare trips in the area.
             </p>
           </div>
           <div className="region-shelf">
-            {regionalNotes.map((note) => (
+            {regionalNotes.slice(0, 5).map((note) => (
               <Link href={regionPath(note.name)} key={note.name}>
                 <Image
                   src={photoPath(note.image)}
@@ -65,6 +71,17 @@ export default function HomePage() {
               </Link>
             ))}
           </div>
+          <div className="more-places">
+            {regionalNotes.slice(5).map((note) => (
+              <Link key={note.name} href={regionPath(note.name)}>
+                {note.name}
+                <ArrowUpRight size={16} />
+              </Link>
+            ))}
+            <Link href="/discover/beyond-nepal">
+              Beyond Nepal <ArrowUpRight size={16} />
+            </Link>
+          </div>
         </div>
       </section>
       <section className="base-story site-width">
@@ -77,17 +94,26 @@ export default function HomePage() {
           />
         </div>
         <div>
-          <div className="eyebrow">Our home in Nepal</div>
           <h2>Meet us in Kathmandu</h2>
           <p>
-            In Boudha, we plan the walk around the people coming along. A family
-            looking for time in Ghandruk and a team bound for a summit need
-            different days on the trail. Talk with us about village stays,
-            walking pace and climbing experience.
+            If you had an extra day, would you spend it in Ghandruk or use it to
+            break up a long walk? Talk to our team in Boudha about your group’s
+            pace, climbing experience and the places you’d like to stay.
+          </p>
+          <p>
+            Our founder, Phurpu AB, first climbed Island Peak in 1989. In
+            Bhotkhola, he has helped families with schooling and training. We
+            call that connection between guiding and service “Business As
+            Mission”.
           </p>
           <Link className="text-link" href="/pages/about">
             About Frontier Treks <ArrowUpRight size={18} />
           </Link>
+          <div className="article-links">
+            <Link href="/discover/team">Our team</Link>
+            <Link href="/discover/community">Faith and community work</Link>
+            <Link href="/discover/partnerships">Partner with us</Link>
+          </div>
         </div>
       </section>
       <section className="guide-promo">

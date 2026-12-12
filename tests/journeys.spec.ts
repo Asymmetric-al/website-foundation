@@ -114,7 +114,7 @@ test("recover from an empty search and read the published guide", async ({
   await page.goto("/trips?region=Mustang&activity=Expedition");
   await expect(page.getByText("No trips match those filters")).toBeVisible();
   await page.getByRole("link", { name: "Clear filters" }).click();
-  await expect(page.getByRole("heading", { name: "12 trips" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "54 trips" })).toBeVisible();
   await page.getByLabel("Trip name").fill("mera");
   await page.getByLabel("Trip name").press("Enter");
   await expect(
@@ -185,40 +185,120 @@ test("compare saved routes and remove them by keyboard", async ({ page }) => {
   ).toBeFocused();
 });
 
-test("every route carries its question to the planner at narrow width", async ({
-  page,
-  isMobile,
-}) => {
-  test.skip(!isMobile, "One 320px sweep covers all routes.");
-  await page.setViewportSize({ width: 320, height: 680 });
-  await page.goto("/trips");
+for (const start of [0, 9, 18, 27, 36, 45]) {
+  test(`narrow route and question handoff starting at ${String(start + 1)}`, async ({
+    page,
+    isMobile,
+  }) => {
+    test.skip(!isMobile, "This sweep uses the 320px mobile viewport.");
+    await page.setViewportSize({ width: 320, height: 680 });
+    await page.goto("/trips");
 
-  const paths = await page
-    .locator('article a[href^="/trips/"]')
-    .evaluateAll((links) =>
-      links.map((link) => link.getAttribute("href") ?? "")
-    );
+    const paths = await page
+      .locator('article a[href^="/trips/"]')
+      .evaluateAll((links) =>
+        links.map((link) => link.getAttribute("href") ?? "")
+      );
 
-  expect(paths).toHaveLength(12);
-  const prompts = new Set<string>();
+    expect(paths).toHaveLength(54);
+    const prompts = new Set<string>();
 
-  await Array.fromAsync(paths, async (path) => {
-    await page.goto(path);
+    const examples = paths.slice(start, start + 9);
+    await Array.fromAsync(examples, async (path) => {
+      await page.goto(path);
 
-    const question = page.getByRole("link", { name: /Ask the team/u });
+      const question = page.getByRole("link", { name: /Ask the team/u });
 
-    const contents = await question.allTextContents();
+      const contents = await question.allTextContents();
 
-    const prompt = contents.join("").replace("Ask the team", "").trim();
+      const prompt = contents.join("").replace("Ask the team", "").trim();
 
-    expect(
-      await page.evaluate(() => document.documentElement.scrollWidth),
-      path
-    ).toBeLessThanOrEqual(320);
-    await question.click();
-    await expect(page.getByLabel("Anything else?")).toHaveValue(prompt);
-    prompts.add(prompt);
+      expect(
+        await page.evaluate(() => document.documentElement.scrollWidth),
+        path
+      ).toBeLessThanOrEqual(320);
+      await question.click();
+      await expect(page.getByLabel("Anything else?")).toHaveValue(prompt);
+      prompts.add(prompt);
+    });
+
+    expect(prompts.size).toBe(9);
   });
+}
 
-  expect(prompts.size).toBe(12);
+test("the agency route drafts a partnership request without tourist fields", async ({
+  page,
+}) => {
+  await page.goto("/partner.html");
+  await verifyPage(page);
+  await page.locator('main a[href="/plan?purpose=partner"]').first().click();
+  await page
+    .getByLabel("Organisation", { exact: true })
+    .fill("Example company");
+  await page.getByLabel("Your role").fill("Coordinator");
+  await page.getByLabel("Country").fill("Nepal");
+  await page.getByLabel("Your name").fill("Example Contact");
+  await page.getByRole("button", { name: "Review enquiry" }).click();
+  await expect(
+    page.getByRole("link", { name: "Open email app" })
+  ).toHaveAttribute("href", /subject=Travel%20partnership.*Example%20company/u);
+  await expect(page.locator("main pre")).not.toContainText("Travel dates");
+  await verifyPage(page);
+});
+
+test("custom planning and community enquiries remain distinct", async ({
+  page,
+}) => {
+  await page.goto("/customize-trip.html");
+  await page.getByLabel("Trip or destination").fill("Bhotkhola");
+  await page.getByLabel("Travel dates").fill("Next spring");
+  await page.getByLabel("Your name").fill("Example Traveller");
+  await page.getByRole("button", { name: "Review enquiry" }).click();
+  await expect(
+    page.getByRole("link", { name: "Open email app" })
+  ).toHaveAttribute("href", /subject=Custom%20trip.*Bhotkhola/u);
+  await page.goto("/social-services.html");
+  await page.locator('main a[href="/plan?purpose=community"]').first().click();
+  await expect(page.getByLabel("Group size")).toHaveCount(0);
+  await page.getByLabel("Project or topic").fill("Schooling");
+  await page.getByLabel("Your name").fill("Example Visitor");
+  await page.getByRole("button", { name: "Review enquiry" }).click();
+  await expect(
+    page.getByRole("link", { name: "Open email app" })
+  ).toHaveAttribute("href", /subject=Community%20work.*Schooling/u);
+  await expect(page.locator("main pre")).not.toContainText("quote");
+});
+
+test("search abbreviations, guide requests and unlisted combinations", async ({
+  page,
+}) => {
+  await page.goto("/trips?q=EBC");
+  await expect(
+    page.locator('article a[href="/trips/everest-base-camp"]')
+  ).toBeVisible();
+  await page.goto(
+    "/trips?activity=Helicopter+tour&region=Kanchenjunga&duration=13%E2%80%9317+days"
+  );
+  await page.getByRole("link", { name: "Plan a custom trip" }).click();
+  await expect(page.getByLabel("Trip or destination")).toHaveValue(
+    "Kanchenjunga"
+  );
+  await expect(page.getByLabel("Anything else?")).toHaveValue(
+    /Helicopter tour.*13–17 days/u
+  );
+  await page.goto("/discover/team");
+  await page
+    .getByRole("link", { name: "Ask about your guide" })
+    .first()
+    .click();
+  await expect(page.getByLabel("Questions for the guide")).toHaveValue(
+    /languages/u
+  );
+  await page.getByLabel("Trip or destination").fill("Makalu");
+  await page.getByLabel("Travel dates").fill("Next autumn");
+  await page.getByLabel("Your name").fill("Example Visitor");
+  await page.getByRole("button", { name: "Review enquiry" }).click();
+  await expect(
+    page.getByRole("link", { name: "Open email app" })
+  ).toHaveAttribute("href", /subject=Guide%20enquiry.*languages/u);
 });

@@ -79,11 +79,15 @@ export default function SiteLayout({
                 <Link href="/saved">Saved trips</Link>
                 <Link href="/pages/travel-guide">Travel guide</Link>
                 <Link href="/pages/about">About us</Link>
+                <Link href="/discover/team">Our team</Link>
+                <Link href="/discover/community">Community work</Link>
+                <Link href="/discover/beyond-nepal">Beyond Nepal</Link>
               </nav>
               <div>
                 <Link className="footer-plan" href="/plan">
                   Plan a trip ↗
                 </Link>
+                <Link href="/discover/planning-notes">Custom itineraries</Link>
                 <a href={`mailto:${contact.email}`}>{contact.email}</a>
                 <a href={`tel:${contact.phone.replaceAll(" ", "")}`}>
                   {contact.phone}
@@ -92,7 +96,7 @@ export default function SiteLayout({
             </div>
             <div className="fine-print">
               <span>© Frontier Treks</span>
-              <span>Landscape illustrations created with AI.</span>
+              <Link href="/discover/partnerships">Business partnerships ↗</Link>
             </div>
           </div>
         </footer>

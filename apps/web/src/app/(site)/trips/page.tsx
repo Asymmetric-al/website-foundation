@@ -2,22 +2,17 @@ import { ArrowRight } from "lucide-react";
 import Link from "next/link";
 
 import { PageSchema } from "@/components/page-schema";
-import { TripGrid } from "@/components/trip-card";
+import { TripDirectory } from "@/components/trip-directory";
 import { TripFinder } from "@/components/trip-finder";
 import { Empty, EmptyHeader } from "@/components/ui/empty";
 import { routeMetadata } from "@/lib/page-metadata";
-import {
-  activities,
-  durations,
-  regions,
-  tripDuration,
-  trips,
-} from "@/lib/trips";
+import { activities, durations, regions } from "@/lib/regions";
+import { trips, tripDuration } from "@/lib/trips";
 
 export const metadata = routeMetadata(
   "/trips",
   "Explore trips",
-  "Compare treks, climbing routes and expeditions in Nepal by region, activity and trip length."
+  "Compare Himalayan treks, climbs, flights and expeditions by region, activity and trip length."
 );
 
 const selected = (value: string | string[] | undefined, options: string[]) =>
@@ -34,9 +29,39 @@ export default async function Trips({ searchParams }: TripsProps) {
   const activity = selected(query.activity, activities);
   const duration = selected(query.duration, durations);
 
+  const request = new URLSearchParams({ purpose: "custom" });
+
+  for (const [key, value] of Object.entries({
+    region,
+    activity,
+    duration,
+    idea: term,
+  })) {
+    if (value) {
+      request.set(key, value);
+    }
+  }
+
+  const search = term
+    .toLowerCase()
+    .replaceAll(/\bebc\b/gu, "everest base camp")
+    .replaceAll(/\babc\b/gu, "annapurna base camp");
+
   const results = trips.filter(
     (trip) =>
-      trip.name.toLowerCase().includes(term.toLowerCase()) &&
+      [
+        trip.name,
+        trip.region,
+        trip.activity,
+        trip.landmark,
+        trip.source.replaceAll("-", " "),
+        trip.source.includes("ebc") ? "Everest Base Camp" : "",
+        trip.slug === "gokyo-lakes" ? "Everest Base Camp" : "",
+        trip.slug === "abc-via-nar-phu-valley" ? "Annapurna Base Camp" : "",
+      ]
+        .join(" ")
+        .toLowerCase()
+        .includes(search) &&
       (!region || trip.region === region) &&
       (!activity || trip.activity === activity) &&
       (!duration || tripDuration(trip.days) === duration)
@@ -47,11 +72,14 @@ export default async function Trips({ searchParams }: TripsProps) {
       <PageSchema
         path="/trips"
         name="Explore trips"
-        description="Trekking, peak climbing and expeditions in Nepal. Prices are quoted for your dates and group size."
+        description="Himalayan treks, climbs, expeditions and flights. Compare routes by destination, length and activity. Ask for a quote for your group."
       />
       <div className="catalog-intro">
         <h1>Explore trips</h1>
-        <p>Prices are quoted for your dates and group size.</p>
+        <p>
+          Save trips to compare them. Ask for a quote for your dates and group
+          size.
+        </p>
       </div>
       <TripFinder
         search={term}
@@ -69,16 +97,16 @@ export default async function Trips({ searchParams }: TripsProps) {
         )}
       </div>
       {results.length ? (
-        <TripGrid items={results} />
+        <TripDirectory items={results} />
       ) : (
         <Empty className="empty-state">
           <EmptyHeader>
             <h3>No trips match those filters</h3>
             <p>
-              Try a shorter name, change your filters or tell us what you have
-              in mind.
+              Search for part of the name, clear a filter or ask us to plan a
+              route around your dates.
             </p>
-            <Link href="/plan" className="text-link">
+            <Link href={`/plan?${request.toString()}`} className="text-link">
               Plan a custom trip <ArrowRight size={18} />
             </Link>
           </EmptyHeader>

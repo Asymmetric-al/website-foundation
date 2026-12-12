@@ -4,7 +4,7 @@ title: Migration and search
 description: Records existing-site and search evidence gaps and the steps needed for a safe migration or first launch.
 status: draft
 tags: [seo, migration, locales, urls]
-generated: { by: "codex/gpt-6.3-astra", at: "2026-12-12T15:48:02Z" }
+generated: { by: "codex/gpt-6.3-astra", at: "2026-12-12T17:01:00Z" }
 sources:
   - id: brief
     resource: /references/preparation-brief.txt
@@ -18,7 +18,7 @@ sources:
 
 The existing target site is [frontiertreks.com](https://frontiertreks.com/). The new English-language build uses original URLs. The earlier reconstruction is an inspiration source only. No traffic, rankings, authorized redirect inventory, production domain decisions or multilingual content were supplied.[^coverage]
 
-The local proposal in apps/web/src/lib/redirects.ts maps matching public paths to trips, regions, articles, contact and enquiry destinations. Historic booking intent leads to a request for details. The English clean seed has 22 eligible pages, including five regional introductions. Regional, trip and shortlist query parameters resolve to the planner canonical. The shortlist flag reads selections on the same device only. Keep the saved list, development fixture and private preview out of the sitemap. See docs/seo.md for the repeatable crawl. The mappings carry no launch approval.[^coverage]
+The local proposal in apps/web/src/lib/redirects.ts maps matching public paths to trips, regions, articles, contact and enquiry destinations. Historic booking intent leads to a request for details. The English clean seed has 76 eligible pages, including twelve destination introductions, five discovery articles and 54 trips. Regional, trip and shortlist query parameters resolve to the planner canonical. The shortlist flag reads selections on the same device only. Keep the saved list, development fixture and private preview out of the sitemap. See docs/seo.md for the repeatable crawl. The reviewed English source paths are recorded in docs/source-routes.csv. Booking and enquiry aliases for each trip are generated from its original filename. Old notices and placeholder posts point to fresh planning guidance. The mappings carry no launch approval.[^coverage]
 
 ## Before any cutover
 

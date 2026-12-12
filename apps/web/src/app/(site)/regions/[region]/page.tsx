@@ -4,9 +4,9 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 
 import { PageSchema } from "@/components/page-schema";
-import { TripGrid } from "@/components/trip-card";
+import { TripDirectory } from "@/components/trip-directory";
 import { routeMetadata } from "@/lib/page-metadata";
-import { regionalNotes, regionPath } from "@/lib/regions";
+import { isAbroad, regionalNotes, regionPath } from "@/lib/regions";
 import { photoPath, trips } from "@/lib/trips";
 
 interface RegionProps {
@@ -49,7 +49,9 @@ export default async function RegionPage(props: RegionProps) {
       </Link>
       <div className="detail-intro">
         <div>
-          <span className="eyebrow">Field guide · Nepal</span>
+          <span className="eyebrow">
+            {isAbroad(note.name) ? "Beyond Nepal" : "Field guide · Nepal"}
+          </span>
           <h1>{note.name}</h1>
           <h2>{note.headline}</h2>
           <p>{note.intro}</p>
@@ -67,7 +69,7 @@ export default async function RegionPage(props: RegionProps) {
       </div>
       <section className="regional-routes">
         <h2>Trips in {note.name}</h2>
-        <TripGrid items={routes} />
+        <TripDirectory items={routes} />
       </section>
       <aside className="guide-question">
         <span className="eyebrow">Ask a guide</span>
