@@ -1,0 +1,16 @@
+# Operations
+
+## Environment and deployment
+
+Development and local review use a single Next.js web server bound to loopback and a project-local SQLite file. Bun installs workspaces and drives scripts. Node executes Next.js, Payload and the browser tooling. Use the verified Windows sequence in the [stack record](stack.md) if an existing Bun installation is locked. On other machines, follow the official pinned installation route. [Bun installation](https://bun.com/docs/installation)
+
+The CI workflow performs a frozen install, lint/format and negative enforcement probe, doctor, OKF checks, setup, type checks, a production build, browser tests and deterministic Lighthouse checks. It uploads browser failure traces and the Lighthouse JSON. The build task caches framework outputs by code, environment input files and public indexing settings. Remote caching is disabled. Server database files, browser profiles, local credentials and logs belong outside source control and remote caches.
+
+The local production build is the preview path. A remote preview requires a destination and permission plus a Node runtime with persistence for SQLite, or a tested hosted database adapter and its own credentials. This app's local file adapter needs a persistent, writable volume. Before choosing a serverless host, agree on a different production data boundary and rehearse its migrations. Choose staging and production separately with distinct credentials, database and media. Apply host access controls to preview deployments and retain noindex.
+
+## Maintenance
+
+- Keep the workspace on the recorded runtimes. Verify official requirements before a compiler, framework, UI or CMS update, then rerun the fixture editorial loop, both compilers, and the browser/SEO checks.
+- Apply migrations against a restored test copy before staging. Snapshot content and database state, record the migration and code revisions, and verify both restore and application startup. Back up SQLite with a consistent snapshot that accounts for its WAL. Roll back application and database together when schema changes require it. Preserve content history and migration audit information separately.
+- Set hosted logging and retention with the service owner. Payload's default local email fallback logs messages. Before remote use configure the approved delivery and recovery path, address sensitive log handling, initialize the authorized editor, and review account permissions. Extend access controls when editors need separate roles.
+- Verify dependency advisories and secret checks when a real forge and hosting workflow are connected. Review changes to dependencies, imported skills, generated files, and public claims in normal code review. Keep authenticated tool operations within the scope of the project.

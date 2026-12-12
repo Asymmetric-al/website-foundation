@@ -1,0 +1,6 @@
+# Knowledge bundle changes
+
+## 2026-12-12
+
+- **Creation** — Captured the [preparation scope](preparation/scope.md) and [evidence coverage](preparation/source-coverage.md) from the task brief and read-only reference audits.
+- **Creation** — Recorded the unknown [organizational inputs](organization/identity-and-wording.md), [brand and collateral gaps](organization/brand-and-assets.md), and [later build scope](website/build-brief.md).

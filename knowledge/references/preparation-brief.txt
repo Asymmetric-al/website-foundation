@@ -1,0 +1,34 @@
+Website foundation preparation brief record
+
+Provenance: Project task issued on 2026-12-12 under the title
+“Prepare a complete, high-quality website project foundation”. This record
+captures the operational and knowledge requirements relevant to the bundle.
+
+The task calls for a working local preparation foundation spanning the
+application, UI system, content, canonical OKF, SEO, development workflows,
+quality checks, CI, agent tooling, and a durable handoff. One representative
+working application slice should demonstrate the integrated choices.
+
+Core and the previous GF website project are read-only reference repositories.
+The user named https://github.com/Asymmetric-al/core and
+https://github.com/Asymmetric-al/GF-SITE as references for practices and
+capabilities. Their identities, data, credentials, permissions, and licensed
+material belong to their original projects.
+
+The prompt listed organizational identity, outcomes, priority audiences and
+actions, existing website, brand and content inputs, protected statements,
+features, languages, regions, CMS, hosting, collateral, delivery, and council
+configuration as items to resolve. It supplied no target-specific values for
+those placeholders. The brief specified technical baseline versions and
+processes separately. Record implementation selections with the working
+application, compatibility evidence, and technical design guide.
+
+WCAG 2.2 AA is the accessibility baseline. Preserve approved organizational
+wording exactly when a governing source is available. Record unavailable sources
+and distinguish evidence, scope, working guidance, and historical context.
+
+Final creative direction, full information architecture, production copy and
+assets, remaining page families, iterative council work, and release are future
+work. The full build and council begin through a separate prompt. This brief
+provides no target PR, merge, public deployment, production, billing, or
+domain-change authorization.

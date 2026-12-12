@@ -1,0 +1,12 @@
+item,purpose,audience,status,governing_source,canonical_location,editable_source,exports,rights_or_restrictions,next_step
+Asset and collateral register,Track coverage and permitted use,Project builders and editors,available,Preparation brief,asset-and-collateral-inventory.csv,asset-and-collateral-inventory.csv,CSV,Internal preparation artifact,Extend when target materials are supplied
+Source coverage register,Trace sources and authority,Project builders and editors,available,Preparation brief,source-coverage.csv,source-coverage.csv,CSV,Internal preparation artifact,Update when target sources are obtained
+Brand guide and design source,Govern visual identity,Designers and editors,unavailable,Owner unknown,,,,Usage permission unrecorded,Collect approved guide variants and editables
+Identity marks and icons,Identify the organization,Audience scope pending,unavailable,Owner unknown,,,,Usage permission unrecorded,Collect originals approved variants clear-space rules and exports
+Typography and fonts,Apply approved type choices,Audience scope pending,unavailable,Owner unknown,,,,Licensing scope unknown,Confirm font files families web embedding and collateral rights
+Photography and illustration,Support truthful content and visual storytelling,Audience scope pending,unavailable,Owner unknown,,,,Consent and licensing unverified,Collect originals credits consent permitted crops and approved exports
+Website copy and source research,Support accurate public pages and claims,Audience scope pending,unavailable,Owner unknown,,,,Reuse and verification unknown,Collect approved text evidence and change history
+Email examples and templates,Support any confirmed lifecycle communications,Channel and recipients pending,unavailable,Owner unknown,,,,Usage and operational ownership unknown,Confirm channel scope and collect approved copy and editables
+Social and campaign materials,Support any confirmed promotion or updates,Channel and audiences pending,unavailable,Owner unknown,,,,Usage and operational ownership unknown,Confirm channels and collect source files and approved exports
+Presentation and print collateral,Support any confirmed presentation or print needs,Channel and audiences pending,unavailable,Owner unknown,,,,Licensing and operational ownership unknown,Confirm needs and collect editable decks layouts and final exports
+Internal editorial and brand templates,Guide organization staff where required,Roles pending,unavailable,Owner unknown,,,,Access boundaries unknown,Identify template owners and review reusable materials

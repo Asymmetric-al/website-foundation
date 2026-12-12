@@ -1,0 +1,55 @@
+name: Verify foundation
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      NEXT_TELEMETRY_DISABLED: "1"
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version-file: .node-version
+      - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2
+        with:
+          bun-version-file: .bun-version
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: "3.12"
+      - run: bun --version && bun --revision && node --version
+      - run: bun install --frozen-lockfile
+      - run: python -m pip install -r scripts/knowledge/requirements.txt
+      - run: python -B scripts/knowledge/check.py
+      - run: bun run check
+      - run: bun run check:enforcement
+      - run: bun run doctor
+      - run: bun run setup
+      - run: bun run typecheck
+      - run: bun run build
+      - run: bun run test:install --with-deps
+      - run: bun run test
+      - name: Audit production review route
+        run: |
+          bun run start --port 3100 > /tmp/website-review.log 2>&1 &
+          server_pid=$!
+          trap 'kill "$server_pid" 2>/dev/null || true' EXIT
+          curl --fail --silent --show-error --retry 15 --retry-connrefused --retry-delay 1 http://127.0.0.1:3100/pages/foundation > /dev/null
+          CMS_VERIFY_BOOTSTRAP=1 CMS_VERIFY_ORIGIN=http://127.0.0.1:3100 node apps/web/src/cms/verify.ts
+          bun run seo:audit
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
+        if: always()
+        with:
+          name: website-verification
+          path: |
+            artifacts/lighthouse.json
+            test-results/
+          if-no-files-found: ignore

@@ -1,0 +1,68 @@
+{
+  "version": 1,
+  "groups": {
+    "engineering": [
+      {
+        "source": "vercel/next.js",
+        "revision": "22ab07987c4de8e903097dd651c3a8ee99816a2a",
+        "license": "MIT",
+        "notices": ["license.md"],
+        "skills": [
+          "skills/next-dev-loop",
+          "skills/next-cache-components-adoption",
+          "skills/next-cache-components-optimizer",
+          "skills/next-partial-prefetching-adoption",
+          "skills/next-partial-prefetching-optimizer",
+          "skills/next-bundle-optimizer",
+          "skills/next-performance"
+        ]
+      },
+      {
+        "source": "shadcn-ui/ui",
+        "revision": "c666d3cf934de461faf5ebfb24717cf06ab3bbd5",
+        "license": "MIT",
+        "notices": ["LICENSE.md"],
+        "skills": ["skills/shadcn"]
+      },
+      {
+        "source": "vercel/turborepo",
+        "revision": "6492c1c8713df6ed02adedc76839a1b3af25b77a",
+        "license": "MIT",
+        "notices": ["LICENSE"],
+        "skills": ["skills/turborepo"]
+      }
+    ],
+    "site-quality": [
+      {
+        "source": "addyosmani/web-quality-skills",
+        "revision": "afa8da942115f2961fdbfa80807ea0b232ff6c00",
+        "license": "MIT",
+        "notices": ["LICENSE"],
+        "skills": [
+          "skills/web-quality-audit",
+          "skills/performance",
+          "skills/core-web-vitals",
+          "skills/accessibility",
+          "skills/seo",
+          "skills/best-practices"
+        ]
+      }
+    ],
+    "design-reference": [
+      {
+        "source": "anthropics/skills",
+        "revision": "c82f95bc9d46711013adb11f692bcd915f559ce0",
+        "license": "Apache-2.0",
+        "notices": ["THIRD_PARTY_NOTICES.md"],
+        "skills": ["skills/frontend-design"]
+      },
+      {
+        "source": "google-gemini/demolab",
+        "revision": "482f4ef68d6faf4daca4443aca7a63d073f8f21d",
+        "license": "Apache-2.0",
+        "notices": ["LICENSE"],
+        "skills": ["skills/gemini-frontend-design"]
+      }
+    ]
+  }
+}

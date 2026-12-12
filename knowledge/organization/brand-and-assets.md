@@ -1,0 +1,39 @@
+---
+type: Asset and Editorial Register
+title: Brand, assets, and collateral
+description: Records which brand inputs and collateral are missing, what is retrievable, and the evidence required for use.
+resource: /references/asset-and-collateral-inventory.csv
+status: draft
+tags: [assets, brand, collateral]
+generated: { by: "codex/gpt-6.2-sol", at: "2026-12-12T08:41:07Z" }
+sources:
+  - id: inventory
+    resource: /references/asset-and-collateral-inventory.csv
+    title: Asset and collateral inventory
+  - id: brief
+    resource: /references/preparation-brief.txt
+    title: Website foundation preparation brief record
+  - id: coverage
+    resource: /preparation/source-coverage.md
+    title: Source coverage
+---
+
+# Brand, assets, and collateral
+
+The [asset and collateral inventory](../references/asset-and-collateral-inventory.csv) is an editable register for intake. It records availability, intended purpose, audience evidence, governing source, usage restrictions, editable originals, exports, and next steps.[^inventory]
+
+## Available to retrieve
+
+The [source coverage inventory](../references/source-coverage.csv), [preparation brief record](../references/preparation-brief.txt), and [asset and collateral inventory](../references/asset-and-collateral-inventory.csv) are local project preparation artifacts. The brand handoff can start from these registers. No authorized, verified target photos, fonts, logos, illustrations, social imagery, editable collateral templates, or finished brand kit were supplied.[^inventory][^coverage]
+
+Repository file `docs/design.md` governs the technical design foundation. Its tokens, typography, and component conventions provide implementation defaults while approved visual identity is being established. Target voice and protected wording are addressed in [identity and protected wording](identity-and-wording.md#messaging-and-editorial-evidence).[^brief]
+
+## Asset intake
+
+Record the owning organization, approval source, rights or license scope, consent when relevant, local canonical location, original editable file, approved export, and intended channel. Record crop limits, alt text requirements, credits, and access limits where applicable. Keep restricted originals with their owner and record an authorized reference. The GF-SITE inventory illustrates a way to organize such materials for its own brand. Use the [source coverage](../preparation/source-coverage.md#reference-audit) to trace that precedent.[^brief][^coverage]
+
+[^inventory]: [Editable asset and collateral inventory](../references/asset-and-collateral-inventory.csv).
+
+[^brief]: [Preparation brief record](../references/preparation-brief.txt).
+
+[^coverage]: [Coverage of available sources](../preparation/source-coverage.md).

@@ -1,0 +1,58 @@
+import type { Metadata } from "next";
+import { notFound } from "next/navigation";
+import { cache } from "react";
+
+import { getPublicPage } from "@/cms/pages";
+import { PageArticle } from "@/components/page-article";
+import { getCanonicalPageUrl, getPageMetadata } from "@/lib/page-metadata";
+import { canIndexSite } from "@/lib/site";
+
+export const dynamic = "force-dynamic";
+
+const readPage = cache(async (slug: string) => {
+  const page = await getPublicPage(slug);
+
+  if (!page || (page.isFixture && canIndexSite())) {
+    notFound();
+  }
+
+  return page;
+});
+
+export const generateMetadata = async ({
+  params,
+}: PageProps<"/pages/[slug]">): Promise<Metadata> => {
+  const { slug } = await params;
+
+  return getPageMetadata(await readPage(slug));
+};
+
+export default async function PublishedPage({
+  params,
+}: PageProps<"/pages/[slug]">) {
+  const { slug } = await params;
+  const page = await readPage(slug);
+  const url = getCanonicalPageUrl(page);
+
+  const schema =
+    url === null
+      ? null
+      : {
+          "@context": "https://schema.org",
+          "@type": "WebPage",
+          url,
+          name: page.title,
+          description: page.summary,
+        };
+
+  return (
+    <>
+      {schema && (
+        <script type="application/ld+json">
+          {JSON.stringify(schema).replaceAll("<", "\\u003c")}
+        </script>
+      )}
+      <PageArticle page={page} />
+    </>
+  );
+}

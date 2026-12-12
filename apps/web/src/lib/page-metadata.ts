@@ -1,0 +1,41 @@
+import type { Metadata } from "next";
+
+import type { Page } from "@/payload-types";
+
+import { canIndexSite, getSiteOrigin } from "./site";
+
+export const pagePath = (slug: string) => `/pages/${encodeURIComponent(slug)}`;
+
+export const noIndexMetadata = { index: false, follow: false };
+
+export const getCanonicalPageUrl = (page: Page) => {
+  const origin = getSiteOrigin();
+
+  if (origin === null || !canIndexSite() || page.isFixture) {
+    return null;
+  }
+
+  return new URL(pagePath(page.slug), origin).href;
+};
+
+export const getPageMetadata = (page: Page): Metadata => {
+  const title = page.seo?.title?.trim() ?? "";
+  const description = page.seo?.description?.trim() ?? "";
+  const canonical = getCanonicalPageUrl(page);
+  const resolvedTitle = title === "" ? page.title : title;
+  const resolvedDescription = description === "" ? page.summary : description;
+
+  return {
+    title: resolvedTitle,
+    description: resolvedDescription,
+    robots:
+      canonical === null ? noIndexMetadata : { index: true, follow: true },
+    alternates: canonical === null ? undefined : { canonical },
+    openGraph: {
+      type: "website",
+      title: resolvedTitle,
+      description: resolvedDescription,
+      url: canonical ?? undefined,
+    },
+  };
+};

@@ -1,0 +1,19 @@
+source,treatment,authority,location,next_action
+Preparation prompt,incorporated,governing task scope,preparation-brief.txt,Consult the original prompt for any wording or authorization dispute
+Official OKF specification and guidance,linked,governing format and trust,https://github.com/open-knowledge-format/open-knowledge-format/tree/dfef2d1572aba0f9a1b7d305f6cf02836b62cce1,Check the pin and rerun validation when advancing the spec or tools
+Core engineering guidance and source audit,linked,reference project only,https://github.com/Asymmetric-al/core/tree/3d85897ebf1515008ef5c676b1c58a15422fb9ab,Consult procedural examples with their local provenance
+Core content and service configuration,intentionally-excluded,reference project only,,Keep organization data and service access with its owning project
+GF-SITE OKF structure and coverage approach,linked,reference project only,https://github.com/Asymmetric-al/GF-SITE/blob/9841ec944133b4c03f4fe61dd575cc4d5fb18726/knowledge/index.md,Use the task-first navigation and authority labels as implementation examples
+GF-SITE brand and protected wording,intentionally-excluded,reference project only,,Obtain target identity and approved statements from their governing owner
+GF-SITE copy and asset archive,intentionally-excluded,reference project only,,Obtain target originals and verified appearance and usage rights
+GF-SITE URLs and integration assumptions,intentionally-excluded,reference project only,,Establish the target existing-site and service situation independently
+Target organization name and strategy,unavailable,target authority unidentified,,Obtain the confirmed identity and governing strategy
+Target protected wording and formal commitments,unavailable,target authority unidentified,,Obtain exact approved copies and the approval record
+Target audience and participation research,unavailable,no supporting evidence supplied,,Obtain research and agreed priority actions
+Target messaging and editorial guidance,unavailable,target authority unidentified,,Obtain approved positioning and editorial rules
+Target visual identity and brand assets,unavailable,rights and ownership unknown,,Obtain source files and usage permissions
+Target current copy and CMS content export,unavailable,ownership and publication rights unknown,,Identify editors and archive source content when authorized
+Target collateral and templates,unavailable,scope and rights unknown,,Confirm channel owners and collect editable source and exports
+Target existing site and URL inventory,unavailable,existence and ownership unknown,,Establish whether migration applies and obtain an authoritative URL inventory
+Target service and release authority,unavailable,ownership and approval path unknown,,Confirm owner-controlled CMS hosting domain and publication process
+Target legal privacy and external factual evidence,unavailable,applicable requirements and claims unknown,,Identify the approved policies and supporting evidence with their owners
