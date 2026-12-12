@@ -4,8 +4,14 @@ title: Identity and protected wording
 description: Records missing organizational facts and what is required to retrieve and use exact protected language.
 status: draft
 tags: [organization, protected-wording, editorial]
-generated: { by: "codex/gpt-6.2-sol", at: "2026-12-12T08:41:07Z" }
+generated: { by: "codex/gpt-6.3-astra", at: "2026-12-12T10:24:20Z" }
 sources:
+  - id: operator
+    resource: https://frontiertreks.com/about-us.html
+    title: Frontier Treks introduction
+  - id: contact
+    resource: https://frontiertreks.com/contact-us.html
+    title: Kathmandu office contact details
   - id: brief
     resource: /references/preparation-brief.txt
     title: Website foundation preparation brief record
@@ -16,11 +22,11 @@ sources:
 
 # Identity and protected wording
 
-The target public and legal names, sector, geographic scope, strategy, offerings, and desired organizational outcomes are unknown. The target's governing source owner and editorial approver have not been supplied. The available Core and GF-SITE material describes those projects. Supported target identity facts are still unavailable.[^brief][^coverage]
+Frontier Treks & Expedition Pvt. Ltd. lists its office in Boudha-6, Kathmandu, Nepal. It describes trekking, peak climbing and expeditions. The contact page lists frontiertreks4@gmail.com and +977 9851245346. Confirm these details and who can approve public communications before release.[^operator][^contact]
 
 ## Protected wording
 
-No exact target mission, vision, pillars, statement of faith, formal promises, or other approved protected wording is available. Which categories apply to the target also remains open. Until the organization and approved source are identified, an answer about any exact wording should report this gap and link here.[^brief][^coverage]
+No exact target mission, vision, pillars, statement of faith, formal promises, or other approved protected wording is available. Which categories apply to the target also remains open. Until the approved source is identified, an answer about any exact wording should report this gap and link here.[^brief][^coverage]
 
 At intake, record the document title, governing owner, exact revision or durable location, usage scope, and any authorized locale variants. Quote source language exactly within its permitted scope. Preserve alternate drafts and old wording only where they explain a consequential decision, and label their lifecycle clearly.[^brief]
 
@@ -33,3 +39,7 @@ See [brand and collateral](brand-and-assets.md) for visual inputs and [audiences
 [^brief]: [Preparation brief record](../references/preparation-brief.txt).
 
 [^coverage]: [Coverage of available sources](../preparation/source-coverage.md).
+
+[^operator]: [Frontier Treks introduction](https://frontiertreks.com/about-us.html).
+
+[^contact]: [Contact page](https://frontiertreks.com/contact-us.html).

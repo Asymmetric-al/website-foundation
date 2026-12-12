@@ -1,0 +1,86 @@
+"use client";
+
+import * as CarouselPrimitive from "@ui-sdk/react/carousel";
+import { cn } from "cn";
+import { ArrowLeft, ArrowRight } from "lucide-react";
+import * as React from "react";
+
+import { Button } from "@/components/ui/button";
+
+const Carousel = ({
+  orientation = "horizontal",
+  align = "start",
+  className,
+  ...props
+}: React.ComponentProps<typeof CarouselPrimitive.Carousel>) => (
+  <CarouselPrimitive.Carousel
+    orientation={orientation}
+    align={align}
+    className={cn("group/carousel relative", className)}
+    {...props}
+  />
+);
+
+const CarouselContent = ({
+  className,
+  ...props
+}: React.ComponentProps<typeof CarouselPrimitive.CarouselContent>) => (
+  <CarouselPrimitive.CarouselViewport className="hero-viewport">
+    <CarouselPrimitive.CarouselContent
+      className={cn("flex", className)}
+      {...props}
+    />
+  </CarouselPrimitive.CarouselViewport>
+);
+
+const CarouselItem = ({
+  className,
+  ...props
+}: React.ComponentProps<typeof CarouselPrimitive.CarouselItem>) => (
+  <CarouselPrimitive.CarouselItem
+    className={cn("min-w-0 shrink-0 grow-0 basis-full", className)}
+    {...props}
+  />
+);
+
+const CarouselPrevious = ({
+  className,
+  variant = "ghost",
+  size = "icon-sm",
+  ...props
+}: React.ComponentProps<typeof CarouselPrimitive.CarouselPrevious> &
+  Pick<React.ComponentProps<typeof Button>, "variant" | "size">) => (
+  <CarouselPrimitive.CarouselPrevious
+    render={<Button variant={variant} size={size} />}
+    className={cn("touch-manipulation rounded-full", className)}
+    {...props}
+  >
+    <ArrowLeft />
+    <span className="sr-only">Previous slide</span>
+  </CarouselPrimitive.CarouselPrevious>
+);
+
+const CarouselNext = ({
+  className,
+  variant = "ghost",
+  size = "icon-sm",
+  ...props
+}: React.ComponentProps<typeof CarouselPrimitive.CarouselNext> &
+  Pick<React.ComponentProps<typeof Button>, "variant" | "size">) => (
+  <CarouselPrimitive.CarouselNext
+    render={<Button variant={variant} size={size} />}
+    className={cn("touch-manipulation rounded-full", className)}
+    {...props}
+  >
+    <ArrowRight />
+    <span className="sr-only">Next slide</span>
+  </CarouselPrimitive.CarouselNext>
+);
+
+export {
+  Carousel,
+  CarouselContent,
+  CarouselItem,
+  CarouselPrevious,
+  CarouselNext,
+};

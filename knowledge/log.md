@@ -5,3 +5,5 @@
 - **Creation** — Captured the [preparation scope](preparation/scope.md) and [evidence coverage](preparation/source-coverage.md) from the task brief and read-only reference audits.
 - **Creation** — Recorded the unknown [organizational inputs](organization/identity-and-wording.md), [brand and collateral gaps](organization/brand-and-assets.md), and [later build scope](website/build-brief.md).
 - **Update** — Recorded public source publication under Asymmetric-al in [preparation scope](preparation/scope.md).
+
+- **Build** — Recorded the [Frontier Treks brief](website/build-brief.md#frontier-treks-build), [operator evidence](organization/identity-and-wording.md), [working design](organization/brand-and-assets.md#build-assets) and [visitor journeys](website/audiences-and-content.md).

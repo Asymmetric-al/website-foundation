@@ -1,0 +1,172 @@
+"use client";
+
+import { ArrowRight, Copy, Mail } from "lucide-react";
+import { useRef, useState } from "react";
+
+import { Button } from "@/components/ui/button";
+import {
+  Field,
+  FieldError,
+  FieldGroup,
+  FieldLabel,
+} from "@/components/ui/field";
+import { Input } from "@/components/ui/input";
+import { Textarea } from "@/components/ui/textarea";
+import { contact } from "@/lib/contact";
+
+export const TripPlanner = ({ initial }: { initial?: string }) => {
+  const [message, setMessage] = useState("");
+  const [feedback, setFeedback] = useState("");
+  const preview = useRef<HTMLHeadingElement>(null);
+  const route = useRef<HTMLInputElement>(null);
+
+  const review = (form: FormData) => {
+    const text = (field: string) => {
+      const value = form.get(field);
+
+      return value === null || value instanceof File ? "" : value.trim();
+    };
+
+    const lines = [
+      "Hello Frontier Treks,",
+      "",
+      `I’m interested in ${text("trip")}.`,
+      `Travel dates: ${text("dates")}`,
+      `Group size: ${text("group")}`,
+      text("notes"),
+      "",
+      "Could you send a suggested itinerary, available dates and a quote?",
+      "",
+      text("name"),
+    ];
+
+    setMessage(lines.join("\n"));
+    setFeedback("");
+    requestAnimationFrame(() => preview.current?.focus());
+  };
+
+  const copy = async () => {
+    try {
+      await navigator.clipboard.writeText(message);
+      setFeedback("Enquiry copied.");
+    } catch {
+      setFeedback("Select the message above to copy it manually.");
+    }
+  };
+
+  return (
+    <div className="planner-panel">
+      <form
+        method="post"
+        hidden={Boolean(message)}
+        onSubmit={(event) => {
+          event.preventDefault();
+          review(new FormData(event.currentTarget));
+        }}
+      >
+        <FieldGroup>
+          <Field>
+            <FieldLabel>Trip or destination</FieldLabel>
+            <Input
+              ref={route}
+              required
+              pattern=".*\S.*"
+              maxLength={90}
+              name="trip"
+              defaultValue={initial}
+              placeholder="A route, region or custom trip"
+            />
+            <FieldError />
+          </Field>
+          <div className="field-row">
+            <Field>
+              <FieldLabel>Travel dates</FieldLabel>
+              <Input
+                required
+                pattern=".*\S.*"
+                name="dates"
+                maxLength={70}
+                placeholder="Month or flexible"
+              />
+              <FieldError />
+            </Field>
+            <Field>
+              <FieldLabel>Group size</FieldLabel>
+              <Input
+                required
+                max={999}
+                name="group"
+                type="number"
+                min={1}
+                step={1}
+                defaultValue="2"
+              />
+              <FieldError />
+            </Field>
+          </div>
+          <Field>
+            <FieldLabel>Your name</FieldLabel>
+            <Input
+              required
+              pattern=".*\S.*"
+              name="name"
+              autoComplete="name"
+              maxLength={80}
+            />
+            <FieldError />
+          </Field>
+          <Field>
+            <FieldLabel>
+              Anything else? <span>(Optional)</span>
+            </FieldLabel>
+            <Textarea
+              rows={4}
+              name="notes"
+              maxLength={500}
+              placeholder="Your experience, preferred pace or questions"
+            />
+            <FieldError />
+          </Field>
+        </FieldGroup>
+        <p>Review your enquiry here, then send it from your email app.</p>
+        <Button type="submit" className="cta">
+          Review enquiry <ArrowRight />
+        </Button>
+      </form>
+      {message && (
+        <div className="review-enquiry">
+          <h2 ref={preview} tabIndex={-1}>
+            Your enquiry
+          </h2>
+          <p>
+            Send to <strong>{contact.email}</strong> from your email app.
+          </p>
+          <pre>{message}</pre>
+          <div className="detail-actions">
+            <a
+              className="cta"
+              href={`mailto:${contact.email}?subject=Trip%20enquiry&body=${encodeURIComponent(message)}`}
+            >
+              <Mail size={18} />
+              Open email app
+            </a>
+            <Button variant="outline" className="copy" onClick={copy}>
+              <Copy />
+              Copy message
+            </Button>
+          </div>
+          <output>{feedback}</output>
+          <Button
+            variant="link"
+            onClick={() => {
+              setMessage("");
+              requestAnimationFrame(() => route.current?.focus());
+            }}
+          >
+            Edit enquiry
+          </Button>
+        </div>
+      )}
+    </div>
+  );
+};

@@ -1,8 +1,11 @@
 import type { Metadata } from "next";
+import localFont from "next/font/local";
 import { headers } from "next/headers";
 import Link from "next/link";
 import type { ReactNode } from "react";
 
+import { SiteNavigation, Wordmark } from "@/components/site-navigation";
+import { contact } from "@/lib/contact";
 import {
   getReviewMetadataBase,
   noIndexMetadata,
@@ -11,6 +14,13 @@ import {
 import { canIndexSite, getSiteOrigin } from "@/lib/site";
 
 import "./site.css";
+
+const dmSans = localFont({
+  src: "../../../node_modules/@fontsource-variable/dm-sans/files/dm-sans-latin-wght-normal.woff2",
+  weight: "100 1000",
+  display: "swap",
+  variable: "--font-frontier",
+});
 
 export const generateMetadata = async (): Promise<Metadata> => {
   const siteOrigin = getSiteOrigin();
@@ -24,13 +34,13 @@ export const generateMetadata = async (): Promise<Metadata> => {
 
   return {
     title: {
-      default: "Website foundation",
-      template: "%s | Website foundation",
+      default: "Frontier Treks",
+      template: "%s | Frontier Treks",
     },
     description:
-      "Local review of the website content and publishing foundation.",
+      "Explore Nepal’s trekking routes, climbing peaks and Himalayan expeditions with Frontier Treks in Kathmandu.",
     metadataBase,
-    robots: noIndexMetadata,
+    robots: canIndexSite() ? { index: true, follow: true } : noIndexMetadata,
     openGraph: metadataBase === null ? undefined : { images: [socialImage] },
     twitter:
       metadataBase === null
@@ -42,37 +52,49 @@ export const generateMetadata = async (): Promise<Metadata> => {
 export default function SiteLayout({
   children,
 }: Readonly<{ children: ReactNode }>) {
-  const review = !canIndexSite();
-
   return (
-    <html lang="en">
+    <html lang="en" className={dmSans.variable}>
       <body>
         <a className="skip-link" href="#main-content">
           Skip to content
         </a>
-        {review && (
-          <header className="site-header">
-            <div className="site-width header-inner">
-              <Link className="wordmark" href="/">
-                Website foundation
-              </Link>
-              <nav aria-label="Review navigation">
-                <Link href="/pages/foundation">Sample page</Link>
-              </nav>
-            </div>
-          </header>
-        )}
+        <SiteNavigation />
         <main id="main-content" tabIndex={-1}>
           {children}
         </main>
-        {review && (
-          <footer className="site-width site-footer">
-            <p>Local development content</p>
-            <Link href="/admin" prefetch={false}>
-              CMS editor
-            </Link>
-          </footer>
-        )}
+        <footer className="site-footer">
+          <div className="site-width">
+            <div className="footer-columns">
+              <div>
+                <Wordmark />
+                <p>
+                  Frontier Treks &amp; Expedition Pvt. Ltd.
+                  <br />
+                  {contact.address}
+                </p>
+              </div>
+              <nav aria-label="Explore">
+                <Link href="/trips">All trips</Link>
+                <Link href="/saved">Saved trips</Link>
+                <Link href="/pages/travel-guide">Travel guide</Link>
+                <Link href="/pages/about">About us</Link>
+              </nav>
+              <div>
+                <Link className="footer-plan" href="/plan">
+                  Plan a trip ↗
+                </Link>
+                <a href={`mailto:${contact.email}`}>{contact.email}</a>
+                <a href={`tel:${contact.phone.replaceAll(" ", "")}`}>
+                  {contact.phone}
+                </a>
+              </div>
+            </div>
+            <div className="fine-print">
+              <span>© Frontier Treks</span>
+              <span>Landscape illustrations created with AI.</span>
+            </div>
+          </div>
+        </footer>
       </body>
     </html>
   );

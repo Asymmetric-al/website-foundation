@@ -19,6 +19,8 @@ Open `/admin` at the address printed by Next.js and use Payload’s first-user f
 
 ## Pages and preview
 
+Setup publishes new About and travel guide entries at `/pages/about` and `/pages/travel-guide` when absent. Re-running setup preserves saved drafts and published edits. Update links before changing a live slug. The curated itinerary data lives in [trips.ts](../apps/web/src/lib/trips.ts).
+
 - `src/cms/pages.ts` exposes `getPublicPage(slug)`, `getPreviewPage(slug, headers)` and `listPublicPages()`. The single-page queries return a generated `Page` or `null`. The list returns published, non-fixture pages for the sitemap.
 - A page has a lowercase, hyphenated `slug`, `title`, `summary`, Lexical rich-text `body`, optional grouped `seo.title` and `seo.description`, an `isFixture` checkbox, and Payload's draft and publishing controls.
 - `/pages/[slug]` shows the current published revision. In local development the `foundation` fixture is visible at `/pages/foundation`, with `isFixture` excluding it from the sitemap.

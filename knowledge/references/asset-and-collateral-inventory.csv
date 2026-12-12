@@ -10,3 +10,6 @@ Email examples and templates,Support any confirmed lifecycle communications,Chan
 Social and campaign materials,Support any confirmed promotion or updates,Channel and audiences pending,unavailable,Owner unknown,,,,Usage and operational ownership unknown,Confirm channels and collect source files and approved exports
 Presentation and print collateral,Support any confirmed presentation or print needs,Channel and audiences pending,unavailable,Owner unknown,,,,Licensing and operational ownership unknown,Confirm needs and collect editable decks layouts and final exports
 Internal editorial and brand templates,Guide organization staff where required,Roles pending,unavailable,Owner unknown,,,,Access boundaries unknown,Identify template owners and review reusable materials
+Frontier Treks wordmark,Site identity,Travellers,proposal,Design guide,apps/web/src/components/site-navigation.tsx,JSX,PNG icon,Owner approval pending,Review with operator
+DM Sans,Site typography,Travellers,packaged,Fontsource,apps/web/package.json,Variable font,WOFF2,See package OFL license,Preserve license
+Regional illustrations,Route context,Travellers,proposal,Design guide,apps/web/public/images,Generated imagery,WebP,Illustration only,Review with operator

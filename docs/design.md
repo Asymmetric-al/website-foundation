@@ -1,17 +1,21 @@
 # Design guidance
 
-The app demonstrates a responsive editorial layout and an interactive publishing guide. Its colors, system fonts and text are development choices. The organization’s visual identity and creative direction require an authorized brief.
+The design takes its scale from a mountain panorama. An orange accent ties the trekker’s jacket to the main action, map pins and wayfinding. Dark slate anchors navigation and search. Use the locally bundled variable DM Sans for readable labels and closely spaced display titles. Place key facts in the same order on the feature, cards and route pages.
 
 ## Implementation
 
-The semantic Tailwind tokens in [site.css](<../apps/web/src/app/(site)/site.css>) govern surfaces, text, actions, borders and focus. The light palette and typographic scale are sufficient to exercise contrast and reflow. Preserve a functional reading order as the visual layout adapts. Start with semantic HTML for reading and navigation.
+The semantic Tailwind tokens in [site.css](<../apps/web/src/app/(site)/site.css>) govern surfaces, text, actions, borders and focus. Preserve a functional reading order as the visual layout adapts. Start with semantic HTML for reading and navigation.
 
 Use the `ui-sdk-nova` shadcn base for application-owned interactive primitives. Open the installed UI SDK documentation index and the relevant component page before composing components. Preserve the UI SDK CSS layer ahead of Tailwind and use its popup lifecycle, naming and focus behavior. Use the supported UI SDK notification primitive for future notifications. Confirm registry licenses, dependencies and primitive assumptions before importing. Document any isolated Base UI fallback with its compatibility evidence.
 
 Keep application layout and content rendered on the server. Use client boundaries for interactive controls. Contrast, keyboard access, zoom, text wrapping, pointer targets and reduced motion are design checks. Evaluate overlays at narrow widths and at zoom. Load a brand font or imagery after provenance, licensing and a design purpose are established.
 
-The [local icon](<../apps/web/src/app/(site)/icon.png>) and [generated share image](<../apps/web/src/app/(site)/social-image/route.tsx>) are project-authored demonstration assets. Replace them with approved exports when the organization supplies its marks and sharing guidelines.
+## How travellers choose
 
-## Creative inputs still needed
+- Show region, activity and duration in the homepage finder. Keep selections visible in the results and the URL, with an explicit reset and an alternative custom enquiry for empty results. Visitors can also search for a known route by name. Tour research highlights duration, maps, meeting points and pricing. The operator needs to confirm group-specific details, so use a quote enquiry and a place search on Maps. [Baymard tours research](https://baymard.com/research-articles/travel-site-ux-best-practices)
+- Show the route’s character before asking for contact information. The itinerary highlights are an overview, with a clear path to request a dated plan. Displaying the trip length separately from the route narrative follows a pattern seen in specialist trekking notes. [World Expeditions Manaslu notes](https://worldexpeditions.com/approved-trip-notes/MCR/WEX_Manaslu-Circuit---Base-Camp-Trek_MCR_42_No-Price_en_GB.pdf)
+- Keep the carousel manually controlled. Name the controls, announce each change and expose a keyboard path to every trip. Keep the menu operable with Enter and Escape, return focus when dismissed, and render validation feedback near the field. Check reflow down to 320 CSS pixels and respect reduced motion. [WAI carousel guidance](https://www.w3.org/WAI/tutorials/carousels/), [disclosure navigation](https://www.w3.org/WAI/ARIA/apg/patterns/disclosure/examples/disclosure-navigation/), [form feedback](https://www.w3.org/WAI/tutorials/forms/notifications/), [WCAG 2.2](https://www.w3.org/TR/WCAG22/)
 
-Confirm the organization's approved marks and variants, colors, typefaces, imagery, motion constraints, voice and protected text. Provide editable templates and export rights where relevant. Record governing material in the [knowledge bundle](../knowledge/index.md) and update this guide with the resulting implementation decisions.
+## Assets
+
+The new [wordmark](../apps/web/src/components/site-navigation.tsx) and [icon](<../apps/web/src/app/(site)/icon.png>) are design proposals. [WebP landscapes and the mobile AVIF crop](../apps/web/public/images) are generated illustrations of the regions. The footer discloses this distinction. Never use them as route maps, evidence of current conditions or images of employees. The [knowledge bundle](../knowledge/index.md) tracks editorial authority and outstanding rights.

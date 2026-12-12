@@ -1,6 +1,6 @@
-# Website foundation
+# Frontier Treks
 
-The app runs a representative publishing workflow with Next.js, Payload and UI SDK. The example pages contain development fixtures. The target organization and source materials are open in the [build handoff](docs/build-handoff.md).
+Explore 12 journeys in Nepal, compare route details, save trips on this device and prepare a personalised enquiry. The local build uses Next.js, shadcn with UI SDK, and Payload. See the [project handoff](docs/build-handoff.md) for editorial and release boundaries.
 
 ## Run locally
 
@@ -12,7 +12,7 @@ bun run setup
 bun run dev
 ```
 
-Open [the local application](http://127.0.0.1:3000), [the sample page](http://127.0.0.1:3000/pages/foundation), or [the local CMS](http://127.0.0.1:3000/admin). First use of the CMS prompts for a local editor account. `setup` creates an ignored local environment file if needed, applies the migration, and seeds the sample.
+Open the [homepage](http://127.0.0.1:3000), [trip finder](http://127.0.0.1:3000/trips), [planner](http://127.0.0.1:3000/plan) or [local CMS](http://127.0.0.1:3000/admin). First use of the CMS prompts for a local editor account. Setup prepares SQLite and seeds the About page, travel guide and isolated publishing fixture. Existing editorial entries keep their revisions.
 
 ## Verify
 

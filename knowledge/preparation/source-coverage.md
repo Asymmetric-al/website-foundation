@@ -4,7 +4,7 @@ title: Source coverage
 description: Records which sources were available, how they were handled, and which target inputs remain unavailable.
 resource: /references/source-coverage.csv
 tags: [source-coverage, reference, audit]
-generated: { by: "codex/gpt-6.2-sol", at: "2026-12-12T08:41:07Z" }
+generated: { by: "codex/gpt-6.3-astra", at: "2026-12-12T10:24:20Z" }
 sources:
   - id: coverage
     resource: /references/source-coverage.csv
@@ -24,6 +24,10 @@ sources:
 
 The [source coverage inventory](../references/source-coverage.csv) records the treatment, authority, and next step for each source family relevant to the bundle. Coverage reflects the supplied task and accessible committed reference snapshots.[^coverage]
 
+## Frontier Treks brief
+
+The follow-up brief requests fresh copy, technology and design using the supplied `frontiertreks-com` folder for inspiration. The source register identifies public operator pages used for editorial facts. The archive contained a reconstruction with sample contacts and descriptions. Keep the archive separate from the app.[^coverage]
+
 ## Reference audit
 
 - **Core `develop` at `3d85897ebf1515008ef5c676b1c58a15422fb9ab`.** The read-only audit recorded the root tree and the presence of the AI working set, skill routing, source audits, client mirrors, CMS and app boundaries, public paths, and repository contribution material. Its source families show patterns for organizing engineering decisions and evidence. The [skill routing guidance](https://github.com/Asymmetric-al/core/blob/3d85897ebf1515008ef5c676b1c58a15422fb9ab/docs/ai/rules/agent-skill-routing.md) is a process reference. Core data, service configuration, domain statements, and access are outside this bundle's authority.[^core]
@@ -33,9 +37,9 @@ The audit covered committed materials and selected entry points. Private drafts,
 
 ## Intake priorities
 
-1. Obtain the target organization name, approver, and governing identity and protected wording sources. See [identity and protected wording](../organization/identity-and-wording.md).
+1. Confirm the organizational approver and governing identity and protected wording sources. See [identity and protected wording](../organization/identity-and-wording.md).
 2. Obtain the brand guide, copy archive, editable assets, exports, and usage rights. See [brand and collateral](../organization/brand-and-assets.md).
-3. Obtain audience evidence, the existing site or a confirmation of a first launch, URL exports, locales, and CMS and external-service owners. See [audience and content discovery](../website/audiences-and-content.md) and [migration and search](../website/migration-and-search.md).
+3. Obtain audience evidence, URL exports, locales, and CMS and external-service owners. See [audience and content discovery](../website/audiences-and-content.md) and [migration and search](../website/migration-and-search.md).
 
 [^coverage]: [Local source coverage inventory](../references/source-coverage.csv).
 
