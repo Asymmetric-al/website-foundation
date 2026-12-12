@@ -1,11 +1,18 @@
-# Repository entry
+# Repository guidance
 
-Start with [README.md](README.md) and [the website build handoff](docs/build-handoff.md). Use the [knowledge index](knowledge/index.md) to locate governing sources, working decisions and missing organizational information.
+This repository is a Next.js and Payload website foundation. Use the [README](README.md) for setup and the [build handoff](docs/build-handoff.md) for project decisions and open inputs. Read [the web instructions](apps/web/AGENTS.md) before changing files in `apps/web`, including when your agent session starts at the repository root.
 
-- Use the pinned Bun and Node versions. Installation, SQLite migration and the fixture seed are documented in the README.
-- Run `bun run check`, `bun run typecheck`, and the affected production tests for app changes. `bun run check:enforcement` verifies that workspace policy rejects an intentionally bad temporary file. Use Ultracite for formatting and linting.
-- Read [the design guide](docs/design.md), the [catalog](docs/skills-and-tools.md), and the installed `apps/web/node_modules/@ui-sdk/react/docs/llms.txt` before changing interactive components. Follow the UI SDK skill at `apps/web/node_modules/@ui-sdk/core/skills/ui-sdk/SKILL.md` and the relevant component docs. For new primitives, search by heading in `core.md` and consult `rendering.md`. Prefer shadcn's `ui-sdk` base and UI SDK's notification primitive. Document any component-specific Base UI exception.
-- Consult [the CMS runbook](docs/cms.md) before changes to content visibility, admin configuration, generated types or migrations. Public reads must use explicit published status, `draft: false`, and `overrideAccess: false`. Keep private preview authenticated.
-- Consult [the SEO brief](docs/seo.md) before changing routes, canonical policy, redirects or indexing, and [the OKF runbook](docs/knowledge.md) before updating organizational knowledge.
-- Preserve protected wording and source history. Development fixtures stay clearly labeled and outside production content.
-- The foundation source is published at [Asymmetric-al/website-foundation](https://github.com/Asymmetric-al/website-foundation). The handoff records decisions needed before any follow-up council, authenticated service setup or website deployment.
+## Work and verify
+
+- Run the commands below from the repository root. Use the Bun and Node versions in [`.bun-version`](.bun-version) and [`.node-version`](.node-version).
+- Use Ultracite through `bun run check` and `bun run fix`. For app changes, run `bun run check`, `bun run typecheck`, and the affected production tests. Run `bun run check:enforcement` when changing lint configuration or the rejection probe. See the [verification commands](README.md#verify) for setup and test prerequisites.
+- Use the [knowledge index](knowledge/index.md) to locate organizational sources. Follow the [OKF runbook](docs/knowledge.md) when updating them. Preserve protected wording and source history. Keep development fixtures labeled and out of production content.
+- Check the [build handoff](docs/build-handoff.md) before starting a follow-up council, configuring an authenticated service, or deploying the website. A skill invocation does not expand the authorization for the task.
+
+## Choose and use skills
+
+A skill has a `SKILL.md` entry point, with optional references and scripts. Select it when its description matches the task or the user requests it. Open the entry point, then read the references relevant to this change. Respect explicit-invocation settings and review scripts before running them.
+
+- In Codex, use `/skills` to discover installed skills or `$foundation-verify` to request that skill directly. In Claude Code, use `/skill-name` for a skill the client exposes. If the client does not discover a documented skill, open its `SKILL.md` at the documented path and follow its invocation rules.
+- For a clean-checkout or release-readiness pass, use the committed [`foundation-verify` skill](.agents/skills/foundation-verify/SKILL.md). For UI, CMS, and Next.js work, see the task-specific references in [the web instructions](apps/web/AGENTS.md).
+- For optional skills, run `python scripts/skills/import.py list` from the root with Python 3.12 or newer. Install a matching pinned package with `python scripts/skills/import.py install shadcn`, for example, then run `python scripts/skills/import.py verify shadcn`. The [skill catalog](docs/skills-and-tools.md) covers other packages, client-specific setup, and discovery checks.
