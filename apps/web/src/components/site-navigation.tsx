@@ -3,6 +3,7 @@
 import { ArrowUpRight, Heart, Menu } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
+import type { ReactNode } from "react";
 import { useState } from "react";
 
 import {
@@ -181,7 +182,7 @@ const MobileMenu = () => {
   );
 };
 
-export const SiteNavigation = () => {
+export const SiteNavigation = ({ search }: { search: ReactNode }) => {
   const saved = useSavedTrips();
 
   const countLabel =
@@ -193,6 +194,7 @@ export const SiteNavigation = () => {
         <Wordmark />
         <DesktopMenu />
         <div className="header-actions">
+          {search}
           <Link
             href="/saved"
             aria-label={saved.length > 0 ? countLabel : "Saved trips"}

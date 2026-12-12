@@ -182,24 +182,6 @@ textarea {
 .guide-promo h2 em {
   color: var(--rust);
 }
-.editorial .card-photo {
-  aspect-ratio: 1.18;
-}
-.card-abstract {
-  font-size: 1rem;
-  line-height: 1.6;
-  color: var(--muted-foreground);
-  margin: 0 0 1.4rem;
-  max-width: 46ch;
-}
-.trip-card .card-abstract + .trip-facts {
-  margin-top: auto;
-  border-top: 1px solid var(--field-line);
-  padding-top: 1.15rem;
-}
-.trip-card [data-slot="card-header"]:has(.card-abstract) {
-  justify-content: start;
-}
 .region-shelf {
   display: flex;
   gap: clamp(0.5rem, 1vw, 0.9rem);
@@ -386,9 +368,6 @@ textarea {
   }
   .featured .section-heading a {
     font-size: 1rem;
-  }
-  .editorial .card-photo {
-    aspect-ratio: 1.38;
   }
 }
 
@@ -722,6 +701,26 @@ textarea {
   min-height: 44px;
   display: grid;
   place-items: center;
+}
+.saved-message .saved-action {
+  color: #ffbd92;
+  font-weight: 680;
+  text-decoration: underline;
+  text-underline-offset: 0.22em;
+  white-space: nowrap;
+}
+.saved-action + button {
+  margin-left: 0;
+}
+@media (max-width: 500px) {
+  .saved-message {
+    gap: 0.58rem;
+    font-size: 0.91rem;
+    padding-left: 0.85rem;
+  }
+  .saved-message > svg {
+    display: none;
+  }
 }
 .saved-message button:focus-visible {
   outline-color: white;

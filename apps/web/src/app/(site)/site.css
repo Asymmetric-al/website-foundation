@@ -1486,12 +1486,6 @@ body:has(.hero) .wordmark:focus-visible,
   color: #e0eaec;
   font-size: 1.04rem;
 }
-.region-page .detail-intro h2 {
-  font-size: 1.65rem;
-}
-.region-page .detail-intro p {
-  margin: 1rem 0;
-}
 .regional-routes {
   border-top: 1px solid var(--border);
   margin: 3rem 0;
@@ -1564,22 +1558,22 @@ body:has(.hero) .wordmark:focus-visible,
 
 .route-facts {
   display: grid;
-  grid-template-columns: 0.86fr 1fr 1fr;
+  grid-template-columns: 0.72fr 1.55fr 1fr;
   gap: 0.5rem;
   font-variant-numeric: tabular-nums;
 }
 .route-facts dt,
-.shortlist a span {
+.shortlist dt {
   color: var(--muted-foreground);
   font-size: 0.88rem;
 }
 .route-facts dd {
   font-weight: 650;
-  white-space: nowrap;
+  overflow-wrap: anywhere;
   font-size: clamp(0.94rem, 1.4vw, 1.15rem);
 }
 .detail-intro .route-facts {
-  max-width: 25rem;
+  max-width: 32rem;
   padding-block: 0.8rem;
   border-block: 1px solid var(--border);
 }
@@ -1612,58 +1606,6 @@ body:has(.hero) .wordmark:focus-visible,
   gap: 1.25rem;
   flex-wrap: wrap;
 }
-.shortlist {
-  margin-block: 2rem;
-  border-bottom: 1px solid var(--border);
-}
-.shortlist li {
-  display: grid;
-  grid-template-columns: 1.3fr 1fr auto;
-  gap: 2rem;
-  align-items: center;
-  padding-block: 1.4rem;
-  border-top: 1px solid var(--border);
-}
-.shortlist a {
-  display: flex;
-  align-items: center;
-  gap: 1.3rem;
-}
-.shortlist img {
-  width: clamp(6rem, 10vw, 9rem);
-  aspect-ratio: 1.4;
-  border-radius: 0.7rem;
-}
-.shortlist h3 {
-  font-size: clamp(1.2rem, 1.7vw, 1.6rem);
-  margin-top: 0.25rem;
-}
-.shortlist h3 svg {
-  display: inline;
-}
-.shortlist .save-trip {
-  border: 1px solid var(--border);
-}
-@media (max-width: 850px) {
-  .shortlist li {
-    grid-template-columns: 1fr auto;
-    gap: 1rem 0.5rem;
-  }
-  .shortlist .save-trip {
-    grid-row: 1;
-    grid-column: 2;
-  }
-  .shortlist .route-facts {
-    grid-column: 1/-1;
-  }
-  .shortlist a {
-    gap: 0.8rem;
-  }
-  .shortlist img {
-    width: clamp(4rem, 18vw, 6rem);
-    aspect-ratio: 1;
-  }
-}
 @media (max-width: 680px) {
   .detail {
     padding-top: 1.25rem;
@@ -1687,9 +1629,6 @@ body:has(.hero) .wordmark:focus-visible,
   }
 }
 @media (max-width: 380px) {
-  .shortlist h3 {
-    font-size: 1.05rem;
-  }
   .route-facts dt {
     font-size: 0.8rem;
   }

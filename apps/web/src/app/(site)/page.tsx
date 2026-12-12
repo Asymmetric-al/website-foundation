@@ -2,8 +2,8 @@ import { ArrowRight, ArrowUpRight } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 
+import { JourneyPrints } from "@/components/journey-prints";
 import { PageSchema } from "@/components/page-schema";
-import { TripGrid } from "@/components/trip-card";
 import { TripFinder } from "@/components/trip-finder";
 import { TripHero } from "@/components/trip-hero";
 import { routeMetadata } from "@/lib/page-metadata";
@@ -23,10 +23,6 @@ export default function HomePage() {
     "mera-peak",
     "upper-mustang",
   ].flatMap((slug) => trips.filter((trip) => trip.slug === slug));
-
-  const featured = trips.filter((t) =>
-    ["manaslu-circuit", "gokyo-lakes", "ama-dablam"].includes(t.slug)
-  );
 
   return (
     <>
@@ -48,7 +44,7 @@ export default function HomePage() {
             View all trips <ArrowRight size={18} />
           </Link>
         </div>
-        <TripGrid items={featured} editorial />
+        <JourneyPrints />
       </section>
       <section id="regions" className="regions-band">
         <div className="site-width">

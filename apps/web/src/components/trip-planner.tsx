@@ -1,6 +1,6 @@
 "use client";
 
-import { ArrowRight, Copy, Mail } from "lucide-react";
+import { ArrowRight, Check, Copy, Mail } from "lucide-react";
 import { useRef, useState } from "react";
 
 import { useSavedSnapshot } from "@/components/saved-trips";
@@ -119,7 +119,11 @@ const EnquiryForm = ({
   const fields = fieldsFor(purpose);
 
   const [message, setMessage] = useState("");
-  const [feedback, setFeedback] = useState("");
+
+  const [copyStatus, setCopyStatus] = useState<"copied" | "failed" | null>(
+    null
+  );
+
   const preview = useRef<HTMLHeadingElement>(null);
   const route = useRef<HTMLInputElement>(null);
 
@@ -167,18 +171,16 @@ const EnquiryForm = ({
     ];
 
     setMessage(lines.join("\n"));
-    setFeedback("");
+    setCopyStatus(null);
     requestAnimationFrame(() => preview.current?.focus());
   };
 
   const copy = async () => {
     try {
       await navigator.clipboard.writeText(message);
-      setFeedback("Enquiry copied. Paste it into a new email to send it.");
+      setCopyStatus("copied");
     } catch {
-      setFeedback(
-        "Couldn’t copy the message. Select the text above and copy it manually."
-      );
+      setCopyStatus("failed");
     }
   };
 
@@ -304,11 +306,23 @@ const EnquiryForm = ({
               Open email app
             </a>
             <Button variant="outline" className="copy" onClick={copy}>
-              <Copy />
-              Copy message
+              {copyStatus === "copied" ? (
+                <>
+                  <Check /> Copied
+                </>
+              ) : (
+                <>
+                  <Copy /> Copy message
+                </>
+              )}
             </Button>
           </div>
-          <output>{feedback}</output>
+          <output>
+            {copyStatus === "copied" &&
+              "Enquiry copied. Paste it into a new email to send it."}
+            {copyStatus === "failed" &&
+              "Couldn’t copy the message. Select the text above and copy it manually."}
+          </output>
           <Button
             variant="link"
             onClick={() => {

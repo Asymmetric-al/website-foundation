@@ -161,7 +161,13 @@ test("compare saved routes and remove them by keyboard", async ({ page }) => {
     .getByRole("banner")
     .getByRole("link", { name: "2 saved trips" })
     .click();
-  await expect(page.getByText("High point", { exact: true })).toHaveCount(2);
+  await expect(page.getByText("Viewpoint", { exact: true })).toHaveCount(2);
+  await expect(
+    page.getByText("Kala Patthar · 5,545 m", { exact: true })
+  ).toBeVisible();
+  await expect(
+    page.getByText("Poon Hill · 3,210 m", { exact: true })
+  ).toBeVisible();
   await verifyPage(page);
   await page.getByRole("link", { name: "Compare by email" }).click();
   await expect(page).toHaveURL(/\/plan\?shortlist=1$/u);

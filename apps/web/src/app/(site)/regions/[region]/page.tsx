@@ -1,4 +1,4 @@
-import { ArrowLeft, ArrowRight } from "lucide-react";
+import { ArrowLeft, ArrowRight, ArrowDown } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -37,6 +37,9 @@ export default async function RegionPage(props: RegionProps) {
   const note = await getRegion(props);
   const routes = trips.filter((trip) => trip.region === note.name);
 
+  const next =
+    regionalNotes[(regionalNotes.indexOf(note) + 1) % regionalNotes.length];
+
   return (
     <article className="site-width detail region-page">
       <PageSchema
@@ -44,32 +47,39 @@ export default async function RegionPage(props: RegionProps) {
         name={note.name}
         description={note.intro}
       />
-      <Link href="/#regions" className="text-link">
-        <ArrowLeft size={18} />
-        All regions
-      </Link>
-      <div className="detail-intro">
+      <nav className="region-turn" aria-label="Field guides">
+        <Link href="/#regions" className="text-link">
+          <ArrowLeft size={18} />
+          All regions
+        </Link>
+        <Link href={regionPath(next.name)} className="text-link">
+          <span>Next guide</span> {next.name}
+          <ArrowRight size={18} />
+        </Link>
+      </nav>
+      <div className="region-cover">
+        <Image src={photoPath(note.image)} alt="" fill sizes="90vw" preload />
         <div>
-          <span className="eyebrow">
-            {isAbroad(note.name) ? "Beyond Nepal" : "Field guide · Nepal"}
-          </span>
           <h1>{note.name}</h1>
-          <h2>{note.headline}</h2>
+          <p>
+            {isAbroad(note.name) ? "Beyond Nepal" : "Nepal"}{" "}
+            <span aria-hidden> / </span>{" "}
+            <a href="#regional-trips">
+              {routes.length} {routes.length === 1 ? "trip" : "trips"}{" "}
+              <ArrowDown size={16} />
+            </a>
+          </p>
+        </div>
+        <LandscapeViewer title={note.name} src={photoPath(note.image)} />
+      </div>
+      <div className="region-letter">
+        <h2 className="field-voice">{note.headline}</h2>
+        <div>
           <p>{note.intro}</p>
           <p>{note.choice}</p>
         </div>
-        <div className="detail-photo">
-          <Image
-            src={photoPath(note.image)}
-            alt=""
-            fill
-            sizes="(max-width:960px) 92vw, 48vw"
-            preload
-          />
-          <LandscapeViewer title={note.name} src={photoPath(note.image)} />
-        </div>
       </div>
-      <section className="regional-routes">
+      <section className="regional-routes" id="regional-trips">
         <h2>Trips in {note.name}</h2>
         <TripDirectory items={routes} />
       </section>

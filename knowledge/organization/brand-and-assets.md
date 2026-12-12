@@ -5,7 +5,7 @@ description: Records which brand inputs and collateral are missing, what is retr
 resource: /references/asset-and-collateral-inventory.csv
 status: draft
 tags: [assets, brand, collateral]
-generated: { by: "codex/gpt-6.3-astra", at: "2026-12-12T17:57:49Z" }
+generated: { by: "codex/gpt-6.3-astra", at: "2026-12-12T18:21:29Z" }
 sources:
   - id: inventory
     resource: /references/asset-and-collateral-inventory.csv
@@ -34,7 +34,7 @@ This branch proposes a new mountain mark, slate and orange palette, DM Sans typo
 
 Use the repository’s collateral/README.md for the proposed SVG marks, group worksheet, email response, editorial copy and share graphics. The editable planning-brief.html source is in collateral. Its blank PDF is in apps/web/public and linked from /plan. Keep completed copies outside the repository. Preserve AI disclosures, verify rights and obtain operator sign-off before distribution. In Payload choose one of four reviewed technical image keys, write a description for the selected image and check the preview. The register distinguishes these proposals from unavailable owner originals.[^inventory]
 
-The field guide treatment adds locally hosted Newsreader italic for display accents alongside DM Sans. The editable contours in `apps/web/public/contours.svg` are decorative. Do not use them for navigation or elevation estimates. The site’s gallery and route list use the existing illustrations. The operator has yet to approve this application of the identity.[^inventory]
+The field guide treatment adds locally hosted Newsreader italic for display accents alongside DM Sans. The editable contours in `apps/web/public/contours.svg` are decorative. Do not use them for navigation or elevation estimates. The site’s gallery, route list and tabbed journey prints use the existing illustrations. The original decorative Kathmandu postmark is stored at `apps/web/public/kathmandu-stamp.svg`. It carries no certification or approval. The operator has yet to approve this application of the identity.[^inventory]
 
 ## Asset intake
 

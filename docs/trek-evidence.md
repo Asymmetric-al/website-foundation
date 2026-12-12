@@ -2,7 +2,7 @@
 
 Checked on 12 December 2026 against the 21 trekking records in the supplied catalogue and the eight treks in the local site. Each link opens the operator’s route page. The facts column records its headline values, including figures withheld on the visitor page. Bhotkhola sits outside that catalogue.
 
-The cards use the advertised duration for filtering, even when the daily outline disagrees. Grades are the operator’s labels. Where the listing contradicts itself or another description of the same viewpoint, the site asks the traveller to confirm the elevation. Route highlights summarise the walking stages. The cost lists select examples from each page’s inclusions and exclusions. Ask for a current itemised quote, dates and an agreed route before making travel arrangements.
+The cards use the advertised duration for filtering, even when the daily outline disagrees. Grades are the operator’s labels. The heights below record the operator’s published figures. See the [elevation audit](elevations.md#treks) for the features and values displayed on this site. Route highlights summarise the walking stages. The cost lists select examples from each page’s inclusions and exclusions. Ask for a current itemised quote, dates and an agreed route before making travel arrangements.
 
 | Local slug and source | Change | Published facts | Evidence and questions for the operator |
 | --- | --- | --- | --- |

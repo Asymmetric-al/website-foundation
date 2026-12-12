@@ -2,7 +2,7 @@
 
 Reviewed 12 December 2026. The [expedition catalogue](../apps/web/src/lib/expeditions.ts) covers all 20 expedition records in the supplied catalogue. The earlier local site featured Everest and Ama Dablam. Both keep their existing addresses.
 
-I compared each record with the operator’s trip facts, day plan and cost lists. The linked pages supply the published duration and grade. **Confirm** marks a missing grade or conflicting summit heights. Other elevations follow the operator except for Everest, where the rounded 8,849 m follows [Nepal’s Department of Tourism](https://www.tourismdepartment.gov.np/files/statistics/46.pdf#page=11). This comparison does not establish current access, departures or commercial terms.
+I compared each record with the operator’s trip facts, day plan and cost lists. The linked pages supply the published duration and grade. The heights below preserve source conflicts. See the [elevation audit](elevations.md#expeditions) for the values and summit objectives displayed on this site.
 
 Route highlights summarise proposals. Climbing periods describe time set aside, with no promise of a summit. The cost lists give selected examples for a written enquiry. Ask the operator to verify these items, any separate charges and the points below before publication.
 

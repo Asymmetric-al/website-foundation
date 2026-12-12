@@ -2,6 +2,15 @@
 
 Use the [repository verification skill](../.agents/skills/foundation-verify/SKILL.md) to repeat the checks from clean source. Local development uses the pinned Bun and Node runtimes. Browser checks target Chromium.
 
+## Journey discovery and elevations · 13 December 2026
+
+Local Windows production review based on 373a0c4 with Bun 1.4.5, Node 24.22.3 and the existing local catalogue database. Build 7Tu1xi9PsHA0RBuW5E3e5 used the same app as source tree b4ff050372f7 except for subsequent blank-line formatting. Public assets tree 6c9dce5a8318 and tests tree fc31b0531087. No CMS schema, seed or dependency change.
+
+- In production mode, 47 Chromium cases passed with seven expected platform skips. The [new journeys](../tests/discovery.spec.ts) include keyboard search and dismissal, recovery to custom planning, tab selection with reduced motion, region navigation, comparing, undoing a removal and moving across a four-trip shortlist. The [elevation checks](../tests/elevations.spec.ts) reconcile the [reviewed register](elevations.md) with all 54 directory entries, plus dedicated estimates, unknowns, rounding, flight and cross-page cases. That confirms consistency, not survey accuracy or the maximum of a future departure.
+- A 320 CSS pixel mobile sweep opened every trip and its editable question. All four hero selections fit at 15 widths from 320 to 1440 CSS pixels. Additional Chromium views covered header search, detail and regional pages, print selection, notifications and comparison at 320, 390, 1024 and 1440. Text inherited from the article stylesheet darkened the regional trip count on first inspection. Rechecked the light text on its shaded background. Automated Axe checks included the search dialog, directory, homepage, region introduction, saved comparisons and planner. No physical device, screen-reader certification or message delivery is implied.
+- The review crawler checked 76 public routes, 26 images and 218 redirects. Review mode had no sitemap entries. Lighthouse on the production-mode loopback homepage measured performance 99, accessibility 100, best practices 100, SEO 66. The preview’s deliberate noindex was the only failed SEO audit. LCP was 2.0 seconds, total blocking time 40 ms and CLS 0. This is lab data under local conditions.
+- Repeat with the [README workflow](../README.md#verify). Run `bun run check:enforcement` to confirm Ultracite rejects invalid formatting, debugger statements and anti-slop violations. The checks intentionally print errors from a temporary file that is removed afterward. See [design decisions](design.md#comparing-journeys) and [access limits](skills-and-tools.md#follow-up-library-audit).
+
 ## Field guide · 13 December 2026
 
 See the [design changes](design.md#field-guide-interactions) and [library checks](skills-and-tools.md#design-library-access). Based on 7d2a23a. Git trees identify the tested app source (1dc3228be2cf), public assets (015d1a4882c6) and tests (51511fce74f2). No schema changes. Used Node 24.22.3 and Bun 1.4.5.

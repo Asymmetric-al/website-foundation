@@ -105,6 +105,9 @@ export const TripHero = ({ slides }: { slides: Trip[] }) => (
             aria-label={`Show ${slide.name}`}
           >
             <Image alt="" src={photoPath(slide.image)} fill sizes="70px" />
+            <span aria-hidden className="film-label">
+              {slide.name}
+            </span>
           </CarouselIndicator>
         ))}
       </CarouselIndicatorGroup>

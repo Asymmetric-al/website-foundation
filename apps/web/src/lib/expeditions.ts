@@ -8,7 +8,7 @@ export const expeditions: Trip[] = [
     region: "Everest",
     activity: "Expedition",
     days: 59,
-    altitude: "8,849 m",
+    elevation: { kind: "Summit", feature: "Everest", metres: 8848.86 },
     grade: "Difficult",
     landmark: "Mount Everest",
     question:
@@ -52,7 +52,7 @@ export const expeditions: Trip[] = [
     region: "Tibet",
     activity: "Expedition",
     days: 44,
-    altitude: "8,188 m",
+    elevation: { kind: "Summit", feature: "Cho Oyu", metres: 8188 },
     grade: "Difficult",
     landmark: "Cho Oyu",
     question:
@@ -96,7 +96,7 @@ export const expeditions: Trip[] = [
     region: "Pakistan",
     activity: "Expedition",
     days: 50,
-    altitude: "8,068 m",
+    elevation: { kind: "Summit", feature: "Gasherbrum I", metres: 8068 },
     grade: "Difficult",
     landmark: "Gasherbrum I",
     question:
@@ -138,7 +138,7 @@ export const expeditions: Trip[] = [
     region: "Pakistan",
     activity: "Expedition",
     days: 50,
-    altitude: "Confirm",
+    elevation: null,
     grade: "Difficult",
     landmark: "Broad Peak",
     question:
@@ -182,7 +182,7 @@ export const expeditions: Trip[] = [
     region: "Tibet",
     activity: "Expedition",
     days: 37,
-    altitude: "8,027 m",
+    elevation: { kind: "Summit", feature: "Shishapangma", metres: 8027 },
     grade: "Difficult",
     landmark: "Shishapangma",
     question:
@@ -226,7 +226,7 @@ export const expeditions: Trip[] = [
     region: "Annapurna",
     activity: "Expedition",
     days: 41,
-    altitude: "8,091 m",
+    elevation: { kind: "Summit", feature: "Annapurna I", metres: 8091 },
     grade: "Difficult",
     landmark: "Annapurna I",
     question:
@@ -270,7 +270,7 @@ export const expeditions: Trip[] = [
     region: "Pakistan",
     activity: "Expedition",
     days: 62,
-    altitude: "8,611 m",
+    elevation: { kind: "Summit", feature: "K2", metres: 8611 },
     grade: "Difficult",
     landmark: "K2",
     question:
@@ -314,7 +314,7 @@ export const expeditions: Trip[] = [
     region: "Kanchenjunga",
     activity: "Expedition",
     days: 48,
-    altitude: "8,586 m",
+    elevation: { kind: "Summit", feature: "Kanchenjunga", metres: 8586 },
     grade: "Confirm",
     landmark: "Kangchenjunga",
     question:
@@ -358,7 +358,7 @@ export const expeditions: Trip[] = [
     region: "Everest",
     activity: "Expedition",
     days: 50,
-    altitude: "8,516 m",
+    elevation: { kind: "Summit", feature: "Lhotse", metres: 8516 },
     grade: "Difficult",
     landmark: "Lhotse",
     question:
@@ -400,7 +400,7 @@ export const expeditions: Trip[] = [
     region: "Makalu",
     activity: "Expedition",
     days: 51,
-    altitude: "Confirm",
+    elevation: { kind: "Summit", feature: "Makalu", metres: 8485 },
     grade: "Difficult",
     landmark: "Makalu",
     question:
@@ -435,7 +435,7 @@ export const expeditions: Trip[] = [
       "Summit bonus",
     ],
     caveat:
-      "The route notes mention Manaslu and give two heights for Makalu. Ask for a map and a climbing plan that confirm the peak and its elevation.",
+      "The route notes also mention Manaslu. Ask for a map and a climbing plan that confirm the Makalu approach and camps.",
   },
   {
     slug: "dhaulagiri",
@@ -444,7 +444,7 @@ export const expeditions: Trip[] = [
     region: "Dhaulagiri",
     activity: "Expedition",
     days: 41,
-    altitude: "8,167 m",
+    elevation: { kind: "Summit", feature: "Dhaulagiri I", metres: 8167 },
     grade: "Difficult",
     landmark: "Dhaulagiri I",
     question:
@@ -488,7 +488,7 @@ export const expeditions: Trip[] = [
     region: "Manaslu",
     activity: "Expedition",
     days: 44,
-    altitude: "8,163 m",
+    elevation: { kind: "Summit", feature: "Manaslu", metres: 8163 },
     grade: "Difficult",
     landmark: "Manaslu",
     question:
@@ -532,7 +532,7 @@ export const expeditions: Trip[] = [
     region: "Pakistan",
     activity: "Expedition",
     days: 50,
-    altitude: "Confirm",
+    elevation: { kind: "Summit", feature: "Gasherbrum II", metres: 8035 },
     grade: "Difficult",
     landmark: "Gasherbrum II",
     question:
@@ -567,7 +567,7 @@ export const expeditions: Trip[] = [
       "Personal insurance and evacuation costs",
     ],
     caveat:
-      "The overview and the day plan give different summit heights. Confirm the objective and elevation in the written proposal.",
+      "Ask for a written proposal that identifies Gasherbrum II and the permit for that summit.",
   },
   {
     slug: "nanga-parbat",
@@ -576,7 +576,7 @@ export const expeditions: Trip[] = [
     region: "Pakistan",
     activity: "Expedition",
     days: 44,
-    altitude: "8,126 m",
+    elevation: { kind: "Summit", feature: "Nanga Parbat", metres: 8126 },
     grade: "Difficult",
     landmark: "Nanga Parbat",
     question:
@@ -618,7 +618,7 @@ export const expeditions: Trip[] = [
     region: "Everest",
     activity: "Expedition",
     days: 30,
-    altitude: "6,812 m",
+    elevation: { kind: "Summit", feature: "Ama Dablam", metres: 6814 },
     grade: "Difficult",
     landmark: "Ama Dablam",
     question:
@@ -660,7 +660,7 @@ export const expeditions: Trip[] = [
     region: "Everest",
     activity: "Expedition",
     days: 31,
-    altitude: "7,161 m",
+    elevation: { kind: "Summit", feature: "Pumori", metres: 7161 },
     grade: "Difficult",
     landmark: "Pumori",
     question:
@@ -704,7 +704,7 @@ export const expeditions: Trip[] = [
     region: "Everest",
     activity: "Expedition",
     days: 44,
-    altitude: "Confirm",
+    elevation: null,
     grade: "Difficult",
     landmark: "Nuptse",
     question:
@@ -748,7 +748,7 @@ export const expeditions: Trip[] = [
     region: "Everest",
     activity: "Expedition",
     days: 35,
-    altitude: "7,129 m",
+    elevation: { kind: "Summit", feature: "Baruntse", metres: 7129 },
     grade: "Difficult",
     landmark: "Baruntse",
     question:
@@ -792,7 +792,7 @@ export const expeditions: Trip[] = [
     region: "Annapurna",
     activity: "Expedition",
     days: 39,
-    altitude: "7,555 m",
+    elevation: { kind: "Summit", feature: "Annapurna III", metres: 7555 },
     grade: "Difficult",
     landmark: "Annapurna III",
     question:
@@ -836,7 +836,7 @@ export const expeditions: Trip[] = [
     region: "China",
     activity: "Expedition",
     days: 25,
-    altitude: "Confirm",
+    elevation: { kind: "Summit", feature: "Muztagh Ata", metres: 7546 },
     grade: "Moderate",
     landmark: "Muztagh Ata",
     question:

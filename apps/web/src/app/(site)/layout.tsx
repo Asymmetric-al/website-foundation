@@ -4,6 +4,7 @@ import { headers } from "next/headers";
 import Link from "next/link";
 import type { ReactNode } from "react";
 
+import { RouteSearch } from "@/components/route-search";
 import { SavedFeedback } from "@/components/saved-trips";
 import { SiteNavigation, Wordmark } from "@/components/site-navigation";
 import { contact } from "@/lib/contact";
@@ -12,10 +13,91 @@ import {
   noIndexMetadata,
   socialImage,
 } from "@/lib/page-metadata";
+import { regionalNotes, regionPath } from "@/lib/regions";
 import { canIndexSite, getSiteOrigin } from "@/lib/site";
+import { trips, tripPath, photoPath } from "@/lib/trips";
 
 import "./site.css";
 import "./field-guide.css";
+import "./journeys.css";
+
+const searchGroups = [
+  {
+    title: "Trips",
+    items: trips.map((trip) => ({
+      name: trip.name,
+      href: tripPath(trip),
+      note: `${trip.region} · ${trip.days}${trip.days === 1 ? " day" : " days"}`,
+      image: photoPath(trip.image),
+      aliases: [
+        trip.region,
+        trip.activity,
+        trip.landmark,
+        trip.source.replaceAll("-", " "),
+        ...(trip.slug === "everest-base-camp" ? ["EBC"] : []),
+        ...(trip.slug === "annapurna-base-camp" ? ["ABC"] : []),
+      ],
+    })),
+  },
+  {
+    title: "Regions",
+    items: regionalNotes.map((note) => ({
+      name: note.name,
+      href: regionPath(note.name),
+      note: note.headline,
+      image: photoPath(note.image),
+      aliases: [note.headline],
+    })),
+  },
+  {
+    title: "Travel and team",
+    items: [
+      [
+        "Travel guide",
+        "/pages/travel-guide",
+        "Planning and preparation",
+        "map",
+      ],
+      [
+        "About Frontier Treks",
+        "/pages/about",
+        "Our story in Kathmandu",
+        "boudha",
+      ],
+      ["Our team", "/discover/team", "Meet the guides", "walking"],
+      [
+        "Community work",
+        "/discover/community",
+        "Faith and local projects",
+        "valley",
+      ],
+      [
+        "Partnerships",
+        "/discover/partnerships",
+        "For agencies and groups",
+        "ridge",
+      ],
+      [
+        "Beyond Nepal",
+        "/discover/beyond-nepal",
+        "Tibet, China and Pakistan",
+        "plateau",
+      ],
+      [
+        "Homestays and tours",
+        "/discover/planning-notes",
+        "Build a custom trip",
+        "mustang",
+      ],
+    ].map(([name, href, note, image]) => ({
+      name,
+      href,
+      note,
+      image: photoPath(image),
+      aliases: [note],
+    })),
+  },
+];
 
 const dmSans = localFont({
   src: "../../../node_modules/@fontsource-variable/dm-sans/files/dm-sans-latin-wght-normal.woff2",
@@ -71,7 +153,7 @@ export default function SiteLayout({
         <a className="skip-link" href="#main-content">
           Skip to content
         </a>
-        <SiteNavigation />
+        <SiteNavigation search={<RouteSearch groups={searchGroups} />} />
         <main id="main-content" tabIndex={-1}>
           {children}
         </main>
