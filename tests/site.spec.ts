@@ -33,17 +33,19 @@ test("sample renders, reflows and opens an accessible publishing guide", async (
   }
 
   const dialog = page.getByRole("dialog", { name: "How publishing works" });
+  const close = dialog.getByRole("button", { name: "Close" });
   await expect(dialog).toBeVisible();
   await expect(dialog).toContainText("signed-in editor");
-  await expect(dialog.getByRole("button", { name: "Close" })).toBeFocused();
+  await expect(isMobile ? dialog : close).toBeFocused();
   const dialogAudit = await new AxeBuilder({ page }).withTags(tags).analyze();
   expect(dialogAudit.violations).toEqual([]);
 
   if (isMobile) {
-    await dialog.getByRole("button", { name: "Close" }).tap();
+    await expect(dialog).toHaveCSS("animation-name", "none");
+    await close.tap();
   } else {
     await page.keyboard.press("Tab");
-    await expect(dialog.getByRole("button", { name: "Close" })).toBeFocused();
+    await expect(close).toBeFocused();
     await page.keyboard.press("Escape");
   }
 
@@ -72,11 +74,12 @@ test("preview mode serves raw metadata, crawlable links and real 404s", async ({
   expect(response.status()).toBe(200);
   expect(response.headers()["x-robots-tag"]).toContain("noindex");
   const html = await response.text();
-  expect(html).toMatch(/<title>[^<]+\| Website foundation<\/title>/u);
-  expect(html).toContain('name="description"');
-  expect(html).toContain('property="og:title"');
-  expect(html).toContain('property="og:image"');
-  expect(html).not.toContain('rel="canonical"');
+  const [head] = html.split("</head>", 1);
+  expect(head).toMatch(/<title>[^<]+\| Website foundation<\/title>/u);
+  expect(head).toContain('name="description"');
+  expect(head).toContain('property="og:title"');
+  expect(head).toContain('property="og:image"');
+  expect(head).not.toContain('rel="canonical"');
   expect(html).not.toContain('type="application/ld+json"');
 
   const robots = await request.get("/robots.txt");

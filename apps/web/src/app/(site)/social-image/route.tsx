@@ -1,11 +1,11 @@
 import { ImageResponse } from "next/og";
 
-export const alt = "Website foundation";
-export const size = { width: 1200, height: 630 };
-export const contentType = "image/png";
+import { socialImage } from "@/lib/page-metadata";
 
-export default function OpenGraphImage() {
-  return new ImageResponse(
+export const dynamic = "force-static";
+
+export const GET = () =>
+  new ImageResponse(
     <div
       style={{
         alignItems: "center",
@@ -20,6 +20,5 @@ export default function OpenGraphImage() {
     >
       Website foundation
     </div>,
-    size
+    { width: socialImage.width, height: socialImage.height }
   );
-}

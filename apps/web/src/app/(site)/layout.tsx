@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import type { ReactNode } from "react";
 
-import { noIndexMetadata } from "@/lib/page-metadata";
+import { noIndexMetadata, socialImage } from "@/lib/page-metadata";
 import { canIndexSite, getSiteOrigin } from "@/lib/site";
 
 import "./site.css";
@@ -14,6 +14,8 @@ export const metadata: Metadata = {
   description: "Local review of the website content and publishing foundation.",
   metadataBase: new URL(siteOrigin ?? "http://127.0.0.1:3000"),
   robots: noIndexMetadata,
+  openGraph: { images: [socialImage] },
+  twitter: { card: "summary_large_image", images: [socialImage] },
 };
 
 export default function SiteLayout({

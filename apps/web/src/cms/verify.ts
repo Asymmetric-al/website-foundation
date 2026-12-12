@@ -152,6 +152,21 @@ const body = {
   },
 };
 
+const invalidPage = await request("/api/pages", {
+  cookie,
+  body: JSON.stringify({
+    _status: "published",
+    body,
+    isFixture: true,
+    slug: "Invalid Slug",
+    summary: "Local workflow proof",
+    title: draftTitle,
+  }),
+  method: "POST",
+});
+
+assert.equal(invalidPage.status, 400, "The editor must reject invalid slugs.");
+
 const createdDraft = await requestOK("/api/pages?draft=true", {
   cookie,
   body: JSON.stringify({

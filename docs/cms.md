@@ -35,6 +35,14 @@ node apps/web/src/cms/verify.ts
 
 The script signs in with Payload, creates and removes a disposable fixture, and checks the admin preview link, draft privacy, and what public HTML and REST show before and after publishing.
 
+For a disposable database with zero users, set `CMS_VERIFY_BOOTSTRAP=1` instead of supplying credentials. The proof will create a test editor. Use a separate database and discard it after the check.
+
+To exercise the indexing-enabled path, use an isolated database and build with `SITE_INDEXABLE=true` and `SITE_URL=https://website.example.test`. Start that build on loopback with the same variables. Run the proof with `CMS_VERIFY_CANONICAL_ORIGIN=https://website.example.test` and the loopback origin. The proof checks sitemap eligibility, the canonical URL, parseable WebPage JSON-LD and fixture exclusion. Rebuild with indexing off to return to local review.
+
+## Schema boundaries
+
+The slice uses a bounded page schema with Lexical text and link content, an editor account collection, and an embedded SQLite adapter. Media uploads, page-builder blocks, navigation globals, and localization depend on the target's approved content model. Before accepting uploads, confirm the storage owner and model descriptions, meaningful alt text, decorative use, source, rights and image dimensions. Document recovery for both database and file storage. Plan public link validation and redirects against the real URL inventory.
+
 ## Change the schema
 
 Update the collections in `apps/web/src/cms/collections`, generate a migration with `bun run payload migrate:create <name>` from `apps/web`, and apply it locally. Regenerate the Payload types and admin import map from the repository root.

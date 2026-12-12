@@ -8,6 +8,13 @@ export const pagePath = (slug: string) => `/pages/${encodeURIComponent(slug)}`;
 
 export const noIndexMetadata = { index: false, follow: false };
 
+export const socialImage = {
+  url: "/social-image",
+  width: 1200,
+  height: 630,
+  alt: "Website foundation",
+};
+
 export const getCanonicalPageUrl = (page: Page) => {
   const origin = getSiteOrigin();
 
@@ -36,6 +43,8 @@ export const getPageMetadata = (page: Page): Metadata => {
       title: resolvedTitle,
       description: resolvedDescription,
       url: canonical ?? undefined,
+      images: [socialImage],
     },
+    twitter: { card: "summary_large_image", images: [socialImage] },
   };
 };

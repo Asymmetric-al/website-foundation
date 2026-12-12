@@ -9,6 +9,10 @@ import { canIndexSite } from "@/lib/site";
 
 export const dynamic = "force-dynamic";
 
+interface PublishedPageProps {
+  params: Promise<{ slug: string }>;
+}
+
 const readPage = cache(async (slug: string) => {
   const page = await getPublicPage(slug);
 
@@ -21,15 +25,13 @@ const readPage = cache(async (slug: string) => {
 
 export const generateMetadata = async ({
   params,
-}: PageProps<"/pages/[slug]">): Promise<Metadata> => {
+}: PublishedPageProps): Promise<Metadata> => {
   const { slug } = await params;
 
   return getPageMetadata(await readPage(slug));
 };
 
-export default async function PublishedPage({
-  params,
-}: PageProps<"/pages/[slug]">) {
+export default async function PublishedPage({ params }: PublishedPageProps) {
   const { slug } = await params;
   const page = await readPage(slug);
   const url = getCanonicalPageUrl(page);

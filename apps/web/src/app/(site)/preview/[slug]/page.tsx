@@ -15,7 +15,9 @@ export const metadata: Metadata = {
 
 export default async function PreviewPage({
   params,
-}: PageProps<"/preview/[slug]">) {
+}: {
+  params: Promise<{ slug: string }>;
+}) {
   const { slug } = await params;
   const page = await getPreviewPage(slug, await headers());
 
