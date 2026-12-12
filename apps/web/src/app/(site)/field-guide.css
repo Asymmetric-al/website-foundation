@@ -267,15 +267,15 @@ textarea {
   }
 }
 @media (min-width: 961px) and (hover: hover) and (pointer: fine) {
-  .region-shelf:has(a:hover):not(:focus-within) a {
+  .region-shelf:has(a:hover):not(:has(a:focus-visible)) a {
     flex-grow: 1;
   }
-  .region-shelf:has(a:hover):not(:focus-within) a:hover {
+  .region-shelf:has(a:hover):not(:has(a:focus-visible)) a:hover {
     flex-grow: 3.6;
   }
 }
 @media (min-width: 961px) and (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
-  .region-shelf:not(:focus-within) a {
+  .region-shelf:not(:has(a:focus-visible)) a {
     transition: flex-grow 390ms var(--quick-out);
   }
 }

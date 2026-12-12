@@ -88,8 +88,8 @@ export default async function TripPage(props: TripProps) {
               <SaveTrip slug={trip.slug} name={trip.name} />
             </div>
           </div>
-          <div className="detail-photo">
-            <SharedLandscape name={`trip-${trip.slug}`}>
+          <SharedLandscape name={`trip-${trip.slug}`}>
+            <div className="detail-photo">
               <Image
                 src={photoPath(trip.image)}
                 className={`scene-${trip.image}`}
@@ -102,9 +102,9 @@ export default async function TripPage(props: TripProps) {
                 alt=""
                 preload
               />
-            </SharedLandscape>
-            <LandscapeViewer title={trip.name} src={photoPath(trip.image)} />
-          </div>
+              <LandscapeViewer title={trip.name} src={photoPath(trip.image)} />
+            </div>
+          </SharedLandscape>
         </div>
         <nav className="trail-index" aria-label="On this trip">
           <a href="#route">Route highlights</a>

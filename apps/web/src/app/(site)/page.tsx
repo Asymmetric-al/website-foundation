@@ -68,25 +68,24 @@ export default function HomePage() {
             </div>
             <div className="region-shelf">
               {regionalNotes.slice(0, 5).map((note) => (
-                <Link
-                  transitionTypes={["nav-forward", `region-${note.name}`]}
-                  href={regionPath(note.name)}
-                  key={note.name}
-                >
-                  <SharedLandscape name={`region-${note.name}`}>
+                <SharedLandscape key={note.name} name={`region-${note.name}`}>
+                  <Link
+                    transitionTypes={["nav-forward", `region-${note.name}`]}
+                    href={regionPath(note.name)}
+                  >
                     <Image
                       src={photoPath(note.image)}
                       alt=""
                       fill
                       sizes="(max-width:900px) 85vw, 43vw"
                     />
-                  </SharedLandscape>
-                  <span className="panel-label">
-                    {note.name}
-                    <ArrowUpRight size={20} />
-                  </span>
-                  <span className="panel-caption">{note.headline}</span>
-                </Link>
+                    <span className="panel-label">
+                      {note.name}
+                      <ArrowUpRight size={20} />
+                    </span>
+                    <span className="panel-caption">{note.headline}</span>
+                  </Link>
+                </SharedLandscape>
               ))}
             </div>
             <div className="more-places">

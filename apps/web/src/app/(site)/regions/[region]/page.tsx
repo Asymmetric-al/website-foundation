@@ -67,8 +67,8 @@ export default async function RegionPage(props: RegionProps) {
             <ArrowRight size={18} />
           </Link>
         </nav>
-        <div className="region-cover">
-          <SharedLandscape name={`region-${note.name}`}>
+        <SharedLandscape name={`region-${note.name}`}>
+          <div className="region-cover">
             <Image
               src={photoPath(note.image)}
               alt=""
@@ -76,20 +76,20 @@ export default async function RegionPage(props: RegionProps) {
               sizes="90vw"
               preload
             />
-          </SharedLandscape>
-          <div>
-            <h1>{note.name}</h1>
-            <p>
-              {isAbroad(note.name) ? "Beyond Nepal" : "Nepal"}{" "}
-              <span aria-hidden> / </span>{" "}
-              <a href="#regional-trips">
-                {routes.length} {routes.length === 1 ? "trip" : "trips"}{" "}
-                <ArrowDown size={16} />
-              </a>
-            </p>
+            <div>
+              <h1>{note.name}</h1>
+              <p>
+                {isAbroad(note.name) ? "Beyond Nepal" : "Nepal"}{" "}
+                <span aria-hidden> / </span>{" "}
+                <a href="#regional-trips">
+                  {routes.length} {routes.length === 1 ? "trip" : "trips"}{" "}
+                  <ArrowDown size={16} />
+                </a>
+              </p>
+            </div>
+            <LandscapeViewer title={note.name} src={photoPath(note.image)} />
           </div>
-          <LandscapeViewer title={note.name} src={photoPath(note.image)} />
-        </div>
+        </SharedLandscape>
         <div className="region-letter">
           <h2 className="field-voice">{note.headline}</h2>
           <div>

@@ -1,8 +1,9 @@
-/* Vercel React view-transition recipes, tuned for the distances between route illustrations. */
+/* Vercel React view-transition recipes. Both snapshots must remain visible
+   through the handoff, including when a slow frame lands at the midpoint. */
 :root {
-  --duration-exit: 115ms;
-  --duration-enter: 170ms;
-  --duration-move: 280ms;
+  --duration-fade: 180ms;
+  --duration-move: 240ms;
+  --crossfade: var(--duration-fade) cubic-bezier(0.33, 0, 0.42, 1) both fade;
 }
 
 @keyframes fade {
@@ -23,67 +24,39 @@
   }
 }
 
-@keyframes slide-y {
-  from {
-    transform: translateY(var(--slide-y-offset, 10px));
-  }
-  to {
-    transform: translateY(0);
-  }
+/* Move the detail in and out. Its parent, often a long directory, stays put. */
+::view-transition-old(.fade-out),
+::view-transition-old(.slide-down),
+::view-transition-old(.nav-forward) {
+  animation: var(--crossfade) reverse;
+}
+::view-transition-new(.fade-in),
+::view-transition-new(.nav-back) {
+  animation: var(--crossfade);
 }
 
-::view-transition-old(.fade-out) {
-  animation: var(--duration-exit) ease-in both fade reverse;
+::view-transition-new(.nav-forward),
+::view-transition-old(.nav-back) {
+  --slide-offset: 10px;
 }
-::view-transition-new(.fade-in) {
-  animation: var(--duration-enter) var(--quick-out) 85ms both fade;
-}
-
-::view-transition-old(.slide-down) {
+::view-transition-old(.nav-back) {
   animation:
-    var(--duration-exit) ease-in both fade reverse,
-    var(--duration-exit) var(--quick-out) both slide-y reverse;
+    var(--crossfade) reverse,
+    var(--duration-fade) ease-out both slide reverse;
 }
 ::view-transition-new(.slide-up) {
-  animation:
-    var(--duration-enter) var(--quick-out) var(--duration-exit) both fade,
-    var(--duration-move) var(--quick-out) both slide-y;
+  --slide-offset: 0 6px;
 }
-
-::view-transition-old(.nav-forward) {
-  --slide-offset: -24px;
-  animation:
-    var(--duration-exit) ease-in both fade reverse,
-    var(--duration-move) cubic-bezier(0.4, 0, 0.2, 1) both slide reverse;
-}
+::view-transition-new(.slide-up),
 ::view-transition-new(.nav-forward) {
-  --slide-offset: 24px;
   animation:
-    var(--duration-enter) var(--quick-out) 85ms both fade,
-    var(--duration-move) cubic-bezier(0.4, 0, 0.2, 1) both slide;
-}
-
-::view-transition-old(.nav-back) {
-  --slide-offset: 24px;
-  animation:
-    var(--duration-exit) ease-in both fade reverse,
-    var(--duration-move) cubic-bezier(0.4, 0, 0.2, 1) both slide reverse;
-}
-::view-transition-new(.nav-back) {
-  --slide-offset: -24px;
-  animation:
-    var(--duration-enter) var(--quick-out) 85ms both fade,
-    var(--duration-move) cubic-bezier(0.4, 0, 0.2, 1) both slide;
-}
-
-@keyframes via-blur {
-  30% {
-    filter: blur(1.25px);
-  }
+    var(--crossfade),
+    var(--duration-fade) ease-out both slide;
 }
 
 ::view-transition-group(.same-row) {
-  animation-duration: 180ms;
+  animation-duration: var(--duration-fade);
+  animation-timing-function: ease-out;
 }
 ::view-transition-old(.same-row) {
   display: none;
@@ -99,6 +72,7 @@
   z-index: 100;
 }
 
+/* A scrolled-away header must not reappear at the new page’s origin. */
 ::view-transition-old(root),
 ::view-transition-old(persistent-nav) {
   display: none;
@@ -121,15 +95,15 @@ body:not(:has(.hero)) .site-header {
 ::view-transition-group(.morph) {
   animation-duration: var(--duration-move);
   z-index: 2;
-  animation-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+  animation-timing-function: cubic-bezier(0.25, 0.1, 0.25, 1);
 }
 ::view-transition-image-pair(.morph) {
-  animation-name: via-blur;
   overflow: clip;
   border-radius: 0.9rem;
 }
 ::view-transition-old(.morph),
 ::view-transition-new(.morph) {
+  animation-duration: var(--duration-fade);
   height: 100%;
   width: 100%;
   object-fit: cover;

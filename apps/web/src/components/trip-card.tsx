@@ -39,12 +39,15 @@ export const TripFacts = ({ trip }: { trip: Trip }) => {
 };
 
 const TripPhoto = ({ trip }: { trip: Trip }) => (
-  <Image
-    src={photoPath(trip.image)}
-    alt=""
-    fill
-    sizes="(max-width: 680px) 92vw, (max-width: 960px) 45vw, 400px"
-  />
+  <div className="card-photo">
+    <Image
+      src={photoPath(trip.image)}
+      alt=""
+      fill
+      sizes="(max-width: 680px) 92vw, (max-width: 960px) 45vw, 400px"
+    />
+    <Badge className="activity-label">{trip.activity}</Badge>
+  </div>
 );
 
 const TripCard = ({
@@ -59,10 +62,7 @@ const TripCard = ({
   <article>
     <Card className="trip-card">
       <Link transitionTypes={transitionTypes} href={tripPath(trip)}>
-        <div className="card-photo">
-          {children}
-          <Badge className="activity-label">{trip.activity}</Badge>
-        </div>
+        {children}
         <CardHeader>
           <h3>
             {trip.name}

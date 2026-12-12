@@ -2,7 +2,17 @@
 
 Use the [repository verification skill](../.agents/skills/foundation-verify/SKILL.md) to repeat the checks from clean source. Local development uses the pinned Bun and Node runtimes. The default browser checks target Chromium.
 
-## View transitions · 13 December 2026
+## Transition continuity · 13 December 2026
+
+Local production build `QcinHzcnviLulkG6TnGI5` (app tree `270dd3acb6ed`, tests `1c2aa2ff6399`) on the same catalogue, fonts, media, Node and Bun as the first transition review. [Motion guidance](design.md#view-transitions) and [browser checks](../tests/transitions.spec.ts) cover the updated behaviour.
+
+- Before the change, Chromium recorded an outgoing opacity of 0.11 with an incoming opacity of 0.00 on the home-to-trip route. The delayed entrance exposed the background on guide links, layout switches and the enquiry form too. Both snapshots now use the same 180ms clock. The opacity test samples the live handoff and requires at least one surface at half opacity or above on each observed frame.
+- The portrait and landscape crops share their frame, including the badge, title or expand control where applicable. The test observes actual movement of the browser group. The prior check watched a blur animation which is no longer needed. A separate pointer test confirms that an expanded region stays expanded on mouse down. Keyboard and reduced-motion checks now cover all recorded transition layers.
+- On the intermediate build `Gf7TuqKdfxUcA7Brj6GaL`, the two-worker run had 85 passes, nine device-specific skips and five timeouts in Firefox and WebKit. With unchanged timeouts and one worker, those three profiles passed all 26 applicable tests. Rapid layout changes passed a further three times per desktop engine. Across runs, all 90 applicable cases passed. For lower-memory machines use the extended command below with `--workers=1`. Do not infer a frame rate guarantee from functional passes.
+- In the final desktop and mobile production recordings, at least one page measured over 70% opacity on every sampled frame across nine changes. The measurement covers CSS opacity in Chromium. Perceived brightness and frame rate can vary. The recordings used software rendering and showed uneven frame spacing under load. The unrecorded, GPU-enabled runs also varied with machine load. Review on target devices before making performance claims.
+- The intermediate mobile recording exposed the old homepage header reappearing over the regions section. The final build discards that offscreen snapshot, presents the incoming header immediately and blends image labels over 180ms within the 240ms movement. The complete final run with `MOTION_BROWSERS=all` and `bun run test --workers=1` passed 90 tests with nine device skips and zero retries.
+
+## Initial view transitions · 13 December 2026
 
 Local production build `aBICktFHlpXfPHQVyRMCn` on Windows with Bun 1.4.5, Node 24.22.3, Next 16.5.1 and React 19.3.1. App source tree `6f385c7e0882`, tests `4ea6b80c8d4e`, artwork `6c9dce5a8318`. Same catalogue and local editorial content as the preceding review. See [motion decisions and route coverage](design.md#view-transitions).
 

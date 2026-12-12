@@ -46,7 +46,7 @@ const movingImages = async (page: Page) =>
     performance
       .getEntriesByType("mark")
       .map((mark) => mark.name)
-      .filter((name) => name.startsWith("moving:::view-transition-image-pair("))
+      .filter((name) => name.startsWith("moving:::view-transition-group(trip-"))
   );
 
 test("the selected photograph travels alone and history restores the catalogue", async ({
@@ -65,7 +65,7 @@ test("the selected photograph travels alone and history restores the catalogue",
   ).toBeInViewport();
   await expect
     .poll(async () => await movingImages(page))
-    .toEqual(["moving:::view-transition-image-pair(trip-poon-hill)"]);
+    .toEqual(["moving:::view-transition-group(trip-poon-hill)"]);
   await page.goBack();
   await expect(page).toHaveURL(indexURL);
   await expect(card).toBeInViewport();
@@ -95,7 +95,14 @@ test("keyboard and reduced motion both keep route changes immediate", async ({
   await back.click();
   await expect(page).toHaveURL("/trips");
   await expect(page.locator(".catalog h1")).toBeInViewport();
-  expect(await movingImages(page)).toEqual([]);
+
+  const movement = await page.evaluate(() =>
+    performance
+      .getEntriesByType("mark")
+      .filter((mark) => mark.name.startsWith("moving:"))
+  );
+
+  expect(movement).toEqual([]);
 });
 
 test("the finder, navigation and gallery work without the transition API", async ({
@@ -146,9 +153,7 @@ test("a newer destination wins during a slow navigation", async ({ page }) => {
     await expect(page).toHaveURL("/trips/annapurna-base-camp");
     await expect
       .poll(async () => await movingImages(page))
-      .toEqual([
-        "moving:::view-transition-image-pair(trip-annapurna-base-camp)",
-      ]);
+      .toEqual(["moving:::view-transition-group(trip-annapurna-base-camp)"]);
   } finally {
     hold.resolve(undefined);
   }
@@ -256,4 +261,81 @@ test("the main menu navigates in the existing document", async ({
     )
   ).toBe(1);
   await expect(page.getByRole("dialog")).toHaveCount(0);
+});
+
+test("the page stays visible through the handoff", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "no-preference" });
+  await page.goto("/");
+
+  await page.evaluate(() => {
+    const surfaces = new Set<string>();
+    document.addEventListener("animationstart", (event) => {
+      if (event.animationName !== "fade" || !event.pseudoElement) {
+        return;
+      }
+
+      surfaces.add(event.pseudoElement);
+
+      if (surfaces.size !== 2) {
+        return;
+      }
+
+      const sample = () => {
+        const weights = [...surfaces].map((surface) =>
+          Number(getComputedStyle(document.documentElement, surface).opacity)
+        );
+
+        performance.mark("handoff", { detail: Math.max(...weights) });
+
+        if (weights.every((weight) => weight > 0 && weight < 1)) {
+          requestAnimationFrame(sample);
+        }
+      };
+
+      sample();
+    });
+  });
+  await page.locator(".hero-cta").first().click();
+  await expect(page).toHaveURL("/trips/everest-base-camp");
+
+  const samples = await page.evaluate(async () => {
+    await document.activeViewTransition?.finished;
+
+    return performance
+      .getEntriesByName("handoff")
+      .filter((entry) => entry instanceof PerformanceMark)
+      .map((entry) => Number(entry.detail));
+  });
+
+  expect(samples.length).toBeGreaterThan(0);
+  expect(Math.min(...samples)).toBeGreaterThanOrEqual(0.5);
+});
+
+test("pressing an expanded destination keeps its width until navigation", async ({
+  page,
+  isMobile,
+}) => {
+  test.skip(isMobile, "Touch uses a scrolling shelf.");
+  await page.goto("/#regions");
+  const panel = page.locator('.region-shelf a[href="/regions/annapurna"]');
+  await panel.hover();
+  await panel.evaluate(async (link) => {
+    await Promise.allSettled(
+      link.getAnimations().map(async (item) => await item.finished)
+    );
+  });
+  const width = await panel.evaluate((link) => link.clientWidth);
+  const neighbour = page.locator(".region-shelf a").first();
+  expect(width).toBeGreaterThan(
+    await neighbour.evaluate((link) => link.clientWidth)
+  );
+  await page.mouse.down();
+
+  try {
+    expect(await panel.evaluate((link) => link.clientWidth)).toBe(width);
+  } finally {
+    await page.mouse.up();
+  }
+
+  await expect(page).toHaveURL("/regions/annapurna");
 });
