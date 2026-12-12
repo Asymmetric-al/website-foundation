@@ -1,6 +1,7 @@
 {
   "name": "website-foundation",
   "private": true,
+  "license": "MIT",
   "workspaces": [
     "apps/*"
   ],

@@ -30,6 +30,10 @@ python -B scripts/knowledge/check.py
 
 On Linux CI, use `bun run test:install --with-deps`. The browser suite boots a production build with a fresh local database. For a manual production review, use `bun run start --port 3100` after building, then `bun run seo:audit` from another terminal.
 
+## Contributing
+
+Open a GitHub issue for proposals or reproducible bugs. For code changes, include the affected checks in your pull request. Keep example content as fixtures and remove credentials or private data from submissions. See [SECURITY.md](SECURITY.md) for private reporting.
+
 - [Build handoff](docs/build-handoff.md)
 - [Stack and compatibility](docs/stack.md)
 - [CMS and editorial workflow](docs/cms.md)
@@ -38,3 +42,7 @@ On Linux CI, use `bun run test:install --with-deps`. The browser suite boots a p
 - [Operations](docs/operations.md)
 - [Skills and tools](docs/skills-and-tools.md)
 - [Knowledge bundle](knowledge/index.md)
+
+## License
+
+Project source and documentation are available under the [MIT License](LICENSE). The [shadcn components](apps/web/src/components/ui/LICENSE.md) and [vendored OKF tools](scripts/knowledge/vendor/okf/LICENSE.md) retain their upstream notices. Reference websites and external materials have their own terms.

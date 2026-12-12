@@ -8,18 +8,21 @@ sources:
   - id: brief
     resource: /references/preparation-brief.txt
     title: Website foundation preparation brief record
+  - id: repository
+    resource: https://github.com/Asymmetric-al/website-foundation
+    title: Public website foundation repository
 ---
 
 # Preparation scope
 
-The task is to leave a reproducible website foundation with a representative working slice and enough technical, content, design, SEO, and agent knowledge for a future builder to start independently. The target is the new local project workspace. No target remote URL was provided in the brief.[^brief]
+The task is to leave a reproducible website foundation with a representative working slice and enough technical, content, design, SEO, and agent knowledge for a future builder to start independently. The initial preparation took place in a local workspace. The follow-up authorized source publication in [Asymmetric-al/website-foundation](https://github.com/Asymmetric-al/website-foundation).[^brief]
 
 ## Requirements and boundaries
 
 - Establish and verify the application stack, UI system, content system, SEO baseline, executable quality checks, CI path, tooling, and agent entry points. The representative slice is the evidence that these pieces work together.[^brief]
 - Preserve source authority, approved wording, rights, and existing work. Keep reference-project identity, assets, content, credentials, and permissions with their originating projects.[^brief]
 - Apply WCAG 2.2 AA as the technical accessibility baseline. Record compatibility conflicts or unavailable capabilities alongside the evidence that can be verified locally.[^brief]
-- Local preparation is in scope. The brief gives no target branch, remote, PR, merge, deployment, purchase, production, or public indexing authorization. The full build and creative council require a separate prompt. Council roster and preferences were unspecified.[^brief]
+- The original brief covered local preparation. The follow-up authorized public, open-source delivery of the foundation repository. Website deployment, production indexing, and the full build and creative council remain separate decisions. Council roster and preferences were unspecified.[^brief]
 
 The [build brief](../website/build-brief.md) records the remaining work. The [source coverage](source-coverage.md) records which inputs could support preparation.
 

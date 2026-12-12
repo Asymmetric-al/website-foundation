@@ -8,4 +8,4 @@ Start with [README.md](README.md) and [the website build handoff](docs/build-han
 - Consult [the CMS runbook](docs/cms.md) before changes to content visibility, admin configuration, generated types or migrations. Public reads must use explicit published status, `draft: false`, and `overrideAccess: false`. Keep private preview authenticated.
 - Consult [the SEO brief](docs/seo.md) before changing routes, canonical policy, redirects or indexing, and [the OKF runbook](docs/knowledge.md) before updating organizational knowledge.
 - Preserve protected wording and source history. Development fixtures stay clearly labeled and outside production content.
-- Preparation delivery is local. The handoff records decisions needed before any follow-up council, authenticated service setup or publishing action.
+- The foundation source is published at [Asymmetric-al/website-foundation](https://github.com/Asymmetric-al/website-foundation). The handoff records decisions needed before any follow-up council, authenticated service setup or website deployment.

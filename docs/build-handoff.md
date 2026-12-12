@@ -1,6 +1,6 @@
 # Website build handoff
 
-Start with the [README](../README.md), [knowledge index](../knowledge/index.md), and [design guide](design.md). This local repository is the preparation target. Git started empty and the local branch is `main`. Core and GF-SITE are reference projects. The project identity, destination repository, brand and content sources, existing site, locale requirements, and external account ownership require confirmation.
+Start with the [README](../README.md), [knowledge index](../knowledge/index.md), and [design guide](design.md). The foundation is published on `main` at [Asymmetric-al/website-foundation](https://github.com/Asymmetric-al/website-foundation). Core and GF-SITE are reference projects. The target website's identity, brand and content sources, existing site, locale requirements, and external account ownership require confirmation.
 
 ## Run and review the foundation
 
@@ -18,7 +18,7 @@ The [verification notes](verification.md) record checks demonstrated during prep
 - Define creative direction, information architecture and responsive behavior with the follow-up. Build the real page families, journeys and editorial constraints. Complete production copy, licensed assets, templates and relevant collateral once the source requirements are confirmed. Approve the new canonical site and activate search and measurement with project-owned access.
 - Establish a permanent content and media owner before choosing remote hosting or replacing the local database. Rehearse production publishing, data migration, rollback, consent and accessibility before delivery.
 
-Delivery in this phase is local. A destination repository and explicit authority are needed for a remote branch, PR, merge, hosted preview or release. The later website build and its council require their follow-up prompt.
+Source publication is authorized under the [MIT License](../LICENSE). Website hosting, production release, and live search activation require separate project decisions and access. The later website build and its council require their follow-up prompt.
 
 ## Record future reviews
 
