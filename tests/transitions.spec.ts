@@ -311,31 +311,61 @@ test("the page stays visible through the handoff", async ({ page }) => {
   expect(Math.min(...samples)).toBeGreaterThanOrEqual(0.5);
 });
 
-test("pressing an expanded destination keeps its width until navigation", async ({
+// Clipped cards have the same layout width. Probe both visible edges to
+// distinguish a fully open link from a narrow painted strip.
+const fillsPanel = (panel: Element) => {
+  const { left, width, top, height } = panel.getBoundingClientRect();
+
+  return [0.1, 0.9].every((fraction) =>
+    panel.contains(
+      document.elementFromPoint(left + width * fraction, top + height / 2)
+    )
+  );
+};
+
+test("the expanded destination keeps its hit area on press without resizing the shelf", async ({
   page,
   isMobile,
 }) => {
   test.skip(isMobile, "Touch uses a scrolling shelf.");
   await page.goto("/#regions");
-  const panel = page.locator('.region-shelf a[href="/regions/annapurna"]');
+  const panel = page.locator("#region-annapurna");
+
+  const widths = await page
+    .locator(".region-shelf a")
+    .evaluateAll((links) => links.map((link) => link.clientWidth));
+
+  expect(await panel.evaluate(fillsPanel)).toBe(false);
   await panel.hover();
-  await panel.evaluate(async (link) => {
-    await Promise.allSettled(
-      link.getAnimations().map(async (item) => await item.finished)
-    );
-  });
-  const width = await panel.evaluate((link) => link.clientWidth);
-  const neighbour = page.locator(".region-shelf a").first();
-  expect(width).toBeGreaterThan(
-    await neighbour.evaluate((link) => link.clientWidth)
-  );
+  await expect.poll(async () => await panel.evaluate(fillsPanel)).toBe(true);
+  expect(
+    await page
+      .locator(".region-shelf a")
+      .evaluateAll((links) => links.map((link) => link.clientWidth))
+  ).toEqual(widths);
+
   await page.mouse.down();
 
   try {
-    expect(await panel.evaluate((link) => link.clientWidth)).toBe(width);
+    expect(await panel.evaluate(fillsPanel)).toBe(true);
   } finally {
     await page.mouse.up();
   }
 
   await expect(page).toHaveURL("/regions/annapurna");
+});
+
+test("All regions returns to the guide just read, including one beyond the first screen", async ({
+  page,
+}) => {
+  await page.goto("/regions/manaslu");
+  await page.getByRole("link", { name: "All regions", exact: true }).click();
+  await expect(page).toHaveURL("/#region-manaslu");
+  const panel = page.locator("#region-manaslu");
+
+  await expect(panel).toBeFocused();
+  await expect(panel).toBeInViewport({ ratio: 0.95 });
+  await expect.poll(async () => await panel.evaluate(fillsPanel)).toBe(true);
+  await panel.press("Enter");
+  await expect(page).toHaveURL("/regions/manaslu");
 });

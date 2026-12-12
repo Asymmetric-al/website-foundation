@@ -266,7 +266,7 @@
 }
 @media (prefers-reduced-motion: no-preference) {
   .print-panel:not([hidden]) figure {
-    animation: turn-print 340ms var(--quick-out);
+    animation: turn-print 230ms var(--quick-out);
   }
   .print-tabs button:after {
     transition: transform 180ms var(--quick-out);

@@ -33,3 +33,21 @@ export const SharedLandscape = ({
     {children}
   </ViewTransition>
 );
+
+// The cover and its caption change aspect ratio independently. Keep type out
+// of the photograph's crop and only pair captions for the selected guide.
+export const RegionCaption = ({
+  region,
+  children,
+}: {
+  region: string;
+  children: ReactNode;
+}) => (
+  <ViewTransition
+    name={`caption-${region}`}
+    default="none"
+    share={{ [`region-${region}`]: "guide-caption", default: "none" }}
+  >
+    {children}
+  </ViewTransition>
+);

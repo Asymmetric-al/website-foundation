@@ -133,6 +133,8 @@ export const regionalNotes = [
   },
 ];
 
+export const regionAnchor = (name: string) => `region-${name.toLowerCase()}`;
+
 export const regionPath = (name: string) => `/regions/${name.toLowerCase()}`;
 
 export const regions = regionalNotes.map(({ name }) => name);

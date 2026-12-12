@@ -92,10 +92,13 @@ body:not(:has(.hero)) .site-header {
   background: var(--background);
 }
 
-::view-transition-group(.morph) {
+::view-transition-group(.morph),
+::view-transition-group(.guide-caption) {
   animation-duration: var(--duration-move);
+  animation-timing-function: cubic-bezier(0.455, 0.03, 0.515, 0.955);
+}
+::view-transition-group(.morph) {
   z-index: 2;
-  animation-timing-function: cubic-bezier(0.25, 0.1, 0.25, 1);
 }
 ::view-transition-image-pair(.morph) {
   overflow: clip;
@@ -107,6 +110,19 @@ body:not(:has(.hero)) .site-header {
   height: 100%;
   width: 100%;
   object-fit: cover;
+}
+/* Use the destination's final text metrics, never the landscape's zoom.
+   Reserve staggering for the caption. The image stays visible throughout. */
+::view-transition-group(.guide-caption) {
+  z-index: 3;
+}
+::view-transition-old(.guide-caption) {
+  display: none;
+}
+::view-transition-new(.guide-caption) {
+  object-fit: none;
+  object-position: left bottom;
+  animation: 130ms ease-out 110ms both fade;
 }
 :root[data-keyboard]::view-transition-group(*),
 :root[data-keyboard]::view-transition-image-pair(*),
@@ -122,7 +138,8 @@ body:not(:has(.hero)) .site-header {
     .print-panel figure,
     .comparison-scroll,
     .saved-message,
-    .region-shelf a
+    .region-shelf a,
+    .region-shelf span
   ) {
   animation: none;
   transition: none;

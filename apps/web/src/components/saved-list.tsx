@@ -150,7 +150,12 @@ export const SavedList = () => {
       <EmptyHeader>
         <h2>Your shortlist is empty</h2>
         <p>Select the heart on a trip to save it here.</p>
-        <Link id="browse-trips" href="/trips" className="text-link">
+        <Link
+          id="browse-trips"
+          transitionTypes={["nav-back"]}
+          href="/trips"
+          className="text-link"
+        >
           Explore trips <ArrowRight size={18} />
         </Link>
       </EmptyHeader>

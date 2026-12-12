@@ -198,6 +198,7 @@ textarea {
   flex-direction: column;
   justify-content: end;
   container-type: inline-size;
+  scroll-margin-block-start: clamp(12rem, 24vh, 15rem);
   background: #082229;
 }
 .region-shelf a:focus-visible {
@@ -240,43 +241,87 @@ textarea {
   line-height: 1.45;
   margin-top: -0.8rem;
 }
+.panel-spine {
+  display: none;
+}
 @media (min-width: 961px) {
-  .region-shelf a:first-child {
-    flex-grow: 3.6;
+  /* Five one-track windows leave two tracks for the open landscape. Keep
+     every image three tracks wide, revealing one or three without reflow. */
+  .region-shelf {
+    --gutter: clamp(0.5rem, 1vw, 0.9rem);
+    display: grid;
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    gap: var(--gutter);
+    overflow: clip;
   }
-  .region-shelf:has(a:focus-visible) a {
-    flex-grow: 1;
+  .region-shelf::before {
+    content: "";
   }
-  .region-shelf:has(a:focus-visible) a:focus-visible {
-    flex-grow: 3.6;
+  .region-shelf a {
+    --wing: calc((100% + var(--gutter)) / 3);
+    --shift: var(--wing);
+    --reveal: 0;
+    width: calc(300% + 2 * var(--gutter));
+    justify-self: center;
+    transform: translateX(var(--shift));
+    clip-path: inset(0 var(--wing) round 0.75rem);
   }
-  @container (width < 17rem) {
-    .region-shelf .panel-label {
-      writing-mode: vertical-rl;
-      transform: rotate(180deg);
-      align-self: center;
-      gap: 0.8rem;
-      margin-block: 0;
-      margin-inline: 1.6rem;
-      white-space: nowrap;
-    }
-    .panel-label svg,
-    .panel-caption {
-      display: none;
-    }
+  .region-shelf a:focus-visible {
+    outline-offset: -4px;
+  }
+  .panel-spine {
+    position: absolute;
+    bottom: 1.6rem;
+    display: block;
+    align-self: center;
+    writing-mode: vertical-rl;
+    transform: rotate(180deg);
+    font-size: 1.45rem;
+    line-height: 1.1;
+    font-weight: 640;
+    letter-spacing: -0.035em;
+    opacity: calc(1 - var(--reveal));
+  }
+  .panel-label,
+  .panel-caption {
+    opacity: var(--reveal);
+  }
+  .region-shelf a:has(~ a:focus) {
+    --shift: calc(-1 * var(--wing));
+  }
+  .region-shelf:not(:focus-within) a:first-child,
+  .region-shelf a:focus {
+    --shift: 0px;
+    --reveal: 1;
+    clip-path: inset(0 0 round 0.75rem);
   }
 }
 @media (min-width: 961px) and (hover: hover) and (pointer: fine) {
-  .region-shelf:has(a:hover):not(:has(a:focus-visible)) a {
-    flex-grow: 1;
+  .region-shelf:not(:has(a:focus-visible)) a:hover ~ a {
+    --shift: var(--wing);
+    --reveal: 0;
+    clip-path: inset(0 var(--wing) round 0.75rem);
   }
-  .region-shelf:has(a:hover):not(:has(a:focus-visible)) a:hover {
-    flex-grow: 3.6;
+  .region-shelf:not(:has(a:focus-visible)) a:has(~ a:hover) {
+    --shift: calc(-1 * var(--wing));
+    --reveal: 0;
+    clip-path: inset(0 var(--wing) round 0.75rem);
+  }
+  .region-shelf:not(:has(a:focus-visible)) a:hover {
+    --shift: 0px;
+    --reveal: 1;
+    clip-path: inset(0 0 round 0.75rem);
   }
 }
 @media (min-width: 961px) and (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
   .region-shelf:not(:has(a:focus-visible)) a {
-    transition: flex-grow 390ms var(--quick-out);
+    transition:
+      transform 250ms var(--quick-out),
+      clip-path 250ms var(--quick-out);
+  }
+  .region-shelf:not(:has(a:focus-visible))
+    :is(.panel-spine, .panel-label, .panel-caption) {
+    transition: opacity 150ms ease;
   }
 }
 @media (max-width: 960px) {

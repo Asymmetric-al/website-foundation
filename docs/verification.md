@@ -2,6 +2,16 @@
 
 Use the [repository verification skill](../.agents/skills/foundation-verify/SKILL.md) to repeat the checks from clean source. Local development uses the pinned Bun and Node runtimes. The default browser checks target Chromium.
 
+## Region motion and navigation review · 13 December 2026
+
+Production build `65uiAiHd7GPJXuMQ71gjI` used app tree `5d73e2de6e46` and tests `fb5ef050c803` with unchanged catalogue, artwork, framework and UI SDK. See [the design decisions](design.md#choosing-a-region).
+
+- Reviewed the [Next.js App Router guide](https://nextjs.org/docs/app/guides/view-transitions) against the copy installed with 16.5.1, the [React lifecycle](https://react.dev/reference/react/ViewTransition) and [browser animation guidance](https://web.dev/articles/animations-guide). Retain the built-in integration. React owns capture and cancellation. The header stays separate. Popstate, search, typing, reduced motion and keyboard activation remain quiet.
+- Inspect both edges of a painted panel. The element’s width alone cannot tell whether a clipped link is usable. The Playwright checks compare hit areas before and during the press, check that adjacent cards kept their widths and return from Manaslu to the correct focused panel. The linked fragment also works as an ordinary anchor. Test the photo crop separately from the label at both aspect ratios.
+- For a comparable profile, open the production site at `/#regions` in Chromium at 1366 × 820. With video and screenshots off, sample DevTools Performance metrics before hovering Annapurna and again after the panel settles. Compare LayoutCount and RecalcStyleCount deltas. In separate desktop and 390 × 844 touch runs, sample animation-frame timestamps while the native transition is active. Review home, trip detail, directory layouts, card and return, field guides and the article-to-planner link. Use [long animation frame entries](https://developer.chrome.com/docs/web-platform/long-animation-frames) to investigate pauses. Callback spacing is a diagnostic, not a count of presented GPU frames.
+- The GPU-enabled desktop comparison went from 44 layouts and 148 style passes to two layouts and 14 style passes for that hover. In the final 20-route sample, 16 changes had no observed frame interval above 19ms. The other four showed gaps up to 71ms. Runs depend on cache and host load. This is local evidence, with no guarantee of perfect playback.
+- The extended production suite (`MOTION_BROWSERS=all`, `bun run test --workers=1`) passed 95 cases with nine device-specific skips and no retries. Reviewed separate desktop and mobile recordings with both directions of the caption change. Mobile checks use browser emulation.
+
 ## Transition continuity · 13 December 2026
 
 Local production build `QcinHzcnviLulkG6TnGI5` (app tree `270dd3acb6ed`, tests `1c2aa2ff6399`) on the same catalogue, fonts, media, Node and Bun as the first transition review. [Motion guidance](design.md#view-transitions) and [browser checks](../tests/transitions.spec.ts) cover the updated behaviour.

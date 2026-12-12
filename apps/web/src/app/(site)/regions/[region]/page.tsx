@@ -5,10 +5,19 @@ import { notFound } from "next/navigation";
 
 import { LandscapeViewer } from "@/components/landscape-viewer";
 import { PageSchema } from "@/components/page-schema";
-import { PageTurn, SharedLandscape } from "@/components/page-turn";
+import {
+  PageTurn,
+  RegionCaption,
+  SharedLandscape,
+} from "@/components/page-turn";
 import { TripDirectory } from "@/components/trip-directory";
 import { routeMetadata } from "@/lib/page-metadata";
-import { isAbroad, regionalNotes, regionPath } from "@/lib/regions";
+import {
+  isAbroad,
+  regionalNotes,
+  regionPath,
+  regionAnchor,
+} from "@/lib/regions";
 import { photoPath, trips } from "@/lib/trips";
 
 interface RegionProps {
@@ -52,7 +61,7 @@ export default async function RegionPage(props: RegionProps) {
         <nav className="region-turn" aria-label="Field guides">
           <Link
             transitionTypes={["nav-back", `region-${note.name}`]}
-            href="/#regions"
+            href={`/#${regionAnchor(note.name)}`}
             className="text-link"
           >
             <ArrowLeft size={18} />
@@ -76,17 +85,19 @@ export default async function RegionPage(props: RegionProps) {
               sizes="90vw"
               preload
             />
-            <div>
-              <h1>{note.name}</h1>
-              <p>
-                {isAbroad(note.name) ? "Beyond Nepal" : "Nepal"}{" "}
-                <span aria-hidden> / </span>{" "}
-                <a href="#regional-trips">
-                  {routes.length} {routes.length === 1 ? "trip" : "trips"}{" "}
-                  <ArrowDown size={16} />
-                </a>
-              </p>
-            </div>
+            <RegionCaption region={note.name}>
+              <div>
+                <h1>{note.name}</h1>
+                <p>
+                  {isAbroad(note.name) ? "Beyond Nepal" : "Nepal"}{" "}
+                  <span aria-hidden> / </span>{" "}
+                  <a href="#regional-trips">
+                    {routes.length} {routes.length === 1 ? "trip" : "trips"}{" "}
+                    <ArrowDown size={16} />
+                  </a>
+                </p>
+              </div>
+            </RegionCaption>
             <LandscapeViewer title={note.name} src={photoPath(note.image)} />
           </div>
         </SharedLandscape>

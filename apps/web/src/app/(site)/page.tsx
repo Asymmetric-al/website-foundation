@@ -4,11 +4,16 @@ import Link from "next/link";
 
 import { JourneyPrints } from "@/components/journey-prints";
 import { PageSchema } from "@/components/page-schema";
-import { PageTurn, SharedLandscape } from "@/components/page-turn";
+import {
+  PageTurn,
+  RegionCaption,
+  SharedLandscape,
+} from "@/components/page-turn";
+import { RegionIndex } from "@/components/region-index";
 import { TripFinder } from "@/components/trip-finder";
 import { TripHero } from "@/components/trip-hero";
 import { routeMetadata } from "@/lib/page-metadata";
-import { regionPath, regionalNotes } from "@/lib/regions";
+import { regionPath, regionalNotes, regionAnchor } from "@/lib/regions";
 import { trips, photoPath } from "@/lib/trips";
 
 export const metadata = routeMetadata(
@@ -52,7 +57,7 @@ export default function HomePage() {
           </div>
           <JourneyPrints />
         </section>
-        <section id="regions" className="regions-band">
+        <RegionIndex>
           <div className="site-width">
             <div className="regions-title">
               <div>
@@ -70,6 +75,7 @@ export default function HomePage() {
               {regionalNotes.slice(0, 5).map((note) => (
                 <SharedLandscape key={note.name} name={`region-${note.name}`}>
                   <Link
+                    id={regionAnchor(note.name)}
                     transitionTypes={["nav-forward", `region-${note.name}`]}
                     href={regionPath(note.name)}
                   >
@@ -79,11 +85,18 @@ export default function HomePage() {
                       fill
                       sizes="(max-width:900px) 85vw, 43vw"
                     />
-                    <span className="panel-label">
+                    <span className="panel-spine" aria-hidden="true">
                       {note.name}
-                      <ArrowUpRight size={20} />
                     </span>
-                    <span className="panel-caption">{note.headline}</span>
+                    <RegionCaption region={note.name}>
+                      <span>
+                        <span className="panel-label">
+                          {note.name}
+                          <ArrowUpRight size={20} />
+                        </span>
+                        <span className="panel-caption">{note.headline}</span>
+                      </span>
+                    </RegionCaption>
                   </Link>
                 </SharedLandscape>
               ))}
@@ -92,6 +105,7 @@ export default function HomePage() {
               {regionalNotes.slice(5).map((note) => (
                 <Link
                   key={note.name}
+                  id={regionAnchor(note.name)}
                   transitionTypes={["nav-forward"]}
                   href={regionPath(note.name)}
                 >
@@ -104,7 +118,7 @@ export default function HomePage() {
               </Link>
             </div>
           </div>
-        </section>
+        </RegionIndex>
         <section className="base-story site-width">
           <div className="story-image">
             <Image

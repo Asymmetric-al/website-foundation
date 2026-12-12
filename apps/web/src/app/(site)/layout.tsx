@@ -164,7 +164,11 @@ export default function SiteLayout({
             <h2>
               Where will you <em>go next?</em>
             </h2>
-            <Link className="cta" href="/plan?purpose=custom">
+            <Link
+              className="cta"
+              transitionTypes={["nav-forward"]}
+              href="/plan?purpose=custom"
+            >
               Design a custom trip <span aria-hidden="true">↗</span>
             </Link>
           </div>
@@ -179,7 +183,9 @@ export default function SiteLayout({
                 </p>
               </div>
               <nav aria-label="Explore">
-                <Link href="/trips">All trips</Link>
+                <Link transitionTypes={["reading"]} href="/trips">
+                  All trips
+                </Link>
                 <Link href="/#regions">Regional field guides</Link>
                 <Link href="/saved">Saved trips</Link>
                 <Link transitionTypes={["reading"]} href="/pages/travel-guide">
