@@ -55,6 +55,9 @@ const HeroSlide = ({ trip, first }: { trip: Trip; first: boolean }) => {
             {trip.name.slice(split + 1)}
           </h2>
           <TripFacts trip={trip} />
+          <p className="hero-promise">
+            Guided journeys in Nepal, planned in Kathmandu.
+          </p>
           <Link href={tripPath(trip)} className="cta hero-cta">
             Explore {trip.activity === "Trekking" ? "trek" : "trip"}{" "}
             <ArrowRight size={20} />

@@ -75,6 +75,7 @@ export default function SiteLayout({
               </div>
               <nav aria-label="Explore">
                 <Link href="/trips">All trips</Link>
+                <Link href="/#regions">Regional field guides</Link>
                 <Link href="/saved">Saved trips</Link>
                 <Link href="/pages/travel-guide">Travel guide</Link>
                 <Link href="/pages/about">About us</Link>

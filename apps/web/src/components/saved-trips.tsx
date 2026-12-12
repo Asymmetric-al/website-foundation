@@ -27,12 +27,21 @@ const read = () => {
   }
 };
 
-export const useSavedTrips = () =>
-  useSyncExternalStore(subscribe, read, () => "")
-    .split(",")
-    .filter(Boolean);
+export const useSavedSnapshot = () =>
+  useSyncExternalStore(subscribe, read, () => null);
 
-export const SaveTrip = ({ slug, name }: { slug: string; name: string }) => {
+export const useSavedTrips = () =>
+  (useSavedSnapshot() ?? "").split(",").filter(Boolean);
+
+export const SaveTrip = ({
+  slug,
+  name,
+  onRemove,
+}: {
+  slug: string;
+  name: string;
+  onRemove?: () => void;
+}) => {
   const saved = useSavedTrips();
 
   const toggle = (pressed: boolean) => {
@@ -51,6 +60,10 @@ export const SaveTrip = ({ slug, name }: { slug: string; name: string }) => {
       fallback = undefined;
     } catch {
       fallback = value;
+    }
+
+    if (!pressed) {
+      onRemove?.();
     }
 
     window.dispatchEvent(new Event(eventName));

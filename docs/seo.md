@@ -8,10 +8,11 @@ The new site addresses English-speaking visitors comparing routes in Nepal. The 
 | --- | --- | --- |
 | `/` | Discover a featured trip and start filtering | Eligible at the root when indexing is enabled |
 | `/trips` and `/trips/[slug]` | Find and compare routes, then review one route | Self-canonical. Search and filter combinations canonicalize to the catalog. |
-| `/plan` | Prepare an email enquiry or reach the office directly | Canonicalize preselected trips to the planner |
-| `/saved` | Browser-local shortlist | Noindex, excluded from the sitemap |
+| /regions/[region] | Choose between the five regions and reach matching routes | Self-canonical with a regional introduction and planning question |
+| `/plan` | Prepare an email enquiry or reach the office directly | Canonicalize trip, region and shortlist requests to the planner |
+| `/saved` | Browser-local route comparison | Noindex, excluded from the sitemap |
 | `/pages/foundation` | Labeled, editable CMS fixture | Noindex, absent from the sitemap, unavailable on an indexing-enabled build |
-| `/pages/[slug]` | A published, approved content page once one exists | A self-canonical HTTPS URL, route metadata and sitemap inclusion with indexing enabled |
+| `/pages/[slug]` | Published About and travel guide articles | A self-canonical HTTPS URL, route metadata and sitemap inclusion with indexing enabled |
 | `/preview/[slug]` | A signed-in editor reviews a saved draft | Authenticated, noindex, absent from sitemap. Anonymous request returns 404. |
 | `/admin`, `/api` | Editor interface and content API | Noindex. Payload enforces access. |
 | `/sample` | Local demonstration of a permanent route migration | HTTP 308 to the sample during local review |
@@ -25,13 +26,13 @@ Route intent includes comparing trip duration, identifying a high point, reading
 - The homepage uses an explicit title and description. Article metadata uses the CMS title and summary with optional editor overrides. The preview reports noindex in HTML and HTTP. Private URLs use access control. Review social and icon assets with the operator before enabling sharing on the live domain.
 - Sharing images use the configured HTTPS site origin or a validated loopback origin and its actual review port. Preview requests with other hosts require a configured site origin to emit absolute sharing image URLs.
 - The public route reads fresh published content. Route-level cache stays off so publishing updates visible text and metadata on the next request. Sitemap output omits drafts and fixtures. Add last-modified only after identifying a timestamp that accurately reflects the published revision. Keep language alternatives pending until locale inventory and domain strategy exist.
-- Public eligible pages expose `WebPage` structured data built from the visible title, summary and canonical URL. Any additional schema type requires corresponding visible, governed content. Test JSON parsing plus the canonical and entity consistency before production. [Google structured data](https://developers.google.com/search/docs/appearance/structured-data/intro-structured-data)
+- The home page identifies the TravelAgency with its visible contact details. Eligible articles, regions, catalog and trips expose `WebPage` structured data built from the visible title, summary and canonical URL. Any additional schema type requires corresponding visible, governed content. Test JSON parsing plus the canonical and entity consistency before production. [Google structured data](https://developers.google.com/search/docs/appearance/structured-data/intro-structured-data)
 - Write distinct titles and descriptions for the user's purpose, use descriptive internal links and image alternatives, and avoid adding unsupported statements for rankings. Structured data, snippet appearance and indexing are separate. [Search Essentials](https://developers.google.com/search/docs/essentials)
 - Preview stays crawlable enough for Google to observe noindex. Restrict remote previews with hosting authentication as well. [Google indexing controls](https://developers.google.com/search/docs/crawling-indexing/block-indexing)
 
 ## Local audit
 
-Run `bun run build && bun run test` after setup and Chromium installation. The Playwright suite checks raw HTTP plus JavaScript-rendered output, redirects, missing routes, extraction of actual internal links, icon/social responses, and page/sitemap indexing. It exercises the expected route set for the foundation. Expand project-specific crawl coverage as navigation and inventory grow.
+Run `bun run build && bun run test` after setup and Chromium installation. The Playwright suite checks raw HTTP plus JavaScript-rendered output, redirects, missing routes, extraction of actual internal links, icon/social responses, and page/sitemap indexing. Use the [route sweep](../scripts/check-routes.mjs) on a clean seed with `bun run seo:routes` at port 3100. For an index-enabled loopback build, supply both the local HTTP URL and the configured HTTPS canonical origin as arguments. The sweep expects exactly 22 eligible pages in public mode and none in review mode. Update its inventory with every new publication. [Permanent redirects](../apps/web/src/lib/redirects.ts) cover selected matching routes, regional introductions, enquiry and booking intent and previous share artwork. A historic booking URL opens an enquiry, with no transaction implied. The crawler requires absolute canonical links and compares parsed URLs so an origin and its root slash are equivalent. It verifies the planner email fallback and the group PDF with scripting disabled.
 
 Start the production build on `127.0.0.1:3100` and run `bun run seo:audit`. Lighthouse uses the installed Chromium binary and writes `artifacts/lighthouse.json`. CI asserts deterministic page title, description, viewport and HTTP status audits. Performance measurements are recorded for comparison. The intentional preview noindex affects SEO scoring. Repeat runs under the same conditions when evaluating a change. [Lighthouse overview](https://developer.chrome.com/docs/lighthouse/overview)
 

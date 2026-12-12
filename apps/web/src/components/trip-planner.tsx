@@ -3,6 +3,7 @@
 import { ArrowRight, Copy, Mail } from "lucide-react";
 import { useRef, useState } from "react";
 
+import { useSavedSnapshot } from "@/components/saved-trips";
 import { Button } from "@/components/ui/button";
 import {
   Field,
@@ -13,8 +14,52 @@ import {
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { contact } from "@/lib/contact";
+import { trips } from "@/lib/trips";
 
-export const TripPlanner = ({ initial }: { initial?: string }) => {
+interface PlannerProps {
+  initial?: string;
+  notes?: string;
+  shortlist: boolean;
+}
+
+export const TripPlanner = ({ initial, notes, shortlist }: PlannerProps) => {
+  const snapshot = useSavedSnapshot();
+
+  const saved = new Set(shortlist ? snapshot?.split(",") : []);
+
+  const selected = trips.filter(({ slug }) => saved.has(slug));
+
+  const comparing = selected.length > 1;
+
+  const names = new Intl.ListFormat("en-GB").format(
+    selected.map((trip) => trip.name)
+  );
+
+  const prompt = comparing
+    ? `Could you compare ${names} for our group? We’d like to understand the longest walking day, overnight stops and cost of each option.`
+    : selected[0]?.question;
+
+  return (
+    <EnquiryForm
+      key={snapshot === null ? "pending" : "ready"}
+      ready={snapshot !== null}
+      initial={
+        initial ?? (comparing ? "comparing routes in Nepal" : selected[0]?.name)
+      }
+      notes={notes ?? prompt}
+    />
+  );
+};
+
+const EnquiryForm = ({
+  initial,
+  notes,
+  ready,
+}: {
+  initial?: string;
+  notes?: string;
+  ready: boolean;
+}) => {
   const [message, setMessage] = useState("");
   const [feedback, setFeedback] = useState("");
   const preview = useRef<HTMLHeadingElement>(null);
@@ -56,6 +101,10 @@ export const TripPlanner = ({ initial }: { initial?: string }) => {
 
   return (
     <div className="planner-panel">
+      <noscript>
+        Please email or call the office above. The draft editor needs
+        JavaScript.
+      </noscript>
       <form
         method="post"
         hidden={Boolean(message)}
@@ -64,72 +113,75 @@ export const TripPlanner = ({ initial }: { initial?: string }) => {
           review(new FormData(event.currentTarget));
         }}
       >
-        <FieldGroup>
-          <Field>
-            <FieldLabel>Trip or destination</FieldLabel>
-            <Input
-              ref={route}
-              required
-              pattern=".*\S.*"
-              maxLength={90}
-              name="trip"
-              defaultValue={initial}
-              placeholder="A route, region or custom trip"
-            />
-            <FieldError />
-          </Field>
-          <div className="field-row">
+        <fieldset disabled={!ready}>
+          <FieldGroup>
             <Field>
-              <FieldLabel>Travel dates</FieldLabel>
+              <FieldLabel>Trip or destination</FieldLabel>
+              <Input
+                ref={route}
+                required
+                pattern=".*\S.*"
+                maxLength={90}
+                name="trip"
+                defaultValue={initial}
+                placeholder="A route, region or custom trip"
+              />
+              <FieldError />
+            </Field>
+            <div className="field-row">
+              <Field>
+                <FieldLabel>Travel dates</FieldLabel>
+                <Input
+                  required
+                  pattern=".*\S.*"
+                  name="dates"
+                  maxLength={70}
+                  placeholder="Month or flexible"
+                />
+                <FieldError />
+              </Field>
+              <Field>
+                <FieldLabel>Group size</FieldLabel>
+                <Input
+                  required
+                  max={999}
+                  name="group"
+                  type="number"
+                  min={1}
+                  step={1}
+                  defaultValue="2"
+                />
+                <FieldError />
+              </Field>
+            </div>
+            <Field>
+              <FieldLabel>Your name</FieldLabel>
               <Input
                 required
                 pattern=".*\S.*"
-                name="dates"
-                maxLength={70}
-                placeholder="Month or flexible"
+                name="name"
+                autoComplete="name"
+                maxLength={80}
               />
               <FieldError />
             </Field>
             <Field>
-              <FieldLabel>Group size</FieldLabel>
-              <Input
-                required
-                max={999}
-                name="group"
-                type="number"
-                min={1}
-                step={1}
-                defaultValue="2"
+              <FieldLabel>
+                Anything else? <span>(Optional)</span>
+              </FieldLabel>
+              <Textarea
+                rows={notes !== undefined && notes.length > 135 ? 7 : 4}
+                name="notes"
+                defaultValue={notes}
+                maxLength={500}
+                placeholder="Your experience, preferred pace or questions"
               />
               <FieldError />
             </Field>
-          </div>
-          <Field>
-            <FieldLabel>Your name</FieldLabel>
-            <Input
-              required
-              pattern=".*\S.*"
-              name="name"
-              autoComplete="name"
-              maxLength={80}
-            />
-            <FieldError />
-          </Field>
-          <Field>
-            <FieldLabel>
-              Anything else? <span>(Optional)</span>
-            </FieldLabel>
-            <Textarea
-              rows={4}
-              name="notes"
-              maxLength={500}
-              placeholder="Your experience, preferred pace or questions"
-            />
-            <FieldError />
-          </Field>
-        </FieldGroup>
+          </FieldGroup>
+        </fieldset>
         <p>Review your enquiry here, then send it from your email app.</p>
-        <Button type="submit" className="cta">
+        <Button disabled={!ready} type="submit" className="cta">
           Review enquiry <ArrowRight />
         </Button>
       </form>

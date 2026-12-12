@@ -1,6 +1,6 @@
 # Frontier Treks
 
-Explore 12 journeys in Nepal, compare route details, save trips on this device and prepare a personalised enquiry. The local build uses Next.js, shadcn with UI SDK, and Payload. See the [project handoff](docs/build-handoff.md) for editorial and release boundaries.
+Explore 12 journeys in five regions of Nepal, save trips on this device, compare their high points and durations and prepare a personalised enquiry. The local build uses Next.js, shadcn with UI SDK, and Payload. See the [project handoff](docs/build-handoff.md) for editorial and release boundaries.
 
 ## Run locally
 
@@ -28,12 +28,14 @@ python -m pip install -r scripts/knowledge/requirements.txt
 python -B scripts/knowledge/check.py
 ```
 
-On Linux CI, use `bun run test:install --with-deps`. The browser suite boots a production build with a fresh local database. For a manual production review, use `bun run start --port 3100` after building, then `bun run seo:audit` from another terminal.
+On Linux CI, use `bun run test:install --with-deps`. The browser suite boots a production build with a fresh local database. For a manual production review, use `bun run start --port 3100` after building, then run both the route sweep with `bun run seo:routes` and `bun run seo:audit` from another terminal.
 
 ## Contributing
 
 Open a GitHub issue for proposals or reproducible bugs. For code changes, include the affected checks in your pull request. Keep example content as fixtures and remove credentials or private data from submissions. See [SECURITY.md](SECURITY.md) for private reporting.
 
+- [Two-pass delivery and verification](docs/pass-2.md#delivery-evidence)
+- [Communication templates and exports](collateral/README.md)
 - [Build handoff](docs/build-handoff.md)
 - [Stack and compatibility](docs/stack.md)
 - [CMS and editorial workflow](docs/cms.md)

@@ -2,6 +2,7 @@ import type { MetadataRoute } from "next";
 
 import { listPublicPages } from "@/cms/pages";
 import { getCanonicalPageUrl } from "@/lib/page-metadata";
+import { regionPath, regionalNotes } from "@/lib/regions";
 import { canIndexSite, getSiteOrigin } from "@/lib/site";
 import { trips, tripPath } from "@/lib/trips";
 
@@ -16,7 +17,13 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
 
   const pages = await listPublicPages();
 
-  const routes = ["/", "/trips", "/plan", ...trips.map(tripPath)];
+  const routes = [
+    "/",
+    "/trips",
+    "/plan",
+    ...trips.map(tripPath),
+    ...regionalNotes.map((note) => regionPath(note.name)),
+  ];
 
   const articles = pages.flatMap((page) => {
     const url = getCanonicalPageUrl(page);

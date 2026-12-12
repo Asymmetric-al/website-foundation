@@ -2,7 +2,9 @@
 
 Use the [repository verification skill](../.agents/skills/foundation-verify/SKILL.md) to repeat the checks from clean source. Local development uses the pinned Bun and Node runtimes. Browser checks target Chromium.
 
-## Frontier Treks branch
+Current results are in the [second implementation record](pass-2.md#delivery-evidence). The [first implementation record](pass-1.md) preserves the earlier baseline.
+
+## Original Frontier Treks branch (historical)
 
 - The production route sweep covered 18 visitor pages, the destination and activity links, all trip links, 16 WebP assets, and real 404 responses for absent paths, a missing trip and an unsigned preview. The 390-pixel browser also selected the 49 KB AVIF crop of the lead landscape.
 - Chromium passed desktop and mobile journeys for keyboard and touch menus, carousel controls, search by name and filters, empty results, saved state after reload, editable email drafts, published articles and draft privacy. The suite runs the viewport-independent HTTP case once. A separate check followed the skip link and used the carousel and activity filter by keyboard in forced colours. Check with assistive technology users and real devices before making a conformance claim.

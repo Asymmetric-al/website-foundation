@@ -5,7 +5,7 @@ description: Records which brand inputs and collateral are missing, what is retr
 resource: /references/asset-and-collateral-inventory.csv
 status: draft
 tags: [assets, brand, collateral]
-generated: { by: "codex/gpt-6.3-astra", at: "2026-12-12T10:24:20Z" }
+generated: { by: "codex/gpt-6.3-astra", at: "2026-12-12T15:48:02Z" }
 sources:
   - id: inventory
     resource: /references/asset-and-collateral-inventory.csv
@@ -31,6 +31,8 @@ Repository file `docs/design.md` governs the technical design foundation. Its to
 ## Build assets
 
 This branch proposes a new mountain mark, slate and orange palette, DM Sans typography and original AI-generated landscape illustrations. The images are stored under repository path `apps/web/public/images/`. They illustrate trip settings and make no claims about route conditions or guide identities. Review the imagery with the operator before publication. The supplied reconstruction informed visitor needs only.[^coverage]
+
+Use the repository’s collateral/README.md for the proposed SVG marks, group worksheet, email response, editorial copy and share graphics. The editable planning-brief.html source is in collateral. Its blank PDF is in apps/web/public and linked from /plan. Keep completed copies outside the repository. Preserve AI disclosures, verify rights and obtain operator sign-off before distribution. In Payload choose one of four reviewed technical image keys, write a description for the selected image and check the preview. The register distinguishes these proposals from unavailable owner originals.[^inventory]
 
 ## Asset intake
 

@@ -21,6 +21,7 @@
     "test:serve": "bun run cms:migrate && bun run cms:seed && bun run start --port 3100",
     "cms:migrate": "bun run --filter @site/web cms:migrate",
     "cms:seed": "bun run --filter @site/web cms:seed",
+    "seo:routes": "node scripts/check-routes.mjs",
     "seo:audit": "node scripts/lighthouse.mjs"
   },
   "devDependencies": {

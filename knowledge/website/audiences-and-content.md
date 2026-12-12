@@ -4,7 +4,7 @@ title: Audience and content discovery
 description: Frames the evidence needed to choose visitor journeys, page purposes, copy, and content ownership.
 status: draft
 tags: [audiences, content, visitor-purpose]
-generated: { by: "codex/gpt-6.3-astra", at: "2026-12-12T10:24:20Z" }
+generated: { by: "codex/gpt-6.3-astra", at: "2026-12-12T15:48:02Z" }
 sources:
   - id: brief
     resource: /references/preparation-brief.txt
@@ -18,9 +18,16 @@ sources:
 
 This build serves people comparing trips in Nepal and groups planning a custom route. A first-time trekker can filter by region and length, a climber can compare approaches and high points, and a group can save options on a shared device. A visitor can review an enquiry and choose how to send it. These are working audience assumptions inferred from trip listings. Audience research, locale priorities and offers need confirmation.[^coverage]
 
-## Candidate page briefs
+## Implemented journeys
 
-These working prompts support a later information architecture discussion. Validate their relevance before assigning routes or writing publishable copy.[^brief]
+- First visit. Compare five landscapes from the home page or use the trip finder. Each regional guide explains a route choice, leads to actual trips and offers a question to edit.
+- Individual route. Read length, high point, grade and three highlights. The route question asks about a specific decision. Confirm the itinerary, fitness expectations and cost with the operator.
+- Group decision. Heart two or more routes on one device. Saved trips aligns their facts and prepares a comparison for the email draft. The group worksheet is available on the planner. Sharing the planner URL does not share the local list.
+- Contact. Edit the draft and send it in an email app or copy it. The website makes no reservation. The office contact links remain usable without JavaScript.[^coverage]
+
+## Questions for operator validation
+
+These prompts identify evidence still needed before public release.[^brief]
 
 | Visitor purpose to test | Evidence needed | Content preparation |
 | --- | --- | --- |

@@ -51,6 +51,33 @@ export const getPreviewPage = async (
   return docs[0] ?? null;
 };
 
+export const getRelatedReading = async ({ id, relatedReading }: Page) => {
+  // Never trust a populated preview relationship or forward the editor session.
+  if (!Number.isSafeInteger(relatedReading) || relatedReading === id) {
+    return null;
+  }
+
+  const payload = await getPayload({ config });
+
+  const { docs } = await payload.find({
+    collection: "pages",
+    depth: 0,
+    draft: false,
+    limit: 1,
+    overrideAccess: false,
+    select: { slug: true, title: true },
+    where: {
+      id: { equals: relatedReading },
+      _status: { equals: "published" },
+      isFixture: { equals: false },
+    },
+  });
+
+  const page = docs.at(0);
+
+  return page && isPageSlug(page.slug) && page.title.trim() ? page : null;
+};
+
 export const listPublicPages = async (): Promise<Page[]> => {
   const payload = await getPayload({ config });
 
