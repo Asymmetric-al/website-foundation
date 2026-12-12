@@ -10,6 +10,8 @@ Use the `ui-sdk-nova` shadcn base for application-owned interactive primitives. 
 
 Keep application layout and content rendered on the server. Use client boundaries for interactive controls. Contrast, keyboard access, zoom, text wrapping, pointer targets and reduced motion are design checks. Evaluate overlays at narrow widths and at zoom. Load a brand font or imagery after provenance, licensing and a design purpose are established.
 
+The [local icon](<../apps/web/src/app/(site)/icon.png>) and [generated share image](<../apps/web/src/app/(site)/social-image/route.tsx>) are project-authored demonstration assets. Replace them with approved exports when the organization supplies its marks and sharing guidelines.
+
 ## Creative inputs still needed
 
 Confirm the organization's approved marks and variants, colors, typefaces, imagery, motion constraints, voice and protected text. Provide editable templates and export rights where relevant. Record governing material in the [knowledge bundle](../knowledge/index.md) and update this guide with the resulting implementation decisions.

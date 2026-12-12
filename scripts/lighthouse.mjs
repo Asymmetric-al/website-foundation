@@ -51,7 +51,7 @@ try {
   for (const name of [
     "document-title",
     "meta-description",
-    "viewport",
+    "meta-viewport",
     "http-status-code",
   ]) {
     if (report.audits[name]?.score !== 1) {
