@@ -5,7 +5,7 @@ description: Records which brand inputs and collateral are missing, what is retr
 resource: /references/asset-and-collateral-inventory.csv
 status: draft
 tags: [assets, brand, collateral]
-generated: { by: "codex/gpt-6.2-sol", at: "2026-12-12T08:41:07Z" }
+generated: { by: "codex/gpt-6.3-astra", at: "2026-12-12T10:24:20Z" }
 sources:
   - id: inventory
     resource: /references/asset-and-collateral-inventory.csv
@@ -27,6 +27,10 @@ The [asset and collateral inventory](../references/asset-and-collateral-inventor
 The [source coverage inventory](../references/source-coverage.csv), [preparation brief record](../references/preparation-brief.txt), and [asset and collateral inventory](../references/asset-and-collateral-inventory.csv) are local project preparation artifacts. The brand handoff can start from these registers. No authorized, verified target photos, fonts, logos, illustrations, social imagery, editable collateral templates, or finished brand kit were supplied.[^inventory][^coverage]
 
 Repository file `docs/design.md` governs the technical design foundation. Its tokens, typography, and component conventions provide implementation defaults while approved visual identity is being established. Target voice and protected wording are addressed in [identity and protected wording](identity-and-wording.md#messaging-and-editorial-evidence).[^brief]
+
+## Build assets
+
+This branch proposes a new mountain mark, slate and orange palette, DM Sans typography and original AI-generated landscape illustrations. The images are stored under repository path `apps/web/public/images/`. They illustrate trip settings and make no claims about route conditions or guide identities. Review the imagery with the operator before publication. The supplied reconstruction informed visitor needs only.[^coverage]
 
 ## Asset intake
 

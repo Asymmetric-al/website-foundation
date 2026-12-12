@@ -4,7 +4,7 @@ title: Audience and content discovery
 description: Frames the evidence needed to choose visitor journeys, page purposes, copy, and content ownership.
 status: draft
 tags: [audiences, content, visitor-purpose]
-generated: { by: "codex/gpt-6.2-sol", at: "2026-12-12T08:41:07Z" }
+generated: { by: "codex/gpt-6.3-astra", at: "2026-12-12T10:24:20Z" }
 sources:
   - id: brief
     resource: /references/preparation-brief.txt
@@ -16,7 +16,7 @@ sources:
 
 # Audience and content discovery
 
-No primary or secondary audiences, priority visitor actions, audience research, locale needs, target copy archive, or approved offers were supplied. The examples in the project brief are discovery prompts. Giving, applying, account access, subscriptions, shopping, and support require evidence of a real need and an authorized service owner before implementation.[^brief][^coverage]
+This build serves people comparing trips in Nepal and groups planning a custom route. A first-time trekker can filter by region and length, a climber can compare approaches and high points, and a group can save options on a shared device. A visitor can review an enquiry and choose how to send it. These are working audience assumptions inferred from trip listings. Audience research, locale priorities and offers need confirmation.[^coverage]
 
 ## Candidate page briefs
 

@@ -37,4 +37,22 @@ const config: NextConfig = {
   },
 };
 
-export default withPayload(config);
+const payloadConfig = withPayload(config);
+
+export default {
+  ...payloadConfig,
+  async headers() {
+    const rules = (await payloadConfig.headers?.()) ?? [];
+
+    // Payload requests the editor theme as a critical hint. Browsers retry a first visit to supply it.
+    return rules.map((rule) => {
+      const themeOnly = rule.headers.every(
+        ({ value }) => value === "Sec-CH-Prefers-Color-Scheme"
+      );
+
+      return rule.source === "/:path*" && themeOnly
+        ? { ...rule, source: "/admin/:path*" }
+        : rule;
+    });
+  },
+} satisfies NextConfig;

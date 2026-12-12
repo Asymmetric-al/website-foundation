@@ -15,6 +15,7 @@
   "dependencies": {
     "@faceless-ui/modal": "3.0.2",
     "@faceless-ui/scroll-info": "2.0.0",
+    "@fontsource-variable/dm-sans": "5.3.1",
     "@payloadcms/db-sqlite": "4.0.0-beta.14",
     "@payloadcms/next": "4.0.0-beta.14",
     "@payloadcms/richtext-lexical": "4.0.0-beta.14",

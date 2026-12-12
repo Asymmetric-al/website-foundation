@@ -8,11 +8,7 @@ test("sample renders, reflows and opens an accessible publishing guide", async (
   const errors: string[] = [];
   page.on("pageerror", (error) => errors.push(error.message));
 
-  await page.goto("/");
-  await expect(page.getByRole("heading", { level: 1 })).toHaveText(
-    "From draft to published page."
-  );
-  await page.getByRole("link", { name: "Read the sample page" }).click();
+  await page.goto("/pages/foundation");
   await expect(page.getByText("Development fixture")).toBeVisible();
   await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
   expect(
@@ -67,6 +63,9 @@ test("preview mode serves raw metadata, crawlable links and real 404s", async ({
     "HTTP behavior is viewport independent"
   );
 
+  const home = await request.get("/");
+  expect(home.headers()["critical-ch"]).toBeUndefined();
+
   const response = await request.get("/pages/foundation", {
     headers: { "User-Agent": "Twitterbot/1.0" },
   });
@@ -75,7 +74,7 @@ test("preview mode serves raw metadata, crawlable links and real 404s", async ({
   expect(response.headers()["x-robots-tag"]).toContain("noindex");
   const html = await response.text();
   const [head] = html.split("</head>", 1);
-  expect(head).toMatch(/<title>[^<]+\| Website foundation<\/title>/u);
+  expect(head).toMatch(/<title>[^<]+\| Frontier Treks<\/title>/u);
   expect(head).toContain('name="description"');
   expect(head).toContain('property="og:title"');
   expect(head).toContain('property="og:image"');

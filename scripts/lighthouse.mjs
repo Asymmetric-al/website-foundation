@@ -5,9 +5,7 @@ import lighthouse from "lighthouse";
 import { chromium } from "playwright-core";
 import { launch } from "puppeteer-core";
 
-const target = new URL(
-  process.argv[2] ?? "http://127.0.0.1:3100/pages/foundation"
-);
+const target = new URL(process.argv[2] ?? "http://127.0.0.1:3100/");
 
 if (target.protocol !== "http:" || target.hostname !== "127.0.0.1") {
   throw new Error("Use the loopback URL of the production review build.");

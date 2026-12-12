@@ -12,7 +12,7 @@ export const socialImage = {
   url: "/social-image",
   width: 1200,
   height: 630,
-  alt: "Website foundation",
+  alt: "Frontier Treks",
 };
 
 const loopbackHost = /^(?:localhost|127\.0\.0\.1|\[::1\])(?::[0-9]{1,5})?$/u;
@@ -61,5 +61,20 @@ export const getPageMetadata = (
     twitter: hasMetadataBase
       ? { card: "summary_large_image", images: [socialImage] }
       : { card: "summary" },
+  };
+};
+
+export const routeMetadata = (
+  path: string,
+  title: string,
+  description: string
+): Metadata => {
+  const origin = canIndexSite() ? getSiteOrigin() : null;
+
+  return {
+    title,
+    description,
+    alternates:
+      origin === null ? undefined : { canonical: new URL(path, origin) },
   };
 };

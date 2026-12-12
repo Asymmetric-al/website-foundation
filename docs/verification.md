@@ -2,6 +2,13 @@
 
 Use the [repository verification skill](../.agents/skills/foundation-verify/SKILL.md) to repeat the checks from clean source. Local development uses the pinned Bun and Node runtimes. Browser checks target Chromium.
 
+## Frontier Treks branch
+
+- The production route sweep covered 18 visitor pages, the destination and activity links, all trip links, 16 WebP assets, and real 404 responses for absent paths, a missing trip and an unsigned preview. The 390-pixel browser also selected the 49 KB AVIF crop of the lead landscape.
+- Chromium passed desktop and mobile journeys for keyboard and touch menus, carousel controls, search by name and filters, empty results, saved state after reload, editable email drafts, published articles and draft privacy. The suite runs the viewport-independent HTTP case once. A separate check followed the skip link and used the carousel and activity filter by keyboard in forced colours. Check with assistive technology users and real devices before making a conformance claim.
+- The operator must confirm route conditions, equipment requirements, grade definitions, commercial offers and contact ownership. Verification stops at the email draft.
+- Local Lighthouse 13.8.0 on the production homepage, Chromium with simulated mobile throttling, three runs after image prioritisation and font preloading. Largest contentful paint was 1.9 seconds and cumulative layout shift was zero in each run. Performance was 88–99, accessibility and best practices were 100, and SEO was 66 with deliberate preview noindex. Total blocking time varied with machine load. These are lab results. Follow the [search brief](seo.md) to check a live destination.
+
 ## Preparation evidence
 
 - Official shadcn `info` identified the `ui-sdk` base and Tailwind 4. The official registry supplied the button and dialog. The source is maintained in the application and retains its MIT notice.

@@ -9,7 +9,7 @@ export const GET = () =>
     <div
       style={{
         alignItems: "center",
-        background: "#195840",
+        background: "#132b35",
         color: "#ffffff",
         display: "flex",
         fontSize: 112,
@@ -18,7 +18,7 @@ export const GET = () =>
         width: "100%",
       }}
     >
-      Website foundation
+      Frontier Treks
     </div>,
     { width: socialImage.width, height: socialImage.height }
   );

@@ -1,12 +1,12 @@
 ---
 okf_version: "0.3"
-title: Website foundation knowledge
-description: Preparation scope, source authority, brand and content gaps, and guidance for the future website build.
+title: Frontier Treks website knowledge
+description: Frontier Treks editorial evidence, proposed visual identity, visitor journeys and release requirements.
 ---
 
-# Website foundation knowledge
+# Frontier Treks website knowledge
 
-This bundle records what the preparation brief establishes and what the available materials support. The target organization and its governing brand and content sources are still unidentified. Start with the source authority before carrying details into public copy, design, or data.
+Start with [identity and protected wording](organization/identity-and-wording.md) and the [build brief](website/build-brief.md) for this branch. Preparation documents record how the reusable foundation was assembled. Public references support the working copy. Organizational sign-off remains open.
 
 ## Start here
 

@@ -1,0 +1,158 @@
+"use client";
+
+import { ArrowUpRight, Heart, Menu } from "lucide-react";
+import Link from "next/link";
+import { useState } from "react";
+
+import {
+  Dialog,
+  DialogContent,
+  DialogTitle,
+  DialogTrigger,
+} from "@/components/ui/dialog";
+import {
+  NavigationMenu,
+  NavigationMenuContent,
+  NavigationMenuItem,
+  NavigationMenuLink,
+  NavigationMenuList,
+  NavigationMenuTrigger,
+} from "@/components/ui/navigation-menu";
+import { activities, regions } from "@/lib/trips";
+
+import { useSavedTrips } from "./saved-trips";
+
+const menus = [
+  { title: "Destinations", filter: "region", options: regions },
+  { title: "Activities", filter: "activity", options: activities },
+];
+
+const links = [
+  { title: "Travel guide", href: "/pages/travel-guide" },
+  { title: "About us", href: "/pages/about" },
+];
+
+const filterHref = (key: string, value: string) =>
+  `/trips?${key}=${encodeURIComponent(value)}`;
+
+export const Wordmark = () => (
+  <Link className="wordmark" href="/" aria-label="Frontier Treks home">
+    <svg aria-hidden="true" viewBox="0 0 64 40" width="60" fill="currentColor">
+      <path d="M1 37 23 9l5 6L38 1l25 36H52L38 11 19 37h-8l11-15-1-2-14 17Z" />
+      <path d="m24 37 14-19 10 19-11-9-7 9Z" />
+      <circle cx="14" cy="8" r="4.2" fill="var(--sun)" />
+    </svg>
+    <span>
+      Frontier <span>Treks</span>
+    </span>
+  </Link>
+);
+
+const DesktopMenu = () => (
+  <NavigationMenu className="desktop-menu" aria-label="Main">
+    <NavigationMenuList className="nav-list">
+      {menus.map((menu) => (
+        <NavigationMenuItem key={menu.title} value={menu.filter}>
+          <NavigationMenuTrigger>{menu.title}</NavigationMenuTrigger>
+          <NavigationMenuContent>
+            {menu.options.map((option) => (
+              <NavigationMenuLink
+                key={option}
+                href={filterHref(menu.filter, option)}
+              >
+                {option}
+              </NavigationMenuLink>
+            ))}
+            <NavigationMenuLink href="/trips">
+              All trips <ArrowUpRight size={16} />
+            </NavigationMenuLink>
+          </NavigationMenuContent>
+        </NavigationMenuItem>
+      ))}
+      {links.map((link) => (
+        <NavigationMenuItem key={link.href}>
+          <NavigationMenuLink href={link.href}>{link.title}</NavigationMenuLink>
+        </NavigationMenuItem>
+      ))}
+    </NavigationMenuList>
+  </NavigationMenu>
+);
+
+const MobileMenu = () => {
+  const [open, setOpen] = useState(false);
+
+  const close = () => {
+    setOpen(false);
+  };
+
+  return (
+    <Dialog open={open} onOpenChange={setOpen}>
+      <DialogTrigger
+        aria-label="Open menu"
+        className="mobile-trigger icon-link"
+      >
+        <Menu />
+      </DialogTrigger>
+      <DialogContent className="mobile-drawer">
+        <DialogTitle>Explore Nepal</DialogTitle>
+        <nav aria-label="Mobile">
+          <Link href="/trips" onClick={close}>
+            All trips <ArrowUpRight size={18} />
+          </Link>
+          {menus.map((menu) => (
+            <div key={menu.filter}>
+              <span>{menu.title}</span>
+              {menu.options.map((option) => (
+                <Link
+                  href={filterHref(menu.filter, option)}
+                  key={option}
+                  onClick={close}
+                >
+                  {option}
+                </Link>
+              ))}
+            </div>
+          ))}
+          {links.map((link) => (
+            <Link key={link.href} href={link.href} onClick={close}>
+              {link.title}
+            </Link>
+          ))}
+          <Link className="cta" href="/plan" onClick={close}>
+            Plan a trip <ArrowUpRight />
+          </Link>
+        </nav>
+      </DialogContent>
+    </Dialog>
+  );
+};
+
+export const SiteNavigation = () => {
+  const saved = useSavedTrips();
+
+  const countLabel =
+    saved.length === 1 ? "1 saved trip" : `${saved.length} saved trips`;
+
+  return (
+    <header className="site-header">
+      <div className="header-inner site-width">
+        <Wordmark />
+        <DesktopMenu />
+        <div className="header-actions">
+          <Link
+            href="/saved"
+            aria-label={saved.length > 0 ? countLabel : "Saved trips"}
+            className="icon-link"
+          >
+            <Heart size={22} strokeWidth={1.8} />
+            {saved.length > 0 && <span>{saved.length}</span>}
+          </Link>
+          <Link className="cta header-cta" href="/plan">
+            Plan a trip <ArrowUpRight size={18} />
+          </Link>
+          <MobileMenu />
+        </div>
+      </div>
+    </header>
+  );
+};
