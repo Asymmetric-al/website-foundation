@@ -1,55 +1,72 @@
 {
   "groupTitles": {
-    "trips": "Trips",
-    "regions": "Regions",
-    "editorial": "Travel and team"
+    "trips": "Viajes",
+    "regions": "Regiones",
+    "editorial": "Viajes y equipo"
   },
   "editorialItems": [
     {
       "href": "/pages/travel-guide",
-      "name": "Travel guide",
-      "note": "Seasons, Lukla flights, grades and quotes",
+      "name": "Guía de viaje",
+      "note": "Temporadas, vuelos a Lukla, niveles y presupuestos",
       "aliases": [
-        "Planning and preparation",
+        "Planificación y preparación",
         "Lukla",
         "Ramechhap",
         "Manthali",
-        "acclimatisation",
-        "acclimatization",
-        "grades",
-        "seasons",
-        "permits",
-        "porter"
+        "aclimatación",
+        "altura",
+        "niveles",
+        "temporadas",
+        "permisos",
+        "porteadores",
+        "guías",
+        "campo base",
+        "EBC",
+        "ABC",
+        "Katmandú",
+        "presupuesto"
       ]
     },
     {
       "href": "/pages/about",
-      "name": "About Frontier Treks",
-      "note": "Our Kathmandu office and approach",
-      "aliases": ["Our story in Kathmandu", "Boudha", "Business As Mission"]
+      "name": "Sobre Frontier Treks",
+      "note": "Nuestra oficina en Katmandú y forma de trabajar",
+      "aliases": [
+        "Nuestra historia en Katmandú",
+        "Boudha",
+        "Business As Mission",
+        "Katmandú",
+        "nosotros",
+        "quiénes somos"
+      ]
     },
     {
       "href": "/discover/team",
-      "name": "Our team",
-      "note": "Meet the guides in Kathmandu",
+      "name": "Nuestro equipo",
+      "note": "Conoce a los guías en Katmandú",
       "aliases": [
-        "Meet the guides",
+        "Conoce a los guías",
         "Phurpu",
         "Phurpu AB",
         "Jenjen",
         "Jenjen Lama",
         "Dawa",
-        "Dawa Phinjo Bhote"
+        "Dawa Phinjo Bhote",
+        "guías",
+        "porteadores",
+        "sherpas",
+        "Katmandú"
       ]
     },
     {
       "href": "/credentials",
-      "name": "Credentials & licences",
-      "note": "Company registration, licences, affiliations and guide records",
+      "name": "Credenciales y licencias",
+      "note": "Registro legal, licencias, afiliaciones y registros de guías",
       "aliases": [
-        "registration",
-        "licence",
-        "license",
+        "registro",
+        "licencias",
+        "licencia",
         "OCR",
         "DoT",
         "TAAN",
@@ -60,92 +77,108 @@
         "NNMGA",
         "PAN",
         "VAT",
-        "legal documents",
-        "verification"
+        "documentos legales",
+        "verificación",
+        "permisos",
+        "guías",
+        "certificados"
       ]
     },
     {
       "href": "/policies",
-      "name": "Pricing, booking & safety policies",
-      "note": "USD bands, deposits, cancellations, insurance and evacuation",
+      "name": "Políticas de precios, reservas y seguridad",
+      "note": "Rangos en USD, depósitos, cancelaciones, seguro y evacuación",
       "aliases": [
-        "pricing",
-        "cost",
+        "precios",
+        "costo",
         "USD",
-        "deposit",
-        "payment",
-        "cancellation",
-        "refund",
-        "postponement",
-        "transfer",
-        "insurance",
-        "evacuation",
-        "helicopter rescue",
-        "Lukla delay",
-        "force majeure",
-        "response time",
-        "terms"
+        "depósito",
+        "pago",
+        "cancelación",
+        "reembolso",
+        "aplazamiento",
+        "transferencia",
+        "seguro",
+        "evacuación",
+        "rescate en helicóptero",
+        "retraso en Lukla",
+        "fuerza mayor",
+        "tiempo de respuesta",
+        "condiciones",
+        "tarifas",
+        "presupuesto",
+        "helicóptero"
       ]
     },
     {
       "href": "/discover/community",
-      "name": "Community work",
-      "note": "Business As Mission & Reaching Himalayas Center",
+      "name": "Labor comunitaria",
+      "note": "Business As Mission y Reaching Himalayas Center",
       "aliases": [
-        "Faith and local projects",
+        "Fe y proyectos locales",
         "RHC",
         "Reaching Himalayas Center",
         "Business As Mission",
         "Bhotkhola",
         "Linggam",
-        "fellowship",
-        "church"
+        "comunidad",
+        "iglesia",
+        "proyectos sociales",
+        "escuelas"
       ]
     },
     {
       "href": "/discover/partnerships",
-      "name": "Partnerships",
-      "note": "For agencies, walking clubs and groups",
+      "name": "Alianzas",
+      "note": "Para agencias, clubes de senderismo y grupos",
       "aliases": [
-        "For agencies and groups",
+        "Para agencias y grupos",
         "club",
         "DMC",
-        "fellowship",
-        "church"
+        "grupos",
+        "iglesia",
+        "agencias",
+        "colegios",
+        "colaboración"
       ]
     },
     {
       "href": "/discover/beyond-nepal",
-      "name": "Beyond Nepal",
-      "note": "India, Tibet, Bhutan, Pakistan and Xinjiang enquiries",
+      "name": "Más allá de Nepal",
+      "note": "Consultas para India, Tíbet, Bután, Pakistán y Xinjiang",
       "aliases": [
         "India",
-        "Tibet",
-        "Bhutan",
-        "Pakistan",
+        "Tíbet",
+        "Bután",
+        "Pakistán",
         "Xinjiang",
-        "outbound"
+        "internacional",
+        "transfronterizo"
       ]
     },
     {
       "href": "/discover/planning-notes",
-      "name": "Homestays and tours",
-      "note": "Custom trips, Mardi Himal, Bhotkhola & safaris",
+      "name": "Estancias locales y tours",
+      "note": "Viajes a medida, Mardi Himal, Bhotkhola y safaris",
       "aliases": [
-        "Build a custom trip",
+        "Diseñar un viaje a medida",
         "Mardi Himal",
         "Bhotkhola",
         "safari",
-        "wildlife",
-        "homestay",
-        "Kathmandu Valley",
-        "day hike"
+        "fauna",
+        "estancia familiar",
+        "Valle de Katmandú",
+        "caminata de un día",
+        "Katmandú",
+        "campo base",
+        "EBC",
+        "ABC"
       ]
     }
   ],
   "regionExtraAliases": {
-    "china": ["Xinjiang", "Pamirs", "Kashgar"],
-    "tibet": ["Lhasa", "CTMA", "Kerung"],
-    "pakistan": ["Karakoram", "Baltoro", "Skardu"]
+    "china": ["Xinjiang", "Pamir", "Kashgar"],
+    "tibet": ["Lhasa", "CTMA", "Kerung", "Tíbet"],
+    "pakistan": ["Karakórum", "Baltoro", "Skardu", "Pakistán"]
   }
 }

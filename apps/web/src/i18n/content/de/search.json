@@ -1,55 +1,76 @@
 {
   "groupTitles": {
-    "trips": "Trips",
-    "regions": "Regions",
-    "editorial": "Travel and team"
+    "trips": "Reisen",
+    "regions": "Regionen",
+    "editorial": "Wissen & Team"
   },
   "editorialItems": [
     {
       "href": "/pages/travel-guide",
-      "name": "Travel guide",
-      "note": "Seasons, Lukla flights, grades and quotes",
+      "name": "Reiseführer",
+      "note": "Reisezeiten, Lukla-Flüge, Schwierigkeitsgrade und Angebote",
       "aliases": [
-        "Planning and preparation",
+        "Planung und Vorbereitung",
         "Lukla",
         "Ramechhap",
         "Manthali",
-        "acclimatisation",
-        "acclimatization",
-        "grades",
-        "seasons",
-        "permits",
-        "porter"
+        "Akklimatisierung",
+        "Höhenanpassung",
+        "Schwierigkeitsgrade",
+        "Reisezeit",
+        "Genehmigungen",
+        "Träger",
+        "Höhenkrankheit",
+        "Basislager",
+        "EBC",
+        "ABC",
+        "Reisezeiten",
+        "Puffertage",
+        "Hochpass",
+        "Lodge-Trekking",
+        "Beste Reisezeit"
       ]
     },
     {
       "href": "/pages/about",
-      "name": "About Frontier Treks",
-      "note": "Our Kathmandu office and approach",
-      "aliases": ["Our story in Kathmandu", "Boudha", "Business As Mission"]
+      "name": "Über Frontier Treks",
+      "note": "Unser Büro in Kathmandu und unsere Arbeitsweise",
+      "aliases": [
+        "Unsere Geschichte in Kathmandu",
+        "Boudha",
+        "Business As Mission",
+        "Über uns",
+        "Veranstalter Kathmandu",
+        "Direktplanung"
+      ]
     },
     {
       "href": "/discover/team",
-      "name": "Our team",
-      "note": "Meet the guides in Kathmandu",
+      "name": "Unser Team",
+      "note": "Unsere Bergführer in Kathmandu kennenlernen",
       "aliases": [
-        "Meet the guides",
+        "Unsere Bergführer",
         "Phurpu",
         "Phurpu AB",
         "Jenjen",
         "Jenjen Lama",
         "Dawa",
-        "Dawa Phinjo Bhote"
+        "Dawa Phinjo Bhote",
+        "Bergführer",
+        "Trekkingführer",
+        "Guide",
+        "Sherpa",
+        "Team"
       ]
     },
     {
       "href": "/credentials",
-      "name": "Credentials & licences",
-      "note": "Company registration, licences, affiliations and guide records",
+      "name": "Nachweise & Lizenzen",
+      "note": "Firmenregistrierung, Lizenzen, Mitgliedschaften und Führernachweise",
       "aliases": [
-        "registration",
-        "licence",
-        "license",
+        "Registrierung",
+        "Lizenz",
+        "Lizenzen",
         "OCR",
         "DoT",
         "TAAN",
@@ -60,92 +81,129 @@
         "NNMGA",
         "PAN",
         "VAT",
-        "legal documents",
-        "verification"
+        "Rechtsdokumente",
+        "Verifizierung",
+        "UIAGM",
+        "NATHM",
+        "Nachweise",
+        "Handelsregister",
+        "Genehmigungen",
+        "Bergführer-Lizenz"
       ]
     },
     {
       "href": "/policies",
-      "name": "Pricing, booking & safety policies",
-      "note": "USD bands, deposits, cancellations, insurance and evacuation",
+      "name": "Preise, Buchung & Sicherheitsrichtlinien",
+      "note": "USD-Preisrahmen, Anzahlung, Stornierung, Versicherung und Rettung",
       "aliases": [
-        "pricing",
-        "cost",
+        "Preise",
+        "Kosten",
         "USD",
-        "deposit",
-        "payment",
-        "cancellation",
-        "refund",
-        "postponement",
-        "transfer",
-        "insurance",
-        "evacuation",
-        "helicopter rescue",
-        "Lukla delay",
-        "force majeure",
-        "response time",
-        "terms"
+        "Anzahlung",
+        "Zahlung",
+        "Stornierung",
+        "Erstattung",
+        "Umbuchung",
+        "Übertragung",
+        "Versicherung",
+        "Evakuierung",
+        "Helikopterrettung",
+        "Lukla-Verspätung",
+        "Höhere Gewalt",
+        "Antwortzeit",
+        "Bedingungen",
+        "Bergrettung",
+        "Höhenkrankheit",
+        "Richtpreise",
+        "Rückerstattung",
+        "Auslandskrankenversicherung",
+        "GoP",
+        "VFR"
       ]
     },
     {
       "href": "/discover/community",
-      "name": "Community work",
-      "note": "Business As Mission & Reaching Himalayas Center",
+      "name": "Engagement vor Ort",
+      "note": "„Business As Mission“ & Reaching Himalayas Center (RHC)",
       "aliases": [
-        "Faith and local projects",
+        "Glaube und lokale Projekte",
         "RHC",
         "Reaching Himalayas Center",
         "Business As Mission",
         "Bhotkhola",
         "Linggam",
-        "fellowship",
-        "church"
+        "Gemeinde",
+        "Kirche",
+        "Soziales Engagement",
+        "Schulbildung",
+        "Gemeinschaftsprojekte"
       ]
     },
     {
       "href": "/discover/partnerships",
-      "name": "Partnerships",
-      "note": "For agencies, walking clubs and groups",
+      "name": "Partnerschaften",
+      "note": "Für Reiseagenturen, Alpenvereine und Gruppen",
       "aliases": [
-        "For agencies and groups",
-        "club",
+        "Für Agenturen und Gruppen",
+        "Verein",
         "DMC",
-        "fellowship",
-        "church"
+        "Gemeinde",
+        "Kirche",
+        "Alpenverein",
+        "Wanderverein",
+        "Gruppenreisen",
+        "Reiseagentur",
+        "Schulreise"
       ]
     },
     {
       "href": "/discover/beyond-nepal",
-      "name": "Beyond Nepal",
-      "note": "India, Tibet, Bhutan, Pakistan and Xinjiang enquiries",
+      "name": "Jenseits von Nepal",
+      "note": "Anfragen für Indien, Tibet, Bhutan, Pakistan und Xinjiang",
       "aliases": [
-        "India",
+        "Indien",
         "Tibet",
         "Bhutan",
         "Pakistan",
         "Xinjiang",
-        "outbound"
+        "Grenzüberschreitend",
+        "Karakorum",
+        "Ladakh",
+        "Sikkim",
+        "Pamir",
+        "Nachbarländer"
       ]
     },
     {
       "href": "/discover/planning-notes",
-      "name": "Homestays and tours",
-      "note": "Custom trips, Mardi Himal, Bhotkhola & safaris",
+      "name": "Homestays & Wunschrouten",
+      "note": "Individuelle Touren, Mardi Himal, Bhotkhola & Safaris",
       "aliases": [
-        "Build a custom trip",
+        "Individuelle Reise planen",
         "Mardi Himal",
         "Bhotkhola",
-        "safari",
-        "wildlife",
-        "homestay",
-        "Kathmandu Valley",
-        "day hike"
+        "Safari",
+        "Wildtiere",
+        "Homestay",
+        "Kathmandu-Tal",
+        "Tageswanderung",
+        "Wunschroute",
+        "Gastfamilie",
+        "Kulturreise",
+        "Rundflug"
       ]
     }
   ],
   "regionExtraAliases": {
-    "china": ["Xinjiang", "Pamirs", "Kashgar"],
-    "tibet": ["Lhasa", "CTMA", "Kerung"],
-    "pakistan": ["Karakoram", "Baltoro", "Skardu"]
+    "china": ["Xinjiang", "Pamir", "Kashgar", "Kaschgar", "Muztagh Ata", "XMA"],
+    "tibet": ["Lhasa", "CTMA", "Kerung", "Gyirong", "Cho Oyu", "Shishapangma"],
+    "pakistan": [
+      "Karakorum",
+      "Baltoro",
+      "Skardu",
+      "K2",
+      "Concordia",
+      "Nanga Parbat"
+    ]
   }
 }

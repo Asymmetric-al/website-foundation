@@ -1,55 +1,76 @@
 {
   "groupTitles": {
-    "trips": "Trips",
-    "regions": "Regions",
-    "editorial": "Travel and team"
+    "trips": "الرحلات",
+    "regions": "المناطق",
+    "editorial": "دليل السفر والفريق"
   },
   "editorialItems": [
     {
       "href": "/pages/travel-guide",
-      "name": "Travel guide",
-      "note": "Seasons, Lukla flights, grades and quotes",
+      "name": "دليل السفر",
+      "note": "المواسم، رحلات لوكلا، المستويات وعروض الأسعار",
       "aliases": [
-        "Planning and preparation",
-        "Lukla",
-        "Ramechhap",
-        "Manthali",
-        "acclimatisation",
-        "acclimatization",
-        "grades",
-        "seasons",
-        "permits",
-        "porter"
+        "التخطيط والتحضير",
+        "لوكلا",
+        "راميتشاب",
+        "مانثالي",
+        "التأقلم",
+        "التأقلم مع الارتفاع",
+        "مستويات الصعوبة",
+        "المواسم",
+        "التصاريح",
+        "الحمالون",
+        "إيفرست",
+        "ايفرست",
+        "المعسكر الأساسي",
+        "أنابورنا",
+        "ماناسلو",
+        "موستانغ",
+        "لانغتانغ",
+        "قمة ميرا",
+        "كاتماندو",
+        "EBC",
+        "ABC"
       ]
     },
     {
       "href": "/pages/about",
-      "name": "About Frontier Treks",
-      "note": "Our Kathmandu office and approach",
-      "aliases": ["Our story in Kathmandu", "Boudha", "Business As Mission"]
+      "name": "عن Frontier Treks",
+      "note": "مكتبنا في كاتماندو ونهجنا في التخطيط",
+      "aliases": [
+        "قصتنا في كاتماندو",
+        "بودا",
+        "Business As Mission",
+        "كاتماندو",
+        "من نحن",
+        "نيبال"
+      ]
     },
     {
       "href": "/discover/team",
-      "name": "Our team",
-      "note": "Meet the guides in Kathmandu",
+      "name": "فريقنا",
+      "note": "تعرّفوا على المرشدين في كاتماندو",
       "aliases": [
-        "Meet the guides",
+        "تعرّفوا على المرشدين",
         "Phurpu",
         "Phurpu AB",
         "Jenjen",
         "Jenjen Lama",
         "Dawa",
-        "Dawa Phinjo Bhote"
+        "Dawa Phinjo Bhote",
+        "المرشدون",
+        "مرشد جبلي",
+        "فريق الإرشاد"
       ]
     },
     {
       "href": "/credentials",
-      "name": "Credentials & licences",
-      "note": "Company registration, licences, affiliations and guide records",
+      "name": "الاعتمادات والتراخيص",
+      "note": "تسجيل الشركة، التراخيص، الانتسابات وسجلات المرشدين",
       "aliases": [
-        "registration",
-        "licence",
-        "license",
+        "التسجيل",
+        "الترخيص",
+        "التراخيص",
         "OCR",
         "DoT",
         "TAAN",
@@ -60,92 +81,122 @@
         "NNMGA",
         "PAN",
         "VAT",
-        "legal documents",
-        "verification"
+        "الوثائق القانونية",
+        "التحقق",
+        "الاعتمادات",
+        "المرشدون",
+        "الشهادات"
       ]
     },
     {
       "href": "/policies",
-      "name": "Pricing, booking & safety policies",
-      "note": "USD bands, deposits, cancellations, insurance and evacuation",
+      "name": "سياسات الأسعار والحجز والسلامة",
+      "note": "نطاقات USD، العربون، الإلغاء، التأمين والإخلاء",
       "aliases": [
-        "pricing",
-        "cost",
+        "الأسعار",
+        "التكلفة",
         "USD",
-        "deposit",
-        "payment",
-        "cancellation",
-        "refund",
-        "postponement",
-        "transfer",
-        "insurance",
-        "evacuation",
-        "helicopter rescue",
-        "Lukla delay",
-        "force majeure",
-        "response time",
-        "terms"
+        "العربون",
+        "الدفع",
+        "الإلغاء",
+        "الاسترداد",
+        "التأجيل",
+        "التحويل",
+        "التأمين",
+        "الإخلاء",
+        "الإنقاذ بالمروحية",
+        "تأخر رحلات لوكلا",
+        "القوة القاهرة",
+        "مدة الرد",
+        "الشروط",
+        "السياسات",
+        "التأمين الطبي"
       ]
     },
     {
       "href": "/discover/community",
-      "name": "Community work",
-      "note": "Business As Mission & Reaching Himalayas Center",
+      "name": "العمل المجتمعي",
+      "note": "Business As Mission وReaching Himalayas Center",
       "aliases": [
-        "Faith and local projects",
+        "الإيمان والمشاريع المحلية",
         "RHC",
         "Reaching Himalayas Center",
         "Business As Mission",
-        "Bhotkhola",
-        "Linggam",
-        "fellowship",
-        "church"
+        "بوتخولا",
+        "لينغام",
+        "زمالة",
+        "كنيسة",
+        "العمل المجتمعي",
+        "التعليم"
       ]
     },
     {
       "href": "/discover/partnerships",
-      "name": "Partnerships",
-      "note": "For agencies, walking clubs and groups",
+      "name": "الشراكات",
+      "note": "للوكالات ونوادي المشي والمجموعات",
       "aliases": [
-        "For agencies and groups",
-        "club",
+        "للوكالات والمجموعات",
+        "نادٍ",
         "DMC",
-        "fellowship",
-        "church"
+        "زمالة",
+        "كنيسة",
+        "شراكات السفر",
+        "الوكالات",
+        "المجموعات"
       ]
     },
     {
       "href": "/discover/beyond-nepal",
-      "name": "Beyond Nepal",
-      "note": "India, Tibet, Bhutan, Pakistan and Xinjiang enquiries",
+      "name": "خارج نيبال",
+      "note": "استفسارات الهند والتبت وبوتان وباكستان وشينجيانغ",
       "aliases": [
-        "India",
-        "Tibet",
-        "Bhutan",
-        "Pakistan",
-        "Xinjiang",
-        "outbound"
+        "الهند",
+        "التبت",
+        "بوتان",
+        "باكستان",
+        "شينجيانغ",
+        "رحلات خارج نيبال",
+        "عابرة للحدود"
       ]
     },
     {
       "href": "/discover/planning-notes",
-      "name": "Homestays and tours",
-      "note": "Custom trips, Mardi Himal, Bhotkhola & safaris",
+      "name": "الإقامة لدى الأسر والجولات",
+      "note": "رحلات مخصصة، ماردي هيمال، بوتخولا وسفاري",
       "aliases": [
-        "Build a custom trip",
-        "Mardi Himal",
-        "Bhotkhola",
-        "safari",
-        "wildlife",
-        "homestay",
-        "Kathmandu Valley",
-        "day hike"
+        "صمّموا رحلة مخصصة",
+        "ماردي هيمال",
+        "بوتخولا",
+        "سفاري",
+        "الحياة البرية",
+        "الإقامة لدى الأسر المحلية",
+        "وادي كاتماندو",
+        "رحلة يومية",
+        "رحلة مخصصة",
+        "كاتماندو",
+        "إيفرست",
+        "ايفرست",
+        "المعسكر الأساسي",
+        "أنابورنا",
+        "ماناسلو",
+        "موستانغ",
+        "لانغتانغ",
+        "قمة ميرا",
+        "EBC",
+        "ABC"
       ]
     }
   ],
   "regionExtraAliases": {
-    "china": ["Xinjiang", "Pamirs", "Kashgar"],
-    "tibet": ["Lhasa", "CTMA", "Kerung"],
-    "pakistan": ["Karakoram", "Baltoro", "Skardu"]
+    "china": ["شينجيانغ", "البامير", "كاشغر", "موزتاغ آتا", "الصين"],
+    "tibet": ["لاسا", "CTMA", "كيرونغ", "التبت", "تشو أويو", "شيشابانغما"],
+    "pakistan": [
+      "قراقرم",
+      "بالتورو",
+      "سكاردو",
+      "باكستان",
+      "كي 2",
+      "نانغا باربات"
+    ]
   }
 }

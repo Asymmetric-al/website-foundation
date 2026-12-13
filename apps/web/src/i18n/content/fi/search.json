@@ -1,55 +1,76 @@
 {
   "groupTitles": {
-    "trips": "Trips",
-    "regions": "Regions",
-    "editorial": "Travel and team"
+    "trips": "Matkat",
+    "regions": "Alueet",
+    "editorial": "Matkatieto ja tiimi"
   },
   "editorialItems": [
     {
       "href": "/pages/travel-guide",
-      "name": "Travel guide",
-      "note": "Seasons, Lukla flights, grades and quotes",
+      "name": "Matkaopas",
+      "note": "Kaudet, Luklan lennot, vaativuus ja tarjoukset",
       "aliases": [
-        "Planning and preparation",
+        "Suunnittelu ja valmistautuminen",
         "Lukla",
         "Ramechhap",
         "Manthali",
-        "acclimatisation",
-        "acclimatization",
-        "grades",
-        "seasons",
-        "permits",
-        "porter"
+        "akklimatisaatio",
+        "sopeutuminen",
+        "vaativuus",
+        "kaudet",
+        "luvat",
+        "kantajat",
+        "perusleiri",
+        "EBC",
+        "ABC",
+        "teehuonevaellus",
+        "vuoristosola",
+        "puskuripäivät",
+        "Kathmandu",
+        "Katmandu"
       ]
     },
     {
       "href": "/pages/about",
-      "name": "About Frontier Treks",
-      "note": "Our Kathmandu office and approach",
-      "aliases": ["Our story in Kathmandu", "Boudha", "Business As Mission"]
+      "name": "Tietoa Frontier Treksistä",
+      "note": "Katmandun toimistomme ja toimintatapamme",
+      "aliases": [
+        "Tarinamme Katmandussa",
+        "Boudha",
+        "Business As Mission",
+        "Katmandu",
+        "Kathmandu",
+        "meistä",
+        "yritys"
+      ]
     },
     {
       "href": "/discover/team",
-      "name": "Our team",
-      "note": "Meet the guides in Kathmandu",
+      "name": "Tiimimme",
+      "note": "Tapaa oppaamme Katmandussa",
       "aliases": [
-        "Meet the guides",
+        "Tapaa oppaat",
         "Phurpu",
         "Phurpu AB",
         "Jenjen",
         "Jenjen Lama",
         "Dawa",
-        "Dawa Phinjo Bhote"
+        "Dawa Phinjo Bhote",
+        "oppaat",
+        "vuoristo-opas",
+        "sherpa",
+        "Katmandu",
+        "Kathmandu"
       ]
     },
     {
       "href": "/credentials",
-      "name": "Credentials & licences",
-      "note": "Company registration, licences, affiliations and guide records",
+      "name": "Tiedot ja luvat",
+      "note": "Yritysrekisteröinti, toimiluvat, jäsenyydet ja opastiedot",
       "aliases": [
-        "registration",
-        "licence",
-        "license",
+        "rekisteröinti",
+        "toimilupa",
+        "lisenssit",
         "OCR",
         "DoT",
         "TAAN",
@@ -60,92 +81,105 @@
         "NNMGA",
         "PAN",
         "VAT",
-        "legal documents",
-        "verification"
+        "viralliset asiakirjat",
+        "vahvistus",
+        "luvat",
+        "oppaat",
+        "UIAGM",
+        "NATHM"
       ]
     },
     {
       "href": "/policies",
-      "name": "Pricing, booking & safety policies",
-      "note": "USD bands, deposits, cancellations, insurance and evacuation",
+      "name": "Hinnat, varausehdot ja turvallisuus",
+      "note": "USD-hintahaarukat, varausmaksut, peruutukset, vakuutus ja evakuointi",
       "aliases": [
-        "pricing",
-        "cost",
+        "hinnat",
+        "kustannukset",
         "USD",
-        "deposit",
-        "payment",
-        "cancellation",
-        "refund",
-        "postponement",
-        "transfer",
-        "insurance",
-        "evacuation",
-        "helicopter rescue",
-        "Lukla delay",
-        "force majeure",
-        "response time",
-        "terms"
+        "varausmaksu",
+        "maksu",
+        "peruutus",
+        "palautus",
+        "siirto",
+        "luovutus",
+        "vakuutus",
+        "evakuointi",
+        "helikopteripelastus",
+        "Luklan viivästys",
+        "ylivoimainen este",
+        "vastausaika",
+        "ehdot",
+        "tarjous",
+        "tipit"
       ]
     },
     {
       "href": "/discover/community",
-      "name": "Community work",
-      "note": "Business As Mission & Reaching Himalayas Center",
+      "name": "Yhteisötyö",
+      "note": "Business As Mission ja Reaching Himalayas Center",
       "aliases": [
-        "Faith and local projects",
+        "Arvot ja paikallishankkeet",
         "RHC",
         "Reaching Himalayas Center",
         "Business As Mission",
         "Bhotkhola",
         "Linggam",
-        "fellowship",
-        "church"
+        "seurakunta",
+        "yhteisö",
+        "koulutus"
       ]
     },
     {
       "href": "/discover/partnerships",
-      "name": "Partnerships",
-      "note": "For agencies, walking clubs and groups",
+      "name": "Kumppanuudet",
+      "note": "Matkatoimistoille, vaellusseuroille ja ryhmille",
       "aliases": [
-        "For agencies and groups",
-        "club",
+        "Matkatoimistoille ja ryhmille",
+        "seura",
         "DMC",
-        "fellowship",
-        "church"
+        "ryhmämatkat",
+        "seurakunta",
+        "yhteistyö",
+        "koulu"
       ]
     },
     {
       "href": "/discover/beyond-nepal",
-      "name": "Beyond Nepal",
-      "note": "India, Tibet, Bhutan, Pakistan and Xinjiang enquiries",
+      "name": "Nepalin ulkopuolella",
+      "note": "Tiedustelut Intiaan, Tiibetiin, Bhutaniin, Pakistaniin ja Xinjiangiin",
       "aliases": [
-        "India",
-        "Tibet",
+        "Intia",
+        "Tiibet",
         "Bhutan",
         "Pakistan",
         "Xinjiang",
-        "outbound"
+        "rajanylitys",
+        "Kiina",
+        "Tibet"
       ]
     },
     {
       "href": "/discover/planning-notes",
-      "name": "Homestays and tours",
-      "note": "Custom trips, Mardi Himal, Bhotkhola & safaris",
+      "name": "Kotimajoitus ja kiertomatkat",
+      "note": "Räätälöidyt matkat, Mardi Himal, Bhotkhola ja safarit",
       "aliases": [
-        "Build a custom trip",
+        "Rakenna oma matka",
         "Mardi Himal",
         "Bhotkhola",
         "safari",
-        "wildlife",
-        "homestay",
-        "Kathmandu Valley",
-        "day hike"
+        "luonnonpuisto",
+        "kotimajoitus",
+        "Katmandun laakso",
+        "päivävaellus",
+        "Kathmandu",
+        "räätälöity matka"
       ]
     }
   ],
   "regionExtraAliases": {
-    "china": ["Xinjiang", "Pamirs", "Kashgar"],
-    "tibet": ["Lhasa", "CTMA", "Kerung"],
-    "pakistan": ["Karakoram", "Baltoro", "Skardu"]
+    "china": ["Xinjiang", "Pamir", "Kashgar", "Kiina", "Muztagh Ata"],
+    "tibet": ["Lhasa", "CTMA", "Kerung", "Tiibet", "Tibet", "Gyirong"],
+    "pakistan": ["Karakorum", "Baltoro", "Skardu", "Karakoram", "Concordia"]
   }
 }

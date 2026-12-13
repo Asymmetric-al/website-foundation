@@ -1,1773 +1,1643 @@
 {
   "everest-base-camp": {
-    "name": "Everest Base Camp",
-    "landmark": "Everest Base Camp, Khumbu",
-    "elevationFeature": "Kala Patthar",
-    "angle": "Classic teahouse trail · Tengboche & Kala Patthar",
-    "summary": "Follow the Dudh Koshi and Imja Khola valleys through UNESCO-listed Sagarmatha National Park to the edge of the Khumbu Glacier. Base camp sits right beside the ice, while the wide panorama of Everest comes from the climb up Kala Patthar.",
+    "name": "珠峰大本营",
+    "landmark": "昆布 · 珠峰大本营",
+    "elevationFeature": "卡拉帕塔",
+    "angle": "经典茶屋徒步 · 腾波切寺与卡拉帕塔（EBC）",
+    "summary": "沿着杜德科西河与伊姆扎河谷穿越被列入联合国教科文组织世界遗产名录的萨加玛塔国家公园，一路抵达昆布冰川边缘。珠峰大本营紧邻冰川而设，而饱览珠穆朗玛峰壮阔全景的最佳视角则来自登顶卡拉帕塔。",
     "stages": [
       [
-        "Lukla to Namche Bazaar",
-        "Cross high suspension bridges above the Dudh Koshi before climbing into Namche Bazaar, the amphitheatre-shaped Sherpa market town that anchors your first acclimatisation pause."
+        "卢克拉至南池市场",
+        "跨过杜德科西河上空的高悬索桥，随后盘山登抵呈半圆形剧场般坐落的夏尔巴商贸集镇南池市场，完成首段海拔适应休整。"
       ],
       [
-        "Tengboche and Dingboche",
-        "Climb to Tengboche monastery beneath Ama Dablam, then follow the Imja Khola beyond the treeline into the stone-walled fields of Dingboche for a second rest day."
+        "腾波切寺与丁波切",
+        "在阿玛达布朗峰注视下登上腾波切寺，继而沿伊姆扎河越过林线，步入石墙环绕的丁波切村落进行第二次休整。"
       ],
       [
-        "Khumbu Glacier and Kala Patthar",
-        "Trace the Lobuche Khola along the broken grey ice of the Khumbu Glacier to Everest Base Camp, with a separate morning ascent from Gorak Shep up Kala Patthar for the classic summit view."
+        "昆布冰川与卡拉帕塔",
+        "沿罗布切河顺着灰白嶙峋的昆布冰川抵达珠峰大本营，并于清晨从高乐雪另行攀登卡拉帕塔，收获经典珠峰主峰全景。"
       ]
     ],
-    "preparation": "We mark acclimatisation nights at Namche and Dingboche on your daily schedule and plan Kathmandu buffer time around weather-sensitive Lukla flights (often routed through Manthali/Ramechhap in peak seasons).",
+    "preparation": "我们会在逐日日程中明确标出南池市场与丁波切的海拔适应夜，并为易受天气影响的卢克拉航班（旺季常改由曼塔利/拉梅恰布起降）在加德满都预留天气机动时间。",
     "includes": [
-      "Return Lukla flights",
-      "Two nights in Kathmandu with breakfast",
-      "Lodges and meals on trek"
+      "往返卢克拉航班",
+      "加德满都两晚含早酒店住宿",
+      "徒步期间茶屋住宿与餐食"
     ],
     "excludes": [
-      "International flights and Nepal visa",
-      "Personal insurance and walking kit",
-      "Lunch and dinner in Kathmandu",
-      "Staff tips"
+      "国际机票与尼泊尔签证",
+      "个人保险与徒步装备",
+      "加德满都午餐与晚餐",
+      "工作人员小费"
     ],
-    "question": "How do you split the walk from Namche to base camp, and is there time for Kala Patthar?",
-    "caveat": "Outline schedules vary by Kathmandu arrival and flight-buffer days—we confirm exact day-by-day dates and permit/porter details in writing before you book international flights."
+    "question": "从南池市场到珠峰大本营的步行天数如何拆分？行程中是否留有攀登卡拉帕塔的时间？",
+    "caveat": "参考日程会因加德满都抵达日期与航班机动天数而微调——在您预订国际机票前，我们会以书面形式确认逐日日期及许可证/背夫细节。"
   },
   "annapurna-base-camp": {
-    "name": "Annapurna Base Camp",
-    "landmark": "Annapurna Base Camp",
-    "elevationFeature": "Annapurna Base Camp",
-    "angle": "Teahouse trail into the glacial Sanctuary bowl",
-    "summary": "From the terraced hillsides above Pokhara inside the Annapurna Conservation Area, follow the Modi Khola through Gurung and Magar country into a 360-degree glacial bowl beneath Annapurna I’s immense south face.",
+    "name": "安纳普尔纳大本营",
+    "landmark": "安纳普尔纳大本营",
+    "elevationFeature": "安纳普尔纳大本营",
+    "angle": "深入冰川雪山圣殿的经典茶屋徒步（ABC）",
+    "summary": "从博卡拉上方的梯田山坡步入安纳普尔纳保护区，沿着莫迪河谷穿过古隆族与马加尔族村落，直抵安纳普尔纳主峰巍峨南壁下方 360 度群峰环抱的冰川碗状盆地。",
     "stages": [
       [
-        "Ghorepani and Tadapani",
-        "Wind between terraced slopes and mossy rhododendron ridges from the Pokhara side, opening onto views of Annapurna South and Hiunchuli at Tadapani."
+        "戈雷帕尼与塔达帕尼",
+        "从博卡拉一侧蜿蜒穿过层叠梯田与苔藓覆满的杜鹃林山脊，在塔达帕尼豁然望见安纳普尔纳南峰与欣楚里峰。"
       ],
       [
-        "Through the Modi Khola gorge",
-        "From stone-built Chhomrong, descend and climb the famous flights of stone steps into the river gorge, where bamboo forest gives way to open alpine valley."
+        "穿越莫迪河谷",
+        "离开石砌村落琼隆，沿着闻名遐迩的石阶下切再攀升进入深邃河谷，翠绿竹林逐渐过渡为开阔高山峡谷。"
       ],
       [
-        "Inside the Annapurna Sanctuary",
-        "Walk past Machhapuchhre Base Camp into the snow-walled amphitheatre beneath Annapurna I. Looking back on the way out gives a striking angle on Machhapuchhre’s twin fishtail peaks."
+        "步入安纳普尔纳圣殿",
+        "经过鱼尾峰大本营步入安纳普尔纳主峰脚下雪壁合围的天然剧场。返程回望时，更能以惊艳角度仰望鱼尾峰的双尖鱼尾轮廓。"
       ]
     ],
-    "preparation": "Expect steady stone staircases along the lower ridges and gorge. This 12-day route passes through Ghorepani; if you want a dedicated sunrise climb up Poon Hill, compare our 13-day version.",
-    "includes": [
-      "Teahouse stays and trek meals",
-      "Guides and porter support",
-      "Trekking permits"
-    ],
+    "preparation": "低海拔山脊与河谷段包含连续绵长的石阶上下坡。这条 12 天路线途经戈雷帕尼；如果您希望增加专门的布恩山日出攀登，请对比我们的 13 天版本。",
+    "includes": ["茶屋住宿与徒步餐食", "向导与背夫支持", "徒步许可证"],
     "excludes": [
-      "International flights and Nepal visa",
-      "Personal insurance and walking kit",
-      "Lunch and dinner in Kathmandu and Pokhara",
-      "Staff tips"
+      "国际机票与尼泊尔签证",
+      "个人保险与徒步装备",
+      "加德满都与博卡拉午餐与晚餐",
+      "工作人员小费"
     ],
-    "question": "How many nights would we spend inside the sanctuary, and where does the walk start?",
-    "caveat": "Kathmandu–Pokhara transfers can be arranged by road or domestic flight—we confirm which option your written quote covers."
+    "question": "我们在圣殿内会安排住几晚？徒步具体从哪个起点开始？",
+    "caveat": "加德满都往返博卡拉的接驳可按陆路或境内航班安排——我们会在书面报价中写明所含方式。"
   },
   "manaslu-circuit": {
-    "name": "Manaslu Circuit",
-    "landmark": "Samagaon",
-    "elevationFeature": "Larkya La",
-    "angle": "Quieter restricted-area pass circuit · teahouses",
-    "summary": "Trace the dramatic Budhi Gandaki gorge through the Manaslu Conservation Area into Tibetan-influenced Nubri villages, then cross Larkya La from the shadows of Manaslu into the wide Marsyangdi valley.",
+    "name": "马纳斯鲁环线",
+    "landmark": "萨马冈",
+    "elevationFeature": "拉尔基亚垭口",
+    "angle": "更为幽静的限制区高垭口环线 · 茶屋徒步",
+    "summary": "沿着雄险的布迪甘达基峡谷穿行马纳斯鲁保护区，步入深受藏文化影响的努布里村落，随后在马纳斯鲁峰阴影下翻越拉尔基亚垭口，进入开阔的马相迪河谷。",
     "stages": [
       [
-        "Along the Budhi Gandaki",
-        "Suspension bridges and cliff-cut trails follow the river past waterfalls, Gurung foothills and the stone-paved streets of Jagat."
+        "溯布迪甘达基河而上",
+        "悬索铁桥与悬崖凿出的山道沿河蜿蜒，依次经过飞瀑、古隆族山麓以及石板铺街的贾加特。"
       ],
       [
-        "Lho to Samdo",
-        "Hilltop monasteries mark your entry into Nubri culture. At Samagaon, Manaslu’s monumental northeast face and glacier rise above the rooftops before open pastures lead to Samdo."
+        "洛村至萨姆多",
+        "山顶寺院标志着步入努布里文化区。在萨马冈，马纳斯鲁峰恢弘的东北壁与冰川高耸于屋顶之上，再往前便是通向萨姆多的开阔牧场。"
       ],
       [
-        "Over Larkya La",
-        "Cross glacial moraine over Larkya La into the wide amphitheatre of Bimthang, then descend through rhododendron forest towards the Marsyangdi valley and Annapurna Conservation Area."
+        "翻越拉尔基亚垭口",
+        "踏过冰川冰碛翻越拉尔基亚垭口，步入比姆唐的群峰剧场，随后穿过杜鹃森林下撤至马相迪河谷与安纳普尔纳保护区。"
       ]
     ],
-    "preparation": "Manaslu requires a Restricted Area Permit and licensed guide arranged through our Kathmandu office. Plan for a long crossing day between Dharmashala and Bimthang—we’ll share walking hours and roadhead pickup points upfront.",
-    "includes": [
-      "Special and conservation area permits",
-      "Guides and porter support",
-      "Meals on trek"
-    ],
+    "preparation": "马纳斯鲁须由我们加德满都办公室办理限制区许可证并配备持证向导。从达尔马萨拉至比姆唐的翻越日路程漫长，我们会提前提供步行时长与终点接驳点信息。",
+    "includes": ["特别限制区与保护区许可证", "向导与背夫支持", "徒步期间餐食"],
     "excludes": [
-      "International flights and Nepal visa",
-      "Personal insurance and walking kit",
-      "Lunch and dinner in Kathmandu"
+      "国际机票与尼泊尔签证",
+      "个人保险与徒步装备",
+      "加德满都午餐与晚餐"
     ],
-    "question": "Where would we stay before Larkya La, and how long is the crossing day?",
-    "caveat": "We confirm exact overnight villages on both sides of Larkya La and whether your exit vehicle meets you at Dharapani or Besisahar."
+    "question": "翻越拉尔基亚垭口前安排在哪一站住宿？翻越当日大约需要步行几小时？",
+    "caveat": "我们会书面确认拉尔基亚垭口两侧确切的过夜村落，以及返程车辆是在达拉帕尼还是贝西萨哈尔接应。"
   },
   "gokyo-lakes": {
-    "name": "Gokyo Lakes & Everest",
-    "landmark": "Gokyo Lakes",
-    "elevationFeature": "Kala Patthar",
-    "angle": "Turquoise Ramsar lakes, Cho La pass & EBC",
-    "summary": "Take the quieter western branch above Namche Bazaar to the Ramsar-protected glacial lakes of Gokyo, then cross glaciated Cho La to join the upper Khumbu for Everest Base Camp and Kala Patthar.",
+    "name": "戈基奥湖与珠峰",
+    "landmark": "戈基奥湖",
+    "elevationFeature": "卡拉帕塔",
+    "angle": "拉姆萨尔碧蓝冰湖、卓拉垭口与珠峰大本营（EBC）",
+    "summary": "在南池市场上方转入更幽静的西线支谷，探访受《拉姆萨尔公约》保护的戈基奥冰川湖群，随后翻越冰川覆盖的卓拉垭口汇入上昆布，前往珠峰大本营与卡拉帕塔。",
     "stages": [
       [
-        "The western fork at Namche",
-        "Follow the Dudh Koshi north through Dole and Machhermo as the massive wall of Cho Oyu rises at the head of the valley."
+        "南池之上的西线分岔",
+        "沿杜德科西河北上，经多勒与马切尔莫前行，卓奥友峰巍峨山体在谷底尽头缓缓升起。"
       ],
       [
-        "Gokyo’s glacial lakes",
-        "Six turquoise lakes sit beside the rubble of the Ngozumpa Glacier—Nepal’s longest glacier—with lakeside teahouses beneath the panoramic ridge of Gokyo Ri."
+        "戈基奥冰川湖群",
+        "六座碧蓝冰湖静卧在尼泊尔最长的恩戈宗巴冰川碎石带之畔，湖畔茶屋正坐落于全景山脊戈基奥里峰脚下。"
       ],
       [
-        "Across Cho La to the Khumbu",
-        "Cross rocky and glaciated Cho La into the upper Khumbu, rejoining the trail through Lobuche to Gorak Shep for Everest Base Camp and the Kala Patthar viewpoint."
+        "越过卓拉垭口进入昆布",
+        "翻越乱石与冰川交织的卓拉垭口进入上昆布，经罗布切汇入主线抵达高乐雪，完成珠峰大本营与卡拉帕塔观景。"
       ]
     ],
-    "preparation": "Cho La involves steep rock and seasonal snow or ice where microspikes are often useful. We confirm overnight stops on either side of the pass, whether lodges or tents are planned at Gokyo, and time for both Gokyo Ri and Kala Patthar.",
+    "preparation": "卓拉垭口包含陡峭碎石坡以及季节性冰雪路段，简易冰爪往往大有用处。我们会确认垭口两侧的过夜点、戈基奥采用茶屋还是帐篷，以及是否兼顾戈基奥里峰与卡拉帕塔两处登高。",
     "includes": [
-      "Return Lukla flights",
-      "Guides, porters and trek meals",
-      "Trekking and park fees"
+      "往返卢克拉航班",
+      "向导、背夫与徒步餐食",
+      "徒步许可与国家公园门票"
     ],
     "excludes": [
-      "International flights and Nepal visa",
-      "Personal insurance and walking kit",
-      "Lunch and dinner in Kathmandu",
-      "Staff tips"
+      "国际机票与尼泊尔签证",
+      "个人保险与徒步装备",
+      "加德满都午餐与晚餐",
+      "工作人员小费"
     ],
-    "question": "How many extra days does the route through Gokyo and Cho La add to the base camp walk?",
-    "caveat": "We confirm in writing whether both Gokyo Ri and Kala Patthar ascents are scheduled, along with Lukla flight buffer days."
+    "question": "经戈基奥湖和卓拉垭口绕行会比经典大本营徒步多出几天？",
+    "caveat": "我们会书面确认日程是否同时包含戈基奥里峰与卡拉帕塔攀登，以及卢克拉航班机动天数。"
   },
   "upper-mustang": {
-    "name": "Upper Mustang",
-    "landmark": "Lo Manthang",
-    "elevationFeature": "Chogo La (Marang La)",
-    "angle": "Rain-shadow walled city of Lo Manthang · RAP",
-    "summary": "Walk north of the Kali Gandaki’s apple orchards into the rain shadow of both Annapurna and Dhaulagiri—passing Loba villages, wind-carved ochre cliffs and ancient sky caves to the walled town of Lo Manthang.",
+    "name": "上木斯塘",
+    "landmark": "洛曼塘",
+    "elevationFeature": "乔戈拉垭口（马朗拉）",
+    "angle": "雨影区土墙古城洛曼塘 · 限制区许可（RAP）",
+    "summary": "向北走出卡利甘达基河谷的苹果园，进入安纳普尔纳与道拉吉里双重雨影区——一路穿过洛巴村落、风蚀赭红断崖与古老天空崖洞，抵达围墙环绕的古城洛曼塘。",
     "stages": [
       [
-        "The Kali Gandaki riverbed",
-        "Follow the wide gravel valley north from Jomsom to Kagbeni, where mud-brick lanes and a red monastery mark the restricted-area gateway."
+        "卡利甘达基河床",
+        "从乔姆索姆沿宽阔碎石河谷北上至卡格贝尼，那里的泥砖小巷与红墙寺院正是限制区的门户。"
       ],
       [
-        "Red cliffs and high ridges",
-        "Enter arid trans-Himalayan country where cairned passes connect green irrigated oases around Ghami, Tsarang and Drakmar’s iron-red cliffs."
+        "赤红岩壁与高地山脊",
+        "步入干旱的跨喜马拉雅高原，玛尼堆标记的垭口串联起加米、查朗与德拉克马尔赤红岩壁下葱郁的引水绿洲。"
       ],
       [
-        "Lo Manthang",
-        "Explore the medieval earthen walled city—on Nepal’s UNESCO World Heritage Tentative List—and its centuries-old Sakya monasteries, following local guidance before entering or photographing interiors."
+        "洛曼塘",
+        "探访被列入尼泊尔联合国教科文组织世界遗产预备名录的中世纪土墙古城及其百年萨迦派寺院，入殿与拍摄均遵循当地指引。"
       ]
     ],
-    "preparation": "Upper Mustang requires a Restricted Area Permit and licensed guide arranged from Kathmandu, and its rain-shadow climate makes it viable even during summer monsoon. Because roads now reach Lo Manthang, we map quieter off-road footpaths around Ghami, Tsarang and Drakmar.",
+    "preparation": "上木斯塘须由加德满都代办限制区许可证并配备持证向导；得益于雨影区气候，即便夏季季风期依然适合出行。由于公路现已通至洛曼塘，我们会重点规划加米、查朗与德拉克马尔周边远离车道的安静步径。",
     "includes": [
-      "Flight from Jomsom to Pokhara",
-      "Teahouse stays and trek meals",
-      "Special permits, guides and porter support"
+      "乔姆索姆至博卡拉单程航班",
+      "茶屋住宿与徒步餐食",
+      "特别限制区许可、向导与背夫支持"
     ],
     "excludes": [
-      "International flights and Nepal visa",
-      "Personal insurance and walking kit",
-      "Lunch and dinner in Kathmandu and Pokhara",
-      "Staff tips"
+      "国际机票与尼泊尔签证",
+      "个人保险与徒步装备",
+      "加德满都与博卡拉午餐与晚餐",
+      "工作人员小费"
     ],
-    "question": "Which stretches to Lo Manthang are on foot, and how are permits arranged?",
-    "caveat": "Chogo La / Marang La (~4,230–4,280 m) is the highest pass on the Lo Manthang–Ghar Gompa–Drakmar walking loop, while outbound Nyi La sits around 4,010 m and Lo Manthang itself lies near 3,806–3,840 m. Exact pass crossings depend on your foot-versus-jeep routing; we send a dated day-by-day plan confirming nights in Lo Manthang and whether both Jomsom flights are included."
+    "question": "前往洛曼塘的行程中哪些路段为纯徒步？限制区许可证如何办理？",
+    "caveat": "乔戈拉/马朗拉垭口（约 4,230–4,280 米）是洛曼塘—加尔寺—德拉克马尔徒步环线的最高垭口，去程尼拉垭口约 4,010 米，洛曼塘古城本身海拔约 3,806–3,840 米。具体翻越垭口视徒步与越野车组合而定；我们会发送带日期的逐日方案，写明洛曼塘住宿晚数以及是否含往返乔姆索姆双程航班。"
   },
   "annapurna-circuit": {
-    "name": "Annapurna Circuit",
-    "landmark": "Thorong La",
-    "elevationFeature": "Thorong La",
-    "angle": "Full Marsyangdi-to-Kali Gandaki pass classic",
-    "summary": "Walk around the Annapurna massif from subtropical Marsyangdi waterfalls through pine forests and Manangi stone villages over Thorong La (5,416 m) into arid Mustang and the deep Kali Gandaki Gorge.",
+    "name": "安纳普尔纳大环线",
+    "landmark": "陀龙垭口",
+    "elevationFeature": "陀龙垭口",
+    "angle": "马相迪至卡利甘达基经典大环线",
+    "summary": "环绕安纳普尔纳群峰完整行走：从亚热带马相迪峡谷瀑布穿越松林与马南石砌村落，翻越陀龙垭口（5,416 米）步入干旱木斯塘与深邃的卡利甘达基大峡谷。",
     "stages": [
       [
-        "Up the Marsyangdi Valley",
-        "Climb past terraced farms and waterfalls beyond Chame into the blue-pine woods and upper-route trails around Pisang."
+        "溯马相迪河谷而上",
+        "越过查梅的梯田与瀑布，走入蓝松林以及皮桑一带风景更佳的高线古道。"
       ],
       [
-        "Manang and acclimatisation",
-        "Pause among Manang’s stone villages beneath the glacial lake of Gangapurna before ascending open alpine meadows towards Yak Kharka."
+        "马南与海拔适应",
+        "在冈嘎普尔纳冰川湖下方的马南石村休整适应，随后沿开阔高山草甸走向牦牛牧场（Yak Kharka）。"
       ],
       [
-        "Over Thorong La to Muktinath",
-        "Cross Thorong La on a crisp early start, descending into the arid hills above the sacred Hindu and Buddhist shrines of Muktinath and the Kali Gandaki valley."
+        "翻越陀龙垭口至穆克蒂纳特",
+        "迎着清冽晨光翻越陀龙垭口，下撤至印度教与佛教共同尊崇的圣地穆克蒂纳特及卡利甘达基干燥山谷。"
       ],
       [
-        "Marpha to the foothills",
-        "The full 20-day walking finish continues through Thakali apple-orchard Marpha, Tatopani hot springs, Ghorepani and Poon Hill towards Pokhara."
+        "马尔法至山麓收官",
+        "完整的 20 天纯徒步收官段继续经塔卡利族苹果小镇马尔法、塔托帕尼温泉、戈雷帕尼与布恩山走向博卡拉。"
       ]
     ],
-    "preparation": "Because roads now run along sections of both valleys, we use quieter upper footpaths where available and compare this full 20-day finish with shorter Jomsom-exit options depending on your time.",
+    "preparation": "鉴于两条河谷部分区段现已通车，我们会优先采用风景更幽静的高线步道，并根据您的假期天数对比这条 20 天完整收官版与乔姆索姆提前结束的精简版。",
     "includes": [
-      "Conservation area permit",
-      "Guides, porters and trek meals",
-      "Breakfast with hotel stays in Kathmandu and Pokhara"
+      "保护区许可证",
+      "向导、背夫与徒步餐食",
+      "加德满都与博卡拉酒店含早住宿"
     ],
     "excludes": [
-      "International flights and Nepal visa",
-      "Personal insurance and walking kit",
-      "Lunch and dinner in Kathmandu",
-      "Staff tips"
+      "国际机票与尼泊尔签证",
+      "个人保险与徒步装备",
+      "加德满都午餐与晚餐",
+      "工作人员小费"
     ],
-    "question": "Where do we join the trail, and how much time is set aside before Thorong La?",
-    "caveat": "We confirm in writing whether your trip finishes on foot via Tatopani and Poon Hill or ends earlier with a road transfer or flight from Jomsom."
+    "question": "我们从哪一站开始徒步？翻越陀龙垭口前预留了多少天适应海拔？",
+    "caveat": "我们会书面确认您的行程是经塔托帕尼与布恩山步行收官，还是在乔姆索姆改为陆路接驳或航班提前返回。"
   },
   "langtang-valley": {
-    "name": "Langtang Valley",
-    "landmark": "Kyanjin Gompa",
-    "elevationFeature": "Tserko Ri",
-    "angle": "No domestic flights · Tamang valley & Kyanjin",
-    "summary": "Reached directly by road north of Kathmandu inside Langtang National Park, this 10-day teahouse walk climbs forested river gorges to rebuilt Tamang villages, stone yak pastures and the hanging glaciers of Langtang Lirung.",
+    "name": "朗塘山谷",
+    "landmark": "姜金寺",
+    "elevationFeature": "策科里峰",
+    "angle": "无需境内航班 · 塔芒山谷与姜金寺",
+    "summary": "从加德满都正北方乘车直达朗塘国家公园，这条 10 天茶屋徒步路线沿林木繁茂的峡谷攀升至重建后的塔芒族村落、石砌牦牛牧场，以及朗塘利隆峰悬冰川环伺的开阔谷地。",
     "stages": [
       [
-        "Syabrubesi and the river gorge",
-        "Drive overland from Kathmandu to Syabrubesi and enter the valley on foot along the Langtang Khola beneath oak, maple and rhododendron forest."
+        "沙布鲁贝西与河谷森林",
+        "从加德满都陆路驱车抵达沙布鲁贝西，沿朗塘河穿行橡树、枫树与杜鹃林步入山谷。"
       ],
       [
-        "Langtang village",
-        "The trees thin above the river as the valley widens past carved mani walls and rebuilt Tamang stone settlements."
+        "朗塘村",
+        "随着海拔升高，森林在河谷上方渐疏，步道经过雕刻精美的玛尼墙与重建后的塔芒石屋村落。"
       ],
       [
-        "Kyanjin Gompa",
-        "Reach Kyanjin’s monastery, historic yak-cheese dairy and alpine pastures beneath Langtang Lirung (7,227 m) for day walks before retracing the valley."
+        "姜金寺",
+        "抵达朗塘利隆峰（7,227 米）脚下的姜金寺、历史悠久的牦牛奶酪作坊与高山牧场，进行周边日间登高后原路下撤。"
       ]
     ],
-    "preparation": "With no mountain flights required, Langtang is an ideal 10-day Nepal journey. We allow an exploration day at Kyanjin for a ridge walk towards Kyanjin Ri or Tserko Ri—tell us if you’d like an extra morning here.",
+    "preparation": "全程无需搭乘山地航班，使朗塘成为极佳的 10 天尼泊尔徒步之选。我们在姜金预留探索日，可登高姜金里峰或策科里峰——如想多留一个上午，欢迎提前告诉我们。",
     "includes": [
-      "Three nights in Kathmandu with breakfast",
-      "Guides, porters and trek meals",
-      "Trekking and park fees"
+      "加德满都三晚含早酒店住宿",
+      "向导、背夫与徒步餐食",
+      "徒步许可与国家公园门票"
     ],
     "excludes": [
-      "International flights and Nepal visa",
-      "Personal insurance and walking kit",
-      "Lunch and dinner in Kathmandu",
-      "Staff tips"
+      "国际机票与尼泊尔签证",
+      "个人保险与徒步装备",
+      "加德满都午餐与晚餐",
+      "工作人员小费"
     ],
-    "question": "Could we spend an extra day walking from Kyanjin, and what would it add to the cost?",
-    "caveat": "Tserko Ri’s main cairn viewpoint sits near 4,985 m (with higher ridge surveys citing up to 5,033 m), while the shorter Kyanjin Ri ridge above Kyanjin Gompa (~3,870 m) reaches ~4,773 m. Your exact Day 6 turnaround depends on pace and weather; we confirm trek lodges and Kathmandu hotel nights in writing."
+    "question": "能否在姜金多加一天周边徒步？这会增加多少费用？",
+    "caveat": "策科里峰主玛尼堆观景台约 4,985 米（部分更高山脊测绘达 5,033 米），而姜金寺（约 3,870 米）上方较短的姜金里山脊最高约 4,773 米。第 6 天确切折返点视步速与天气而定；我们会书面确认徒步茶屋与加德满都酒店晚数。"
   },
   "poon-hill": {
-    "name": "Poon Hill",
-    "landmark": "Poon Hill",
-    "elevationFeature": "Poon Hill",
-    "angle": "Accessible foothill teahouses & sunrise ridge",
-    "summary": "A rewarding lower-altitude teahouse walk through Magar and Gurung stone villages and old-growth rhododendron forest—culminating in first light sweeping across Dhaulagiri I, Annapurna South and Machhapuchhre from Poon Hill.",
+    "name": "布恩山",
+    "landmark": "布恩山",
+    "elevationFeature": "布恩山",
+    "angle": "亲民山麓茶屋徒步与日出观景脊线",
+    "summary": "一条体验丰富、海拔友好的茶屋徒步路线，穿越马加尔族与古隆族石屋村落及古老杜鹃林——高潮是在布恩山见证清晨第一缕阳光掠过道拉吉里主峰、安纳普尔纳南峰与鱼尾峰。",
     "stages": [
       [
-        "From Pokhara into the foothills",
-        "Leave Phewa Lake behind for terraced hillsides and the famous stone staircases climbing through Magar village Ulleri."
+        "从博卡拉走入山麓",
+        "告别费瓦湖，沿层叠梯田向上，踏上经马加尔族村落乌勒里的著名连续石阶。"
       ],
       [
-        "Ghorepani",
-        "Follow mossy stands of rhododendron—ablaze with crimson and pink blooms in spring—to the teahouses tucked just beneath the ridge."
+        "戈雷帕尼",
+        "穿行覆满苔藓的杜鹃森林——春日里漫山绯红粉白盛放——抵达紧贴山脊下方的茶屋聚落。"
       ],
       [
-        "Poon Hill and Ghandruk",
-        "Climb early to the 3,210 m lookout for sweeping views of Dhaulagiri and the Annapurnas, then walk through forest to the slate-roofed Gurung courtyards of Ghandruk."
+        "布恩山与甘杜克",
+        "清晨登临 3,210 米观景台饱览道拉吉里与安纳普尔纳群峰全景，随后穿越林间步道前往青石瓦顶的古隆族传统村落甘杜克。"
       ]
     ],
-    "preparation": "Ten days leave unhurried room for Kathmandu and Pokhara alongside the trail. While elevations stay well below high-pass treks, the stone staircases up to Ulleri and down towards Ghandruk make trekking poles and steady pacing worthwhile.",
-    "includes": [
-      "Teahouse stays and trek meals",
-      "Guides and porter support",
-      "Trekking permits"
-    ],
+    "preparation": "10 天行程在徒步之外为加德满都与博卡拉留出从容余地。尽管整体海拔远低于高垭口路线，但上行乌勒里与下往甘杜克的密集石阶仍建议备好登山杖并保持平稳节奏。",
+    "includes": ["茶屋住宿与徒步餐食", "向导与背夫支持", "徒步许可证"],
     "excludes": [
-      "International flights and Nepal visa",
-      "Personal insurance and walking kit",
-      "Lunch and dinner in Kathmandu and Pokhara",
-      "Staff tips"
+      "国际机票与尼泊尔签证",
+      "个人保险与徒步装备",
+      "加德满都与博卡拉午餐与晚餐",
+      "工作人员小费"
     ],
-    "question": "Where do we stay before the sunrise walk, and how early do we leave Ghorepani?",
-    "caveat": "We confirm your Kathmandu–Pokhara road or flight transfers, trailhead access and overnight lodges at Ghorepani and Ghandruk."
+    "question": "看日出前一晚住在哪里？清晨几点从戈雷帕尼出发？",
+    "caveat": "我们会书面确认加德满都—博卡拉陆路或航班接驳、徒步起点安排以及戈雷帕尼与甘杜克的过夜茶屋。"
   },
   "three-passes": {
-    "name": "Everest Three Passes",
-    "landmark": "Kongma La",
-    "elevationFeature": "Kala Patthar",
-    "angle": "Full Khumbu loop · Kongma La, Cho La & Renjo La",
-    "summary": "The complete high-altitude loop across all four upper Khumbu valleys inside Sagarmatha National Park—linking Chhukung, Everest Base Camp, Kala Patthar, the Gokyo Ramsar lakes and Thame over three passes above 5,300 metres.",
+    "name": "珠峰三垭口",
+    "landmark": "孔玛拉垭口",
+    "elevationFeature": "卡拉帕塔",
+    "angle": "完整昆布大环线 · 孔玛拉、卓拉与伦佐拉",
+    "summary": "萨加玛塔国家公园内横跨全部四条上昆布河谷的终极高海拔环线——翻越三座海拔 5,300 米以上的垭口，一站式串联楚空、珠峰大本营、卡拉帕塔、戈基奥拉姆萨尔冰湖与塔美。",
     "stages": [
       [
-        "Kongma La",
-        "Beyond Dingboche, turn east to the walled pastures of Chhukung before climbing steep moraine over Kongma La (~5,535 m) to Lobuche and the Khumbu Glacier."
+        "孔玛拉垭口",
+        "越过丁波切后东转进入石墙环绕的楚空牧场，再攀登陡峭冰碛翻越孔玛拉垭口（约 5,535 米），直抵罗布切与昆布冰川。"
       ],
       [
-        "Base camp and Cho La",
-        "From Gorak Shep, visit Everest Base Camp and Kala Patthar, then head west over glaciated Cho La (~5,420 m) down to Gokyo’s turquoise lakes."
+        "珠峰大本营与卓拉垭口",
+        "从高乐雪探访珠峰大本营与卡拉帕塔，随后向西翻越冰川覆盖的卓拉垭口（约 5,420 米），下抵碧蓝的戈基奥湖。"
       ],
       [
-        "Gokyo Ri and Renjo La",
-        "Climb Gokyo Ri for wide Everest and Cho Oyu views, then cross Renjo La (~5,360 m) into the quiet Sherpa valley of Thame and back to Namche."
+        "戈基奥里峰与伦佐拉垭口",
+        "登顶戈基奥里峰尽览珠峰与卓奥友峰全景，再翻越伦佐拉垭口（约 5,360 米）步入幽静的塔美夏尔巴山谷，返回南池市场。"
       ]
     ],
-    "preparation": "Three consecutive crossings above 5,300 m demand strong multi-day mountain stamina and comfort on long high-altitude days. Share your prior altitude experience so we can build smart rest days and valley bypass options.",
+    "preparation": "连续翻越三座 5,300 米以上垭口需要扎实的多日高山耐力与适应高海拔长距离步行的能力。请分享您的过往高海拔经历，以便我们合理设置休整日与河谷绕行预案。",
     "includes": [
-      "Return Lukla flights",
-      "Guides, porters and trek meals",
-      "Trekking and park fees"
+      "往返卢克拉航班",
+      "向导、背夫与徒步餐食",
+      "徒步许可与国家公园门票"
     ],
     "excludes": [
-      "International flights and Nepal visa",
-      "Personal insurance and walking kit",
-      "Lunch and dinner in Kathmandu",
-      "Staff tips"
+      "国际机票与尼泊尔签证",
+      "个人保险与徒步装备",
+      "加德满都午餐与晚餐",
+      "工作人员小费"
     ],
-    "question": "Which way round would we walk the three passes, and what happens if we miss a crossing?",
-    "caveat": "Weather or snow can close any high pass—we confirm crossing direction, rest days, valley detours and Lukla buffer days in your written plan."
+    "question": "三垭口建议按顺时针还是逆时针走？如果某座垭口因雪封闭如何调整？",
+    "caveat": "天气或积雪随时可能令任一高垭口无法通行——我们会在书面方案中确认行进方向、休整日、河谷绕行备选及卢克拉航班机动日。"
   },
   "vip-everest-base-camp": {
-    "name": "VIP Everest Base Camp",
-    "landmark": "Gorak Shep",
-    "elevationFeature": "Kala Patthar",
-    "angle": "Walk in to EBC · shared helicopter return",
-    "summary": "Trek up the classic Khumbu trail through Namche Bazaar, Tengboche and Dingboche to Everest Base Camp and Kala Patthar, then save several walking days with a planned shared helicopter flight back down to Lukla.",
+    "name": "VIP 珠峰大本营",
+    "landmark": "高乐雪",
+    "elevationFeature": "卡拉帕塔",
+    "angle": "徒步进珠峰大本营（EBC）· 拼座直升机返程",
+    "summary": "沿经典昆布步道经南池市场、腾波切寺与丁波切徒步抵达珠峰大本营与卡拉帕塔，随后搭乘预订的拼座直升机直接飞回卢克拉，省去数日原路下山。",
     "stages": [
       [
-        "The walk up the Khumbu",
-        "Follow the Dudh Koshi and Imja Khola through Phakding, Namche Bazaar and Tengboche, pausing at Dingboche before ascending towards Lobuche."
+        "沿昆布步道上行",
+        "沿着杜德科西河与伊姆扎河经帕克丁、南池市场和腾波切寺上行，在丁波切休整适应后迈向罗布切。"
       ],
       [
-        "Base camp and Kala Patthar",
-        "Reach Gorak Shep for the walk beside the Khumbu Glacier to Everest Base Camp, followed by an early morning climb up Kala Patthar."
+        "珠峰大本营与卡拉帕塔",
+        "抵达高乐雪，沿昆布冰川徒步探访珠峰大本营，并于翌日清晨登顶卡拉帕塔观景。"
       ],
       [
-        "Helicopter return to Lukla",
-        "Descend towards Pheriche—the planned pick-up point for the shared helicopter back to Lukla—before connecting onwards to Kathmandu."
+        "乘直升机返回卢克拉",
+        "下撤至计划接机点佩里切，搭乘拼座直升机飞回卢克拉，再转接返回加德满都。"
       ]
     ],
-    "preparation": "Compare the tighter acclimatisation schedule against our 15-day classic Everest trek. We confirm room standards, what the shared helicopter covers, and our overland walking fallback if mountain weather grounds flights.",
+    "preparation": "请将该线路较为紧凑的海拔适应节奏与我们 15 天经典珠峰大本营徒步作对比。我们会明确告知房间标准、拼座直升机包含范围，以及若因山地天气停飞改为步行下撤的备选预案。",
     "includes": [
-      "Shared helicopter from Pheriche to Lukla",
-      "Shared hotel room in Kathmandu with breakfast",
-      "Trek meals and permits"
+      "佩里切至卢克拉拼座直升机",
+      "加德满都双人拼房含早酒店住宿",
+      "徒步餐食与许可证"
     ],
     "excludes": [
-      "International flights and Nepal visa",
-      "Personal insurance and walking kit",
-      "Lunch and dinner in Kathmandu",
-      "Staff tips"
+      "国际机票与尼泊尔签证",
+      "个人保险与徒步装备",
+      "加德满都午餐与晚餐",
+      "工作人员小费"
     ],
-    "question": "Where does the shared helicopter collect us, and what is the alternative if it cannot fly?",
-    "caveat": "Helicopter operations in Khumbu depend on weather, payload limits and civil aviation rules—we confirm Kala Patthar timing, pickup point and onward Lukla–Kathmandu flight details in writing."
+    "question": "拼座直升机具体在哪里接人？如果当天天气无法起飞有哪些替代方案？",
+    "caveat": "昆布地区的直升机运行受天气、载重限制与民航规定约束——我们会书面确认卡拉帕塔登高时段、接机点及后续卢克拉至加德满都航班衔接。"
   },
   "annapurna-base-camp-via-poon-hill": {
-    "name": "Annapurna Base Camp via Poon Hill",
-    "landmark": "Ghorepani",
-    "elevationFeature": "Annapurna Base Camp",
-    "angle": "Combines Poon Hill sunrise & Sanctuary bowl",
-    "summary": "Experience the Annapurna massif from two angles: first from the ridge at Poon Hill (3,210 m) at sunrise, then deep inside the glacial amphitheatre of Annapurna Base Camp, finishing past the hot springs of Jhinu Danda.",
+    "name": "经布恩山至安纳普尔纳大本营",
+    "landmark": "戈雷帕尼",
+    "elevationFeature": "安纳普尔纳大本营",
+    "angle": "兼具布恩山日出与雪山圣殿盆地（ABC）",
+    "summary": "从两个绝佳视角欣赏安纳普尔纳群峰：先于清晨在布恩山（3,210 米）观景脊线迎接日出，再深入安纳普尔纳大本营的冰川剧场，最后经过吉努丹达天然温泉结束旅程。",
     "stages": [
       [
-        "Ghorepani and Poon Hill",
-        "Climb the stone steps from Tikhedhunga to Ghorepani, wake early for sunrise on Poon Hill, then continue across forested ridges to Tadapani."
+        "戈雷帕尼与布恩山",
+        "从蒂克敦加攀登石阶至戈雷帕尼，早起登上布恩山赏日出，随后穿越林木苍郁的山脊前往塔达帕尼。"
       ],
       [
-        "Into the Sanctuary",
-        "Cross Chhomrong and follow the Modi Khola past Dovan to Machhapuchhre Base Camp before climbing into Annapurna Base Camp."
+        "深入安纳普尔纳圣殿",
+        "经过琼隆并沿莫迪河谷途经多万前往鱼尾峰大本营，再一路上行进入安纳普尔纳大本营。"
       ],
       [
-        "Bamboo and Jhinu Danda",
-        "Retrace the lush river valley through Bamboo to the riverside natural hot springs at Jhinu Danda and the drive back to Pokhara."
+        "竹林村与吉努丹达",
+        "顺绿意盎然的河谷经竹林村下撤至吉努丹达河畔天然温泉，随后乘车返回博卡拉。"
       ]
     ],
-    "preparation": "The early sunrise climb followed by the rolling forest march to Tadapani makes day four a full walking day. Tell us your arrival date in Kathmandu so we can confirm pre-trek hotel nights and Pokhara transfers.",
-    "includes": [
-      "Teahouse stays and trek meals",
-      "Guides and porter support",
-      "Trekking permits"
-    ],
+    "preparation": "第 4 天需在清晨登顶布恩山后继续起伏穿林前往塔达帕尼，是一段耗时较长的完整步行日。请告知您的加德满都抵达日期，以便确认进山前酒店晚数及博卡拉接驳。",
+    "includes": ["茶屋住宿与徒步餐食", "向导与背夫支持", "徒步许可证"],
     "excludes": [
-      "International flights and Nepal visa",
-      "Personal insurance and walking kit",
-      "Lunch and dinner in Kathmandu and Pokhara",
-      "Staff tips"
+      "国际机票与尼泊尔签证",
+      "个人保险与徒步装备",
+      "加德满都与博卡拉午餐与晚餐",
+      "工作人员小费"
     ],
-    "question": "Where do we stay after the Poon Hill sunrise walk, and do we sleep at both base camps?",
-    "caveat": "We confirm your Kathmandu arrival night and whether Kathmandu–Pokhara legs are by road or domestic flight in your written quote."
+    "question": "看完布恩山日出当晚住在哪里？两个大本营是否都会过夜？",
+    "caveat": "我们会在书面报价中确认您抵达加德满都的住宿晚数，以及加德满都—博卡拉往返采用陆路还是境内航班。"
   },
   "nar-phu-valley": {
-    "name": "Nar Phu Valley",
-    "landmark": "Kang La",
-    "elevationFeature": "Thorong La",
-    "angle": "Restricted medieval valleys · Kang La & Thorong La",
-    "summary": "Branch off the Annapurna Circuit at Koto into the restricted trans-Himalayan canyons of Phu and Nar—ancient Tibetan-influenced stone villages—before crossing both Kang La and Thorong La into Mustang.",
+    "name": "纳尔普山谷",
+    "landmark": "康拉垭口",
+    "elevationFeature": "陀龙垭口",
+    "angle": "中世纪限制区秘谷 · 康拉与陀龙双垭口",
+    "summary": "从安纳普尔纳大环线的科托分岔步入普村与纳尔村这两座偏远的跨喜马拉雅限制区峡谷——探访充满藏族古韵的石头村落，再连翻康拉垭口与陀龙垭口进入木斯塘。",
     "stages": [
       [
-        "Koto to Phu",
-        "Leave the main Marsyangdi trail through steep canyon trails past Meta to Phu (~4,080 m), with an acclimatisation day to visit historic Tashi Lhakhang monastery."
+        "科托至普村",
+        "离开马相迪主线，沿陡峭峡谷经梅塔抵达普村（约 4,080 米），并预留海拔适应日探访历史悠久的扎西拉康寺。"
       ],
       [
-        "Nar and Kang La",
-        "Pause in the clustered stone village of Nar before crossing high, panoramic Kang La (~5,320 m) down to Ngawal and the main trail to Manang."
+        "纳尔村与康拉垭口",
+        "在依山叠筑的纳尔石村停留后，翻越视野开阔的康拉垭口（约 5,320 米）下至纳瓦尔，汇入通往马南的主线。"
       ],
       [
-        "Thorong La to Jomsom",
-        "Continue past Yak Kharka and Thorong Phedi over Thorong La (5,416 m) into Muktinath and down the Kali Gandaki to Jomsom."
+        "陀龙垭口至乔姆索姆",
+        "经牦牛牧场与陀龙费迪翻越陀龙垭口（5,416 米）抵达穆克蒂纳特，随后顺卡利甘达基河谷前往乔姆索姆。"
       ]
     ],
-    "preparation": "Requires both an ACAP permit and a Restricted Area Permit (RAP) with a licensed guide. Expect basic lodges or mixed camping in Nar and Phu and two demanding 5,300 m+ pass days.",
-    "includes": [
-      "Camping equipment",
-      "Teahouse stays and trek meals",
-      "Guides, porters and permits"
-    ],
+    "preparation": "须同时办理安纳普尔纳保护区许可（ACAP）与限制区许可证（RAP）并配备持证向导。纳尔与普村住宿条件较为质朴，或结合混合露营，且须连续挑战两座 5,300 米以上高垭口。",
+    "includes": ["露营装备", "茶屋住宿与徒步餐食", "向导、背夫与许可证"],
     "excludes": [
-      "International flights and Nepal visa",
-      "Personal insurance and walking kit",
-      "Lunch and dinner in Kathmandu and Pokhara",
-      "Staff tips"
+      "国际机票与尼泊尔签证",
+      "个人保险与徒步装备",
+      "加德满都与博卡拉午餐与晚餐",
+      "工作人员小费"
     ],
-    "question": "How much time do we spend in Phu and Nar before Kang La, and does this route also cross Thorong La?",
-    "caveat": "We confirm exact lodge vs. camping nights in Nar and Phu, roadhead transfers, and which Pokhara–Jomsom flight legs are covered in your quote."
+    "question": "翻越康拉垭口前会在普村和纳尔村停留几天？这条路线是否也一并翻越陀龙垭口？",
+    "caveat": "我们会书面确认纳尔与普村确切的茶屋/露营分配、公路接驳安排，以及报价具体涵盖哪几段博卡拉—乔姆索姆航班。"
   },
   "abc-via-nar-phu-valley": {
-    "name": "Nar Phu Valley via Chame",
-    "landmark": "Nar Phedi",
-    "elevationFeature": "Kang La",
-    "angle": "Nar & Phu restricted loop returning via Chame",
-    "summary": "A quieter restricted-area loop focused on the medieval villages of Phu and Nar—climbing from Koto via Khyang, pausing at Nar Phedi monastery, crossing Kang La towards Ngawal, and returning down the Marsyangdi through Chame.",
+    "name": "经查梅往返纳尔普山谷",
+    "landmark": "纳尔费迪",
+    "elevationFeature": "康拉垭口",
+    "angle": "纳尔普限制区环线 · 经查梅折返",
+    "summary": "一条更聚焦于普村与纳尔村中世纪古村风貌的幽静限制区环线——从科托经江村进入，途经纳尔费迪寺院，翻越康拉垭口前往纳瓦尔，随后沿马相迪河谷经查梅返回。",
     "stages": [
       [
-        "Along the Marsyangdi",
-        "Begin near Besisahar and climb the forested gorge through Chamje and Bagarchhap to the restricted-area checkpoint at Koto."
+        "沿马相迪河谷进山",
+        "从贝西萨哈尔附近起步，穿过林木葱郁的峡谷经查姆杰与巴加尔恰普抵达限制区检查站科托。"
       ],
       [
-        "Phu and Nar Phedi",
-        "Follow the narrow canyon via Khyang to Phu, then visit the cliffside monastery stop at Nar Phedi between Phu and Nar."
+        "普村与纳尔费迪",
+        "沿狭长峡谷经江村深入普村，随后在往返纳尔村的途中停留悬崖寺院纳尔费迪。"
       ],
       [
-        "Kang La and return via Chame",
-        "Cross Kang La towards Ngawal, then descend back through Chame and Tal to the roadhead at Besisahar rather than continuing over Thorong La."
+        "翻越康拉垭口并经查梅返回",
+        "翻越康拉垭口下往纳瓦尔，随后不再继续翻越陀龙垭口，而是经查梅与塔尔原谷返回贝西萨哈尔公路起点。"
       ]
     ],
-    "preparation": "Requires a Nar Phu Restricted Area Permit and licensed guide. If walking into Annapurna Base Camp (Sanctuary) is your main goal, compare our dedicated Annapurna Base Camp routes—or ask us about linking both.",
-    "includes": [
-      "Teahouse stays and trek meals",
-      "Guides and porter support",
-      "Trekking permits"
-    ],
+    "preparation": "须办理纳尔普限制区许可证并配备持证向导。如果您的主要目标是步入安纳普尔纳大本营（圣殿），请对比我们的专享安纳普尔纳大本营路线——或咨询我们将两者衔接的定制方案。",
+    "includes": ["茶屋住宿与徒步餐食", "向导与背夫支持", "徒步许可证"],
     "excludes": [
-      "International flights and Nepal visa",
-      "Personal insurance and walking kit",
-      "Lunch and dinner in Kathmandu and Pokhara",
-      "Staff tips"
+      "国际机票与尼泊尔签证",
+      "个人保险与徒步装备",
+      "加德满都与博卡拉午餐与晚餐",
+      "工作人员小费"
     ],
-    "question": "Does this Nar Phu loop return directly through Chame, or can it be paired with an Annapurna Sanctuary extension?",
-    "caveat": "This walking loop crosses Manang’s Kang La (~5,306–5,320 m, distinct from Dolpo’s Kang La) and returns via Chame without visiting Annapurna Base Camp. We send a verified stage map with pass heights and roadhead transfers before booking."
+    "question": "这条纳尔普环线是直接经查梅返回，还是可以搭配安纳普尔纳圣殿延伸段？",
+    "caveat": "本徒步环线翻越马南境内的康拉垭口（约 5,306–5,320 米，有别于多尔波的康拉垭口），并经查梅折返，不前往安纳普尔纳大本营。预订前我们会发送经核实的阶段路线图、垭口海拔与公路接驳安排。"
   },
   "lower-mustang": {
-    "name": "Lower Mustang",
-    "landmark": "Muktinath",
-    "elevationFeature": "Muktinath",
-    "angle": "Thakali orchards, Kagbeni & Muktinath · no RAP",
-    "summary": "Experience the dramatic trans-Himalayan landscapes of the lower Kali Gandaki without needing Upper Mustang’s restricted permit—linking whitewashed Thakali Marpha, medieval Kagbeni and the sacred shrines of Muktinath beneath Nilgiri and Dhaulagiri.",
+    "name": "下木斯塘",
+    "landmark": "穆克蒂纳特",
+    "elevationFeature": "穆克蒂纳特",
+    "angle": "塔卡利苹果园、卡格贝尼与穆克蒂纳特 · 无需 RAP",
+    "summary": "无需办理上木斯塘限制区许可，即可深入卡利甘达基河谷下游壮丽的跨喜马拉雅风貌——串联白墙塔卡利古镇马尔法、中世纪卡格贝尼，以及尼尔吉里与道拉吉里群峰脚下的穆克蒂纳特圣地。",
     "stages": [
       [
-        "Marpha and Kagbeni",
-        "Start from Jomsom with a visit to Marpha’s apple orchards and stone alleys, then follow the gravel valley north to Kagbeni’s red Sakya monastery at the meeting of the Kali Gandaki and Jhong Khola."
+        "马尔法与卡格贝尼",
+        "从乔姆索姆出发探访马尔法的苹果园与石板小巷，再沿砾石河谷北上至卡利甘达基与琼河交汇处的卡格贝尼红墙萨迦寺。"
       ],
       [
-        "Jharkot and Muktinath",
-        "Climb east past Jharkot to the poplar groves, temples and 108 water spouts of Muktinath—revered by both Hindus and Buddhists—with an unhurried day to explore before returning to Jomsom."
+        "贾尔科特与穆克蒂纳特",
+        "向东经贾尔科特攀升至印度教与佛教共同敬仰的穆克蒂纳特白杨林、神庙与 108 眼圣泉，留出从容一天探索后返回乔姆索姆。"
       ]
     ],
-    "preparation": "Lower Mustang sits inside the Annapurna Conservation Area and is accessible even in shoulder or drier summer windows. Because motor roads run along the valley floor, ask us how we weave quieter village trails into your days.",
+    "preparation": "下木斯塘位于安纳普尔纳保护区内，即便平季或较干爽的夏季窗口亦可前往。因谷底现已通车，欢迎咨询我们如何将幽静的村落古道串联进您的每日步行中。",
     "includes": [
-      "Flight from Jomsom to Pokhara",
-      "Teahouse stays and trek meals",
-      "Conservation area permit, guides and porter support"
+      "乔姆索姆至博卡拉航班",
+      "茶屋住宿与徒步餐食",
+      "保护区许可证、向导与背夫支持"
     ],
     "excludes": [
-      "International flights and Nepal visa",
-      "Personal insurance and walking kit",
-      "Lunch and dinner in Kathmandu and Pokhara",
-      "Staff tips"
+      "国际机票与尼泊尔签证",
+      "个人保险与徒步装备",
+      "加德满都与博卡拉午餐与晚餐",
+      "工作人员小费"
     ],
-    "question": "How much time is set aside for Muktinath, and which flights through Pokhara are in the quote?",
-    "caveat": "Muktinath’s temple precinct sits near 3,760–3,800 m (with Ranipauwa village just below at ~3,710 m). We confirm your exact starting point (Jomsom fly-in vs. Nayapul overland), village footpaths off the motor road, and which Pokhara flights are covered in writing."
+    "question": "在穆克蒂纳特预留了多少探索时间？报价中包含哪几段经博卡拉的航班？",
+    "caveat": "穆克蒂纳特寺庙圣地海拔约 3,760–3,800 米（下方拉尼帕瓦村约 3,710 米）。我们会书面确认确切起点（飞抵乔姆索姆或由纳亚普尔陆路进山）、远离公路的村落步行段，以及报价涵盖的博卡拉航段。"
   },
   "manaslu-tsum-valley": {
-    "name": "Manaslu and Tsum Valley",
-    "landmark": "Mu Gompa",
-    "elevationFeature": "Larkya La",
-    "angle": "Sacred Tsum monasteries + full Manaslu Circuit",
-    "summary": "Branch east beyond Philim into the hidden Tibetan-Buddhist Tsum Valley—where Tsumba communities uphold a centuries-old non-violence vow—before rejoining the full Manaslu Circuit across Larkya La.",
+    "name": "马纳斯鲁与楚姆山谷",
+    "landmark": "木寺（Mu Gompa）",
+    "elevationFeature": "拉尔基亚垭口",
+    "angle": "神圣楚姆寺院 + 完整马纳斯鲁环线",
+    "summary": "在菲利姆以东拐入隐秘的藏传佛教圣谷楚姆山谷——当地楚姆巴社区数百年来恪守“不杀生”非暴力誓愿——随后重返主线走完翻越拉尔基亚垭口的完整马纳斯鲁环线。",
     "stages": [
       [
-        "Into the Tsum Valley",
-        "Leave the lower Budhi Gandaki rice terraces behind and climb past terraced barley, buckwheat and millet fields towards Chumling, continuing through Nile to high-valley Mu Gompa."
+        "步入楚姆山谷",
+        "告别布迪甘达基下游稻田，沿青稞、荞麦与小米梯田攀升至楚姆林，再经尼勒深入谷顶高处的木寺（Mu Gompa）。"
       ],
       [
-        "Rachen Gompa and Ganesh Himal",
-        "Visit Rachen Gompa and hilltop Gumba Lungdang, with an optional day walk towards Ganesh Himal Base Camp before exiting back through Lokpa."
+        "拉钦寺与象头神峰",
+        "参访拉钦寺与山顶的贡巴隆当尼姑庵，可选单日徒步前往象头神峰（Ganesh Himal）大本营，随后经洛克帕走出楚姆。"
       ],
       [
-        "Rejoining Manaslu and Larkya La",
-        "Follow the main Nubri trail through Lho and Samagaon beneath Manaslu’s northeast face, then cross Larkya La down towards Bimthang."
+        "重返马纳斯鲁与拉尔基亚垭口",
+        "沿努布里主道经洛村与萨马冈行进于马纳斯鲁东北壁下方，继而翻越拉尔基亚垭口下撤至比姆唐。"
       ]
     ],
-    "preparation": "This extended route requires both Manaslu and Tsum Valley Restricted Area Permits plus MCAP and ACAP. Compare meal inclusions and guide/porter structure against our 17-day Manaslu Circuit so you know total trip cost upfront.",
-    "includes": [
-      "Teahouse stays",
-      "A combined guide and porter service",
-      "Trekking permits"
-    ],
-    "excludes": [
-      "Meals on trek",
-      "Extra nights in Kathmandu",
-      "Personal insurance and excess baggage"
-    ],
-    "question": "Does the longer Manaslu route include both Tsum Valley and the walk to Ganesh Himal Base Camp, and what should we budget for meals?",
-    "caveat": "Allow for a possible 22nd day depending on roadheads and side walks—we confirm your exact return date, dedicated Kathmandu guiding team, and whether you want trek meals bundled into your quote."
+    "preparation": "此条延伸路线须同时办理马纳斯鲁与楚姆山谷两项限制区许可证，外加马纳斯鲁与安纳普尔纳保护区许可（MCAP 与 ACAP）。请将其与 17 天马纳斯鲁环线在餐食包含项及向导/背夫配置上作对比，以便提前算清总预算。",
+    "includes": ["茶屋住宿", "向导兼背夫一体服务", "徒步许可证"],
+    "excludes": ["徒步期间餐食", "加德满都额外住宿", "个人保险与超重行李费"],
+    "question": "这条较长的马纳斯鲁路线是否同时涵盖楚姆山谷与象头神峰大本营？沿途餐食大约需要预算多少？",
+    "caveat": "视公路终点与支线步行安排，请预留可能出现第 22 天的弹性——我们会书面确认准确返程日、专属加德满都向导团队，以及是否需要将徒步餐食打包进总报价。"
   },
   "makalu-base-camp": {
-    "name": "Makalu Base Camp",
-    "landmark": "Barun Glacier",
-    "elevationFeature": "Makalu Base Camp",
-    "angle": "Remote Barun Valley · lodges or camping",
-    "summary": "Journey through Makalu Barun National Park—the world’s only protected area rising over 8,000 vertical metres—from Rai and Limbu foothills and Sherpa Tashigaon across misty ridges into the wild Barun Valley directly beneath Makalu’s south and west faces.",
+    "name": "马卡鲁大本营",
+    "landmark": "巴伦冰川",
+    "elevationFeature": "马卡鲁大本营",
+    "angle": "偏远巴伦河谷 · 简朴茶屋或帐篷露营",
+    "summary": "穿越全球唯一垂直海拔高差超过 8,000 米的马卡鲁-巴伦国家公园——从拉伊与林布族山麓和夏尔巴村落塔希冈出发，翻越云雾山脊深入马卡鲁峰南壁与西壁脚下粗犷原始的巴伦河谷。",
     "stages": [
       [
-        "Num, Tashigaon and Khongma",
-        "Climb from the Arun slopes through Seduwa to Tashigaon—the last permanent village—then pause at Khongma before crossing the Shipton La and Keke La ridges towards Dobato."
+        "努姆、塔希冈与孔马",
+        "从阿伦河坡经塞杜瓦攀升至最后一座常住村落塔希冈，在孔马休整后翻越希普顿拉与凯凯拉山脊前往多巴托。"
       ],
       [
-        "The upper Barun Valley",
-        "Follow the glaciated Barun Valley past waterfalls and seasonal pastures at Yangri Kharka and Langmale Kharka onto the moraine of Makalu Base Camp."
+        "巴伦河谷上游",
+        "沿着冰川雕琢的巴伦河谷经过飞瀑以及杨里牧场、朗马勒牧场等季节性牧点，踏上冰碛直抵马卡鲁大本营。"
       ],
       [
-        "Return through the Barun",
-        "Spend an exploration day below Makalu before retracing the ridge passes and forests back to Num and the transfer to Tumlingtar."
+        "经巴伦河谷返程",
+        "在马卡鲁峰下预留一天探索日，随后原路翻越山脊垭口与原始森林返回努姆，乘车前往图姆林塔尔。"
       ]
     ],
-    "preparation": "Remote trails and basic seasonal lodges mean tented nights and a full kitchen team remain part of many departures. If you want to continue west over glaciated cols into Khumbu, compare our 26-day Sherpani Col traverse.",
+    "preparation": "步道人迹稀少且仅设基础季节性客栈，因此多数团期仍会包含帐篷营地与完整厨师团队。如您希望继续向西翻越冰川垭口穿越至昆布地区，请对比我们的 26 天夏尔巴尼垭口穿越。",
     "includes": [
-      "Kathmandu to Tumlingtar flight",
-      "Shared tents and mattresses",
-      "Meals, cook and trekking team"
+      "加德满都至图姆林塔尔航班",
+      "双人帐篷与防潮垫",
+      "餐食、厨师与徒步团队"
     ],
     "excludes": [
-      "International flights and Nepal visa",
-      "Personal insurance and walking kit",
-      "Lunch and dinner in Kathmandu",
-      "Staff tips"
+      "国际机票与尼泊尔签证",
+      "个人保险与徒步装备",
+      "加德满都午餐与晚餐",
+      "工作人员小费"
     ],
-    "question": "Where would we camp in the Barun Valley, and does the quote cover both flights through Tumlingtar?",
-    "caveat": "We confirm both outward and return Tumlingtar flights, the mix of tents versus basic teahouses, and the exact upper exploration turnaround above base camp in writing."
+    "question": "巴伦河谷哪些站点需要露营？报价是否同时涵盖往返图姆林塔尔的双程航班？",
+    "caveat": "我们会书面确认去程与回程两段图姆林塔尔航班、帐篷与简朴茶屋的具体分配，以及大本营上方探索日的确切折返点。"
   },
   "makalu-sherpani-col": {
-    "name": "Makalu and Sherpani Col",
-    "landmark": "Sherpani Col",
-    "elevationFeature": "West Col",
-    "angle": "Technical glacier traverse · Makalu to Khumbu",
-    "summary": "One of Nepal’s great expedition-grade traverses—linking Makalu Barun National Park across three glaciated high cols (Sherpani Col, West Col and Amphu Laptsa) through the uninhabited Hongu Valley into Sagarmatha National Park.",
+    "name": "马卡鲁与夏尔巴尼垭口穿越",
+    "landmark": "夏尔巴尼垭口",
+    "elevationFeature": "西垭口（West Col）",
+    "angle": "技术冰川穿越 · 从马卡鲁直抵昆布",
+    "summary": "尼泊尔最具传奇色彩的探险级穿越之一——连续翻越夏尔巴尼垭口、西垭口与安普拉普查垭口三座高海拔冰川垭口，穿过无人居住的洪古河谷，将马卡鲁-巴伦国家公园与萨加玛塔国家公园相连。",
     "stages": [
       [
-        "Tumlingtar to Makalu Base Camp",
-        "Travel through Khandbari, Num and Tashigaon across the Khongma ridge passes into the upper Barun Valley beneath Makalu."
+        "图姆林塔尔至马卡鲁大本营",
+        "经坎德巴里、努姆与塔希冈翻越孔马山脊垭口，步入马卡鲁峰脚下的上巴伦河谷。"
       ],
       [
-        "Sherpani Col, West Col and Amphu Laptsa",
-        "Move onto high glaciated terrain requiring fixed lines, crampons and expedition camps across Sherpani Col and West Col into the Hongu basin, then over Amphu Laptsa down to Chhukung."
+        "夏尔巴尼垭口、西垭口与安普拉普查垭口",
+        "进入需要固定路绳、冰爪与探险营地的高海拔冰川地带，翻越夏尔巴尼垭口与西垭口进入洪古盆地，再越过安普拉普查垭口下抵楚空。"
       ],
       [
-        "Out through the Khumbu",
-        "Rejoin Sherpa villages at Tengboche and Namche Bazaar, finishing with the mountain flight out of Lukla."
+        "经昆布地区出山",
+        "经腾波切寺与南池市场回到夏尔巴村落，最终由卢克拉乘山地航班返回加德满都。"
       ]
     ],
-    "preparation": "Despite sitting in the Trekking category, this is a serious high-altitude mountaineering traverse requiring crampons, harness, fixed-line competence and cold-camp endurance. Send your prior high-pass and snow experience so our guides can assess readiness.",
+    "preparation": "尽管归在“徒步”分类下，但这实为严肃的高海拔技术登山穿越，必须具备冰爪、安全带、固定路绳操作能力及寒冷露营耐力。请发送您的过往高垭口与冰雪经历供向导评估。",
     "includes": [
-      "Flights into Tumlingtar and out of Lukla",
-      "Campsite reservations and meals",
-      "Guides, cook and porters"
+      "飞往图姆林塔尔进山与卢克拉返程航班",
+      "营地预订与餐食",
+      "向导、厨师与背夫团队"
     ],
     "excludes": [
-      "International flights and Nepal visa",
-      "Personal insurance and walking kit",
-      "Lunch and dinner in Kathmandu and Pokhara",
-      "Staff tips"
+      "国际机票与尼泊尔签证",
+      "个人保险与徒步装备",
+      "加德满都与博卡拉午餐与晚餐",
+      "工作人员小费"
     ],
-    "question": "What experience and equipment would you want to review before the crossing from Makalu into the Khumbu?",
-    "caveat": "West Col (~6,135–6,143 m) and neighbouring Sherpani Col (~6,110–6,146 m; historical East Col ~6,180 m) are twin glaciated crossings above the Barun–Hongu plateau, followed by steeper Amphu Laptsa (~5,845 m). Exact crossing points, fixed-line rope support and full mountaineering gear lists are confirmed in writing."
+    "question": "从马卡鲁穿越进入昆布之前，团队需要审核哪些过往经历与技术装备？",
+    "caveat": "西垭口（约 6,135–6,143 米）与相邻的夏尔巴尼垭口（约 6,110–6,146 米；历史东垭口约 6,180 米）是巴伦—洪古高原上方的双生冰川通道，其后是更陡峭的安普拉普查垭口（约 5,845 米）。确切翻越点、固定路绳支持与完整登山装备清单均会书面确认。"
   },
   "dhaulagiri-circuit": {
-    "name": "Dhaulagiri Circuit",
-    "landmark": "Hidden Valley",
-    "elevationFeature": "French Pass",
-    "angle": "Full tented glacier circuit · French & Dhampus passes",
-    "summary": "A true expedition-style camping circuit around Dhaulagiri I (8,167 m)—climbing from Magar villages along the Myagdi Khola onto the Chonbardan Glacier, crossing French Pass into barren Hidden Valley, and exiting over Dhampus Pass to Marpha.",
+    "name": "道拉吉里环线",
+    "landmark": "隐秘山谷（Hidden Valley）",
+    "elevationFeature": "法国人垭口",
+    "angle": "全程帐篷冰川环线 · 法国人与丹普斯双垭口",
+    "summary": "环绕道拉吉里主峰（8,167 米）的真正探险级露营环线——从米亚格迪河谷的马加尔族村落攀升至琼巴丹冰川，翻越法国人垭口进入荒寒的隐秘山谷（Hidden Valley），再经丹普斯垭口出山至马尔法。",
     "stages": [
       [
-        "Darbang to Muri",
-        "Start west of Pokhara in Myagdi district, linking Magar villages through Dharapani (Myagdi) and Muri before climbing forested river cliffs towards Dobang."
+        "达尔邦至穆里",
+        "从博卡拉以西的米亚格迪县启程，经达拉帕尼（米亚格迪）与穆里串联马加尔族村落，再沿森林悬崖步道攀向多邦。"
       ],
       [
-        "Chonbardan Glacier and Base Camp",
-        "Acclimatise at Italian Base Camp beneath Dhaulagiri’s soaring west wall, then move onto glacier moraine past Japanese Base Camp to Dhaulagiri Base Camp."
+        "琼巴丹冰川与大本营",
+        "在道拉吉里高耸西壁脚下的意大利大本营休整适应，继而踏上冰川冰碛经日本大本营抵达道拉吉里大本营。"
       ],
       [
-        "French Pass, Hidden Valley and Dhampus Pass",
-        "Cross French Pass (~5,360 m) into the stark, high-alpine bowl of Hidden Valley, then cross Dhampus Pass (Thapa Pass, ~5,244 m) to descend past Yak Kharka above Marpha into the Kali Gandaki."
+        "法国人垭口、隐秘山谷与丹普斯垭口",
+        "翻越法国人垭口（约 5,360 米）进入冷峻高寒的隐秘山谷，再越过丹普斯垭口（塔帕垭口，约 5,244 米），经马尔法上方的牦牛牧场下抵卡利甘达基河谷。"
       ]
     ],
-    "preparation": "There are no permanent lodges between Dobang and the descent to Marpha, with several consecutive tent nights above 4,700 m. Share your prior high-altitude and snow-travel background so we can detail group gear, personal kit and pass support.",
+    "preparation": "从多邦到下撤至马尔法之间无常设茶屋，须在海拔 4,700 米以上连续多晚住帐篷。请分享您的过往高海拔与雪地行走背景，以便我们详列团队装备、个人装备与垭口支持。",
     "includes": [
-      "Shared tents and mattresses",
-      "Cook and camp support",
-      "Permits, guides and porters"
+      "双人帐篷与防潮垫",
+      "厨师与营地后勤支持",
+      "许可证、向导与背夫"
     ],
     "excludes": [
-      "International flights and Nepal visa",
-      "Personal insurance and walking kit",
-      "Lunch and dinner in Kathmandu",
-      "Staff tips"
+      "国际机票与尼泊尔签证",
+      "个人保险与徒步装备",
+      "加德满都午餐与晚餐",
+      "工作人员小费"
     ],
-    "question": "How many nights are spent in tents between Italian Base Camp and Marpha, and what experience do you expect for the crossings?",
-    "caveat": "We provide a full camp-by-camp elevation profile for both French Pass and Dhampus Pass, plus confirmed road or air transfers from Mustang back to Pokhara."
+    "question": "从意大利大本营到马尔法之间需住几晚帐篷？翻越两座垭口需要怎样的过往经验？",
+    "caveat": "我们会提供涵盖法国人垭口与丹普斯垭口的逐营地海拔曲线，并书面确认从木斯塘返回博卡拉的陆路或航班接驳。"
   },
   "langtang-gosaikunda-helambu": {
-    "name": "Langtang, Gosaikunda and Helambu",
-    "landmark": "Gosaikunda",
-    "elevationFeature": "Lauribina La",
-    "angle": "No flights · Langtang, sacred lakes & Helambu",
-    "summary": "Link three distinct Himalayan landscapes directly north of Kathmandu without a domestic flight: the glacial Tamang valley of Langtang, the sacred Ramsar-listed alpine lakes of Gosaikunda, and the ridge-top Hyolmo Buddhist villages of Helambu.",
+    "name": "朗塘、戈赛昆达与赫兰布",
+    "landmark": "戈赛昆达圣湖",
+    "elevationFeature": "劳里比纳垭口",
+    "angle": "无需航班 · 朗塘、高山圣湖与赫兰布",
+    "summary": "无需搭乘境内航班，在加德满都正北方一次串联三种截然不同的喜马拉雅地貌：塔芒族聚居的冰川朗塘山谷、受《拉姆萨尔公约》保护的戈赛昆达圣湖，以及赫兰布山脊上的约尔莫佛教村落。",
     "stages": [
       [
-        "Langtang Valley and Kyanjin",
-        "Climb from Syabrubesi through Mundu to Kyanjin Gompa with side-walk options beneath Langtang Lirung before descending to Lama Hotel."
+        "朗塘山谷与姜金",
+        "从沙布鲁贝西经蒙杜攀升至姜金寺，在朗塘利隆峰脚下灵活安排日间登高，随后下撤至拉玛酒店。"
       ],
       [
-        "Thulo Syabru to Gosaikunda",
-        "Leave the river gorge for Thulo Syabru and Sing Gompa, ascending open ridges to the sacred Hindu and Buddhist lakes of Gosaikunda (~4,380 m)."
+        "图洛沙布鲁至戈赛昆达",
+        "离开河谷转向图洛沙布鲁与辛寺，沿开阔山脊登抵印度教与佛教共同尊崇的戈赛昆达圣湖（约 4,380 米）。"
       ],
       [
-        "Lauribina La into Helambu",
-        "Cross Lauribina La (4,610 m) down to Ghopte, then traverse Hyolmo monastery villages Tarkeghyang and Shermathang towards Melamchi Bazaar for the road back to Kathmandu."
+        "越过劳里比纳垭口进入赫兰布",
+        "翻越劳里比纳垭口（4,610 米）下至戈普特，随后穿梭约尔莫寺院村落塔尔克扬与谢尔马唐，抵达梅兰奇市场乘车返回加德满都。"
       ]
     ],
-    "preparation": "Compare these six extra walking days against the 10-day Langtang Valley trek. Because optional viewpoints above Kyanjin (Kyanjin Ri or Tserko Ri) reach higher than Lauribina La, we confirm which side walks fit your pace.",
+    "preparation": "不妨将这多出的六天徒步与 10 天朗塘山谷路线作对比。由于姜金上方的可选观景点（姜金里峰或策科里峰）海拔高于劳里比纳垭口，我们会根据您的步速确认最合适的支线登高。",
     "includes": [
-      "Three nights in Kathmandu with breakfast",
-      "Guides, porters and trek meals",
-      "Trekking and park fees"
+      "加德满都三晚含早酒店住宿",
+      "向导、背夫与徒步餐食",
+      "徒步许可与国家公园门票"
     ],
     "excludes": [
-      "International flights and Nepal visa",
-      "Personal insurance and walking kit",
-      "Lunch and dinner in Kathmandu",
-      "Staff tips"
+      "国际机票与尼泊尔签证",
+      "个人保险与徒步装备",
+      "加德满都午餐与晚餐",
+      "工作人员小费"
     ],
-    "question": "Which high walks are planned from Kyanjin before we turn towards the lakes and cross into Helambu?",
-    "caveat": "Lauribina La (4,610 m) is the mandatory pass crossing between Gosaikunda and Helambu; optional acclimatisation walks above Kyanjin Gompa reach higher—Kyanjin Ri (~4,773 m) or Tserko Ri (~4,985 m)—if included. We confirm your chosen side walks, lodges and Melamchi exit transfer in writing."
+    "question": "在转向圣湖并翻入赫兰布之前，姜金一段会安排哪些高海拔支线登高？",
+    "caveat": "劳里比纳垭口（4,610 米）是戈赛昆达通往赫兰布的必经垭口；如行程加选姜金寺上方的海拔适应登高，海拔会更高——姜金里峰约 4,773 米或策科里峰约 4,985 米。我们会书面确认您所选支线、茶屋与梅兰奇返程接驳。"
   },
   "dolpo": {
-    "name": "Dolpo",
-    "landmark": "Phoksundo Lake",
-    "elevationFeature": "Kang La (Ngadra La)",
-    "angle": "Trans-Himalayan camping · Phoksundo & Shey Gompa",
-    "summary": "Traverse Shey Phoksundo National Park—Nepal’s largest and only trans-Himalayan park—from the vivid Ramsar waters of Phoksundo Lake over Dolpo’s Kang La (Ngadra La) to Shey Gompa, Bon villages and the high Tarap Valley.",
+    "name": "多尔波",
+    "landmark": "福克桑多湖",
+    "elevationFeature": "康拉垭口（纳德拉垭口）",
+    "angle": "跨喜马拉雅露营 · 福克桑多湖与谢伊寺",
+    "summary": "纵贯尼泊尔面积最大且唯一的跨喜马拉雅国家公园——谢伊-福克桑多国家公园，从列入《拉姆萨尔公约》名录的碧蓝福克桑多湖翻越多尔波康拉垭口（纳德拉垭口），探访谢伊寺、苯教古村与高海拔塔拉普山谷。",
     "stages": [
       [
-        "Juphal to Phoksundo Lake",
-        "Fly via Nepalgunj to Juphal and trek from Dunai past Ankhe and Renje (Renja) to turquoise Phoksundo Lake—Nepal’s deepest lake—pausing by Ringmo village before following the Phoksundo Khola."
+        "朱法尔至福克桑多湖",
+        "经尼泊尔根杰转机飞抵朱法尔，从杜奈经安克赫与伦杰（Renja）徒步抵达尼泊尔最深的碧蓝湖泊福克桑多湖，在林莫村休整后沿福克桑多河深入。"
       ],
       [
-        "Kang La (Ngadra La), Shey Gompa and Saldang",
-        "Cross Dolpo’s Kang La (also called Ngadra La, 5,350 m—distinct from Nar Phu’s pass) to Shey Gompa beneath Crystal Mountain, then continue across barren ridges to the Dolpo-pa villages around Saldang."
+        "康拉垭口（纳德拉垭口）、谢伊寺与萨尔当",
+        "翻越多尔波康拉垭口（又称纳德拉垭口，5,350 米，有别于纳尔普康拉垭口）抵达水晶山脚下的谢伊寺，再越过荒寒山脊前往萨尔当一带的多尔波巴村落。"
       ],
       [
-        "Jeng La to Dho Tarap",
-        "Cross Jeng La (~5,110 m) with distant views of the Dhaulagiri massif, descending through Tokyu and Dho Tarap along the river gorge back towards Dunai."
+        "杰恩拉垭口至多塔拉普",
+        "翻越可远眺道拉吉里群峰的杰恩拉垭口（约 5,110 米），经托久与多塔拉普顺河谷下撤返回杜奈。"
       ]
     ],
-    "preparation": "Upper Dolpo requires Lower and Upper Restricted Area Permits, a national park permit and expedition-style camping support across most upper stages. Build buffer days around weather-sensitive Nepalgunj–Juphal flights.",
+    "preparation": "上多尔波须办理下多尔波与上多尔波两份限制区许可证及国家公园许可，且上部绝大多数路段需要探险级露营团队支持。请务必为易受天气影响的尼泊尔根杰—朱法尔航班预留机动天数。",
     "includes": [
-      "Domestic flights via Nepalgunj",
-      "Special permits and park fees",
-      "Trek meals, teahouses and camp equipment"
+      "经尼泊尔根杰的境内转机航班",
+      "特别限制区许可与国家公园门票",
+      "徒步餐食、茶屋与露营装备"
     ],
     "excludes": [
-      "International flights and Nepal visa",
-      "Personal insurance and walking kit",
-      "Lunch and dinner in Kathmandu",
-      "Staff tips"
+      "国际机票与尼泊尔签证",
+      "个人保险与徒步装备",
+      "加德满都午餐与晚餐",
+      "工作人员小费"
     ],
-    "question": "Where are the camping nights between Phoksundo and Dho Tarap, and which permits are included?",
-    "caveat": "We confirm your exact acclimatisation rhythm before Kang La (Ngadra La), campsites around Jeng La, and how flight-delay buffer nights are handled."
+    "question": "福克桑多湖至多塔拉普之间哪些晚上需要露营？报价涵盖哪些许可证？",
+    "caveat": "我们会书面确认翻越康拉垭口（纳德拉垭口）前的海拔适应节奏、杰恩拉垭口周边营地，以及航班延误缓冲夜的处理规则。"
   },
   "kanchenjunga-circuit": {
-    "name": "Kanchenjunga Circuit",
-    "landmark": "Ghunsa",
-    "elevationFeature": "Pangpema North Base Camp",
-    "angle": "Far-eastern RAP circuit · North & South faces",
-    "summary": "Explore both sides of the world’s third-highest mountain inside the community-managed Kanchenjunga Conservation Area—walking from Limbu and Rai valleys to Sherpa Ghunsa, the northern Kanchenjunga Glacier, and over Sele Le to the southern Yalung face.",
+    "name": "干城章嘉环线",
+    "landmark": "贡萨",
+    "elevationFeature": "庞佩马北坡大本营",
+    "angle": "极东限制区（RAP）大环线 · 兼览南北双壁",
+    "summary": "在社区共管的干城章嘉保护区内饱览世界第三高峰的南北双面——从林布与拉伊族河谷走入夏尔巴村落贡萨，溯北侧干城章嘉冰川而上，再翻越塞勒莱垭口探访南侧雅隆峰壁。",
     "stages": [
       [
-        "Ilam, Taplejung and Ghunsa",
-        "Fly to Bhadrapur and drive through Ilam’s tea hills to Taplejung, then trek through Chirwa, Lelep and Gyabla into the Tibetan-Buddhist village of Ghunsa."
+        "伊拉姆、塔普勒琼与贡萨",
+        "飞抵巴德拉普尔并驱车穿越伊拉姆茶山至塔普勒琼，随后经奇尔瓦、莱莱普与嘉布拉徒步进入藏传佛教村落贡萨。"
       ],
       [
-        "Kambachen, Lhonak and the northern glacier",
-        "Acclimatise at Kambachen beneath the dramatic north wall of Jannu (Kumbhakarna), then follow the glacier through Lhonak towards Pangpema North Base Camp before returning to Ghunsa."
+        "坎巴琴、洛纳克与北侧冰川",
+        "在巍峨贾努峰（库姆巴卡纳峰）北壁下方的坎巴琴休整适应，再沿冰川经洛纳克前往庞佩马北坡大本营，随后折返贡萨。"
       ],
       [
-        "Sele Le and the southern Yalung side",
-        "Cross the Sele Le pass complex towards Cheram and Ramche for viewpoints of Kanchenjunga’s south wall (Oktang), then descend through Torongding."
+        "塞勒莱垭口与南侧雅隆山谷",
+        "翻越塞勒莱垭口群前往切拉姆与拉姆切，登临奥克唐观景点仰望干城章嘉南壁，最后经托隆丁下撤。"
       ]
     ],
-    "preparation": "Requires both a Kanchenjunga Conservation Area Permit and a Restricted Area Permit with a licensed guide. Expect long road transfers via Ilam and rustic seasonal teahouses supplemented by camps where needed.",
+    "preparation": "须同时办理干城章嘉保护区许可与限制区许可证并配备持证向导。行前需做好经伊拉姆长途山路接驳以及简朴季节性茶屋搭配必要露营的心理准备。",
     "includes": [
-      "Return Bhadrapur flights",
-      "Special permits and park fees",
-      "Guides, porters and trek meals"
+      "往返巴德拉普尔航班",
+      "特别限制区许可与保护区门票",
+      "向导、背夫与徒步餐食"
     ],
     "excludes": [
-      "International flights and Nepal visa",
-      "Personal insurance and walking kit",
-      "Lunch and dinner in Kathmandu",
-      "Staff tips"
+      "国际机票与尼泊尔签证",
+      "个人保险与徒步装备",
+      "加德满都午餐与晚餐",
+      "工作人员小费"
     ],
-    "question": "How are the visits to the north and south base camps split, and where do we sleep between them?",
-    "caveat": "Pangpema North Base Camp (~5,143 m, visited from Lhonak ~4,780 m) is the circuit’s highest point, ahead of the Sele Le / Sinelapche pass complex (~4,480–4,660 m) and the southern Oktang viewpoint (~4,730 m above Ramche ~4,580 m). We confirm exact turnarounds, lodge vs. tent nights and Kathmandu hotel nights in writing."
+    "question": "南北两个大本营观景点的天数如何分配？两地之间安排在哪一站过夜？",
+    "caveat": "庞佩马北坡大本营（约 5,143 米，由约 4,780 米的洛纳克往返）是整条环线的最高点，高于塞勒莱/西内拉普切垭口群（约 4,480–4,660 米）及南侧奥克唐观景点（约 4,730 米，位于约 4,580 米的拉姆切上方）。我们会书面确认确切折返点、茶屋与帐篷夜数及加德满都酒店晚数。"
   },
   "lobuche-east": {
-    "name": "Lobuche East",
-    "landmark": "Lobuche East",
-    "elevationFeature": "Lobuche East",
-    "angle": "Direct Khumbu ridge climb · technical step-up",
-    "summary": "A rewarding, steeper 6,000 m peak above the Khumbu Glacier in Sagarmatha National Park—approached directly via Tengboche for climbers ready for rock scrambling, crampons and fixed-line ridge travel.",
+    "name": "罗布切东峰",
+    "landmark": "罗布切东峰",
+    "elevationFeature": "罗布切东峰",
+    "angle": "昆布直进山脊攀登 · 技术进阶雪峰",
+    "summary": "萨加玛塔国家公园昆布冰川上方一座更陡峭、富有成就感的 6,000 米雪峰——经腾波切寺直接进山，适合准备好迎接岩石攀爬、冰爪行进与固定路绳山脊攀登的登山者。",
     "stages": [
       [
-        "Namche to Lobuche",
-        "Follow the classic Khumbu trail through Namche Bazaar and Tengboche monastery to acclimatise steadily towards Lobuche village above the glacier moraine."
+        "南池市场至罗布切",
+        "沿经典昆布步道经南池市场与腾波切寺稳步适应海拔，抵达冰川冰碛上方的罗布切村。"
       ],
       [
-        "Base camp, high camp and summit ridge",
-        "Move from village lodges into tented base camp and high camp for rope practice and a pre-dawn summit push overlooking Everest, Lhotse, Nuptse and Ama Dablam, returning via Pangboche."
+        "大本营、高海拔营地与顶峰山脊",
+        "从村落茶屋转入帐篷大本营与高海拔营地，完成路绳实操训练后于凌晨冲顶，俯瞰珠峰、洛子峰、努子峰与阿玛达布朗峰，随后经庞波切返程。"
       ]
     ],
-    "preparation": "Lobuche East involves crampons, ice axe, fixed-line ascenders and steeper snow/rock ridge terrain. Share your recent snow or alpine climbs—we’ll outline the training day, climbing Sherpa ratio and personal kit you can bring or hire.",
+    "preparation": "罗布切东峰须使用冰爪、冰镐、上升器固定路绳及应对较陡的岩雪混合山脊。请分享您近期的雪山或阿尔卑斯攀登经历，我们将为您详列训练日、攀登夏尔巴配比及可自带或租借的个人装备。",
     "includes": [
-      "Airport transfers and three nights in Kathmandu with breakfast",
-      "Return flights to Lukla and climbing permit"
+      "机场接送与加德满都三晚含早酒店住宿",
+      "往返卢克拉航班与登山许可"
     ],
-    "excludes": [
-      "Lunch and dinner in Kathmandu",
-      "Visa, personal climbing kit and travel insurance"
-    ],
-    "question": "How much time do we have at Lobuche before moving to high camp?",
-    "caveat": "Most guided climbs finish at the prominent Lobuche East ridge high point (6,090 m) rather than traversing the exposed gap to the 6,119 m true summit—we confirm your exact ridge objective in writing."
+    "excludes": ["加德满都午餐与晚餐", "签证、个人攀登装备与旅行保险"],
+    "question": "在罗布切休整多久后再转进高海拔营地？",
+    "caveat": "多数商业向导攀登以醒目的罗布切东峰山脊高点（6,090 米）为终点，而不横切暴露感极强的垭口前往 6,119 米主峰——我们会书面明确您此次的目标山脊顶点。"
   },
   "lobuche-east-gokyo": {
-    "name": "Lobuche East via Gokyo & Cho La",
-    "landmark": "Lobuche East",
-    "elevationFeature": "Lobuche East",
-    "angle": "Adds Gokyo Lakes, Cho La & EBC acclimatisation",
-    "summary": "Give yourself five extra days over the direct route for deeper acclimatisation—walking beside the Ramsar-protected Gokyo Lakes, crossing Cho La and visiting Everest Base Camp before turning to climb Lobuche East.",
+    "name": "经戈基奥与卓拉垭口攀登罗布切东峰",
+    "landmark": "罗布切东峰",
+    "elevationFeature": "罗布切东峰",
+    "angle": "叠加戈基奥湖、卓拉垭口与珠峰大本营深度适应",
+    "summary": "比直进版多出五天以完成更充分的海拔适应——先沿受《拉姆萨尔公约》保护的戈基奥湖行走、翻越卓拉垭口并探访珠峰大本营，再转入罗布切东峰攀登。",
     "stages": [
       [
-        "The western fork to Gokyo and Cho La",
-        "Follow the Dudh Koshi north from Namche through Dole and Machhermo to Gokyo’s glacial lakes, then cross Cho La (~5,420 m) to Dzongla."
+        "西线前往戈基奥与卓拉垭口",
+        "从南池市场沿杜德科西河北上经多勒与马切尔莫抵达戈基奥冰川湖群，随后翻越卓拉垭口（约 5,420 米）至宗拉。"
       ],
       [
-        "Everest Base Camp to Lobuche climb",
-        "Visit Everest Base Camp well-acclimatised, then move to Lobuche’s climbing camps for fixed-line practice and the summit bid."
+        "珠峰大本营至罗布切攀登",
+        "在充分适应海拔的状态下探访珠峰大本营，随后转入罗布切攀登营地进行固定路绳训练与冲顶。"
       ]
     ],
-    "preparation": "Tell us about your prior high passes and snow/crampon skills. We’ll map rest days between Cho La, base camp and high camp, plus a valley bypass if pass snow slows conditions.",
+    "preparation": "请告知您过往翻越高垭口以及使用雪地冰爪的经验。我们会在卓拉垭口、大本营与高海拔营地之间合理排布休整日，并准备如垭口积雪过深时的河谷绕行预案。",
     "includes": [
-      "Airport transfers and three nights in Kathmandu with breakfast",
-      "Return flights to Lukla and climbing permit"
+      "机场接送与加德满都三晚含早酒店住宿",
+      "往返卢克拉航班与登山许可"
     ],
-    "excludes": [
-      "Lunch and dinner in Kathmandu",
-      "Visa, personal climbing kit and travel insurance"
-    ],
-    "question": "Can we see the plan for Cho La and the days between Everest Base Camp and the climb?",
-    "caveat": "We confirm in writing whether your objective is the standard Lobuche East ridge high point (6,090 m) or the exposed true summit, plus Lukla flight buffer days."
+    "excludes": ["加德满都午餐与晚餐", "签证、个人攀登装备与旅行保险"],
+    "question": "能否查看卓拉垭口的安排，以及珠峰大本营与攀登日之间的衔接日程？",
+    "caveat": "我们会书面确认目标为常规罗布切东峰山脊高点（6,090 米）还是暴露感更强的主峰，并列明卢克拉航班机动日。"
   },
   "island-peak": {
-    "name": "Island Peak",
-    "landmark": "Island Peak",
-    "elevationFeature": "Imja Tse",
-    "angle": "Direct Imja Valley approach · glacier & fixed-line wall",
-    "summary": "Leave the busy Everest trail at Dingboche and head up the Imja Valley to climb Imja Tse (Island Peak)—rising like an island in a sea of ice directly beneath Lhotse’s immense south face.",
+    "name": "岛峰",
+    "landmark": "岛峰",
+    "elevationFeature": "伊姆扎泽峰（Imja Tse）",
+    "angle": "伊姆扎河谷直进 · 冰川与固定路绳冰雪头壁",
+    "summary": "在丁波切离开繁忙的珠峰主道，深入伊姆扎河谷攀登伊姆扎泽峰（岛峰）——宛如冰海孤岛般矗立在洛子峰巍峨南壁正下方。",
     "stages": [
       [
-        "Dingboche and Chhukung",
-        "Acclimatise through Namche Bazaar and Tengboche monastery before turning east past Dingboche to the stone lodges of Chhukung."
+        "丁波切与楚空",
+        "经南池市场与腾波切寺完成海拔适应，随后在丁波切向东拐入石砌茶屋村落楚空。"
       ],
       [
-        "Imja basin, base camp and summit",
-        "Move to tented Island Peak Base Camp for crampon, ladder and fixed-line practice ahead of the glacier approach and steep snow/ice headwall, returning through Pangboche."
+        "伊姆扎盆地、大本营与冲顶",
+        "进驻帐篷岛峰大本营，开展冰爪、金属梯与固定路绳实操训练，随后穿越冰川攀登陡峭冰雪头壁冲顶，并经庞波切返程。"
       ]
     ],
-    "preparation": "Even though NMA classifies Island Peak as a trekking peak, summit day requires double boots, 12-point crampons, seasonal crevasse ladders and fixed-rope ascender work. Tell us what equipment you have used and what you’d like to hire in Kathmandu or Chhukung.",
+    "preparation": "尽管 NMA 将岛峰划为徒步雪山，冲顶日仍必须配备双层高山靴、12 齿冰爪、应对季节性冰裂缝金属梯并熟练使用固定路绳上升器。请告知您已熟悉哪些装备，以及希望在加德满都或楚空租借哪些器材。",
     "includes": [
-      "Airport transfers and three nights in Kathmandu with breakfast",
-      "Return flights to Lukla and climbing permit"
+      "机场接送与加德满都三晚含早酒店住宿",
+      "往返卢克拉航班与登山许可"
     ],
-    "excludes": [
-      "Lunch and dinner in Kathmandu",
-      "Visa, personal climbing kit and travel insurance"
-    ],
-    "question": "What experience do I need before the practice day at Island Peak?",
-    "caveat": "We confirm practice-day training, climbing Sherpa ratio, weather contingency and Lukla flight buffer days in writing."
+    "excludes": ["加德满都午餐与晚餐", "签证、个人攀登装备与旅行保险"],
+    "question": "在岛峰大本营实操训练日之前，我需要具备怎样的攀登基础？",
+    "caveat": "我们会书面确认实操训练日安排、攀登夏尔巴配比、天气备用日及卢克拉航班机动日。"
   },
   "mera-peak": {
-    "name": "Mera Peak",
-    "landmark": "Mera Peak",
-    "elevationFeature": "Mera Peak",
-    "angle": "Classic 6,470 m glacier climb · Hinku Valley endurance",
-    "summary": "Accessed from Lukla yet tucked inside quieter Makalu Barun National Park, the Hinku Valley leads to one of Nepal’s highest classic glacier trekking peaks—a steady climb rewarded with views of five 8,000-metre peaks.",
+    "name": "梅拉峰",
+    "landmark": "梅拉峰",
+    "elevationFeature": "梅拉峰",
+    "angle": "经典 6,470 米冰川雪山 · 欣库河谷耐力之选",
+    "summary": "从卢克拉起飞进山却深入更加幽静的马卡鲁-巴伦国家公园，欣库河谷将引领您抵达尼泊尔海拔最高的经典冰川徒步雪山之一——坡度相对平缓却考验耐力，登顶可远眺五座 8,000 米级巨峰。",
     "stages": [
       [
-        "Lukla, Zatrwa La and the Hinku Valley",
-        "Turn away from the main Khumbu trails through Chutanga and over Zatrwa La (~4,610 m) into the wooded Hinku Valley past Kothe (Gothey) and Thangnak (Thagnag)."
+        "卢克拉、扎特瓦拉垭口与欣库河谷",
+        "避开繁忙的昆布主线，经丘坦加翻越扎特瓦拉垭口（约 4,610 米），步入林木苍翠的欣库河谷并途经科特（Gothey）与唐纳克（Thagnag）。"
       ],
       [
-        "Khare, Mera La and high camp",
-        "Pause for acclimatisation and glacier skills at Khare (~5,000 m), climb past Mera La onto the broad Mera Glacier to high camp, and return via Kothe to Lukla."
+        "卡雷、梅拉垭口与高海拔营地",
+        "在卡雷（约 5,000 米）进行海拔适应与冰川技能训练，越过梅拉垭口踏上宽广的梅拉冰川进驻高海拔营地冲顶，随后经科特返回卢克拉。"
       ]
     ],
-    "preparation": "Mera Peak is less steep technically than Island Peak or Lobuche East, yet demands strong endurance above 6,000 m in cold pre-dawn glacier conditions. Share your high-altitude background and ask about double-boot rental options in Kathmandu or Khare.",
+    "preparation": "梅拉峰在技术陡度上低于岛峰或罗布切东峰，但在海拔 6,000 米以上的严寒凌晨冰川行进中极度考验耐力。请分享您的高海拔背景，并可咨询在加德满都或卡雷租借高山靴的方案。",
     "includes": [
-      "Airport transfers and three nights in Kathmandu with breakfast",
-      "Return flights to Lukla and climbing permit"
+      "机场接送与加德满都三晚含早酒店住宿",
+      "往返卢克拉航班与登山许可"
     ],
-    "excludes": [
-      "Lunch and dinner in Kathmandu",
-      "Visa, personal climbing kit and travel insurance"
-    ],
-    "question": "How much time is set aside at Khare and which climbing equipment can I hire?",
-    "caveat": "Mera has three distinct tops—Mera Central (6,461 m, the standard commercial summit), Mera North (6,476 m) and Mera South (6,065 m)—while the NMA register lists 6,470 m. We confirm which summit and weather contingency days your plan targets."
+    "excludes": ["加德满都午餐与晚餐", "签证、个人攀登装备与旅行保险"],
+    "question": "在卡雷预留了几天适应和训练？哪些攀登装备可以现场租借？",
+    "caveat": "梅拉峰共有三座独立峰顶——常规商业登顶目标梅拉中峰（6,461 米）、梅拉北峰（6,476 米）及梅拉南峰（6,065 米），而 NMA 官方名录登记为 6,470 米。我们会书面确认行程目标峰顶及天气机动日。"
   },
   "island-peak-kongma-la": {
-    "name": "Island Peak via Everest Base Camp & Kongma La",
-    "landmark": "Island Peak",
-    "elevationFeature": "Imja Tse",
-    "angle": "Adds EBC, Kala Patthar & Kongma La crossing",
-    "summary": "Pair the iconic Khumbu approach—visiting Everest Base Camp and Kala Patthar—with a high-pass crossing over Kongma La (~5,535 m) straight into Chhukung and the Imja Valley to climb Imja Tse (Island Peak).",
+    "name": "经珠峰大本营与孔玛拉垭口攀登岛峰",
+    "landmark": "岛峰",
+    "elevationFeature": "伊姆扎泽峰（Imja Tse）",
+    "angle": "叠加珠峰大本营、卡拉帕塔与孔玛拉翻越",
+    "summary": "将经典的昆布进山体验——造访珠峰大本营与卡拉帕塔——与翻越孔玛拉垭口（约 5,535 米）直抵楚空和伊姆扎河谷结合起来，在深度适应后攀登伊姆扎泽峰（岛峰）。",
     "stages": [
       [
-        "Everest Base Camp and Kala Patthar",
-        "Acclimatise through Namche, Pheriche and Lobuche to Gorak Shep for walks to the Khumbu Glacier and Kala Patthar viewpoint."
+        "珠峰大本营与卡拉帕塔",
+        "经南池市场、佩里切与罗布切稳步适应至高乐雪，完成昆布冰川大本营与卡拉帕塔观景点徒步。"
       ],
       [
-        "Kongma La into the Imja Valley",
-        "Cross rugged Kongma La directly to Chhukung—the final lodge stop before glacier practice at Island Peak Base Camp and the fixed-line climb."
+        "翻越孔玛拉进入伊姆扎河谷",
+        "翻越粗犷崎岖的孔玛拉垭口直达楚空——进入岛峰大本营开展冰川实操与固定路绳攀登前的最后一处茶屋驻点。"
       ]
     ],
-    "preparation": "Combining consecutive 5,500 m trekking days with a glaciated 6,000 m peak demands strong aerobic conditioning and fixed-line readiness. We always plan a lower valley bypass via Dingboche if Kongma La is snowbound.",
+    "preparation": "连续多日 5,500 米级高海拔徒步叠加 6,000 米冰川攀登，需要出色的有氧体能与固定路绳准备。如孔玛拉垭口因大雪封闭，我们始终备有经丁波切绕行低谷的稳妥预案。",
     "includes": [
-      "Airport transfers and three nights in Kathmandu with breakfast",
-      "Return flights to Lukla and climbing permit"
+      "机场接送与加德满都三晚含早酒店住宿",
+      "往返卢克拉航班与登山许可"
     ],
-    "excludes": [
-      "Lunch and dinner in Kathmandu",
-      "Visa, personal climbing kit and travel insurance"
-    ],
-    "question": "How would a change of plan at Kongma La affect the days available for Island Peak?",
-    "caveat": "We confirm contingency days for Kongma La, summit weather and Lukla flights in your written schedule."
+    "excludes": ["加德满都午餐与晚餐", "签证、个人攀登装备与旅行保险"],
+    "question": "如果孔玛拉垭口因天气改道，会如何影响岛峰的冲顶天数？",
+    "caveat": "我们会在书面日程中列明孔玛拉垭口备选方案、冲顶天气机动日及卢克拉航班缓冲日。"
   },
   "tent-peak": {
-    "name": "Tent Peak",
-    "landmark": "Tharpu Chuli (Tent Peak)",
-    "elevationFeature": "Tharpu Chuli",
-    "angle": "Annapurna Sanctuary snow peak · Tharpu Chuli",
-    "summary": "Extend the classic Annapurna Sanctuary trail into a climb of Tharpu Chuli (Tent Peak)—rising right in the centre of the glacial amphitheatre surrounded by Annapurna I, Machhapuchhre and Hiunchuli.",
+    "name": "帐篷峰",
+    "landmark": "塔尔普楚里峰（帐篷峰）",
+    "elevationFeature": "塔尔普楚里峰",
+    "angle": "安纳普尔纳圣殿核心雪峰 · 塔尔普楚里峰",
+    "summary": "将经典的安纳普尔纳圣殿步道延伸为塔尔普楚里峰（帐篷峰）攀登——它正矗立在冰川剧场中央，四周被安纳普尔纳主峰、鱼尾峰与欣楚里峰壮丽环抱。",
     "stages": [
       [
-        "Up the Modi Khola to the Sanctuary",
-        "Follow teahouse trails above Chhomrong into Annapurna Base Camp beneath the colossal south face of Annapurna I."
+        "沿莫迪河谷步入圣殿",
+        "沿琼隆上方的茶屋步道进入安纳普尔纳大本营，直面安纳普尔纳主峰宏伟南壁。"
       ],
       [
-        "Tharpu Chuli base and high camp",
-        "Leave the trekking lodges for tented base camp and high camp on the mountain’s flanks for the snow-ridge climb, descending back down the Modi Khola via Dovan."
+        "塔尔普楚里峰大本营与高海拔营地",
+        "告别徒步茶屋转入山侧帐篷大本营与高海拔营地，沿雪脊冲顶，随后经多万顺莫迪河谷下撤。"
       ]
     ],
-    "preparation": "Share your prior snow and crampon experience. We detail the transition from teahouses to tents above ABC, porter allowances, current NMA permit requirements for sub-5,800 m peaks, and technical gear hire.",
+    "preparation": "请分享您的过往雪地与冰爪使用经验。我们会详细说明安纳普尔纳大本营以上从茶屋转露营的节点、背夫负重额度、当季 5,800 米以下雪峰 NMA 许可规定及技术装备租借事宜。",
     "includes": [
-      "Airport transfers and three nights in Kathmandu with breakfast",
-      "Two nights in Pokhara and a flight back to Kathmandu"
+      "机场接送与加德满都三晚含早酒店住宿",
+      "博卡拉两晚住宿与返回加德满都单程航班"
     ],
-    "excludes": [
-      "Lunch and dinner in Kathmandu",
-      "Visa, personal kit and travel insurance"
-    ],
-    "question": "Where does the lodge walk end and the camping section begin?"
+    "excludes": ["加德满都午餐与晚餐", "签证、个人装备与旅行保险"],
+    "question": "行程在哪一站结束茶屋住宿、正式转入帐篷露营阶段？"
   },
   "chulu-east": {
-    "name": "Chulu East",
-    "landmark": "Chulu East",
-    "elevationFeature": "Chulu East",
-    "angle": "Remote Damodar climb · Nar Phu & Tilicho exit",
-    "summary": "A remote trans-Himalayan climbing circuit through the restricted valleys of Nar and Phu onto the Chulu massif, returning past high-altitude Tilicho Lake and rugged Mesokanto La towards Jomsom.",
+    "name": "楚卢东峰",
+    "landmark": "楚卢东峰",
+    "elevationFeature": "楚卢东峰",
+    "angle": "偏远达莫达尔雪峰攀登 · 纳尔普与蒂利乔湖出山",
+    "summary": "穿越纳尔与普这两座偏远跨喜马拉雅限制区山谷攀登楚卢群峰，随后拟经高海拔蒂利乔湖并翻越崎岖的梅索坎托垭口出山至乔姆索姆。",
     "stages": [
       [
-        "Nar, Phu and Kang La",
-        "Leave the Annapurna Circuit at Koto to walk through Nar and Phu under a Restricted Area Permit, crossing Kang La towards the Chulu climbing camps."
+        "纳尔、普村与康拉垭口",
+        "在科托离开安纳普尔纳大环线，持限制区许可证穿越纳尔与普村，翻越康拉垭口进驻楚卢攀登营地。"
       ],
       [
-        "Climb and Tilicho Lake exit",
-        "After the summit bid on the Chulu massif, the proposed return skirts Tilicho Lake (~4,919 m) and crosses technical Mesokanto La down to Jomsom."
+        "冲顶与蒂利乔湖返程",
+        "完成楚卢峰群冲顶后，拟议返程绕行蒂利乔湖（约 4,919 米），并翻越技术型梅索坎托垭口下撤至乔姆索姆。"
       ]
     ],
-    "preparation": "Requires solid snow/ice climbing skills, Nar Phu restricted permits and flexibility for Mesokanto La, which is frequently closed by deep snow (with Thorong La serving as the established alternate exit).",
+    "preparation": "须具备扎实的冰雪攀登技能、纳尔普限制区许可证，并对常因深雪封闭的梅索坎托垭口保持弹性（陀龙垭口为成熟的备选出山路线）。",
     "includes": [
-      "Airport transfers and three nights in Kathmandu with breakfast",
-      "Flights from Jomsom to Pokhara and on to Kathmandu"
+      "机场接送与加德满都三晚含早酒店住宿",
+      "乔姆索姆至博卡拉及博卡拉至加德满都航班"
     ],
-    "excludes": [
-      "Lunch and dinner in Kathmandu",
-      "Laundry, showers and battery charging"
-    ],
-    "question": "Which permits cover Nar Phu and what is the alternative if Mesokanto La is closed?",
-    "caveat": "NMA and Nepal Department of Tourism permit registers list Chulu East at 6,584 m (labelled Chulu Central in The Himalayan Database), while some maps label the 6,429 m southeast point as Chulu East and Chulu Far East sits separately at 6,038–6,059 m. We confirm exact summit coordinates, NMA permit peak and the Thorong La fallback if Mesokanto La is snowbound."
+    "excludes": ["加德满都午餐与晚餐", "洗衣、热水淋浴与电池充电"],
+    "question": "纳尔普段需要哪些许可证？如果梅索坎托垭口封雪，替代出山方案是什么？",
+    "caveat": "NMA 与尼泊尔旅游局许可名录将楚卢东峰登记为 6,584 米（《喜马拉雅数据库》标为 Chulu Central），部分地图则将 6,429 米的东南高点标为楚卢东峰，而楚卢极东峰另为 6,038–6,059 米。我们会书面确认确切目标峰顶坐标、NMA 许可峰名以及梅索坎托垭口积雪封闭时的陀龙垭口备选方案。"
   },
   "chulu-west": {
-    "name": "Chulu West",
-    "landmark": "Chulu West",
-    "elevationFeature": "Chulu West",
-    "angle": "Manang glacier peak + Thorong La circuit finish",
-    "summary": "Approach the western snow slopes of the Damodar Himal through the dry rain-shadow valley of Manang, climb Chulu West (6,419 m), then rejoin the Annapurna Circuit over Thorong La into Mustang.",
+    "name": "楚卢西峰",
+    "landmark": "楚卢西峰",
+    "elevationFeature": "楚卢西峰",
+    "angle": "马南冰川雪峰 + 陀龙垭口大环线收官",
+    "summary": "经干燥雨影区的马南河谷接近达莫达尔喜马拉雅西侧雪坡，攀登楚卢西峰（6,419 米），随后重返安纳普尔纳大环线翻越陀龙垭口进入木斯塘。",
     "stages": [
       [
-        "Manang Valley and Chulu camps",
-        "Acclimatise up the Marsyangdi to Manang, then turn north off the main circuit into tented base and high camps on Chulu West’s glaciated flank."
+        "马南河谷与楚卢营地",
+        "沿马相迪河谷稳步适应至马南，再离开主环线向北进驻楚卢西峰冰川侧坡的帐篷大本营与高海拔营地。"
       ],
       [
-        "Thorong La to Jomsom",
-        "After descending from the climb, cross Thorong La (5,416 m) down to Muktinath and return via Jomsom and Pokhara."
+        "翻越陀龙垭口至乔姆索姆",
+        "完成攀登下撤后，翻越陀龙垭口（5,416 米）下抵穆克蒂纳特，再经乔姆索姆与博卡拉返程。"
       ]
     ],
-    "preparation": "Chulu West is a sustained, physically demanding 6,400 m snow climb followed by a 5,400 m pass crossing. We outline recovery days between peak and pass plus wind-sensitive Jomsom flight buffers.",
+    "preparation": "楚卢西峰是一座耗时持久、体能消耗极大的 6,400 米雪峰，随后还须翻越 5,400 米垭口。我们会在登顶与过垭口之间安排恢复日，并为易受大风影响的乔姆索姆航班预留机动时间。",
     "includes": [
-      "Airport transfers and three nights in Kathmandu with breakfast",
-      "Flights from Jomsom to Pokhara and on to Kathmandu"
+      "机场接送与加德满都三晚含早酒店住宿",
+      "乔姆索姆至博卡拉及博卡拉至加德满都航班"
     ],
-    "excludes": [
-      "Lunch and dinner in Kathmandu",
-      "Laundry, showers and battery charging"
-    ],
-    "question": "How much time do we have between the Chulu West climb and Thorong La?"
+    "excludes": ["加德满都午餐与晚餐", "洗衣、热水淋浴与电池充电"],
+    "question": "攀登楚卢西峰与翻越陀龙垭口之间预留了多少恢复时间？"
   },
   "naya-kanga": {
-    "name": "Naya Kanga",
-    "landmark": "Naya Kanga",
-    "elevationFeature": "Naya Kanga",
-    "angle": "Road-accessed Langtang snow peak · no flights",
-    "summary": "Climb a sharp, scenic snow-and-ice summit rising directly on the southern wall of Langtang National Park above Ganja La—accessed by road from Kathmandu with views stretching across to Shishapangma in Tibet.",
+    "name": "纳亚康加峰",
+    "landmark": "纳亚康加峰",
+    "elevationFeature": "纳亚康加峰",
+    "angle": "公路直达朗塘雪峰 · 无需境内航班",
+    "summary": "攀登耸立在朗塘国家公园南壁甘加拉垭口上方的一座尖峻优美冰雪山峰——从加德满都陆路即可进山，峰顶视野远眺西藏境内的希夏邦马峰。",
     "stages": [
       [
-        "Along the Langtang Khola",
-        "Trek through forest via Lama Hotel to Kyanjin Gompa, using an acclimatisation walk towards Tserko Ri before moving south."
+        "溯朗塘河而上",
+        "穿过森林经拉玛酒店徒步至姜金寺，借助向策科里峰方向的海拔适应登高后再折向南岸。"
       ],
       [
-        "Nyengang Kharka and summit climb",
-        "Cross the river towards tented camps above Nyengang Kharka for the technical ascent of Naya Kanga (Ganja La Chuli), descending out towards Thulo Syabru."
+        "尼甘牧场与冲顶攀登",
+        "跨河进入尼甘牧场（Nyengang Kharka）上方的帐篷营地，开展纳亚康加峰（甘加拉楚里峰）技术攀登，随后朝图洛沙布鲁方向下撤出山。"
       ]
     ],
-    "preparation": "Naya Kanga involves steep snow and ice slopes requiring crampons, ice axe and rope competence. Share your recent climbs so we can confirm camp elevations above Kyanjin and exit road transfers.",
+    "preparation": "纳亚康加峰包含陡峭冰雪坡，需要熟练掌握冰爪、冰镐与绳索技术。请分享您近期攀登记录，以便我们确认姜金以上各营地海拔及出山公路接驳。",
     "includes": [
-      "Airport transfers and three nights in Kathmandu with breakfast",
-      "Approach transport and climbing permit"
+      "机场接送与加德满都三晚含早酒店住宿",
+      "进山陆路交通与登山许可"
     ],
-    "excludes": [
-      "Lunch and dinner in Kathmandu",
-      "Laundry, showers and battery charging"
-    ],
-    "question": "Which camp would we use for Naya Kanga and where does the return walk finish?",
-    "caveat": "We confirm exact camp heights between Kyanjin, Nyengang Kharka and high camp in your written daily itinerary."
+    "excludes": ["加德满都午餐与晚餐", "洗衣、热水淋浴与电池充电"],
+    "question": "攀登纳亚康加峰使用哪处营地？下撤徒步最终在哪里结束？",
+    "caveat": "我们会在逐日书面行程中确认姜金、尼甘牧场与高海拔营地之间的确切营地海拔。"
   },
   "pisang-peak": {
-    "name": "Pisang Peak",
-    "landmark": "Pisang Peak",
-    "elevationFeature": "Pisang Peak",
-    "angle": "Annapurna Circuit pyramid + Thorong La crossing",
-    "summary": "Climb the striking snow pyramid towering directly above Upper Pisang village facing Annapurna II, III and IV, then continue west through Manang and over Thorong La into Mustang.",
+    "name": "皮桑峰",
+    "landmark": "皮桑峰",
+    "elevationFeature": "皮桑峰",
+    "angle": "安纳普尔纳大环线金字塔雪峰 + 翻越陀龙垭口",
+    "summary": "攀登巍然耸立于上皮桑村正上方、直面安纳普尔纳二峰、三峰与四峰的醒目雪坡金字塔，随后继续西行经马南翻越陀龙垭口步入木斯塘。",
     "stages": [
       [
-        "Above Upper Pisang",
-        "Follow the Marsyangdi from Dharapani to Pisang, leaving the main trail for pine-fringed base camp and high camp on Pisang Peak’s western shoulder."
+        "上皮桑之上",
+        "从达拉帕尼沿马相迪河抵达皮桑，离开主道进驻皮桑峰西肩松林环绕的大本营与高海拔营地。"
       ],
       [
-        "Rejoining the circuit over Thorong La",
-        "Return to the circuit trail past Manang to cross Thorong La (5,416 m) into Muktinath, flying out from Jomsom via Pokhara."
+        "重返大环线翻越陀龙垭口",
+        "回到环线经马南翻越陀龙垭口（5,416 米）抵达穆克蒂纳特，由乔姆索姆经博卡拉飞返。"
       ]
     ],
-    "preparation": "Pisang Peak features an exposed, steady snow-and-ice summit ridge requiring crampon and fixed-line confidence. We build weather buffer days between the climb, Thorong La and the Jomsom flight.",
+    "preparation": "皮桑峰拥有一段暴露感明显且持续陡升的冰雪顶峰山脊，要求对冰爪与固定路绳具备扎实信心。我们会在攀登、陀龙垭口与乔姆索姆航班之间安排天气机动日。",
     "includes": [
-      "Airport transfers and three nights in Kathmandu with breakfast",
-      "Flights from Jomsom to Pokhara and on to Kathmandu"
+      "机场接送与加德满都三晚含早酒店住宿",
+      "乔姆索姆至博卡拉及博卡拉至加德满都航班"
     ],
-    "excludes": [
-      "Lunch and dinner in Kathmandu",
-      "Laundry, showers and battery charging"
-    ],
-    "question": "How do the days above Pisang fit into the rest of the Annapurna Circuit?"
+    "excludes": ["加德满都午餐与晚餐", "洗衣、热水淋浴与电池充电"],
+    "question": "皮桑上方的攀登天数如何与安纳普尔纳大环线其余行程衔接？"
   },
   "yala-peak": {
-    "name": "Yala Peak",
-    "landmark": "Yala Peak",
-    "elevationFeature": "Yala Peak",
-    "angle": "Introductory Langtang snow peak · no flights",
-    "summary": "A two-week overland journey into Langtang National Park—widely chosen as a first Himalayan snow climb above Kyanjin Gompa, with panoramic views of Langtang Lirung and Shishapangma.",
+    "name": "亚拉峰",
+    "landmark": "亚拉峰",
+    "elevationFeature": "亚拉峰",
+    "angle": "入门级朗塘雪峰 · 无需境内航班",
+    "summary": "为期两周、陆路直达朗塘国家公园的雪峰之旅——坐落于姜金寺上方，广受初尝喜马拉雅雪山攀登的徒步者青睐，登顶可饱览朗塘利隆峰与希夏邦马峰全景。",
     "stages": [
       [
-        "Up the Langtang Valley to Kyanjin",
-        "Drive to Syabrubesi and walk through forested gorges via Lama Hotel to Kyanjin Gompa with an acclimatisation day in the upper valley."
+        "溯朗塘山谷至姜金",
+        "驱车至沙布鲁贝西，沿森林峡谷经拉玛酒店徒步至姜金寺，并在高谷预留一天海拔适应。"
       ],
       [
-        "Yala Base Camp and climb",
-        "Ascend to tented Yala Base Camp for a separate summit day above the glacier, returning down the valley with time in Kathmandu."
+        "亚拉大本营与冲顶",
+        "上行至帐篷亚拉大本营，专设冰川上方冲顶日，随后沿谷返回并留有加德满都休整时间。"
       ]
     ],
-    "preparation": "Yala Peak is an approachable step onto Himalayan snow for fit trekkers, though steep final rock/snow pitches still require crampons, harness and guide instruction. We confirm current seasonal permit rules for sub-5,800 m peaks.",
+    "preparation": "对体能扎实的徒步者而言，亚拉峰是迈向喜马拉雅雪山的友好起点，但临近顶峰的陡峭岩雪路段仍须穿戴冰爪、安全带并听从向导指导。我们会为您核实当季 5,800 米以下雪峰的许可规则。",
     "includes": [
-      "Airport transfers and three nights in Kathmandu with breakfast",
-      "Approach transport and climbing permit"
+      "机场接送与加德满都三晚含早酒店住宿",
+      "进山陆路交通与登山许可"
     ],
-    "excludes": [
-      "Lunch and dinner in Kathmandu",
-      "Laundry, showers and battery charging"
-    ],
-    "question": "What experience is expected for Yala and what will we carry to camp?",
-    "caveat": "Nepal’s official Department of Tourism register lists Yala Peak at 5,732 m (28°14′24″N, 85°37′33″E), while many commercial climbs turn around on a lower southern trekking top near 5,500–5,520 m. We confirm your exact target summit, technical kit list and current sub-5,800 m permit and garbage-deposit rules in writing."
+    "excludes": ["加德满都午餐与晚餐", "洗衣、热水淋浴与电池充电"],
+    "question": "攀登亚拉峰需要哪些前期经验？上大本营时个人需要背负哪些物品？",
+    "caveat": "尼泊尔旅游局官方名录登记亚拉峰海拔为 5,732 米（28°14′24″N, 85°37′33″E），而不少商业团队会在约 5,500–5,520 米的南部较低徒步高点折返。我们会书面确认您的确切目标顶点、技术装备清单以及当季 5,800 米以下许可与环保垃圾押金规定。"
   },
   "singu-chuli": {
-    "name": "Singu Chuli",
-    "landmark": "Singu Chuli",
-    "elevationFeature": "Singu Chuli",
-    "angle": "Steep fluted 6,500 m peak deep in Annapurna Sanctuary",
-    "summary": "Known as Fluted Peak, Singu Chuli is a steep, committing 6,500 m alpine objective rising deep inside the Annapurna Sanctuary—reached via Poon Hill and the Modi Khola.",
+    "name": "辛古楚里峰",
+    "landmark": "辛古楚里峰",
+    "elevationFeature": "辛古楚里峰",
+    "angle": "深藏安纳普尔纳圣殿的陡峭 6,500 米雪槽尖峰",
+    "summary": "素有“凹槽峰（Fluted Peak）”之称的辛古楚里峰是一座陡峭且极具挑战性的 6,500 米技术山峰，深踞安纳普尔纳圣殿核心——经布恩山与莫迪河谷进山。",
     "stages": [
       [
-        "Poon Hill to Annapurna Base Camp",
-        "Warm up across the Ghorepani ridge and Poon Hill lookout, cross through Chhomrong and follow the Modi Khola into the Sanctuary lodges."
+        "布恩山至安纳普尔纳大本营",
+        "先经戈雷帕尼山脊与布恩山观景台热身适应，穿过琼隆并沿莫迪河谷步入雪山圣殿茶屋。"
       ],
       [
-        "High camps on Fluted Peak",
-        "Move beyond the trekking lodges into expedition-style base and high camps above the glacier for the technical ascent, descending back past the Tent Peak camp area."
+        "凹槽峰高海拔营地",
+        "越过徒步茶屋进入冰川上方探险规格的大本营与高海拔营地展开技术攀登，随后经帐篷峰营地区域原路下撤。"
       ]
     ],
-    "preparation": "Singu Chuli is substantially steeper and more technical than neighbouring Tharpu Chuli (Tent Peak). Share your previous steep snow, ice and multi-camp climbing experience so we can confirm camp structure and climbing guide ratios.",
+    "preparation": "辛古楚里峰比相邻的塔尔普楚里峰（帐篷峰）陡峭得多、技术难度也高得多。请分享您过往陡雪坡、攀冰与多营地攀登经验，以便我们确认营地结构与攀登向导配比。",
     "includes": [
-      "Airport transfers and three nights in Kathmandu with breakfast",
-      "Two nights in Pokhara and a flight back to Kathmandu"
+      "机场接送与加德满都三晚含早酒店住宿",
+      "博卡拉两晚住宿与返回加德满都单程航班"
     ],
-    "excludes": [
-      "Lunch and dinner in Kathmandu",
-      "Laundry, showers and battery charging"
-    ],
-    "question": "How does the Singu Chuli climb differ from the Tent Peak option?",
-    "caveat": "We confirm where the climbing approach branches from the Tharpu Chuli camp area, high-camp logistics and weather buffer days in writing."
+    "excludes": ["加德满都午餐与晚餐", "洗衣、热水淋浴与电池充电"],
+    "question": "辛古楚里峰攀登与帐篷峰路线在难度和安排上有哪些区别？",
+    "caveat": "我们会书面确认从塔尔普楚里峰营地区分岔上攀的具体位置、高海拔营地后勤以及天气机动日。"
   },
   "everest-helicopter": {
-    "name": "Everest by helicopter",
-    "landmark": "Lukla",
-    "elevationFeature": "EBC & Kala Patthar",
-    "angle": "Single-day scenic Khumbu flight from Kathmandu",
-    "summary": "Fly from Kathmandu via Lukla into the Khumbu Valley for close aerial views of the Everest range in a single day—without multi-week trekking.",
+    "name": "直升机珠峰观光",
+    "landmark": "卢克拉",
+    "elevationFeature": "珠峰大本营与卡拉帕塔",
+    "angle": "加德满都当日往返昆布雪山空中观光",
+    "summary": "从加德满都起飞经卢克拉深入昆布河谷，无需数周徒步，即可在一天之内近距离空中饱览珠穆朗玛峰群峰壮景。",
     "stages": [
       [
-        "Kathmandu into the upper Khumbu",
-        "Depart Kathmandu via Lukla (~2,860 m) and follow the Dudh Koshi and Imja valleys past Pheriche (~4,371 m, used for passenger shuttles when weight limits apply) for a scenic aerial overflight (~5,300–5,500 m) above the Khumbu Glacier, Everest Base Camp and Kala Patthar."
+        "加德满都飞入上昆布",
+        "由加德满都起飞经卢克拉（约 2,860 米）沿杜德科西与伊姆扎河谷飞越佩里切（约 4,371 米，遇载重限制时用于分批摆渡），在约 5,300–5,500 米高度空中观光飞越昆布冰川、珠峰大本营与卡拉帕塔。"
       ],
       [
-        "Syangboche stop and return",
-        "Descend for a planned viewing or breakfast break near Syangboche / Hotel Everest View (~3,880 m) before return refuelling at Lukla and flight back to Kathmandu, subject to VFR weather and CAAN rules."
+        "香波切停留与返航",
+        "视目视飞行规则（VFR）气象与尼泊尔民航局（CAAN）规定，降落于香波切 / 珠峰景观酒店（约 3,880 米）观景或享用早餐，随后在卢克拉加油并飞返加德满都。"
       ]
     ],
-    "preparation": "Share your passenger count, flexible date window and any mobility or access needs. We confirm passenger weight/baggage limits, private vs. shared charter terms, permitted stops and written weather-cancellation policies before booking.",
-    "includes": [
-      "Kathmandu airport transfers",
-      "Aviation taxes and government VAT"
-    ],
-    "excludes": [
-      "International flights, visas and personal insurance",
-      "Lunch and dinner in Kathmandu"
-    ],
-    "question": "What flight path and stops are currently permitted, and what happens if the flight cannot go ahead?",
-    "caveat": "Sightseeing landings directly at Everest Base Camp are prohibited; scenic flights overfly EBC and Kala Patthar (~5,300–5,500 m) while landings at Syangboche (~3,880 m), Pheriche (~4,371 m) or regulated Kala Patthar shuttles depend on VFR weather, payload limits and current CAAN regulations. No specific landing or maximum flight ceiling is guaranteed."
+    "preparation": "请告诉我们乘客人数、灵活日期窗口以及任何行动或无障碍需求。预订前我们会书面确认乘客体重/行李限制、包机或拼座条款、获准降落点及天气取消退款政策。",
+    "includes": ["加德满都机场接送", "航空税费与政府 VAT"],
+    "excludes": ["国际机票、签证与个人保险", "加德满都午餐与晚餐"],
+    "question": "目前允许的飞行航线与降落停留点有哪些？如因天气无法起飞如何处理？",
+    "caveat": "民航规定禁止观光直升机直接在珠峰大本营降落；观光航线于约 5,300–5,500 米空中飞越 EBC 与卡拉帕塔，而在香波切（约 3,880 米）、佩里切（约 4,371 米）或受控卡拉帕塔摆渡点降落均取决于 VFR 气象、载重限制及最新 CAAN 规定，恕不保证特定降落点或最高飞行高度。"
   },
   "everest-expedition": {
-    "name": "Everest Expedition",
-    "landmark": "Mount Everest",
-    "elevationFeature": "Everest",
-    "angle": "Nepal South Col route · bespoke 8,000 m enquiry",
-    "summary": "Follow the classic Khumbu trail past Tengboche monastery to Everest Base Camp on the Khumbu Glacier—the launching point for six weeks of acclimatisation rotations and a South Col ascent.",
+    "name": "珠穆朗玛峰探险",
+    "landmark": "珠穆朗玛峰",
+    "elevationFeature": "珠穆朗玛峰",
+    "angle": "尼泊尔南坳经典路线 · 8,000 米定制探险咨询",
+    "summary": "沿经典昆布步道经腾波切寺抵达昆布冰川上的珠峰大本营——由此展开为期六周的海拔适应拉练与南坳路线登顶攀登。",
     "stages": [
       [
-        "Lukla to Namche Bazaar",
-        "Cross the Dudh Koshi suspension bridges and climb to Namche Bazaar, with an acclimatisation day in the Sherpa capital."
+        "卢克拉至南池市场",
+        "跨过杜德科西河悬索桥并攀升至夏尔巴首府南池市场，安排一天海拔适应休整。"
       ],
       [
-        "Tengboche to Gorak Shep",
-        "Continue past Tengboche monastery, Pheriche and Lobuche along the rocky moraine of the Khumbu Glacier."
+        "腾波切寺至高乐雪",
+        "继续经腾波切寺、佩里切与罗布切，沿着昆布冰川碎石冰碛稳步上行。"
       ],
       [
-        "Everest Base Camp and South Col climbing window",
-        "Settle into tented base camp inside Sagarmatha National Park. Days 11 to 52 are reserved for Khumbu Icefall rotations, high camps and weather windows before walking out to Lukla."
+        "珠峰大本营与南坳攀登窗口",
+        "进驻萨加玛塔国家公园内的帐篷大本营。第 11 天至第 52 天预留用于昆布冰瀑拉练、高海拔营地轮换及冲顶天气窗口，完成后徒步返回卢克拉。"
       ]
     ],
-    "preparation": "Before planning an Everest climb together, we review extensive climbing experience above 7,000 m. Include dates, routes and roles from prior climbs, and let us know whether you want full guided support or base-camp logistics only.",
+    "preparation": "在共同规划珠穆朗玛峰探险前，我们会全面审核您在 7,000 米以上的丰富高海拔攀登经历。请附上过往攀登日期、路线与所任角色，并说明您需要全包向导支持还是纯大本营后勤。",
     "includes": [
-      "Return flights between Kathmandu and Lukla",
-      "Climbing permit and route fees",
-      "An individual base camp tent and a climbing Sherpa per member"
+      "加德满都与卢克拉往返航班",
+      "登山许可与路线修路费",
+      "每位队员一顶大本营单人帐篷及一名攀登夏尔巴"
     ],
-    "excludes": [
-      "International flights",
-      "Personal climbing kit and insurance",
-      "Staff tips and summit bonus"
-    ],
-    "question": "Which previous expeditions would you like to review, and what support is available beyond base camp?",
-    "caveat": "Services such as supplemental oxygen schedules, extra bottles, base-camp Wi-Fi, high-altitude rescue cover and summit bonuses are itemised in writing before you confirm."
+    "excludes": ["国际机票", "个人攀登装备与保险", "工作人员小费与登顶奖金"],
+    "question": "需要审核哪些过往高海拔攀登经历？大本营以上提供哪些具体支持？",
+    "caveat": "辅助氧气配额、额外氧气瓶、大本营 Wi-Fi、高海拔救援保障与登顶奖金标准均会在您确认前逐项书面列明。"
   },
   "cho-oyu": {
-    "name": "Cho Oyu",
-    "landmark": "Cho Oyu",
-    "elevationFeature": "Cho Oyu",
-    "angle": "Tibet plateau approach via Lhasa · CTMA permit",
-    "summary": "Approach the world’s sixth-highest mountain from Tibet (China)—acclimatising culturally in Lhasa before driving west past Shigatse across the plateau to Xegar and Cho Oyu’s road-accessible Chinese Base Camp.",
+    "name": "卓奥友峰",
+    "landmark": "卓奥友峰",
+    "elevationFeature": "卓奥友峰",
+    "angle": "经拉萨进藏北坡路线 · CTMA 许可",
+    "summary": "从中国西藏一侧攀登世界第六高峰——先在拉萨进行人文与初步海拔适应，随后西行经日喀则横跨青藏高原抵达协格尔以及公路可达的中国大本营。",
     "stages": [
       [
-        "Lhasa acclimatisation",
-        "Spend two days at ~3,650 m visiting cultural sites such as Potala Palace and Jokhang Temple before gaining plateau elevation."
+        "拉萨海拔适应",
+        "在约 3,650 米的拉萨停留两天，探访布达拉宫、大昭寺等文化古迹，再向更高高原推进。"
       ],
       [
-        "Xegar to Chinese and Advanced Base Camp",
-        "Drive west along the Yarlung Tsangpo corridor to Xegar, separating lower Chinese Base Camp from Advanced Base Camp with staged yak-supported moves."
+        "协格尔至中国大本营与前进营地",
+        "沿雅鲁藏布江廊道西行至协格尔，分阶段借助牦牛驮运从较低的中国大本营转进至前进营地（ABC）。"
       ],
       [
-        "Cho Oyu climbing period and return",
-        "Twenty-five days are reserved for rotations and summit windows on the northwest flank before returning overland towards Kathmandu."
+        "卓奥友峰攀登周期与返程",
+        "预留 25 天在西北坡进行拉练轮换与冲顶天气窗口，完成后陆路返回加德满都。"
       ]
     ],
-    "preparation": "We review climbing experience above 7,000 m and verify current China Tibet Mountaineering Association (CTMA) seasonal openings, Tibet permits and local partner logistics before booking flights.",
+    "preparation": "在订购机票前，我们会审核您 7,000 米以上攀登经历，并核实中国西藏登山协会（CTMA）当季开放状态、入藏证件及当地合作伙伴后勤安排。",
     "includes": [
-      "Climbing permit and Tibet entry fee",
-      "Yak and porter transport between camps on the approach",
-      "An individual tent at base camp"
+      "登山许可与入藏费用",
+      "进山各营地间的牦牛与背夫驮运",
+      "大本营单人帐篷"
     ],
-    "excludes": [
-      "International airfare",
-      "Nepal visa fees",
-      "Personal climbing kit and insurance"
-    ],
-    "question": "Does the quote include the flight from Kathmandu to Lhasa and the overland journey back to Nepal?",
-    "caveat": "Tibet climbing permits open by seasonal administrative decision—we confirm current access, who books the Kathmandu–Lhasa flight, overland return routing and refund/pivot terms in writing."
+    "excludes": ["国际机票", "尼泊尔签证费", "个人攀登装备与保险"],
+    "question": "报价是否包含加德满都飞拉萨机票以及陆路返回尼泊尔的交通？",
+    "caveat": "西藏登山许可随当季行政审批决定开放或关闭——我们会书面确认当季通行状态、加德满都—拉萨机票预订方、陆路返程路径及退改/备选条款。"
   },
   "gasherbrum-i": {
-    "name": "Gasherbrum I",
-    "landmark": "Gasherbrum I",
-    "elevationFeature": "Gasherbrum I",
-    "angle": "Karakoram Baltoro approach · Hidden Peak (K5)",
-    "summary": "Traverse the vast 63-kilometre Baltoro Glacier through Central Karakoram National Park to the Gasherbrum group at the head of the Abruzzi Glacier, with nearly a month set aside for Hidden Peak (K5).",
+    "name": "迦舒布鲁姆 I 峰",
+    "landmark": "迦舒布鲁姆 I 峰",
+    "elevationFeature": "迦舒布鲁姆 I 峰",
+    "angle": "喀喇昆仑巴尔托洛进山 · 隐峰（K5）",
+    "summary": "穿越中央喀喇昆仑国家公园绵延 63 公里的巴尔托洛冰川，抵达阿布鲁齐冰川尽头的迦舒布鲁姆群峰，留出近一个月攀登窗口挑战隐峰（K5）。",
     "stages": [
       [
-        "Islamabad, Skardu and the Braldu Valley",
-        "Travel from Islamabad to Balti hub Skardu and by jeep to Askole, starting the tented glacier walk through Jhola and Paiju."
+        "伊斯兰堡、斯卡杜与布拉尔杜河谷",
+        "由伊斯兰堡前往巴尔蒂重镇斯卡杜并乘越野车抵达阿斯科勒，经乔拉与帕伊朱开启帐篷冰川进山徒步。"
       ],
       [
-        "Goro II to Gasherbrum Base Camp",
-        "Continue past Urdukas, Goro II and Shagharing to Gasherbrum Base Camp, reserving days 13 to 41 for climbing rotations and weather windows."
+        "戈罗二号营地至迦舒布鲁姆大本营",
+        "继续经乌尔杜卡斯、戈罗二号与沙加林抵达迦舒布鲁姆大本营，第 13 天至第 41 天用于攀登拉练与等待天气窗口。"
       ],
       [
-        "Return via Askole and Skardu",
-        "Clear base camp and retrace the Baltoro through Goro II and Khuburtze to Askole, Skardu and Islamabad."
+        "经阿斯科勒与斯卡杜返程",
+        "撤收大本营后沿巴尔托洛冰川经戈罗二号与库布尔泽返回阿斯科勒、斯卡杜及伊斯兰堡。"
       ]
     ],
-    "preparation": "Gasherbrum I and II share the 50-day Baltoro approach. Share your prior 7,000–8,000 m history and confirm whether you want base-camp logistics only or full guided support with our Pakistani ground partner.",
+    "preparation": "迦舒布鲁姆 I 峰与 II 峰共享长达 50 天的巴尔托洛进山后勤。请分享您的过往 7,000–8,000 米履历，并确认需要纯大本营后勤还是由我们巴基斯坦地接合作伙伴提供的全包向导支持。",
     "includes": [
-      "Climbing permit and park fees",
-      "Porter support to and from base camp",
-      "A climbing Sherpa per member"
+      "登山许可与国家公园门票",
+      "往返大本营背夫支持",
+      "每位队员一名攀登夏尔巴"
     ],
     "excludes": [
-      "Pakistan visa fees",
-      "Lunch and dinner at hotels in Pakistan",
-      "Personal insurance and evacuation costs"
+      "巴基斯坦签证费",
+      "巴基斯坦酒店午餐与晚餐",
+      "个人保险与紧急撤离费用"
     ],
-    "question": "Which permit and climbing support are specific to Gasherbrum I, and what does the quote cover in Skardu?",
-    "caveat": "Pakistan’s official Gilgit-Baltistan brochure lists 8,068 m while international surveys cite 8,080 m. We confirm your Gasherbrum I-specific permit, local Pakistani handling agency and Skardu hotel/flight contingencies in writing."
+    "question": "针对迦舒布鲁姆 I 峰专属的许可与攀登支持包含哪些？斯卡杜段覆盖哪些费用？",
+    "caveat": "巴基斯坦吉尔吉特-巴尔蒂斯坦官方手册记载为 8,068 米，而国际现代测绘为 8,080 米。我们会书面确认迦舒布鲁姆 I 峰专属许可、巴基斯坦本地承接机构及斯卡杜酒店/航班延误预案。"
   },
   "broad-peak": {
-    "name": "Broad Peak",
-    "landmark": "Broad Peak",
-    "elevationFeature": "Broad Peak",
-    "angle": "Baltoro Glacier 8,000er beside K2 & Concordia",
-    "summary": "Rising directly across the Godwin-Austen Glacier from K2 and Gasherbrum IV, Broad Peak (Falchan Kangri) shares the iconic Baltoro Glacier trek to Concordia before turning into its own base camp.",
+    "name": "布洛阿特峰",
+    "landmark": "布洛阿特峰",
+    "elevationFeature": "布洛阿特峰",
+    "angle": "毗邻 K2 与康科迪亚的巴尔托洛 8,000 米雪峰",
+    "summary": "隔着戈德温-奥斯汀冰川与乔戈里峰（K2）及迦舒布鲁姆四峰遥相对望，布洛阿特峰（法尔坎康日峰）共享标志性的巴尔托洛冰川康科迪亚徒步线，随后拐入专属大本营。",
     "stages": [
       [
-        "Askole to Paiju",
-        "Travel through Skardu to Askole and trek through Jhola to Paiju, taking a rest day ahead of the Baltoro moraine."
+        "阿斯科勒至帕伊朱",
+        "经斯卡杜抵达阿斯科勒，徒步经乔拉至帕伊朱，并在踏上巴尔托洛冰碛前安排休整日。"
       ],
       [
-        "Urdukas, Concordia and Broad Peak Base Camp",
-        "Cross the glacier through Urdukas and Goro II to base camp beneath Broad Peak, with 29 days set aside for high-camp rotations."
+        "乌尔杜卡斯、康科迪亚与布洛阿特大本营",
+        "穿越冰川经乌尔杜卡斯与戈罗二号抵达布洛阿特峰大本营，预留 29 天用于高海拔营地轮换攀登。"
       ],
       [
-        "Return to Askole and Skardu",
-        "Clear camp and walk out via Khuburtze and Mundung to Askole, continuing by road to Skardu and onwards to Islamabad."
+        "返回阿斯科勒与斯卡杜",
+        "撤营后经库布尔泽与蒙东徒步返回阿斯科勒，继而乘车至斯卡杜并返抵伊斯兰堡。"
       ]
     ],
-    "preparation": "Share your prior 7,000–8,000 m background and allow flexibility around weather-sensitive Skardu flights versus Karakoram Highway drives.",
+    "preparation": "请分享您的过往 7,000–8,000 米经历，并为极易受天气取消的斯卡杜航班预留改走喀喇昆仑公路的机动时间。",
     "includes": [
-      "Broad Peak permit and park fees",
-      "Porters to and from base camp",
-      "Hotel accommodation with breakfast in Islamabad and Skardu"
+      "布洛阿特峰登山许可与国家公园费",
+      "往返大本营背夫支持",
+      "伊斯兰堡与斯卡杜含早酒店住宿"
     ],
     "excludes": [
-      "Lunch and dinner at hotels in Pakistan",
-      "Pakistan visa fees",
-      "Personal insurance and evacuation costs"
+      "巴基斯坦酒店午餐与晚餐",
+      "巴基斯坦签证费",
+      "个人保险与紧急撤离费用"
     ],
-    "question": "How do we travel from Askole back to Skardu, and which hotel nights does the quote cover?",
-    "caveat": "Broad Peak’s Main Summit stands at 8,051 m under modern international surveys (older Pakistan brochures print 8,047 m [PTDC] or 8,057 m [Gilgit-Baltistan]). Climbs must also distinguish the exposed ridge traverse from the Foresummit / Rocky Summit (~8,028–8,030 m) to the true Main Summit—we confirm target objective, DTS-licensed Pakistani ground partner, current Gilgit-Baltistan individual royalty fees and Askole–Skardu vehicle transfers in writing."
+    "question": "从阿斯科勒返回斯卡杜采用什么交通方式？报价包含几晚酒店住宿？",
+    "caveat": "现代国际测绘标定布洛阿特主峰海拔为 8,051 米（早期巴基斯坦手册曾印 8,047 米 [PTDC] 或 8,057 米 [吉尔吉特-巴尔蒂斯坦]）。攀登亦须区分前峰/岩石顶（约 8,028–8,030 米）与需横切暴露山脊方可抵达的真正主峰——我们会书面确认目标峰顶、持有 DTS 牌照的巴基斯坦地接伙伴、当季吉尔吉特-巴尔蒂斯坦个人注册费及阿斯科勒—斯卡杜车辆接驳。"
   },
   "shisha-pangma": {
-    "name": "Shishapangma",
-    "landmark": "Shishapangma",
-    "elevationFeature": "Shishapangma",
-    "angle": "Overland Tibet 8,000er via Rasuwagadhi–Kerung",
-    "summary": "The only 8,000-metre peak wholly inside China (Tibet), approached overland north of Kathmandu through Rasuwagadhi–Kerung and Old Tingri to road-accessible Chinese Base Camp and yak-supported Advanced Base Camp.",
+    "name": "希夏邦马峰",
+    "landmark": "希夏邦马峰",
+    "elevationFeature": "希夏邦马峰",
+    "angle": "经拉苏瓦加迪—吉隆陆路进藏 · 8,000 米雪峰",
+    "summary": "唯一完全位于中国（西藏）境内的 8,000 米级雪峰，从加德满都向北经拉苏瓦加迪—吉隆口岸与老定日陆路进山，直抵公路可达的中国大本营与牦牛驮运支持的前进营地。",
     "stages": [
       [
-        "Kathmandu to Old Tingri",
-        "Complete Tibet paperwork in Kathmandu before driving north via Timure and Kerung (Gyirong) onto the plateau, pausing to acclimatise at Old Tingri."
+        "加德满都至老定日",
+        "在加德满都办妥入藏手续后北上经蒂穆雷与吉隆（Kerung/Gyirong）口岸登上高原，并在老定日停留适应海拔。"
       ],
       [
-        "Chinese and Advanced Base Camp",
-        "Drive to lower Chinese Base Camp (~5,000 m), then walk with yaks to Advanced Base Camp for a 20-day climbing window."
+        "中国大本营与前进营地",
+        "乘车抵达较低的中国大本营（约 5,000 米），随后伴随牦牛驮队徒步前往前进营地，展开 20 天攀登窗口。"
       ],
       [
-        "Overland return to Kathmandu",
-        "Retrace the plateau highway through Tingri and Kerung back into Nepal, with a debrief day in Kathmandu."
+        "陆路返回加德满都",
+        "沿高原公路经定日与吉隆返回尼泊尔，在加德满都预留一日总结休整。"
       ]
     ],
-    "preparation": "Shishapangma’s northwest route reaches the Central Summit (~8,008 m) before an exposed ridge traverse to the true Main Summit (8,027 m). Share your prior 7,000 m+ experience and ask for current CTMA access confirmation.",
+    "preparation": "希夏邦马峰西北坡路线先抵达中央峰（约 8,008 米），再经一段暴露刃脊横切方能登抵真正主峰（8,027 米）。请分享您的 7,000 米以上攀登经历并询查当季 CTMA 开放状态。",
     "includes": [
-      "Climbing permit and Tibet entry fee",
-      "Yak and porter transport between base camps",
-      "Meals on the trek and expedition"
+      "登山许可与入藏费用",
+      "各大本营之间的牦牛与背夫驮运",
+      "徒步与探险期间餐食"
     ],
     "excludes": [
-      "International flights",
-      "Nepal entry and re-entry fees",
-      "Personal climbing kit and insurance"
+      "国际机票",
+      "尼泊尔入境与再次入境签证费",
+      "个人攀登装备与保险"
     ],
-    "question": "Which border crossing and entry arrangements are in the current plan, and which summit does the permit cover?",
-    "caveat": "We confirm active border ports (Rasuwagadhi–Kerung), seasonal CTMA permit opening, Central vs. Main Summit objective and China/Tibet partner terms in writing before you book."
+    "question": "当前方案采用哪个陆路口岸与通关安排？登山许可覆盖中央峰还是主峰？",
+    "caveat": "预订前我们会书面确认当季开放口岸（拉苏瓦加迪—吉隆）、CTMA 许可审批状态、中央峰或主峰目标以及中国/西藏地接条款。"
   },
   "annapurna-i": {
-    "name": "Annapurna I",
-    "landmark": "Annapurna I",
-    "elevationFeature": "Annapurna I",
-    "angle": "North Base Camp (Miristi Khola) · heli approach",
-    "summary": "Climb the historic north side of the first 8,000-metre mountain ever summited—approaching Annapurna I North Base Camp in the Miristi Khola (distinct from the southern trekking Sanctuary) via Pokhara, Myagdi’s Tatopani and helicopter.",
+    "name": "安纳普尔纳主峰",
+    "landmark": "安纳普尔纳主峰",
+    "elevationFeature": "安纳普尔纳主峰",
+    "angle": "米里斯蒂河谷北坡大本营 · 直升机进场",
+    "summary": "攀登人类史上首座登顶的 8,000 米雪峰历史北坡——经博卡拉、米亚格迪塔托帕尼并乘直升机直达米里斯蒂河谷的安纳普尔纳主峰北坡大本营（有别于南侧徒步圣殿）。",
     "stages": [
       [
-        "Pokhara to Tatopani (Myagdi)",
-        "Fly from Kathmandu to Pokhara and drive up the Kali Gandaki corridor to Tatopani in Myagdi district ahead of the mountain flight."
+        "博卡拉至塔托帕尼（米亚格迪）",
+        "由加德满都飞抵博卡拉，再沿卡利甘达基廊道驱车前往米亚格迪县塔托帕尼等候进山直升机。"
       ],
       [
-        "Annapurna I North Base Camp",
-        "Transfer by helicopter into Annapurna I North Base Camp (~4,050–4,190 m, Miristi Khola), reserving days 6 to 37 for acclimatisation and north-face climbing rotations."
+        "安纳普尔纳主峰北坡大本营",
+        "乘直升机飞入米里斯蒂河谷的安纳普尔纳主峰北坡大本营（约 4,050–4,190 米），第 6 天至第 37 天预留给海拔适应与北壁拉练冲顶。"
       ],
       [
-        "Return via Pokhara",
-        "Fly out by helicopter to Tatopani, drive to Pokhara and return to Kathmandu with a final buffer day."
+        "经博卡拉返程",
+        "乘直升机撤离至塔托帕尼，驱车返抵博卡拉并飞回加德满都，另留一天收尾缓冲。"
       ]
     ],
-    "preparation": "Annapurna I’s north face carries serious objective avalanche exposure and demands verified 7,000–8,000 m climbing history. Because helicopter insertion accelerates elevation gain, we plan careful acclimatisation time at North Base Camp.",
+    "preparation": "安纳普尔纳主峰北壁存在严峻的客观雪崩风险，须具备经核实的 7,000–8,000 米攀登履历。由于直升机进场加快了海拔爬升节奏，我们会在北坡大本营安排周全的海拔适应周期。",
     "includes": [
-      "Return flights between Kathmandu and Pokhara",
-      "Expedition permit and park fees",
-      "An individual base camp tent and a climbing Sherpa per member"
+      "加德满都与博卡拉往返航班",
+      "登山探险许可与保护区门票",
+      "每位队员一顶大本营单人帐篷及一名攀登夏尔巴"
     ],
-    "excludes": [
-      "International flights and Nepal visa fees",
-      "Personal climbing equipment and insurance",
-      "Summit bonus"
-    ],
-    "question": "Does the quote cover both helicopter transfers between Tatopani and base camp, including any change of dates?",
-    "caveat": "We confirm the exact Myagdi Tatopani pickup point, whether both helicopter legs are included in your quote, and high-camp support ratios in writing."
+    "excludes": ["国际机票与尼泊尔签证费", "个人攀登装备与保险", "登顶奖金"],
+    "question": "报价是否同时涵盖塔托帕尼往返大本营的双程直升机，且日期变动时如何处理？",
+    "caveat": "我们会书面确认米亚格迪塔托帕尼确切起降点、报价是否含双程直升机以及高海拔营地协作配比。"
   },
   "k2": {
-    "name": "K2",
-    "landmark": "K2",
-    "elevationFeature": "K2",
-    "angle": "Baltoro & Concordia to K2 · summer Karakoram",
-    "summary": "Follow Central Karakoram National Park’s 63-kilometre Baltoro Glacier to Concordia and up the Godwin-Austen Glacier past Broad Peak Base Camp for six weeks beneath the world’s second-highest peak.",
+    "name": "乔戈里峰（K2）",
+    "landmark": "乔戈里峰（K2）",
+    "elevationFeature": "乔戈里峰（K2）",
+    "angle": "巴尔托洛与康科迪亚进抵 K2 · 夏季喀喇昆仑",
+    "summary": "沿着中央喀喇昆仑国家公园绵延 63 公里的巴尔托洛冰川抵达康科迪亚，再沿戈德温-奥斯汀冰川越过布洛阿特峰大本营，在世界第二高峰脚下驻营六周。",
     "stages": [
       [
-        "Islamabad, Skardu and Askole",
-        "Travel through Skardu to Askole and begin the Baltoro approach through Jhola and Paiju."
+        "伊斯兰堡、斯卡杜与阿斯科勒",
+        "经斯卡杜抵达阿斯科勒，途经乔拉与帕伊朱开启巴尔托洛冰川进山之路。"
       ],
       [
-        "Urdukas, Concordia and Godwin-Austen Glacier",
-        "Pause at Urdukas before crossing Goro II to Concordia (~4,600 m), turning north up the Godwin-Austen Glacier past Broad Peak Base Camp."
+        "乌尔杜卡斯、康科迪亚与戈德温-奥斯汀冰川",
+        "在乌尔杜卡斯休整后经戈罗二号抵达康科迪亚（约 4,600 米），转向北沿戈德温-奥斯汀冰川越过布洛阿特大本营。"
       ],
       [
-        "K2 Base Camp and climbing window",
-        "Days 15 to 55 are set aside for acclimatisation, rotations and weather windows on the mountain before retracing the glacier to Skardu."
+        "K2 大本营与攀登窗口",
+        "第 15 天至第 55 天预留用于海拔适应、拉练轮换与冲顶天气窗口，完成后沿冰川折返斯卡杜。"
       ]
     ],
-    "preparation": "K2 requires proven prior 8,000 m technical mountaineering experience. Share your climbing resume and ask us to detail our Pakistani ground partner, Sherpa/HAP ratio, oxygen systems and hotel allowances in Skardu and Islamabad.",
+    "preparation": "攀登 K2 必须具备经验证的 8,000 米级技术登山经验。请发送您的攀登履历，并向我们了解巴基斯坦地接合作伙伴、夏尔巴/高山协作（HAP）配比、氧气系统以及斯卡杜和伊斯兰堡的酒店晚数。",
     "includes": [
-      "K2 permit and park entry",
-      "Porters for the walk to and from base camp",
-      "Hotel stays with breakfast in Islamabad and Skardu"
+      "K2 登山许可与国家公园门票",
+      "往返大本营徒步背夫",
+      "伊斯兰堡与斯卡杜含早酒店住宿"
     ],
     "excludes": [
-      "Lunch and dinner in Islamabad and Skardu",
-      "Pakistan visa fees and personal insurance",
-      "Summit bonus"
+      "伊斯兰堡与斯卡杜午餐与晚餐",
+      "巴基斯坦签证费与个人保险",
+      "登顶奖金"
     ],
-    "question": "How much flexibility is there for the journey back from Skardu and the international flight home?",
-    "caveat": "Skardu–Islamabad flights frequently cancel in mountain weather—we confirm exact hotel night allowances and Karakoram Highway drive contingencies before you book international airfare."
+    "question": "从斯卡杜返程与衔接国际回程机票之间预留了多大弹性？",
+    "caveat": "斯卡杜—伊斯兰堡航班常因山地天气取消——在您订购国际机票前，我们会书面确认酒店住宿晚数及改走喀喇昆仑公路的应急方案。"
   },
   "kanchenjunga": {
-    "name": "Kanchenjunga",
-    "landmark": "Kanchenjunga",
-    "elevationFeature": "Kanchenjunga",
-    "angle": "Far-eastern 8,000er · confirm North vs. South base camp",
-    "summary": "A major far-eastern Himalayan expedition to the world’s third-highest peak inside the Kanchenjunga Conservation Area—reaching the upper glaciers beyond Ghunsa and Kambachen beneath the north wall of Jannu.",
+    "name": "干城章嘉峰",
+    "landmark": "干城章嘉峰",
+    "elevationFeature": "干城章嘉峰",
+    "angle": "极东 8,000 米巨峰 · 确认北坡或南坡大本营",
+    "summary": "深入干城章嘉保护区的尼泊尔极东 8,000 米重磅探险——越过贡萨与坎巴琴，在贾努峰巍峨北壁注视下步入世界第三高峰上游冰川。",
     "stages": [
       [
-        "Eastern Nepal gateway",
-        "Fly to Bhadrapur and continue overland through Ilam and Taplejung/Suketar to Tapethok where the walking stages begin."
+        "东尼泊尔进山门户",
+        "飞抵巴德拉普尔并陆路经伊拉姆与塔普勒琼/苏克塔尔前往塔佩托克，正式开启徒步阶段。"
       ],
       [
-        "Ghunsa and Kambachen",
-        "Pause to acclimatise in Sherpa village Ghunsa, then climb to Kambachen beneath the towering north face of Jannu (Kumbhakarna, 7,710 m)."
+        "贡萨与坎巴琴",
+        "在夏尔巴村落贡萨休整适应，随后攀升至矗立着贾努峰（库姆巴卡纳峰，7,710 米）雄伟北壁的坎巴琴。"
       ],
       [
-        "Lhonak and base camp approach",
-        "Follow the Kanchenjunga Glacier through Lhonak to Pangpema, returning via Kambachen and Ghunsa after the climbing window."
+        "洛纳克与大本营进山",
+        "沿着干城章嘉冰川经洛纳克抵达庞佩马，完成攀登周期后经坎巴琴与贡萨原路返回。"
       ]
     ],
-    "preparation": "Kanchenjunga is a long, remote, high-commitment 8,000 m climb demanding extensive prior high-altitude experience. Write with your expedition resume for a confirmed route map, experience threshold and base-camp plan.",
+    "preparation": "干城章嘉峰是一座路途漫长、位置偏远、承诺度极高的 8,000 米级雪峰，需要深厚的高海拔探险履历。请随函附上您的攀登简历，以便获取确认路线图、经验门槛与大本营方案。",
     "includes": [
-      "Expedition permit and park fees",
-      "Base camp kitchen and porter team",
-      "An individual tent at base camp"
+      "登山探险许可与保护区费",
+      "大本营厨房与背夫团队",
+      "大本营单人帐篷"
     ],
-    "excludes": [
-      "International flights and Nepal visa fees",
-      "Personal climbing equipment and insurance",
-      "Summit bonus"
-    ],
-    "question": "Which side of Kanchenjunga would we climb from, and how does the approach to Pangpema fit that plan?",
-    "caveat": "Most modern Nepal ascents climb the Southwest Face from Yalung (South) Base Camp while this day plan approaches Pangpema (North)—we confirm the exact climbing face, base camp and difficulty briefing in writing."
+    "excludes": ["国际机票与尼泊尔签证费", "个人攀登装备与保险", "登顶奖金"],
+    "question": "此次行程计划从干城章嘉的哪一侧攀登？前往庞佩马的进山线如何与之匹配？",
+    "caveat": "当代多数尼泊尔侧攀登由雅隆（南坡）大本营上攀西南壁，而本参考日程进抵庞佩马（北坡）——我们会在书面方案中明确实际攀登面、大本营位置及难度评估。"
   },
   "lhotse": {
-    "name": "Lhotse",
-    "landmark": "Lhotse",
-    "elevationFeature": "Lhotse",
-    "angle": "Shared Khumbu Icefall & Lhotse Couloir · 8,516 m",
-    "summary": "Include an acclimatisation detour up the Bhote Koshi to Thame before ascending the Khumbu to shared Everest Base Camp—climbing the Khumbu Icefall, Western Cwm and blue-ice Lhotse Face into the steep Lhotse Couloir.",
+    "name": "洛子峰",
+    "landmark": "洛子峰",
+    "elevationFeature": "洛子峰",
+    "angle": "共享昆布冰瀑与洛子冰槽 · 8,516 米",
+    "summary": "先沿波特科西河谷绕行塔美完成海拔适应，再沿昆布上行至珠峰—洛子共享大本营——翻越昆布冰瀑、西冰斗与泛着幽蓝冰光的洛子壁，直指陡峭狭长的洛子冰槽。",
     "stages": [
       [
-        "Namche and Thame acclimatisation",
-        "Acclimatise with an out-and-back walk from Namche Bazaar to historic Thame monastery, then continue through Deboche to Dingboche."
+        "南池与塔美海拔适应",
+        "从南池市场出发往返历史悠久的塔美寺完成适应拉练，继而经德波切前往丁波切。"
       ],
       [
-        "Lobuche to shared Base Camp",
-        "After resting in Dingboche, follow the Khumbu Glacier past Lobuche and Gorak Shep into the shared Everest–Lhotse base camp."
+        "罗布切至共享大本营",
+        "在丁波切休整后，沿昆布冰川经罗布切与高乐雪进驻珠峰与洛子峰共享大本营。"
       ],
       [
-        "The Lhotse climbing period",
-        "Days 13 to 44 are reserved for Icefall rotations, the Lhotse Face and the narrow summit couloir before returning through Pangboche and Namche to Lukla."
+        "洛子峰攀登周期",
+        "第 13 天至第 44 天预留给冰瀑轮换、洛子壁攀登与狭窄的顶峰冰槽冲顶，完成后经庞波切与南池返回卢克拉。"
       ]
     ],
-    "preparation": "Share your prior 7,000–8,000 m climbs. We clarify Lhotse-specific high-camp support, oxygen allocation, Icefall fees and shared base-camp facilities in your written proposal.",
+    "preparation": "请分享您的过往 7,000–8,000 米攀登经历。我们会在书面方案中清晰列明洛子峰专属高海拔营地支持、氧气配额、冰瀑费用以及共享大本营设施。",
     "includes": [
-      "Return flights between Kathmandu and Lukla",
-      "Climbing permit and porters to and from base camp",
-      "A climbing Sherpa per member"
+      "加德满都与卢克拉往返航班",
+      "登山许可与往返大本营背夫",
+      "每位队员一名攀登夏尔巴"
     ],
-    "excludes": [
-      "International flights",
-      "Personal climbing equipment and insurance",
-      "Staff tips and summit bonus"
-    ],
-    "question": "Where does the Lhotse plan diverge from the Everest expedition, and what support is specific to Lhotse?"
+    "excludes": ["国际机票", "个人攀登装备与保险", "工作人员小费与登顶奖金"],
+    "question": "洛子峰方案在哪个位置与珠峰探险分线？哪些服务专属于洛子峰？"
   },
   "makalu": {
-    "name": "Makalu",
-    "landmark": "Makalu",
-    "elevationFeature": "Makalu",
-    "angle": "Barun Valley & remote pyramid · 8,485 m",
-    "summary": "Journey into remote Makalu Barun National Park from Tumlingtar across misty hill passes into the upper Barun Valley, dedicating a month to the world’s fifth-highest peak and its dramatic pyramid.",
+    "name": "马卡鲁峰",
+    "landmark": "马卡鲁峰",
+    "elevationFeature": "马卡鲁峰",
+    "angle": "巴伦河谷与极远金字塔巨峰 · 8,485 米",
+    "summary": "由图姆林塔尔深入人迹罕至的马卡鲁-巴伦国家公园，翻越云雾山脊垭口步入上巴伦河谷，用整整一个月挑战外形凌厉如金字塔的世界第五高峰。",
     "stages": [
       [
-        "Tumlingtar to Tashigaon",
-        "Fly east from Kathmandu to Tumlingtar and travel via Khandbari, Chichila, Num and Seduwa to Sherpa village Tashigaon."
+        "图姆林塔尔至塔希冈",
+        "从加德满都东飞图姆林塔尔，经坎德巴里、奇奇拉、努姆与塞杜瓦抵达夏尔巴村落塔希冈。"
       ],
       [
-        "The passes to Mumbuk",
-        "Cross Kauma La, Tutu La and Keke La towards Mumbuk, where high ridges open onto dramatic views of Baruntse and Makalu."
+        "翻越群垭口至穆姆布克",
+        "依次翻越考玛拉、图图拉与凯凯拉垭口前往穆姆布克，高脊之上豁然展现巴伦策峰与马卡鲁峰的震撼轮廓。"
       ],
       [
-        "Upper Barun and Base Camp",
-        "Continue through Shersong to Makalu Base Camp (~4,870 m) and Advanced Base Camp for the climbing window, returning via Mumbuk and Tashigaon to Tumlingtar."
+        "上巴伦与大本营",
+        "经谢尔松抵达马卡鲁大本营（约 4,870 米）及前进营地展开攀登周期，完成后经穆姆布克与塔希冈返回图姆林塔尔。"
       ]
     ],
-    "preparation": "We review technical climbing experience and prior summits in the 6,000 to 7,000 m+ range. Share your climbing history so we can send the current Makalu pass profile, Advanced Base Camp logistics and oxygen/Sherpa plan.",
+    "preparation": "我们会审核您在 6,000 至 7,000 米以上的技术攀登与登顶经历。请发送您的攀登履历，以便我们提供最新马卡鲁垭口海拔剖面、前进营地后勤以及氧气与夏尔巴配置。",
     "includes": [
-      "Return flights between Kathmandu and Tumlingtar",
-      "Climbing permit and route fees",
-      "Porters and an individual tent at base camp"
+      "加德满都与图姆林塔尔往返航班",
+      "登山许可与路线费用",
+      "背夫支持与大本营单人帐篷"
     ],
-    "excludes": [
-      "International flights and Nepal visa fees",
-      "Personal insurance",
-      "Summit bonus"
-    ],
-    "question": "Could you send the current Makalu route with the pass crossings, camp heights and experience requirements?",
-    "caveat": "We send a verified Makalu route map with base camp, Advanced Base Camp and high-camp elevations confirmed in writing before booking."
+    "excludes": ["国际机票与尼泊尔签证费", "个人保险", "登顶奖金"],
+    "question": "能否发送最新的马卡鲁路线图，标明翻越垭口、营地海拔及经验要求？",
+    "caveat": "预订前我们会书面发送经核实的马卡鲁路线图，明确标注大本营、前进营地与各高海拔营地高度。"
   },
   "dhaulagiri": {
-    "name": "Dhaulagiri",
-    "landmark": "Dhaulagiri I",
-    "elevationFeature": "Dhaulagiri I",
-    "angle": "Marpha & Hidden Valley approach · 8,167 m",
-    "summary": "Approach Dhaulagiri I—the highest mountain lying wholly inside Nepal—from the Thakali apple-orchard town of Marpha, climbing over Dhampus Pass into stark, barren Hidden Valley and across French Pass to Base Camp.",
+    "name": "道拉吉里峰",
+    "landmark": "道拉吉里主峰",
+    "elevationFeature": "道拉吉里主峰",
+    "angle": "马尔法与隐秘山谷进山 · 8,167 米",
+    "summary": "从塔卡利族苹果小镇马尔法进山，攀登完全位于尼泊尔境内的最高峰道拉吉里主峰——先翻越丹普斯垭口进入荒凉冷峻的隐秘山谷，再越过法国人垭口直抵大本营。",
     "stages": [
       [
-        "Beni to Marpha",
-        "Travel from Pokhara up the Kali Gandaki through Beni and Tatopani (Myagdi) with an acclimatisation day in whitewashed Marpha before walking."
+        "贝尼至马尔法",
+        "从博卡拉沿卡利甘达基河谷经贝尼与塔托帕尼（米亚格迪）进山，在白墙小镇马尔法休整一天再开启徒步。"
       ],
       [
-        "Yak Kharka, Dhampus Pass and Hidden Valley",
-        "Climb through forest to the summer grazing pastures of Yak Kharka (~3,680 m), cross Dhampus Pass (Thapa Pass, ~5,244 m) into the barren rock-and-snow bowl of Hidden Valley, then cross French Pass (~5,360 m) onto the glacier below Base Camp."
+        "牦牛牧场、丹普斯垭口与隐秘山谷",
+        "穿林攀升至夏季牧场牦牛牧场（约 3,680 米），翻越丹普斯垭口（塔帕垭口，约 5,244 米）进入岩石冰雪交织的隐秘山谷，再跨过法国人垭口（约 5,360 米）踏上大本营下方冰川。"
       ],
       [
-        "Climbing window and return to Marpha",
-        "After the climbing period on the mountain and camp clearance, retrace French Pass, Hidden Valley and Dhampus Pass back down to Marpha."
+        "攀登窗口与返回马尔法",
+        "完成攀登周期并撤收营地后，原路翻越法国人垭口、隐秘山谷与丹普斯垭口下撤至马尔法。"
       ]
     ],
-    "preparation": "Dhaulagiri’s Northeast Ridge demands serious prior high-altitude mountaineering experience and cold-wind resilience. We confirm exact daily camp heights, pass support and Pokhara transport in writing.",
-    "includes": [
-      "Climbing permit and route fees",
-      "Porters to and from base camp",
-      "An individual tent at base camp"
-    ],
-    "excludes": [
-      "International flights and Nepal visa fees",
-      "Personal insurance",
-      "Summit bonus"
-    ],
-    "question": "Would we travel to Pokhara by road or by air, and could you confirm the camp heights beyond Hidden Valley?",
-    "caveat": "We provide a verified camp-elevation table (base camp through high camps) and confirm whether Kathmandu–Pokhara legs are by road or flight before you confirm."
+    "preparation": "道拉吉里东北山脊对过往高海拔登山经验与耐受凛冽高空强风的能力要求极高。我们会书面确认逐日营地海拔、垭口支持及博卡拉接驳。",
+    "includes": ["登山许可与路线费用", "往返大本营背夫支持", "大本营单人帐篷"],
+    "excludes": ["国际机票与尼泊尔签证费", "个人保险", "登顶奖金"],
+    "question": "往返博卡拉安排陆路还是航班？能否确认隐秘山谷之后的各营地海拔？",
+    "caveat": "确认前我们会提供经核实的营地海拔表（从大本营至各高海拔营地），并写明加德满都—博卡拉往返方式。"
   },
   "manaslu": {
-    "name": "Manaslu Expedition",
-    "landmark": "Manaslu",
-    "elevationFeature": "Manaslu",
-    "angle": "Autumn 8,000er + Larkya La circuit finish",
-    "summary": "Leave the Budhi Gandaki trail at Samagaon for 25 days on Manaslu’s classic northeast face—often chosen as a first autumn 8,000-metre expedition—then rejoin the circuit to cross Larkya La down to the Marsyangdi.",
+    "name": "马纳斯鲁峰探险",
+    "landmark": "马纳斯鲁峰",
+    "elevationFeature": "马纳斯鲁峰",
+    "angle": "秋季 8,000 米首选 + 翻越拉尔基亚垭口收官",
+    "summary": "在萨马冈离开布迪甘达基步道，预留 25 天攀登马纳斯鲁经典东北坡——常被选为秋季第一座 8,000 米级探险目标——完成后重返环线翻越拉尔基亚垭口下抵马相迪河谷。",
     "stages": [
       [
-        "Up the Budhi Gandaki",
-        "Start overland from Kathmandu to the Budhi Gandaki trailhead and walk past Jagat, Deng and Namrung into Nubri country."
+        "溯布迪甘达基河谷而上",
+        "由加德满都陆路前往布迪甘达基起点，徒步经贾加特、登村与纳姆龙步入努布里地区。"
       ],
       [
-        "Samagaon and Manaslu Base Camp",
-        "Pause in Samagaon before climbing moraine trails to Manaslu Base Camp (~4,800 m), reserving 25 days for rotations and summit windows."
+        "萨马冈与马纳斯鲁大本营",
+        "在萨马冈休整后沿冰碛小径登抵马纳斯鲁大本营（约 4,800 米），预留 25 天用于海拔拉练与冲顶窗口。"
       ],
       [
-        "Over Larkya La to exit",
-        "Return to Samagaon, continue past Samdo across Larkya La (5,160 m) and descend through Bimthang and Dharapani to the Marsyangdi roadhead."
+        "翻越拉尔基亚垭口出山",
+        "返回萨马冈，经萨姆多翻越拉尔基亚垭口（5,160 米），下撤经比姆唐与达拉帕尼至马相迪公路接驳点。"
       ]
     ],
-    "preparation": "Share your prior 6,000–7,000 m climbs. We confirm true-summit ridge planning, oxygen/Sherpa ratios, recovery time before crossing Larkya La, and overland exit transfers to Kathmandu.",
+    "preparation": "请分享您的过往 6,000–7,000 米攀登履历。我们会明确真正主峰刃脊冲顶规划、氧气与夏尔巴配比、翻越拉尔基亚垭口前的恢复日以及返抵加德满都的陆路接驳。",
     "includes": [
-      "Climbing permit and route fees",
-      "Base camp cook and porters",
-      "An individual tent at base camp"
+      "登山许可与路线费用",
+      "大本营厨师与背夫团队",
+      "大本营单人帐篷"
     ],
-    "excludes": [
-      "International flights and Nepal visa fees",
-      "Personal insurance",
-      "Summit bonus"
-    ],
-    "question": "Does our Manaslu plan finish over Larkya La or return down the Budhi Gandaki, and what high-altitude Sherpa and oxygen support are quoted?",
-    "caveat": "We confirm exact Budhi Gandaki and Marsyangdi roadheads and overland transfer logistics in your written quote."
+    "excludes": ["国际机票与尼泊尔签证费", "个人保险", "登顶奖金"],
+    "question": "马纳斯鲁探险结束时是翻越拉尔基亚垭口出山，还是沿布迪甘达基原路下撤？报价含哪些高山夏尔巴与氧气配置？",
+    "caveat": "我们会在书面报价中明确布迪甘达基进山点、马相迪出山公路点及全程陆路接驳。"
   },
   "gasherbrum-ii": {
-    "name": "Gasherbrum II",
-    "landmark": "Gasherbrum II",
-    "elevationFeature": "Gasherbrum II",
-    "angle": "Karakoram Baltoro 8,000er · K4 (8,035 m)",
-    "summary": "Walk the Baltoro Glacier past views of Baltoro Kangri and Mitre Peak to Gasherbrum Base Camp for a summer Karakoram ascent of Gasherbrum II (K4)—sharing the first eleven approach days with Gasherbrum I.",
+    "name": "迦舒布鲁姆 II 峰",
+    "landmark": "迦舒布鲁姆 II 峰",
+    "elevationFeature": "迦舒布鲁姆 II 峰",
+    "angle": "喀喇昆仑巴尔托洛 8,000 米雪峰 · K4（8,035 米）",
+    "summary": "沿巴尔托洛冰川伴随巴尔托洛康日峰与米特峰壮影抵达迦舒布鲁姆大本营，展开喀喇昆仑夏季迦舒布鲁姆 II 峰（K4）攀登——前十一天进山路线与迦舒布鲁姆 I 峰共享。",
     "stages": [
       [
-        "Islamabad, Skardu and Askole",
-        "Fly or drive to Skardu, pause for briefing and supplies, then drive to Askole to begin walking to Jhola."
+        "伊斯兰堡、斯卡杜与阿斯科勒",
+        "乘机或陆路抵达斯卡杜，完成简报与物资筹备后乘车至阿斯科勒，起步徒步至乔拉。"
       ],
       [
-        "Across the Baltoro",
-        "Rest at Paiju before traversing the glacier past Urdukas, Goro II and Shagharing to Gasherbrum Base Camp."
+        "穿越巴尔托洛冰川",
+        "在帕伊朱休整后横穿冰川经乌尔杜卡斯、戈罗二号与沙加林抵达迦舒布鲁姆大本营。"
       ],
       [
-        "Climbing window and walk out",
-        "Nearly a month is reserved on the mountain (classic Southwest/Banana Ridge corridor) before clearing camp and retracing the glacier to Askole and Skardu."
+        "攀登窗口与徒步返程",
+        "在山上预留近一个月（经典西南/香蕉山脊线路），随后撤营沿冰川原路返回阿斯科勒与斯卡杜。"
       ]
     ],
-    "preparation": "We review alpine and high-altitude climbing history before confirming a Gasherbrum II plan—detailing Pakistani ground handling, Gasherbrum II-specific permits, camp ratios and summit bonus guidelines.",
+    "preparation": "在确认迦舒布鲁姆 II 峰方案前，我们会审核您的阿尔卑斯及高海拔攀登经历——并详细说明巴基斯坦本地接待、迦舒布鲁姆 II 峰专属许可、营地配比及登顶奖金参考标准。",
     "includes": [
-      "Climbing permit and park fees",
-      "Porter support and a tent per member at base camp",
-      "A climbing Sherpa per member"
+      "登山许可与国家公园费",
+      "背夫支持与每位队员一顶大本营帐篷",
+      "每位队员一名攀登夏尔巴"
     ],
     "excludes": [
-      "Pakistan visa fees",
-      "Lunch and dinner at hotels in Pakistan",
-      "Personal insurance and evacuation costs"
+      "巴基斯坦签证费",
+      "巴基斯坦酒店午餐与晚餐",
+      "个人保险与紧急撤离费用"
     ],
-    "question": "Which climbing services are included specifically for Gasherbrum II, and what would count as a separate summit bonus?",
-    "caveat": "Your written proposal specifies the Gasherbrum II permit, Pakistani ground operator and Skardu hotel/transport contingencies."
+    "question": "哪些攀登服务专属于迦舒布鲁姆 II 峰？登顶奖金如何另行计算？",
+    "caveat": "您的书面方案将明确载明迦舒布鲁姆 II 峰许可、巴基斯坦地接机构以及斯卡杜酒店与交通应急方案。"
   },
   "nanga-parbat": {
-    "name": "Nanga Parbat",
-    "landmark": "Nanga Parbat",
-    "elevationFeature": "Nanga Parbat",
-    "angle": "Western Himalaya · Diamir Face via Kutgali",
-    "summary": "Travel up the Karakoram Highway to Chilas and into the Shina-speaking valleys beneath the vast Diamir (western) face of Nanga Parbat—the western anchor of the entire Himalayan chain—with a short walk-in leaving a full month on the mountain.",
+    "name": "南迦帕尔巴特峰",
+    "landmark": "南迦帕尔巴特峰",
+    "elevationFeature": "南迦帕尔巴特峰",
+    "angle": "西喜马拉雅端峰 · 经库特加利进抵迪亚米尔西壁",
+    "summary": "沿喀喇昆仑公路北上奇拉斯，深入希纳语山谷来到整条喜马拉雅山脉西端锚点——南迦帕尔巴特峰巍峨迪亚米尔（西）壁脚下，短程徒步进山即可把整整一个月留给山体攀登。",
     "stages": [
       [
-        "Islamabad to Chilas and Halala Bridge",
-        "Drive north along the Karakoram Highway to Chilas, continuing by jeep through Bunar Das to the trailhead at Halala Bridge."
+        "伊斯兰堡至奇拉斯与哈拉拉桥",
+        "沿喀喇昆仑公路北行至奇拉斯，转乘越野车经布纳尔达斯抵达徒步起点哈拉拉桥。"
       ],
       [
-        "Zangot and Kutgali to Diamir Base Camp",
-        "Trek just two to three days through Zangot and Kutgali to reach grassy Diamir Base Camp (~4,200 m) beneath the Kinshofer Route."
+        "赞戈特与库特加利至迪亚米尔大本营",
+        "仅需两至三天徒步经赞戈特与库特加利，即可抵达金斯霍费尔路线下方绿草茵茵的迪亚米尔大本营（约 4,200 米）。"
       ],
       [
-        "Climbing period and return",
-        "Days 7 to 38 are set aside for rotations and summit windows on the Diamir flank before returning via Kutgali, Halala Bridge and Chilas to Islamabad."
+        "攀登周期与返程",
+        "第 7 天至第 38 天预留用于迪亚米尔侧拉练与冲顶天气窗口，完成后经库特加利、哈拉拉桥与奇拉斯返回伊斯兰堡。"
       ]
     ],
-    "preparation": "Nanga Parbat is a serious, technically demanding 8,000er requiring proven high-altitude experience. We confirm the Diamir trailhead schedule, Pakistani partner logistics and Islamabad debrief days in writing.",
+    "preparation": "南迦帕尔巴特峰是一座严肃且技术难度突出的 8,000 米雪峰，要求经验证的高海拔登山履历。我们会书面确认迪亚米尔起点日程、巴基斯坦合作伙伴后勤及伊斯兰堡总结休整日。",
     "includes": [
-      "Climbing permit and park fees",
-      "Transport in Pakistan for the expedition",
-      "Porters and base camp kitchen staff"
+      "登山许可与国家公园费",
+      "巴基斯坦境内探险交通",
+      "背夫与大本营厨房团队"
     ],
     "excludes": [
-      "Pakistan visa fees",
-      "Lunch and dinner at hotels in Pakistan",
-      "Personal insurance and evacuation costs"
+      "巴基斯坦签证费",
+      "巴基斯坦酒店午餐与晚餐",
+      "个人保险与紧急撤离费用"
     ],
-    "question": "Where does the walk to Diamir Base Camp start, and which transport and porter costs are covered from Islamabad?"
+    "question": "前往迪亚米尔大本营的徒步从哪里开始？从伊斯兰堡起包含哪些交通与背夫费用？"
   },
   "ama-dablam": {
-    "name": "Ama Dablam",
-    "landmark": "Ama Dablam",
-    "elevationFeature": "Ama Dablam",
-    "angle": "Technical Khumbu rock & ice pyramid · 6,814 m",
-    "summary": "Known in Sherpa as “Mother’s Necklace” for its outstretched ridges and hanging glacier, Ama Dablam leaves the Everest trail near Pangboche for one of the Himalaya’s most celebrated technical alpine climbs.",
+    "name": "阿玛达布朗峰",
+    "landmark": "阿玛达布朗峰",
+    "elevationFeature": "阿玛达布朗峰",
+    "angle": "昆布技术型岩冰金字塔 · 6,814 米",
+    "summary": "因舒展双脊与悬挂冰川在夏尔巴语中被称为“母亲的项链”，阿玛达布朗峰从庞波切附近离开珠峰主道，成就喜马拉雅最具盛名的技术型阿尔卑斯式攀登之一。",
     "stages": [
       [
-        "Lukla, Namche and Tengboche",
-        "Follow the Dudh Koshi through Phakding and acclimatise in Namche Bazaar before climbing to Tengboche monastery with Ama Dablam dominating the skyline."
+        "卢克拉、南池与腾波切",
+        "沿杜德科西河经帕克丁并在南池市场完成海拔适应，随后在阿玛达布朗峰统治天际线的景致下登抵腾波切寺。"
       ],
       [
-        "Pangboche to Ama Dablam Base Camp",
-        "Turn off the main Khumbu trail across the Imja Khola onto open grassy slopes at Ama Dablam Base Camp (~4,600 m), pausing to prepare gear and camps."
+        "庞波切至阿玛达布朗大本营",
+        "离开昆布主道跨过伊姆扎河，步入开阔草坡上的阿玛达布朗大本营（约 4,600 米）整理装备与营地。"
       ],
       [
-        "Technical rock and ice above base camp",
-        "Days 9 to 25 are reserved for steep granite, exposed ridges and mixed ice rotations before returning through Namche and Lukla."
+        "大本营之上的岩冰技术攀登",
+        "第 9 天至第 25 天预留用于在陡峭花岗岩、暴露山脊与混合冰雪路段展开轮换攀登，随后经南池与卢克拉返程。"
       ]
     ],
-    "preparation": "Ama Dablam is far more technical than a 6,000 m trekking peak—demanding confident fixed-line movement on steep exposed granite and ice. Share recent rock, ice and 6,000 m climbs so we can confirm the proposed ridge line and Sherpa ratio.",
+    "preparation": "阿玛达布朗峰的技术难度远高于 6,000 米徒步雪山——要求能在陡峭暴露的花岗岩与冰壁上自信操作固定路绳。请分享您近期的攀岩、攀冰与 6,000 米攀登履历，以便我们确认拟定山脊路线与夏尔巴配比。",
     "includes": [
-      "Return flights between Kathmandu and Lukla",
-      "Climbing permit and park fees",
-      "A tent at base camp and a climbing Sherpa per member"
+      "加德满都与卢克拉往返航班",
+      "登山许可与国家公园费",
+      "大本营帐篷及每位队员一名攀登夏尔巴"
     ],
-    "excludes": [
-      "International flights and Nepal visa fees",
-      "Personal kit and insurance",
-      "Sherpa bonus"
-    ],
-    "question": "What recent climbs would you want to discuss before a southwest ridge attempt?"
+    "excludes": ["国际机票与尼泊尔签证费", "个人装备与保险", "夏尔巴登顶奖金"],
+    "question": "尝试西南山脊路线前，团队希望先了解哪些近期攀登履历？"
   },
   "pumori": {
-    "name": "Pumori",
-    "landmark": "Pumori",
-    "elevationFeature": "Pumori",
-    "angle": "7,161 m Khumbu pyramid behind Kala Patthar",
-    "summary": "Rising directly behind Kala Patthar above Gorak Shep, Pumori (“Mountain Daughter”) pairs classic Khumbu acclimatisation at Everest Base Camp and Kala Patthar with a symmetrical 7,000-metre alpine objective.",
+    "name": "普莫里峰",
+    "landmark": "普莫里峰",
+    "elevationFeature": "普莫里峰",
+    "angle": "高乐雪卡拉帕塔身后的 7,161 米昆布金字塔",
+    "summary": "巍然耸立于高乐雪卡拉帕塔正后方，意为“山之女儿”的普莫里峰将珠峰大本营与卡拉帕塔的经典昆布海拔适应，与一座轮廓对称优美的 7,000 米级阿尔卑斯攀登目标完美结合。",
     "stages": [
       [
-        "Namche to Lobuche",
-        "Follow the Khumbu trail from Lukla with acclimatisation pauses in Namche Bazaar and Dingboche past Tengboche monastery."
+        "南池至罗布切",
+        "从卢克拉沿昆布步道经腾波切寺前行，在南池市场与丁波切安排稳健海拔适应。"
       ],
       [
-        "Base camp and Kala Patthar acclimatisation",
-        "Use Gorak Shep for visits to Everest Base Camp and an early climb of Kala Patthar before moving into Pumori Base Camp (~5,300 m)."
+        "珠峰大本营与卡拉帕塔适应",
+        "以高乐雪为据点探访珠峰大本营并清晨登顶卡拉帕塔，随后移师普莫里大本营（约 5,300 米）。"
       ],
       [
-        "Pumori climbing window",
-        "Days 11 to 25 are set aside for snow, ice and serac-aware rotations on Pumori before walking back through Dingboche and Namche to Lukla."
+        "普莫里攀登窗口",
+        "第 11 天至第 25 天用于冰雪与冰塔林审慎评估下的轮换攀登，完成后经丁波切与南池步行返回卢克拉。"
       ]
     ],
-    "preparation": "Pumori requires solid 6,000 m+ snow/ice skills and careful seasonal avalanche assessment. Share your recent climbs so we can confirm approach elevations and guide support.",
+    "preparation": "普莫里峰要求具备扎实的 6,000 米以上冰雪技能，并须严密评估当季雪崩风险。请分享您近期攀登经历，以便我们确认进山宿营海拔与向导配置。",
     "includes": [
-      "Return flights between Kathmandu and Lukla",
-      "Climbing permit and park fees",
-      "Porters and a climbing Sherpa per member"
+      "加德满都与卢克拉往返航班",
+      "登山许可与国家公园费",
+      "背夫及每位队员一名攀登夏尔巴"
     ],
-    "excludes": [
-      "International flights and Nepal visa fees",
-      "Personal kit and insurance",
-      "Sherpa bonus"
-    ],
-    "question": "How are the visits to Everest Base Camp and Kala Patthar spaced out before the move to Pumori?",
-    "caveat": "We confirm exact approach sleeping elevations around Lobuche, Kala Patthar and Pumori Base Camp in your written daily plan."
+    "excludes": ["国际机票与尼泊尔签证费", "个人装备与保险", "夏尔巴奖金"],
+    "question": "在转进普莫里峰之前，珠峰大本营与卡拉帕塔适应拉练如何间隔安排？",
+    "caveat": "我们会在逐日书面方案中确认罗布切、卡拉帕塔及普莫里大本营周边的确切宿营海拔。"
   },
   "nuptse": {
-    "name": "Nuptse",
-    "landmark": "Nuptse",
-    "elevationFeature": "Nuptse I",
-    "angle": "Technical Khumbu wall · Nuptse I & ridge peaks",
-    "summary": "Nuptse forms the immense seven-kilometre serrated wall guarding the Western Cwm above the Khumbu Glacier—a steep, highly technical alpine climb where the first step is confirming which of its distinct summits your team targets.",
+    "name": "努子峰",
+    "landmark": "努子峰",
+    "elevationFeature": "努子一峰",
+    "angle": "昆布锯齿绝壁 · 努子一峰与卫峰群",
+    "summary": "努子峰在昆布冰川上方绵延七公里，如锯齿巨墙般守卫着西冰斗——这是一座陡峭且高度技术化的高海拔山峰，规划的第一步便是确认您的团队瞄准其山脊上的哪一座独立峰顶。",
     "stages": [
       [
-        "Up the Imja Valley",
-        "Trek from Lukla through Namche Bazaar, Tengboche and Pangboche to a rest day at Dingboche."
+        "沿伊姆扎河谷上行",
+        "从卢克拉经南池市场、腾波切与庞波切徒步至丁波切休整适应。"
       ],
       [
-        "Khumbu Glacier base camp",
-        "Ascend via Lobuche to the Khumbu Glacier base camp shared with Everest teams, taking a preparation day before entering the mountain."
+        "昆布冰川大本营",
+        "经罗布切登抵与珠峰探险队共享的昆布冰川大本营，进山前预留一天整备。"
       ],
       [
-        "Nuptse climbing window and return",
-        "Twenty-five days are set aside for high-altitude technical climbing before returning via Lobuche, Pangboche and Namche to Lukla."
+        "努子峰攀登窗口与返程",
+        "预留 25 天开展高海拔技术攀登，完成后经罗布切、庞波切与南池返回卢克拉。"
       ]
     ],
-    "preparation": "Nuptse is an advanced technical climb—not a standard trekking peak. Share your alpine and 6,000–7,000 m resume so we can confirm the target summit along the ridge, base-camp site and shared Icefall arrangements.",
+    "preparation": "努子峰属于高阶技术登山目标，绝非普通徒步雪山。请附上您的阿尔卑斯式及 6,000–7,000 米攀登履历，以便我们确认目标卫峰、大本营选址及共享冰瀑安排。",
     "includes": [
-      "Return flights between Kathmandu and Lukla",
-      "Climbing permit and park fees",
-      "An individual tent at base camp"
+      "加德满都与卢克拉往返航班",
+      "登山许可与国家公园费",
+      "大本营单人帐篷"
     ],
-    "excludes": [
-      "International flights and Nepal visa fees",
-      "Personal kit and insurance",
-      "Sherpa bonus"
-    ],
-    "question": "Which summit along the Nuptse ridge is the objective, and where would we establish base camp?",
-    "caveat": "Nuptse I (Main Summit) is widely listed at 7,861 m (Nepal’s Department of Tourism register records 7,855 m and The Himalayan Database records 7,864 m). Because the seven-kilometre ridge also holds lower sub-peaks—including Nuptse II (7,827 m), Nuptse East I (7,795–7,804 m) and Nuptse West II (7,732 m)—we confirm exact summit coordinates, permit peak and climbing line in writing."
+    "excludes": ["国际机票与尼泊尔签证费", "个人装备与保险", "夏尔巴奖金"],
+    "question": "本次目标锁定努子山脊上的哪一座峰顶？大本营设在何处？",
+    "caveat": "努子一峰（主峰）通行标注为 7,861 米（尼泊尔旅游局名录记为 7,855 米，《喜马拉雅数据库》记为 7,864 米）。鉴于这条七公里山脊还分布着多座较低卫峰——含努子二峰（7,827 米）、努子东一峰（7,795–7,804 米）与努子西二峰（7,732 米）——我们会书面确认精确峰顶坐标、许可峰名与攀登线路。"
   },
   "baruntse": {
-    "name": "Baruntse",
-    "landmark": "Baruntse",
-    "elevationFeature": "Baruntse",
-    "angle": "7,129 m stepping-stone peak · Hinku & Hongu valleys",
-    "summary": "Approached from Lukla through the quiet Hinku Valley and over Mera La into the wild Hongu basin of Makalu Barun National Park, Baruntse (7,129 m) is a classic four-ridged stepping stone to 8,000-metre mountaineering.",
+    "name": "巴伦策峰",
+    "landmark": "巴伦策峰",
+    "elevationFeature": "巴伦策峰",
+    "angle": "7,129 米进阶垫脚雪峰 · 欣库与洪古河谷",
+    "summary": "从卢克拉穿过幽静的欣库河谷，翻越梅拉垭口进入马卡鲁-巴伦国家公园原始荒凉的洪古盆地，四脊交汇的巴伦策峰（7,129 米）是迈向 8,000 米登山的经典进阶阶梯。",
     "stages": [
       [
-        "Through the Hinku Valley",
-        "Fly to Lukla and trek away from the main Khumbu villages up the Hinku Valley inside Makalu Barun National Park towards Mera La (~5,415 m)."
+        "穿越欣库河谷",
+        "飞抵卢克拉后避开繁忙昆布村落，沿马卡鲁-巴伦国家公园内的欣库河谷一路迈向梅拉垭口（约 5,415 米）。"
       ],
       [
-        "Hongu basin and Baruntse Base Camp",
-        "Cross Mera La past Seto Pokhari into tented Baruntse Base Camp (~5,300 m) with sweeping views of Mera Peak, Chamlang and Makalu, reserving days 11 to 28 for climbing."
+        "洪古盆地与巴伦策大本营",
+        "翻越梅拉垭口经塞托湖抵达帐篷巴伦策大本营（约 5,300 米），饱览梅拉峰、查姆朗峰与马卡鲁峰全景，第 11 天至第 28 天预留用于攀登。"
       ],
       [
-        "Return to Lukla",
-        "Retrace the valley over four days back to Lukla ahead of the return flight and a Kathmandu buffer day."
+        "返回卢克拉",
+        "用四天原谷徒步返回卢克拉，随后乘机回加德满都并保留一天机动缓冲。"
       ]
     ],
-    "preparation": "Baruntse’s classic Southeast Ridge involves steep snow/ice sections and cold expedition camping throughout the Hongu Valley. Share your prior 6,000 m climbs so we can send daily camp heights on both sides of Mera La.",
+    "preparation": "巴伦策峰经典的东南山脊含陡峭冰雪段，且洪古河谷全程为寒冷探险露营。请分享您的过往 6,000 米攀登履历，以便我们发送梅拉垭口两侧的逐日营地海拔。",
     "includes": [
-      "Return flights between Kathmandu and Lukla",
-      "Climbing permit and park fees",
-      "Porters and an individual tent at base camp"
+      "加德满都与卢克拉往返航班",
+      "登山许可与国家公园费",
+      "背夫与大本营单人帐篷"
     ],
-    "excludes": [
-      "International flights and Nepal visa fees",
-      "Personal kit and insurance",
-      "Sherpa bonus"
-    ],
-    "question": "Could you break down the walk over Mera La and the return to Lukla into daily stages with overnight stops?",
-    "caveat": "We send a complete day-by-day camp and elevation schedule covering the week-long approach, Mera La crossing and return to Lukla before booking."
+    "excludes": ["国际机票与尼泊尔签证费", "个人装备与保险", "夏尔巴奖金"],
+    "question": "能否将翻越梅拉垭口及返回卢克拉的行程拆分为含宿营点的逐日安排？",
+    "caveat": "预订前我们会发送完整逐日营地与海拔时刻表，涵盖约一周的进山徒步、梅拉垭口翻越及返回卢克拉全过程。"
   },
   "annapurna-iii": {
-    "name": "Annapurna III",
-    "landmark": "Annapurna III",
-    "elevationFeature": "Annapurna III",
-    "angle": "Manang north approach via Sabche Khola · 7,555 m",
-    "summary": "Branch off the Annapurna Circuit near Pisang into the dramatic Sabche Khola cirque—following the historic 1961 northern approach to Annapurna III (7,555 m) before exiting west through Manang and Muktinath to the Kali Gandaki.",
+    "name": "安纳普尔纳三峰",
+    "landmark": "安纳普尔纳三峰",
+    "elevationFeature": "安纳普尔纳三峰",
+    "angle": "马南萨布切河谷北坡进山 · 7,555 米",
+    "summary": "在皮桑附近离开安纳普尔纳大环线拐入壮观的萨布切河冰斗——追随 1961 年经典北坡路线挑战安纳普尔纳三峰（7,555 米），随后西行经马南与穆克蒂纳特出山至卡利甘达基。",
     "stages": [
       [
-        "Besisahar to Pisang and Sabche Khola",
-        "Follow the Marsyangdi through Jagat, Tal, Chame and Pisang, then turn south into the Sabche Khola glacial cirque to Annapurna III Base Camp."
+        "贝西萨哈尔至皮桑与萨布切河谷",
+        "沿马相迪河经贾加特、塔尔、查梅与皮桑上行，继而向南转入萨布切河冰川冰斗抵达安纳普尔纳三峰大本营。"
       ],
       [
-        "Climbing window",
-        "Days 11 to 29 are reserved for high-camp rotations on Annapurna III before rejoining the Manang trail."
+        "攀登窗口",
+        "第 11 天至第 29 天预留用于在安纳普尔纳三峰展开高海拔营地轮换攀登，随后重返马南步道。"
       ],
       [
-        "Western exit via Thorong La",
-        "Continue from Thorong Phedi over Thorong La to Muktinath, descending through Jomsom, Kalopani and Tatopani to the road at Beni."
+        "经陀龙垭口西线出山",
+        "自陀龙费迪翻越陀龙垭口至穆克蒂纳特，再经乔姆索姆、卡洛帕尼与塔托帕尼下撤至贝尼公路。"
       ]
     ],
-    "preparation": "Annapurna III is a serious 7,500 m Himalayan expedition requiring extensive snow and ice experience. Share your climbing history so we can map the northern climbing plan and the long post-climb exit.",
+    "preparation": "安纳普尔纳三峰是一座严肃的 7,500 米喜马拉雅高海拔探险目标，要求丰富的冰雪攀登履历。请分享您的攀登历史，以便我们规划北坡攀登及漫长的登后出山路线。",
     "includes": [
-      "Expedition permit and park fees",
-      "An individual tent at base camp",
-      "A climbing Sherpa per member"
+      "登山探险许可与保护区费",
+      "大本营单人帐篷",
+      "每位队员一名攀登夏尔巴"
     ],
-    "excludes": [
-      "International flights and Nepal visa fees",
-      "Personal climbing equipment and insurance",
-      "Summit bonus"
-    ],
-    "question": "How does the route from Manang to Beni fit the schedule, and which stretches would we cover on foot?",
-    "caveat": "We confirm the Annapurna III permit objective, exact daily walking vs. vehicle stages after Manang, and whether Pokhara flights are included in your written quote."
+    "excludes": ["国际机票与尼泊尔签证费", "个人攀登装备与保险", "登顶奖金"],
+    "question": "从马南到贝尼的出山段如何融入总日程？其中哪些路段为步行？",
+    "caveat": "我们会在书面报价中确认安纳普尔纳三峰许可目标、马南之后确切的步行与乘车路段划分，以及是否包含博卡拉航班。"
   },
   "muztagh-ata": {
-    "name": "Muztagh Ata",
-    "landmark": "Muztagh Ata",
-    "elevationFeature": "Muztagh Ata",
-    "angle": "Eastern Pamirs 7,546 m dome · Bishkek & Kashgar",
-    "summary": "Travel overland from Bishkek, Kyrgyzstan across Torugart Pass to Silk Road Kashgar in Xinjiang, China, then along the Karakoram Highway past Karakul Lake to Subashi—the camel-supported approach to the broad glaciated dome of Muztagh Ata (7,546 m).",
+    "name": "慕士塔格峰",
+    "landmark": "慕士塔格峰",
+    "elevationFeature": "慕士塔格峰",
+    "angle": "帕米尔东缘 7,546 米冰穹 · 比什凯克与喀什",
+    "summary": "从吉尔吉斯斯坦比什凯克陆路翻越吐尔尕特山口抵达中国新疆丝路古城喀什，再沿喀喇昆仑公路经喀拉库勒湖前往苏巴什——借助骆驼驮运进山，挑战宽广的冰川穹顶慕士塔格峰（7,546 米）。",
     "stages": [
       [
-        "Bishkek across Torugart Pass to Kashgar",
-        "Drive past Balykchy and Naryn across the 3,752 m Torugart Pass border into Xinjiang, pausing in historic Uyghur Silk Road city Kashgar."
+        "比什凯克经吐尔尕特山口至喀什",
+        "驱车经巴雷克奇与纳伦跨越海拔 3,752 米的吐尔尕特口岸进入新疆，在历史悠久的丝路古城喀什停留休整。"
       ],
       [
-        "Subashi and Base Camp",
-        "Follow the Karakoram Highway to Kyrgyz pastures at Subashi and walk with camel baggage support to Base Camp (~4,450 m) for two preparation days ahead of a fortnight on the mountain."
+        "苏巴什与大本营",
+        "沿喀喇昆仑公路抵达苏巴什柯尔克孜牧场，由骆驼驮运行李徒步进入大本营（约 4,450 米），休整两天后开启约两周的山体攀登。"
       ],
       [
-        "Return via Kashgar and Bishkek",
-        "Spend time in Kashgar before crossing Torugart Pass again through Naryn back to Bishkek."
+        "经喀什与比什凯克返程",
+        "在喀什稍作停留，随后再次跨越吐尔尕特山口经纳伦返回比什凯克。"
       ]
     ],
-    "preparation": "Although its gradual snow slopes make it a well-known 7,500 m ski-mountaineering or snowshoe objective, severe Pamir cold and altitude above 7,000 m demand proven high-altitude experience.",
+    "preparation": "尽管和缓开阔的雪坡使其成为著名的 7,500 米滑雪登山或雪鞋攀登目标，但帕米尔高原的酷寒与 7,000 米以上高海拔仍要求经验证的高海拔攀登经历。",
     "includes": [
-      "Climbing permits",
-      "Camel transport for supplies between Subashi and base camp",
-      "An individual base camp tent and shared tents higher up"
+      "登山许可",
+      "苏巴什至大本营之间的骆驼物资驮运",
+      "大本营单人帐篷及高海拔共享帐篷"
     ],
     "excludes": [
-      "Flights and entry visa fees",
-      "Personal climbing or ski equipment",
-      "Porters for personal loads between base camp and Camp 1"
+      "机票与入境签证费",
+      "个人攀登或滑雪装备",
+      "大本营至一号营地之间的个人装备背夫"
     ],
-    "question": "Who runs the expedition on each side of Torugart, and which transfers and baggage services does the quote cover?",
-    "caveat": "Because this route crosses Kyrgyzstan and Xinjiang (China), we confirm the exact local partner on each side of Torugart Pass, visas, Xinjiang permits and personal high-camp porterage in writing."
+    "question": "吐尔尕特山口两侧分别由哪家机构执行？报价涵盖哪些接驳与行李驮运服务？",
+    "caveat": "由于本路线跨越吉尔吉斯斯坦与中国新疆，我们会书面确认吐尔尕特山口两侧确切的本地合作伙伴、签证、新疆登山许可及个人高海拔背夫安排。"
   }
 }

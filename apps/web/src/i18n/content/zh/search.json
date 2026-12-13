@@ -1,55 +1,71 @@
 {
   "groupTitles": {
-    "trips": "Trips",
-    "regions": "Regions",
-    "editorial": "Travel and team"
+    "trips": "行程路线",
+    "regions": "目的地地区",
+    "editorial": "指南与团队"
   },
   "editorialItems": [
     {
       "href": "/pages/travel-guide",
-      "name": "Travel guide",
-      "note": "Seasons, Lukla flights, grades and quotes",
+      "name": "尼泊尔出行指南",
+      "note": "季节选择、卢克拉航班、难度分级与报价核对",
       "aliases": [
-        "Planning and preparation",
-        "Lukla",
-        "Ramechhap",
-        "Manthali",
-        "acclimatisation",
-        "acclimatization",
-        "grades",
-        "seasons",
-        "permits",
-        "porter"
+        "行前规划与准备",
+        "卢克拉",
+        "拉梅恰布",
+        "曼塔利",
+        "海拔适应",
+        "高原反应",
+        "难度分级",
+        "出行季节",
+        "徒步许可证",
+        "背夫",
+        "珠峰大本营",
+        "EBC",
+        "安纳普尔纳",
+        "ABC",
+        "马纳斯鲁",
+        "木斯塘",
+        "朗塘",
+        "梅拉峰",
+        "岛峰"
       ]
     },
     {
       "href": "/pages/about",
-      "name": "About Frontier Treks",
-      "note": "Our Kathmandu office and approach",
-      "aliases": ["Our story in Kathmandu", "Boudha", "Business As Mission"]
+      "name": "关于 Frontier Treks",
+      "note": "加德满都博达哈办公室与带队理念",
+      "aliases": [
+        "加德满都故事",
+        "博达哈",
+        "Business As Mission",
+        "Boudha",
+        "商业即使命"
+      ]
     },
     {
       "href": "/discover/team",
-      "name": "Our team",
-      "note": "Meet the guides in Kathmandu",
+      "name": "向导团队",
+      "note": "认识我们加德满都的在地向导",
       "aliases": [
-        "Meet the guides",
+        "高山向导",
         "Phurpu",
         "Phurpu AB",
         "Jenjen",
         "Jenjen Lama",
         "Dawa",
-        "Dawa Phinjo Bhote"
+        "Dawa Phinjo Bhote",
+        "认识向导"
       ]
     },
     {
       "href": "/credentials",
-      "name": "Credentials & licences",
-      "note": "Company registration, licences, affiliations and guide records",
+      "name": "资质与牌照",
+      "note": "公司法定注册、政府营运牌照、行业关联与向导档案",
       "aliases": [
-        "registration",
-        "licence",
-        "license",
+        "公司注册",
+        "资质牌照",
+        "营运牌照",
         "OCR",
         "DoT",
         "TAAN",
@@ -60,92 +76,94 @@
         "NNMGA",
         "PAN",
         "VAT",
-        "legal documents",
-        "verification"
+        "法定文件",
+        "资质核验",
+        "高山向导证"
       ]
     },
     {
       "href": "/policies",
-      "name": "Pricing, booking & safety policies",
-      "note": "USD bands, deposits, cancellations, insurance and evacuation",
+      "name": "价格、预订与安全政策",
+      "note": "USD 预算区间、定金、取消算法、保险与紧急撤离",
       "aliases": [
-        "pricing",
-        "cost",
+        "行程报价",
+        "费用预算",
         "USD",
-        "deposit",
-        "payment",
-        "cancellation",
-        "refund",
-        "postponement",
-        "transfer",
-        "insurance",
-        "evacuation",
-        "helicopter rescue",
-        "Lukla delay",
-        "force majeure",
-        "response time",
-        "terms"
+        "定金",
+        "付款方式",
+        "取消政策",
+        "退款计算",
+        "改期",
+        "名额转让",
+        "徒步保险",
+        "紧急撤离",
+        "直升机救援",
+        "卢克拉延误",
+        "不可抗力",
+        "回复时效",
+        "预订条款"
       ]
     },
     {
       "href": "/discover/community",
-      "name": "Community work",
-      "note": "Business As Mission & Reaching Himalayas Center",
+      "name": "社区公益",
+      "note": "Business As Mission 与 Reaching Himalayas Center",
       "aliases": [
-        "Faith and local projects",
+        "信仰与社区项目",
         "RHC",
         "Reaching Himalayas Center",
         "Business As Mission",
-        "Bhotkhola",
-        "Linggam",
-        "fellowship",
-        "church"
+        "博特科拉",
+        "林甘",
+        "团契",
+        "公益教育"
       ]
     },
     {
       "href": "/discover/partnerships",
-      "name": "Partnerships",
-      "note": "For agencies, walking clubs and groups",
+      "name": "旅行合作",
+      "note": "面向旅行社、徒步俱乐部、学校与团体",
       "aliases": [
-        "For agencies and groups",
-        "club",
-        "DMC",
-        "fellowship",
-        "church"
+        "机构与团体合作",
+        "徒步俱乐部",
+        "地接合作",
+        "团契出行",
+        "团队定制"
       ]
     },
     {
       "href": "/discover/beyond-nepal",
-      "name": "Beyond Nepal",
-      "note": "India, Tibet, Bhutan, Pakistan and Xinjiang enquiries",
+      "name": "尼泊尔以外",
+      "note": "印度、西藏、不丹、巴基斯坦与中国新疆定制咨询",
       "aliases": [
-        "India",
-        "Tibet",
-        "Bhutan",
-        "Pakistan",
-        "Xinjiang",
-        "outbound"
+        "印度",
+        "西藏",
+        "不丹",
+        "巴基斯坦",
+        "新疆",
+        "跨境行程",
+        "中国新疆"
       ]
     },
     {
       "href": "/discover/planning-notes",
-      "name": "Homestays and tours",
-      "note": "Custom trips, Mardi Himal, Bhotkhola & safaris",
+      "name": "民宿与定制游",
+      "note": "定制行程、马迪希马尔、博特科拉与野生动物园",
       "aliases": [
-        "Build a custom trip",
-        "Mardi Himal",
-        "Bhotkhola",
-        "safari",
-        "wildlife",
-        "homestay",
-        "Kathmandu Valley",
-        "day hike"
+        "定制专属行程",
+        "马迪希马尔",
+        "博特科拉",
+        "野生动物园",
+        "自然保护区",
+        "乡村民宿",
+        "加德满都谷地",
+        "单日徒步"
       ]
     }
   ],
   "regionExtraAliases": {
-    "china": ["Xinjiang", "Pamirs", "Kashgar"],
-    "tibet": ["Lhasa", "CTMA", "Kerung"],
-    "pakistan": ["Karakoram", "Baltoro", "Skardu"]
+    "china": ["新疆", "中国新疆", "帕米尔高原", "喀什", "慕士塔格峰"],
+    "tibet": ["拉萨", "CTMA", "吉隆", "西藏", "卓奥友峰", "希夏邦马峰"],
+    "pakistan": ["喀喇昆仑", "巴尔托洛冰川", "斯卡杜", "乔戈里峰", "K2"]
   }
 }

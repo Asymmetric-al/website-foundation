@@ -1,1773 +1,1773 @@
 {
   "everest-base-camp": {
-    "name": "Everest Base Camp",
-    "landmark": "Everest Base Camp, Khumbu",
+    "name": "Acampamento-Base do Everest",
+    "landmark": "Acampamento-Base do Everest, Khumbu",
     "elevationFeature": "Kala Patthar",
-    "angle": "Classic teahouse trail · Tengboche & Kala Patthar",
-    "summary": "Follow the Dudh Koshi and Imja Khola valleys through UNESCO-listed Sagarmatha National Park to the edge of the Khumbu Glacier. Base camp sits right beside the ice, while the wide panorama of Everest comes from the climb up Kala Patthar.",
+    "angle": "Trilha clássica em lodges · Tengboche e Kala Patthar",
+    "summary": "Siga os vales do Dudh Koshi e do Imja Khola pelo Parque Nacional de Sagarmatha, reconhecido pela UNESCO, até a margem da Geleira do Khumbu. O acampamento-base fica logo ao lado do gelo, enquanto o amplo panorama do Everest se revela na subida a Kala Patthar.",
     "stages": [
       [
-        "Lukla to Namche Bazaar",
-        "Cross high suspension bridges above the Dudh Koshi before climbing into Namche Bazaar, the amphitheatre-shaped Sherpa market town that anchors your first acclimatisation pause."
+        "De Lukla a Namche Bazaar",
+        "Cruze pontes suspensas altas sobre o Dudh Koshi antes de subir até Namche Bazaar, a cidade comercial sherpa em formato de anfiteatro onde acontece sua primeira pausa de aclimatação."
       ],
       [
-        "Tengboche and Dingboche",
-        "Climb to Tengboche monastery beneath Ama Dablam, then follow the Imja Khola beyond the treeline into the stone-walled fields of Dingboche for a second rest day."
+        "Tengboche e Dingboche",
+        "Suba até o mosteiro de Tengboche sob o Ama Dablam e siga o Imja Khola acima da linha das árvores até os campos cercados de pedra de Dingboche para um segundo dia de descanso."
       ],
       [
-        "Khumbu Glacier and Kala Patthar",
-        "Trace the Lobuche Khola along the broken grey ice of the Khumbu Glacier to Everest Base Camp, with a separate morning ascent from Gorak Shep up Kala Patthar for the classic summit view."
+        "Geleira do Khumbu e Kala Patthar",
+        "Acompanhe o Lobuche Khola ao longo do gelo cinzento e fraturado da Geleira do Khumbu até o Acampamento-Base do Everest, com uma subida matinal separada saindo de Gorak Shep até Kala Patthar para a vista clássica do cume."
       ]
     ],
-    "preparation": "We mark acclimatisation nights at Namche and Dingboche on your daily schedule and plan Kathmandu buffer time around weather-sensitive Lukla flights (often routed through Manthali/Ramechhap in peak seasons).",
+    "preparation": "Marcamos noites de aclimatação em Namche e Dingboche no seu cronograma diário e planejamos margem em Katmandu em torno dos voos a Lukla, sensíveis ao clima (frequentemente operados via Manthali/Ramechhap nas altas temporadas).",
     "includes": [
-      "Return Lukla flights",
-      "Two nights in Kathmandu with breakfast",
-      "Lodges and meals on trek"
+      "Voos de ida e volta a Lukla",
+      "Duas noites em Katmandu com café da manhã",
+      "Lodges e refeições durante o trekking"
     ],
     "excludes": [
-      "International flights and Nepal visa",
-      "Personal insurance and walking kit",
-      "Lunch and dinner in Kathmandu",
-      "Staff tips"
+      "Voos internacionais e visto do Nepal",
+      "Seguro pessoal e equipamento de caminhada",
+      "Almoço e jantar em Katmandu",
+      "Gorjetas da equipe"
     ],
-    "question": "How do you split the walk from Namche to base camp, and is there time for Kala Patthar?",
-    "caveat": "Outline schedules vary by Kathmandu arrival and flight-buffer days—we confirm exact day-by-day dates and permit/porter details in writing before you book international flights."
+    "question": "Como vocês dividem a caminhada de Namche até o acampamento-base, e há tempo para subir Kala Patthar?",
+    "caveat": "Os cronogramas de referência variam conforme a chegada em Katmandu e os dias de margem de voo — confirmamos as datas exatas dia a dia e os detalhes de permissões e carregadores por escrito antes de você comprar voos internacionais."
   },
   "annapurna-base-camp": {
-    "name": "Annapurna Base Camp",
-    "landmark": "Annapurna Base Camp",
-    "elevationFeature": "Annapurna Base Camp",
-    "angle": "Teahouse trail into the glacial Sanctuary bowl",
-    "summary": "From the terraced hillsides above Pokhara inside the Annapurna Conservation Area, follow the Modi Khola through Gurung and Magar country into a 360-degree glacial bowl beneath Annapurna I’s immense south face.",
+    "name": "Acampamento-Base do Annapurna",
+    "landmark": "Acampamento-Base do Annapurna",
+    "elevationFeature": "Acampamento-Base do Annapurna",
+    "angle": "Trilha em lodges até a bacia glacial do Santuário",
+    "summary": "Das encostas em terraços acima de Pokhara, dentro da Área de Conservação do Annapurna, siga o Modi Khola pelo território Gurung e Magar até uma bacia glacial de 360 graus sob a imensa face sul do Annapurna I.",
     "stages": [
       [
-        "Ghorepani and Tadapani",
-        "Wind between terraced slopes and mossy rhododendron ridges from the Pokhara side, opening onto views of Annapurna South and Hiunchuli at Tadapani."
+        "Ghorepani e Tadapani",
+        "Percorra encostas em terraços e cristas cobertas de musgo e rododendros a partir do lado de Pokhara, abrindo vistas do Annapurna Sul e do Hiunchuli em Tadapani."
       ],
       [
-        "Through the Modi Khola gorge",
-        "From stone-built Chhomrong, descend and climb the famous flights of stone steps into the river gorge, where bamboo forest gives way to open alpine valley."
+        "Pelo desfiladeiro do Modi Khola",
+        "Do vilarejo de pedra de Chhomrong, desça e suba as famosas escadarias de pedra pelo desfiladeiro do rio, onde a floresta de bambu dá lugar a um vale alpino aberto."
       ],
       [
-        "Inside the Annapurna Sanctuary",
-        "Walk past Machhapuchhre Base Camp into the snow-walled amphitheatre beneath Annapurna I. Looking back on the way out gives a striking angle on Machhapuchhre’s twin fishtail peaks."
+        "Dentro do Santuário do Annapurna",
+        "Caminhe além do Acampamento-Base do Machhapuchhre até o anfiteatro cercado de neve sob o Annapurna I. Olhar para trás na volta oferece um ângulo marcante dos picos gêmeos em rabo de peixe do Machhapuchhre."
       ]
     ],
-    "preparation": "Expect steady stone staircases along the lower ridges and gorge. This 12-day route passes through Ghorepani; if you want a dedicated sunrise climb up Poon Hill, compare our 13-day version.",
+    "preparation": "Espere escadarias constantes de pedra nas cristas baixas e no desfiladeiro. Esta rota de 12 dias passa por Ghorepani; se você quiser uma subida dedicada ao nascer do sol em Poon Hill, compare com nossa versão de 13 dias.",
     "includes": [
-      "Teahouse stays and trek meals",
-      "Guides and porter support",
-      "Trekking permits"
+      "Hospedagem em lodges e refeições na trilha",
+      "Guias e apoio de carregadores",
+      "Permissões de trekking"
     ],
     "excludes": [
-      "International flights and Nepal visa",
-      "Personal insurance and walking kit",
-      "Lunch and dinner in Kathmandu and Pokhara",
-      "Staff tips"
+      "Voos internacionais e visto do Nepal",
+      "Seguro pessoal e equipamento de caminhada",
+      "Almoço e jantar em Katmandu e Pokhara",
+      "Gorjetas da equipe"
     ],
-    "question": "How many nights would we spend inside the sanctuary, and where does the walk start?",
-    "caveat": "Kathmandu–Pokhara transfers can be arranged by road or domestic flight—we confirm which option your written quote covers."
+    "question": "Quantas noites passaríamos dentro do santuário, e onde começa a caminhada?",
+    "caveat": "Os traslados Katmandu–Pokhara podem ser organizados por estrada ou voo doméstico — confirmamos qual opção o seu orçamento por escrito cobre."
   },
   "manaslu-circuit": {
-    "name": "Manaslu Circuit",
+    "name": "Circuito do Manaslu",
     "landmark": "Samagaon",
     "elevationFeature": "Larkya La",
-    "angle": "Quieter restricted-area pass circuit · teahouses",
-    "summary": "Trace the dramatic Budhi Gandaki gorge through the Manaslu Conservation Area into Tibetan-influenced Nubri villages, then cross Larkya La from the shadows of Manaslu into the wide Marsyangdi valley.",
+    "angle": "Circuito de passo em área restrita mais tranquilo · lodges",
+    "summary": "Percorra o impressionante desfiladeiro do Budhi Gandaki pela Área de Conservação do Manaslu até os vilarejos Nubri de influência tibetana e cruze o Larkya La sob a sombra do Manaslu rumo ao amplo vale do Marsyangdi.",
     "stages": [
       [
-        "Along the Budhi Gandaki",
-        "Suspension bridges and cliff-cut trails follow the river past waterfalls, Gurung foothills and the stone-paved streets of Jagat."
+        "Ao longo do Budhi Gandaki",
+        "Pontes suspensas e trilhas talhadas no paredão acompanham o rio passando por cachoeiras, contrafortes Gurung e as ruas calçadas de pedra de Jagat."
       ],
       [
-        "Lho to Samdo",
-        "Hilltop monasteries mark your entry into Nubri culture. At Samagaon, Manaslu’s monumental northeast face and glacier rise above the rooftops before open pastures lead to Samdo."
+        "De Lho a Samdo",
+        "Mosteiros no alto das colinas marcam a entrada na cultura Nubri. Em Samagaon, a monumental face nordeste e a geleira do Manaslu erguem-se sobre os telhados antes de pastagens abertas levarem a Samdo."
       ],
       [
-        "Over Larkya La",
-        "Cross glacial moraine over Larkya La into the wide amphitheatre of Bimthang, then descend through rhododendron forest towards the Marsyangdi valley and Annapurna Conservation Area."
+        "Pelo Larkya La",
+        "Atravesse morena glacial pelo Larkya La até o amplo anfiteatro de Bimthang e desça por florestas de rododendros rumo ao vale do Marsyangdi e à Área de Conservação do Annapurna."
       ]
     ],
-    "preparation": "Manaslu requires a Restricted Area Permit and licensed guide arranged through our Kathmandu office. Plan for a long crossing day between Dharmashala and Bimthang—we’ll share walking hours and roadhead pickup points upfront.",
+    "preparation": "Manaslu exige Permissão de Área Restrita e guia licenciado providenciados pelo nosso escritório em Katmandu. Prepare-se para um longo dia de travessia entre Dharmashala e Bimthang — informamos desde o início as horas de caminhada e os pontos de embarque rodoviário.",
     "includes": [
-      "Special and conservation area permits",
-      "Guides and porter support",
-      "Meals on trek"
+      "Permissões especiais e de área de conservação",
+      "Guias e apoio de carregadores",
+      "Refeições durante o trekking"
     ],
     "excludes": [
-      "International flights and Nepal visa",
-      "Personal insurance and walking kit",
-      "Lunch and dinner in Kathmandu"
+      "Voos internacionais e visto do Nepal",
+      "Seguro pessoal e equipamento de caminhada",
+      "Almoço e jantar em Katmandu"
     ],
-    "question": "Where would we stay before Larkya La, and how long is the crossing day?",
-    "caveat": "We confirm exact overnight villages on both sides of Larkya La and whether your exit vehicle meets you at Dharapani or Besisahar."
+    "question": "Onde ficaríamos antes do Larkya La, e quanto tempo dura o dia da travessia?",
+    "caveat": "Confirmamos exatamente os vilarejos de pernoite de ambos os lados do Larkya La e se o veículo de saída encontra o grupo em Dharapani ou Besisahar."
   },
   "gokyo-lakes": {
-    "name": "Gokyo Lakes & Everest",
-    "landmark": "Gokyo Lakes",
+    "name": "Lagos de Gokyo e Everest",
+    "landmark": "Lagos de Gokyo",
     "elevationFeature": "Kala Patthar",
-    "angle": "Turquoise Ramsar lakes, Cho La pass & EBC",
-    "summary": "Take the quieter western branch above Namche Bazaar to the Ramsar-protected glacial lakes of Gokyo, then cross glaciated Cho La to join the upper Khumbu for Everest Base Camp and Kala Patthar.",
+    "angle": "Lagos turquesa Ramsar, passo Cho La e EBC",
+    "summary": "Siga a bifurcação oeste, mais tranquila, acima de Namche Bazaar até os lagos glaciais de Gokyo, protegidos pela Convenção de Ramsar, e cruze o passo glacial Cho La para alcançar o alto Khumbu rumo ao Acampamento-Base do Everest e a Kala Patthar.",
     "stages": [
       [
-        "The western fork at Namche",
-        "Follow the Dudh Koshi north through Dole and Machhermo as the massive wall of Cho Oyu rises at the head of the valley."
+        "A bifurcação oeste em Namche",
+        "Siga o Dudh Koshi para o norte por Dole e Machhermo enquanto a imponente parede do Cho Oyu desponta na cabeceira do vale."
       ],
       [
-        "Gokyo’s glacial lakes",
-        "Six turquoise lakes sit beside the rubble of the Ngozumpa Glacier—Nepal’s longest glacier—with lakeside teahouses beneath the panoramic ridge of Gokyo Ri."
+        "Os lagos glaciais de Gokyo",
+        "Seis lagos turquesa repousam ao lado dos detritos da Geleira Ngozumpa — a maior geleira do Nepal — com lodges à beira d’água sob a crista panorâmica de Gokyo Ri."
       ],
       [
-        "Across Cho La to the Khumbu",
-        "Cross rocky and glaciated Cho La into the upper Khumbu, rejoining the trail through Lobuche to Gorak Shep for Everest Base Camp and the Kala Patthar viewpoint."
+        "Pelo Cho La até o Khumbu",
+        "Cruze o rochoso e glacial passo Cho La rumo ao alto Khumbu, reencontrando a trilha por Lobuche até Gorak Shep para o Acampamento-Base do Everest e o mirante de Kala Patthar."
       ]
     ],
-    "preparation": "Cho La involves steep rock and seasonal snow or ice where microspikes are often useful. We confirm overnight stops on either side of the pass, whether lodges or tents are planned at Gokyo, and time for both Gokyo Ri and Kala Patthar.",
+    "preparation": "O Cho La envolve trechos íngremes de rocha e neve ou gelo sazonais, onde microcrampons costumam ser muito úteis. Confirmamos as paradas de pernoite de cada lado do passo, se haverá lodges ou barracas em Gokyo e o tempo previsto tanto para Gokyo Ri quanto para Kala Patthar.",
     "includes": [
-      "Return Lukla flights",
-      "Guides, porters and trek meals",
-      "Trekking and park fees"
+      "Voos de ida e volta a Lukla",
+      "Guias, carregadores e refeições na trilha",
+      "Taxas de trekking e de parque"
     ],
     "excludes": [
-      "International flights and Nepal visa",
-      "Personal insurance and walking kit",
-      "Lunch and dinner in Kathmandu",
-      "Staff tips"
+      "Voos internacionais e visto do Nepal",
+      "Seguro pessoal e equipamento de caminhada",
+      "Almoço e jantar em Katmandu",
+      "Gorjetas da equipe"
     ],
-    "question": "How many extra days does the route through Gokyo and Cho La add to the base camp walk?",
-    "caveat": "We confirm in writing whether both Gokyo Ri and Kala Patthar ascents are scheduled, along with Lukla flight buffer days."
+    "question": "Quantos dias extras a rota por Gokyo e Cho La acrescenta à caminhada ao acampamento-base?",
+    "caveat": "Confirmamos por escrito se as subidas a Gokyo Ri e a Kala Patthar estão ambas programadas, além dos dias de margem para voos a Lukla."
   },
   "upper-mustang": {
     "name": "Upper Mustang",
     "landmark": "Lo Manthang",
     "elevationFeature": "Chogo La (Marang La)",
-    "angle": "Rain-shadow walled city of Lo Manthang · RAP",
-    "summary": "Walk north of the Kali Gandaki’s apple orchards into the rain shadow of both Annapurna and Dhaulagiri—passing Loba villages, wind-carved ochre cliffs and ancient sky caves to the walled town of Lo Manthang.",
+    "angle": "Cidade murada de Lo Manthang na sombra de chuva · RAP",
+    "summary": "Caminhe ao norte dos pomares de maçã do Kali Gandaki rumo à sombra de chuva do Annapurna e do Dhaulagiri — passando por vilarejos Loba, falésias ocre esculpidas pelo vento e antigas cavernas suspensas até a cidade murada de Lo Manthang.",
     "stages": [
       [
-        "The Kali Gandaki riverbed",
-        "Follow the wide gravel valley north from Jomsom to Kagbeni, where mud-brick lanes and a red monastery mark the restricted-area gateway."
+        "O leito do rio Kali Gandaki",
+        "Siga o amplo vale de cascalho ao norte de Jomsom até Kagbeni, onde vielas de tijolo cru e um mosteiro vermelho marcam a entrada da área restrita."
       ],
       [
-        "Red cliffs and high ridges",
-        "Enter arid trans-Himalayan country where cairned passes connect green irrigated oases around Ghami, Tsarang and Drakmar’s iron-red cliffs."
+        "Falésias vermelhas e cristas altas",
+        "Entre em território árido trans-himalaio onde passos marcados por totens de pedra ligam oásis verdes irrigados em Ghami, Tsarang e nas falésias ferruginosas de Drakmar."
       ],
       [
         "Lo Manthang",
-        "Explore the medieval earthen walled city—on Nepal’s UNESCO World Heritage Tentative List—and its centuries-old Sakya monasteries, following local guidance before entering or photographing interiors."
+        "Explore a cidade medieval de muralhas de terra — na Lista Indicativa do Patrimônio Mundial da UNESCO no Nepal — e seus mosteiros Sakya centenários, seguindo as orientações locais antes de entrar ou fotografar os interiores."
       ]
     ],
-    "preparation": "Upper Mustang requires a Restricted Area Permit and licensed guide arranged from Kathmandu, and its rain-shadow climate makes it viable even during summer monsoon. Because roads now reach Lo Manthang, we map quieter off-road footpaths around Ghami, Tsarang and Drakmar.",
+    "preparation": "Upper Mustang exige Permissão de Área Restrita e guia licenciado organizados em Katmandu, e seu clima em sombra de chuva o torna viável mesmo durante a monção de verão. Como estradas já chegam a Lo Manthang, traçamos trilhas a pé mais silenciosas em torno de Ghami, Tsarang e Drakmar.",
     "includes": [
-      "Flight from Jomsom to Pokhara",
-      "Teahouse stays and trek meals",
-      "Special permits, guides and porter support"
+      "Voo de Jomsom para Pokhara",
+      "Hospedagem em lodges e refeições na trilha",
+      "Permissões especiais, guias e apoio de carregadores"
     ],
     "excludes": [
-      "International flights and Nepal visa",
-      "Personal insurance and walking kit",
-      "Lunch and dinner in Kathmandu and Pokhara",
-      "Staff tips"
+      "Voos internacionais e visto do Nepal",
+      "Seguro pessoal e equipamento de caminhada",
+      "Almoço e jantar em Katmandu e Pokhara",
+      "Gorjetas da equipe"
     ],
-    "question": "Which stretches to Lo Manthang are on foot, and how are permits arranged?",
-    "caveat": "Chogo La / Marang La (~4,230–4,280 m) is the highest pass on the Lo Manthang–Ghar Gompa–Drakmar walking loop, while outbound Nyi La sits around 4,010 m and Lo Manthang itself lies near 3,806–3,840 m. Exact pass crossings depend on your foot-versus-jeep routing; we send a dated day-by-day plan confirming nights in Lo Manthang and whether both Jomsom flights are included."
+    "question": "Quais trechos até Lo Manthang são feitos a pé, e como são providenciadas as permissões?",
+    "caveat": "Chogo La / Marang La (~4.230–4.280 m) é o passo mais alto no circuito a pé Lo Manthang–Ghar Gompa–Drakmar, enquanto o Nyi La na ida fica em torno de 4.010 m e Lo Manthang situa-se perto de 3.806–3.840 m. As travessias exatas dependem da combinação de caminhada e jipe; enviamos um plano datado dia a dia confirmando as noites em Lo Manthang e se ambos os voos de Jomsom estão incluídos."
   },
   "annapurna-circuit": {
-    "name": "Annapurna Circuit",
+    "name": "Circuito do Annapurna",
     "landmark": "Thorong La",
     "elevationFeature": "Thorong La",
-    "angle": "Full Marsyangdi-to-Kali Gandaki pass classic",
-    "summary": "Walk around the Annapurna massif from subtropical Marsyangdi waterfalls through pine forests and Manangi stone villages over Thorong La (5,416 m) into arid Mustang and the deep Kali Gandaki Gorge.",
+    "angle": "Clássico completo de passo do Marsyangdi ao Kali Gandaki",
+    "summary": "Contorne o maciço do Annapurna, das cachoeiras subtropicais do Marsyangdi por pinheirais e vilarejos de pedra Manangi até cruzar o Thorong La (5.416 m) rumo ao árido Mustang e ao profundo Desfiladeiro do Kali Gandaki.",
     "stages": [
       [
-        "Up the Marsyangdi Valley",
-        "Climb past terraced farms and waterfalls beyond Chame into the blue-pine woods and upper-route trails around Pisang."
+        "Subindo o Vale do Marsyangdi",
+        "Suba passando por lavouras em terraços e cachoeiras além de Chame até os bosques de pinheiro-azul e as trilhas da rota alta em torno de Pisang."
       ],
       [
-        "Manang and acclimatisation",
-        "Pause among Manang’s stone villages beneath the glacial lake of Gangapurna before ascending open alpine meadows towards Yak Kharka."
+        "Manang e aclimatação",
+        "Faça pausa nos vilarejos de pedra de Manang sob o lago glacial de Gangapurna antes de subir por prados alpinos abertos em direção a Yak Kharka."
       ],
       [
-        "Over Thorong La to Muktinath",
-        "Cross Thorong La on a crisp early start, descending into the arid hills above the sacred Hindu and Buddhist shrines of Muktinath and the Kali Gandaki valley."
+        "Pelo Thorong La até Muktinath",
+        "Atravesse o Thorong La em uma saída matinal bem cedo, descendo pelas colinas áridas acima dos santuários hindus e budistas de Muktinath e do vale do Kali Gandaki."
       ],
       [
-        "Marpha to the foothills",
-        "The full 20-day walking finish continues through Thakali apple-orchard Marpha, Tatopani hot springs, Ghorepani and Poon Hill towards Pokhara."
+        "De Marpha aos contrafortes",
+        "O desfecho completo a pé de 20 dias prossegue por Marpha e seus pomares Thakali, fontes termais de Tatopani, Ghorepani e Poon Hill rumo a Pokhara."
       ]
     ],
-    "preparation": "Because roads now run along sections of both valleys, we use quieter upper footpaths where available and compare this full 20-day finish with shorter Jomsom-exit options depending on your time.",
+    "preparation": "Como estradas hoje acompanham trechos de ambos os vales, priorizamos trilhas altas mais calmas onde disponíveis e comparamos este desfecho completo de 20 dias com opções mais curtas saindo de Jomsom conforme seu tempo.",
     "includes": [
-      "Conservation area permit",
-      "Guides, porters and trek meals",
-      "Breakfast with hotel stays in Kathmandu and Pokhara"
+      "Permissão da área de conservação",
+      "Guias, carregadores e refeições na trilha",
+      "Café da manhã nas estadias de hotel em Katmandu e Pokhara"
     ],
     "excludes": [
-      "International flights and Nepal visa",
-      "Personal insurance and walking kit",
-      "Lunch and dinner in Kathmandu",
-      "Staff tips"
+      "Voos internacionais e visto do Nepal",
+      "Seguro pessoal e equipamento de caminhada",
+      "Almoço e jantar em Katmandu",
+      "Gorjetas da equipe"
     ],
-    "question": "Where do we join the trail, and how much time is set aside before Thorong La?",
-    "caveat": "We confirm in writing whether your trip finishes on foot via Tatopani and Poon Hill or ends earlier with a road transfer or flight from Jomsom."
+    "question": "Onde entramos na trilha, e quanto tempo fica reservado antes do Thorong La?",
+    "caveat": "Confirmamos por escrito se sua viagem termina a pé por Tatopani e Poon Hill ou se encerra antes com traslado terrestre ou voo a partir de Jomsom."
   },
   "langtang-valley": {
-    "name": "Langtang Valley",
+    "name": "Vale de Langtang",
     "landmark": "Kyanjin Gompa",
     "elevationFeature": "Tserko Ri",
-    "angle": "No domestic flights · Tamang valley & Kyanjin",
-    "summary": "Reached directly by road north of Kathmandu inside Langtang National Park, this 10-day teahouse walk climbs forested river gorges to rebuilt Tamang villages, stone yak pastures and the hanging glaciers of Langtang Lirung.",
+    "angle": "Sem voos domésticos · vale Tamang e Kyanjin",
+    "summary": "Alcançada diretamente por estrada ao norte de Katmandu dentro do Parque Nacional de Langtang, esta caminhada em lodges de 10 dias sobe desfiladeiros florestados até vilarejos Tamang reconstruídos, pastagens de iaques e as geleiras suspensas do Langtang Lirung.",
     "stages": [
       [
-        "Syabrubesi and the river gorge",
-        "Drive overland from Kathmandu to Syabrubesi and enter the valley on foot along the Langtang Khola beneath oak, maple and rhododendron forest."
+        "Syabrubesi e o desfiladeiro do rio",
+        "Siga por estrada de Katmandu até Syabrubesi e entre no vale a pé acompanhando o Langtang Khola sob florestas de carvalhos, bordos e rododendros."
       ],
       [
-        "Langtang village",
-        "The trees thin above the river as the valley widens past carved mani walls and rebuilt Tamang stone settlements."
+        "Vilarejo de Langtang",
+        "As árvores rareiam acima do rio enquanto o vale se abre entre muros mani esculpidos e povoados Tamang de pedra reconstruídos."
       ],
       [
         "Kyanjin Gompa",
-        "Reach Kyanjin’s monastery, historic yak-cheese dairy and alpine pastures beneath Langtang Lirung (7,227 m) for day walks before retracing the valley."
+        "Chegue ao mosteiro de Kyanjin, à histórica queijaria de iaque e às pastagens alpinas sob o Langtang Lirung (7.227 m) para caminhadas de um dia antes de refazer o vale."
       ]
     ],
-    "preparation": "With no mountain flights required, Langtang is an ideal 10-day Nepal journey. We allow an exploration day at Kyanjin for a ridge walk towards Kyanjin Ri or Tserko Ri—tell us if you’d like an extra morning here.",
+    "preparation": "Sem exigir voos de montanha, Langtang é uma jornada ideal de 10 dias no Nepal. Incluímos um dia de exploração em Kyanjin para subir em direção a Kyanjin Ri ou Tserko Ri — avise se desejar uma manhã extra por lá.",
     "includes": [
-      "Three nights in Kathmandu with breakfast",
-      "Guides, porters and trek meals",
-      "Trekking and park fees"
+      "Três noites em Katmandu com café da manhã",
+      "Guias, carregadores e refeições na trilha",
+      "Taxas de trekking e de parque"
     ],
     "excludes": [
-      "International flights and Nepal visa",
-      "Personal insurance and walking kit",
-      "Lunch and dinner in Kathmandu",
-      "Staff tips"
+      "Voos internacionais e visto do Nepal",
+      "Seguro pessoal e equipamento de caminhada",
+      "Almoço e jantar em Katmandu",
+      "Gorjetas da equipe"
     ],
-    "question": "Could we spend an extra day walking from Kyanjin, and what would it add to the cost?",
-    "caveat": "Tserko Ri’s main cairn viewpoint sits near 4,985 m (with higher ridge surveys citing up to 5,033 m), while the shorter Kyanjin Ri ridge above Kyanjin Gompa (~3,870 m) reaches ~4,773 m. Your exact Day 6 turnaround depends on pace and weather; we confirm trek lodges and Kathmandu hotel nights in writing."
+    "question": "Poderíamos passar um dia extra caminhando a partir de Kyanjin, e quanto isso acrescentaria ao custo?",
+    "caveat": "O mirante principal de pedra do Tserko Ri fica perto de 4.985 m (com levantamentos da crista superior citando até 5.033 m), enquanto a crista mais curta de Kyanjin Ri acima de Kyanjin Gompa (~3.870 m) chega a ~4.773 m. O ponto exato de retorno no Dia 6 depende do ritmo e do clima; confirmamos lodges na trilha e noites de hotel em Katmandu por escrito."
   },
   "poon-hill": {
     "name": "Poon Hill",
     "landmark": "Poon Hill",
     "elevationFeature": "Poon Hill",
-    "angle": "Accessible foothill teahouses & sunrise ridge",
-    "summary": "A rewarding lower-altitude teahouse walk through Magar and Gurung stone villages and old-growth rhododendron forest—culminating in first light sweeping across Dhaulagiri I, Annapurna South and Machhapuchhre from Poon Hill.",
+    "angle": "Lodges acessíveis nos contrafortes e crista ao nascer do sol",
+    "summary": "Uma gratificante caminhada em lodges em menor altitude por vilarejos de pedra Magar e Gurung e antigas florestas de rododendros — culminando com a primeira luz do dia iluminando o Dhaulagiri I, o Annapurna Sul e o Machhapuchhre a partir de Poon Hill.",
     "stages": [
       [
-        "From Pokhara into the foothills",
-        "Leave Phewa Lake behind for terraced hillsides and the famous stone staircases climbing through Magar village Ulleri."
+        "De Pokhara aos contrafortes",
+        "Deixe o Lago Phewa para trás rumo a encostas em terraços e às famosas escadarias de pedra que sobem pelo vilarejo Magar de Ulleri."
       ],
       [
         "Ghorepani",
-        "Follow mossy stands of rhododendron—ablaze with crimson and pink blooms in spring—to the teahouses tucked just beneath the ridge."
+        "Percorra bosques musgosos de rododendros — tomados por flores vermelhas e rosadas na primavera — até os lodges abrigados logo abaixo da crista."
       ],
       [
-        "Poon Hill and Ghandruk",
-        "Climb early to the 3,210 m lookout for sweeping views of Dhaulagiri and the Annapurnas, then walk through forest to the slate-roofed Gurung courtyards of Ghandruk."
+        "Poon Hill e Ghandruk",
+        "Suba cedo até o mirante de 3.210 m para vistas amplas do Dhaulagiri e dos Annapurnas e depois caminhe pela floresta até os pátios Gurung com telhados de ardósia de Ghandruk."
       ]
     ],
-    "preparation": "Ten days leave unhurried room for Kathmandu and Pokhara alongside the trail. While elevations stay well below high-pass treks, the stone staircases up to Ulleri and down towards Ghandruk make trekking poles and steady pacing worthwhile.",
+    "preparation": "Dez dias deixam espaço tranquilo para Katmandu e Pokhara junto com a trilha. Embora as altitudes sejam bem menores do que nos trekkings de passos altos, as escadarias de pedra até Ulleri e na descida para Ghandruk tornam bastões de caminhada e ritmo constante muito bem-vindos.",
     "includes": [
-      "Teahouse stays and trek meals",
-      "Guides and porter support",
-      "Trekking permits"
+      "Hospedagem em lodges e refeições na trilha",
+      "Guias e apoio de carregadores",
+      "Permissões de trekking"
     ],
     "excludes": [
-      "International flights and Nepal visa",
-      "Personal insurance and walking kit",
-      "Lunch and dinner in Kathmandu and Pokhara",
-      "Staff tips"
+      "Voos internacionais e visto do Nepal",
+      "Seguro pessoal e equipamento de caminhada",
+      "Almoço e jantar em Katmandu e Pokhara",
+      "Gorjetas da equipe"
     ],
-    "question": "Where do we stay before the sunrise walk, and how early do we leave Ghorepani?",
-    "caveat": "We confirm your Kathmandu–Pokhara road or flight transfers, trailhead access and overnight lodges at Ghorepani and Ghandruk."
+    "question": "Onde pernoitamos antes da caminhada ao nascer do sol, e a que horas saímos de Ghorepani?",
+    "caveat": "Confirmamos seus traslados rodoviários ou aéreos entre Katmandu e Pokhara, o acesso ao início da trilha e os lodges de pernoite em Ghorepani e Ghandruk."
   },
   "three-passes": {
-    "name": "Everest Three Passes",
+    "name": "Três Passos do Everest",
     "landmark": "Kongma La",
     "elevationFeature": "Kala Patthar",
-    "angle": "Full Khumbu loop · Kongma La, Cho La & Renjo La",
-    "summary": "The complete high-altitude loop across all four upper Khumbu valleys inside Sagarmatha National Park—linking Chhukung, Everest Base Camp, Kala Patthar, the Gokyo Ramsar lakes and Thame over three passes above 5,300 metres.",
+    "angle": "Circuito completo do Khumbu · Kongma La, Cho La e Renjo La",
+    "summary": "O circuito completo em alta altitude pelos quatro vales superiores do Khumbu, dentro do Parque Nacional de Sagarmatha — ligando Chhukung, o Acampamento-Base do Everest, Kala Patthar, os lagos Ramsar de Gokyo e Thame por três passos acima de 5.300 metros.",
     "stages": [
       [
         "Kongma La",
-        "Beyond Dingboche, turn east to the walled pastures of Chhukung before climbing steep moraine over Kongma La (~5,535 m) to Lobuche and the Khumbu Glacier."
+        "Além de Dingboche, siga para leste até as pastagens cercadas de Chhukung antes de subir por morena íngreme pelo Kongma La (~5.535 m) até Lobuche e a Geleira do Khumbu."
       ],
       [
-        "Base camp and Cho La",
-        "From Gorak Shep, visit Everest Base Camp and Kala Patthar, then head west over glaciated Cho La (~5,420 m) down to Gokyo’s turquoise lakes."
+        "Acampamento-base e Cho La",
+        "A partir de Gorak Shep, visite o Acampamento-Base do Everest e Kala Patthar e siga para oeste pelo passo glacial Cho La (~5.420 m) descendo até os lagos turquesa de Gokyo."
       ],
       [
-        "Gokyo Ri and Renjo La",
-        "Climb Gokyo Ri for wide Everest and Cho Oyu views, then cross Renjo La (~5,360 m) into the quiet Sherpa valley of Thame and back to Namche."
+        "Gokyo Ri e Renjo La",
+        "Suba Gokyo Ri para amplas vistas do Everest e do Cho Oyu e cruze o Renjo La (~5.360 m) rumo ao tranquilo vale sherpa de Thame e de volta a Namche."
       ]
     ],
-    "preparation": "Three consecutive crossings above 5,300 m demand strong multi-day mountain stamina and comfort on long high-altitude days. Share your prior altitude experience so we can build smart rest days and valley bypass options.",
+    "preparation": "Três travessias consecutivas acima de 5.300 m exigem forte resistência de vários dias em montanha e conforto em jornadas longas em altitude. Compartilhe sua experiência prévia em altitude para montarmos dias de descanso bem posicionados e alternativas pelos vales.",
     "includes": [
-      "Return Lukla flights",
-      "Guides, porters and trek meals",
-      "Trekking and park fees"
+      "Voos de ida e volta a Lukla",
+      "Guias, carregadores e refeições na trilha",
+      "Taxas de trekking e de parque"
     ],
     "excludes": [
-      "International flights and Nepal visa",
-      "Personal insurance and walking kit",
-      "Lunch and dinner in Kathmandu",
-      "Staff tips"
+      "Voos internacionais e visto do Nepal",
+      "Seguro pessoal e equipamento de caminhada",
+      "Almoço e jantar em Katmandu",
+      "Gorjetas da equipe"
     ],
-    "question": "Which way round would we walk the three passes, and what happens if we miss a crossing?",
-    "caveat": "Weather or snow can close any high pass—we confirm crossing direction, rest days, valley detours and Lukla buffer days in your written plan."
+    "question": "Em que sentido percorreríamos os três passos, e o que acontece se não for possível cruzar um deles?",
+    "caveat": "Clima ou neve podem fechar qualquer passo alto — confirmamos o sentido do circuito, os dias de descanso, desvios pelos vales e dias de margem para Lukla no seu plano por escrito."
   },
   "vip-everest-base-camp": {
-    "name": "VIP Everest Base Camp",
+    "name": "Acampamento-Base VIP do Everest",
     "landmark": "Gorak Shep",
     "elevationFeature": "Kala Patthar",
-    "angle": "Walk in to EBC · shared helicopter return",
-    "summary": "Trek up the classic Khumbu trail through Namche Bazaar, Tengboche and Dingboche to Everest Base Camp and Kala Patthar, then save several walking days with a planned shared helicopter flight back down to Lukla.",
+    "angle": "Subida a pé até EBC · retorno compartilhado de helicóptero",
+    "summary": "Percorra a trilha clássica do Khumbu por Namche Bazaar, Tengboche e Dingboche até o Acampamento-Base do Everest e Kala Patthar, economizando vários dias de descida com um voo compartilhado de helicóptero previsto de volta a Lukla.",
     "stages": [
       [
-        "The walk up the Khumbu",
-        "Follow the Dudh Koshi and Imja Khola through Phakding, Namche Bazaar and Tengboche, pausing at Dingboche before ascending towards Lobuche."
+        "A subida pelo Khumbu",
+        "Siga o Dudh Koshi e o Imja Khola por Phakding, Namche Bazaar e Tengboche, fazendo pausa em Dingboche antes de subir rumo a Lobuche."
       ],
       [
-        "Base camp and Kala Patthar",
-        "Reach Gorak Shep for the walk beside the Khumbu Glacier to Everest Base Camp, followed by an early morning climb up Kala Patthar."
+        "Acampamento-base e Kala Patthar",
+        "Chegue a Gorak Shep para caminhar junto à Geleira do Khumbu até o Acampamento-Base do Everest, seguido de subida ao amanhecer até Kala Patthar."
       ],
       [
-        "Helicopter return to Lukla",
-        "Descend towards Pheriche—the planned pick-up point for the shared helicopter back to Lukla—before connecting onwards to Kathmandu."
+        "Retorno de helicóptero a Lukla",
+        "Desça em direção a Pheriche — ponto previsto de embarque do helicóptero compartilhado de volta a Lukla — antes de seguir para Katmandu."
       ]
     ],
-    "preparation": "Compare the tighter acclimatisation schedule against our 15-day classic Everest trek. We confirm room standards, what the shared helicopter covers, and our overland walking fallback if mountain weather grounds flights.",
+    "preparation": "Compare o cronograma de aclimatação mais compacto com nosso trekking clássico do Everest de 15 dias. Confirmamos o padrão dos quartos, o que o helicóptero compartilhado cobre e o plano alternativo de retorno a pé caso o clima de montanha impeça os voos.",
     "includes": [
-      "Shared helicopter from Pheriche to Lukla",
-      "Shared hotel room in Kathmandu with breakfast",
-      "Trek meals and permits"
+      "Helicóptero compartilhado de Pheriche a Lukla",
+      "Quarto compartilhado em hotel em Katmandu com café da manhã",
+      "Refeições na trilha e permissões"
     ],
     "excludes": [
-      "International flights and Nepal visa",
-      "Personal insurance and walking kit",
-      "Lunch and dinner in Kathmandu",
-      "Staff tips"
+      "Voos internacionais e visto do Nepal",
+      "Seguro pessoal e equipamento de caminhada",
+      "Almoço e jantar em Katmandu",
+      "Gorjetas da equipe"
     ],
-    "question": "Where does the shared helicopter collect us, and what is the alternative if it cannot fly?",
-    "caveat": "Helicopter operations in Khumbu depend on weather, payload limits and civil aviation rules—we confirm Kala Patthar timing, pickup point and onward Lukla–Kathmandu flight details in writing."
+    "question": "Onde o helicóptero compartilhado nos busca, e qual é a alternativa caso ele não possa voar?",
+    "caveat": "Operações de helicóptero no Khumbu dependem de clima, limites de carga útil e normas da aviação civil — confirmamos o horário de Kala Patthar, o ponto de embarque e os detalhes do voo Lukla–Katmandu por escrito."
   },
   "annapurna-base-camp-via-poon-hill": {
-    "name": "Annapurna Base Camp via Poon Hill",
+    "name": "Acampamento-Base do Annapurna via Poon Hill",
     "landmark": "Ghorepani",
-    "elevationFeature": "Annapurna Base Camp",
-    "angle": "Combines Poon Hill sunrise & Sanctuary bowl",
-    "summary": "Experience the Annapurna massif from two angles: first from the ridge at Poon Hill (3,210 m) at sunrise, then deep inside the glacial amphitheatre of Annapurna Base Camp, finishing past the hot springs of Jhinu Danda.",
+    "elevationFeature": "Acampamento-Base do Annapurna",
+    "angle": "Combina nascer do sol em Poon Hill e a bacia do Santuário",
+    "summary": "Conheça o maciço do Annapurna por dois ângulos: primeiro da crista de Poon Hill (3.210 m) ao nascer do sol e depois no interior do anfiteatro glacial do Acampamento-Base do Annapurna, encerrando pelas fontes termais de Jhinu Danda.",
     "stages": [
       [
-        "Ghorepani and Poon Hill",
-        "Climb the stone steps from Tikhedhunga to Ghorepani, wake early for sunrise on Poon Hill, then continue across forested ridges to Tadapani."
+        "Ghorepani e Poon Hill",
+        "Suba as escadarias de pedra de Tikhedhunga a Ghorepani, acorde cedo para o nascer do sol em Poon Hill e siga por cristas florestadas até Tadapani."
       ],
       [
-        "Into the Sanctuary",
-        "Cross Chhomrong and follow the Modi Khola past Dovan to Machhapuchhre Base Camp before climbing into Annapurna Base Camp."
+        "Rumo ao Santuário",
+        "Passe por Chhomrong e acompanhe o Modi Khola por Dovan até o Acampamento-Base do Machhapuchhre antes de subir ao Acampamento-Base do Annapurna."
       ],
       [
-        "Bamboo and Jhinu Danda",
-        "Retrace the lush river valley through Bamboo to the riverside natural hot springs at Jhinu Danda and the drive back to Pokhara."
+        "Bamboo e Jhinu Danda",
+        "Refaça o vale fluvial verdejante por Bamboo até as fontes termais naturais à beira do rio em Jhinu Danda e o traslado rodoviário de volta a Pokhara."
       ]
     ],
-    "preparation": "The early sunrise climb followed by the rolling forest march to Tadapani makes day four a full walking day. Tell us your arrival date in Kathmandu so we can confirm pre-trek hotel nights and Pokhara transfers.",
+    "preparation": "A subida ao amanhecer seguida pela caminhada ondulada em floresta até Tadapani torna o quarto dia uma jornada cheia. Informe sua data de chegada a Katmandu para confirmarmos as noites de hotel antes da trilha e os traslados a Pokhara.",
     "includes": [
-      "Teahouse stays and trek meals",
-      "Guides and porter support",
-      "Trekking permits"
+      "Hospedagem em lodges e refeições na trilha",
+      "Guias e apoio de carregadores",
+      "Permissões de trekking"
     ],
     "excludes": [
-      "International flights and Nepal visa",
-      "Personal insurance and walking kit",
-      "Lunch and dinner in Kathmandu and Pokhara",
-      "Staff tips"
+      "Voos internacionais e visto do Nepal",
+      "Seguro pessoal e equipamento de caminhada",
+      "Almoço e jantar em Katmandu e Pokhara",
+      "Gorjetas da equipe"
     ],
-    "question": "Where do we stay after the Poon Hill sunrise walk, and do we sleep at both base camps?",
-    "caveat": "We confirm your Kathmandu arrival night and whether Kathmandu–Pokhara legs are by road or domestic flight in your written quote."
+    "question": "Onde pernoitamos após a caminhada ao nascer do sol em Poon Hill, e dormimos nos dois acampamentos-base?",
+    "caveat": "Confirmamos sua noite de chegada em Katmandu e se os trechos Katmandu–Pokhara serão por estrada ou voo doméstico no orçamento por escrito."
   },
   "nar-phu-valley": {
-    "name": "Nar Phu Valley",
+    "name": "Vale de Nar Phu",
     "landmark": "Kang La",
     "elevationFeature": "Thorong La",
-    "angle": "Restricted medieval valleys · Kang La & Thorong La",
-    "summary": "Branch off the Annapurna Circuit at Koto into the restricted trans-Himalayan canyons of Phu and Nar—ancient Tibetan-influenced stone villages—before crossing both Kang La and Thorong La into Mustang.",
+    "angle": "Vales medievais em área restrita · Kang La e Thorong La",
+    "summary": "Desvie do Circuito do Annapurna em Koto rumo aos cânions trans-himalaios restritos de Phu e Nar — antigos vilarejos de pedra com influência tibetana — antes de cruzar o Kang La e o Thorong La rumo a Mustang.",
     "stages": [
       [
-        "Koto to Phu",
-        "Leave the main Marsyangdi trail through steep canyon trails past Meta to Phu (~4,080 m), with an acclimatisation day to visit historic Tashi Lhakhang monastery."
+        "De Koto a Phu",
+        "Deixe a trilha principal do Marsyangdi por trilhas íngremes de cânion passando por Meta até Phu (~4.080 m), com um dia de aclimatação para visitar o histórico mosteiro de Tashi Lhakhang."
       ],
       [
-        "Nar and Kang La",
-        "Pause in the clustered stone village of Nar before crossing high, panoramic Kang La (~5,320 m) down to Ngawal and the main trail to Manang."
+        "Nar e Kang La",
+        "Faça pausa no compacto vilarejo de pedra de Nar antes de atravessar o alto e panorâmico Kang La (~5.320 m) descendo até Ngawal e a trilha principal para Manang."
       ],
       [
-        "Thorong La to Jomsom",
-        "Continue past Yak Kharka and Thorong Phedi over Thorong La (5,416 m) into Muktinath and down the Kali Gandaki to Jomsom."
+        "Do Thorong La a Jomsom",
+        "Siga além de Yak Kharka e Thorong Phedi pelo Thorong La (5.416 m) até Muktinath e desça o Kali Gandaki rumo a Jomsom."
       ]
     ],
-    "preparation": "Requires both an ACAP permit and a Restricted Area Permit (RAP) with a licensed guide. Expect basic lodges or mixed camping in Nar and Phu and two demanding 5,300 m+ pass days.",
+    "preparation": "Exige tanto a permissão ACAP quanto a Permissão de Área Restrita (RAP) com guia licenciado. Espere lodges básicos ou pernoite misto em acampamento em Nar e Phu e dois dias exigentes de passos acima de 5.300 m+.",
     "includes": [
-      "Camping equipment",
-      "Teahouse stays and trek meals",
-      "Guides, porters and permits"
+      "Equipamento de acampamento",
+      "Hospedagem em lodges e refeições na trilha",
+      "Guias, carregadores e permissões"
     ],
     "excludes": [
-      "International flights and Nepal visa",
-      "Personal insurance and walking kit",
-      "Lunch and dinner in Kathmandu and Pokhara",
-      "Staff tips"
+      "Voos internacionais e visto do Nepal",
+      "Seguro pessoal e equipamento de caminhada",
+      "Almoço e jantar em Katmandu e Pokhara",
+      "Gorjetas da equipe"
     ],
-    "question": "How much time do we spend in Phu and Nar before Kang La, and does this route also cross Thorong La?",
-    "caveat": "We confirm exact lodge vs. camping nights in Nar and Phu, roadhead transfers, and which Pokhara–Jomsom flight legs are covered in your quote."
+    "question": "Quanto tempo passamos em Phu e Nar antes do Kang La, e esta rota também cruza o Thorong La?",
+    "caveat": "Confirmamos exatamente quais noites são em lodges e quais são em acampamento em Nar e Phu, os traslados até a estrada e quais trechos aéreos Pokhara–Jomsom estão cobertos no seu orçamento."
   },
   "abc-via-nar-phu-valley": {
-    "name": "Nar Phu Valley via Chame",
+    "name": "Vale de Nar Phu via Chame",
     "landmark": "Nar Phedi",
     "elevationFeature": "Kang La",
-    "angle": "Nar & Phu restricted loop returning via Chame",
-    "summary": "A quieter restricted-area loop focused on the medieval villages of Phu and Nar—climbing from Koto via Khyang, pausing at Nar Phedi monastery, crossing Kang La towards Ngawal, and returning down the Marsyangdi through Chame.",
+    "angle": "Circuito restrito de Nar e Phu com retorno via Chame",
+    "summary": "Um circuito mais tranquilo em área restrita focado nos vilarejos medievais de Phu e Nar — subindo de Koto via Khyang, parando no mosteiro de Nar Phedi, cruzando o Kang La em direção a Ngawal e descendo o Marsyangdi de volta por Chame.",
     "stages": [
       [
-        "Along the Marsyangdi",
-        "Begin near Besisahar and climb the forested gorge through Chamje and Bagarchhap to the restricted-area checkpoint at Koto."
+        "Ao longo do Marsyangdi",
+        "Comece perto de Besisahar e suba o desfiladeiro florestado por Chamje e Bagarchhap até o posto de controle da área restrita em Koto."
       ],
       [
-        "Phu and Nar Phedi",
-        "Follow the narrow canyon via Khyang to Phu, then visit the cliffside monastery stop at Nar Phedi between Phu and Nar."
+        "Phu e Nar Phedi",
+        "Siga o cânion estreito via Khyang até Phu e visite a parada no mosteiro encravado no paredão em Nar Phedi, entre Phu e Nar."
       ],
       [
-        "Kang La and return via Chame",
-        "Cross Kang La towards Ngawal, then descend back through Chame and Tal to the roadhead at Besisahar rather than continuing over Thorong La."
+        "Kang La e retorno via Chame",
+        "Atravesse o Kang La rumo a Ngawal e desça de volta por Chame e Tal até a estrada em Besisahar, em vez de prosseguir pelo Thorong La."
       ]
     ],
-    "preparation": "Requires a Nar Phu Restricted Area Permit and licensed guide. If walking into Annapurna Base Camp (Sanctuary) is your main goal, compare our dedicated Annapurna Base Camp routes—or ask us about linking both.",
+    "preparation": "Exige Permissão de Área Restrita de Nar Phu e guia licenciado. Se o seu objetivo principal for caminhar até o Acampamento-Base do Annapurna (Santuário), compare nossas rotas dedicadas ao Acampamento-Base do Annapurna — ou pergunte como combinar os dois.",
     "includes": [
-      "Teahouse stays and trek meals",
-      "Guides and porter support",
-      "Trekking permits"
+      "Hospedagem em lodges e refeições na trilha",
+      "Guias e apoio de carregadores",
+      "Permissões de trekking"
     ],
     "excludes": [
-      "International flights and Nepal visa",
-      "Personal insurance and walking kit",
-      "Lunch and dinner in Kathmandu and Pokhara",
-      "Staff tips"
+      "Voos internacionais e visto do Nepal",
+      "Seguro pessoal e equipamento de caminhada",
+      "Almoço e jantar em Katmandu e Pokhara",
+      "Gorjetas da equipe"
     ],
-    "question": "Does this Nar Phu loop return directly through Chame, or can it be paired with an Annapurna Sanctuary extension?",
-    "caveat": "This walking loop crosses Manang’s Kang La (~5,306–5,320 m, distinct from Dolpo’s Kang La) and returns via Chame without visiting Annapurna Base Camp. We send a verified stage map with pass heights and roadhead transfers before booking."
+    "question": "Este circuito de Nar Phu retorna diretamente por Chame, ou pode ser combinado com uma extensão ao Santuário do Annapurna?",
+    "caveat": "Este circuito a pé cruza o Kang La de Manang (~5.306–5.320 m, distinto do Kang La de Dolpo) e retorna via Chame sem visitar o Acampamento-Base do Annapurna. Enviamos um mapa verificado de etapas com altitudes de passos e traslados rodoviários antes da reserva."
   },
   "lower-mustang": {
     "name": "Lower Mustang",
     "landmark": "Muktinath",
     "elevationFeature": "Muktinath",
-    "angle": "Thakali orchards, Kagbeni & Muktinath · no RAP",
-    "summary": "Experience the dramatic trans-Himalayan landscapes of the lower Kali Gandaki without needing Upper Mustang’s restricted permit—linking whitewashed Thakali Marpha, medieval Kagbeni and the sacred shrines of Muktinath beneath Nilgiri and Dhaulagiri.",
+    "angle": "Pomares Thakali, Kagbeni e Muktinath · sem RAP",
+    "summary": "Vivencie as marcantes paisagens trans-himalaias do baixo Kali Gandaki sem precisar da permissão restrita de Upper Mustang — ligando a vila caiada Thakali de Marpha, a medieval Kagbeni e os santuários sagrados de Muktinath sob o Nilgiri e o Dhaulagiri.",
     "stages": [
       [
-        "Marpha and Kagbeni",
-        "Start from Jomsom with a visit to Marpha’s apple orchards and stone alleys, then follow the gravel valley north to Kagbeni’s red Sakya monastery at the meeting of the Kali Gandaki and Jhong Khola."
+        "Marpha e Kagbeni",
+        "Parta de Jomsom visitando os pomares de maçã e ruelas de pedra de Marpha e siga o vale de cascalho ao norte até o mosteiro Sakya vermelho de Kagbeni, no encontro do Kali Gandaki com o Jhong Khola."
       ],
       [
-        "Jharkot and Muktinath",
-        "Climb east past Jharkot to the poplar groves, temples and 108 water spouts of Muktinath—revered by both Hindus and Buddhists—with an unhurried day to explore before returning to Jomsom."
+        "Jharkot e Muktinath",
+        "Suba para leste passando por Jharkot até os bosques de álamos, templos e 108 bicas de água de Muktinath — venerado por hindus e budistas — com um dia sem pressa para explorar antes de voltar a Jomsom."
       ]
     ],
-    "preparation": "Lower Mustang sits inside the Annapurna Conservation Area and is accessible even in shoulder or drier summer windows. Because motor roads run along the valley floor, ask us how we weave quieter village trails into your days.",
+    "preparation": "Lower Mustang fica dentro da Área de Conservação do Annapurna e é acessível até em meias-estações ou janelas mais secas de verão. Como há estradas no fundo do vale, pergunte como encaixamos trilhas mais calmas entre vilarejos nos seus dias.",
     "includes": [
-      "Flight from Jomsom to Pokhara",
-      "Teahouse stays and trek meals",
-      "Conservation area permit, guides and porter support"
+      "Voo de Jomsom para Pokhara",
+      "Hospedagem em lodges e refeições na trilha",
+      "Permissão de área de conservação, guias e apoio de carregadores"
     ],
     "excludes": [
-      "International flights and Nepal visa",
-      "Personal insurance and walking kit",
-      "Lunch and dinner in Kathmandu and Pokhara",
-      "Staff tips"
+      "Voos internacionais e visto do Nepal",
+      "Seguro pessoal e equipamento de caminhada",
+      "Almoço e jantar em Katmandu e Pokhara",
+      "Gorjetas da equipe"
     ],
-    "question": "How much time is set aside for Muktinath, and which flights through Pokhara are in the quote?",
-    "caveat": "Muktinath’s temple precinct sits near 3,760–3,800 m (with Ranipauwa village just below at ~3,710 m). We confirm your exact starting point (Jomsom fly-in vs. Nayapul overland), village footpaths off the motor road, and which Pokhara flights are covered in writing."
+    "question": "Quanto tempo fica reservado para Muktinath, e quais voos via Pokhara entram no orçamento?",
+    "caveat": "O complexo do templo de Muktinath fica perto de 3.760–3.800 m (com o vilarejo de Ranipauwa logo abaixo, a ~3.710 m). Confirmamos por escrito o ponto exato de início (chegada aérea em Jomsom vs. terrestre via Nayapul), trilhas de vilarejo fora da estrada e quais voos de Pokhara estão incluídos."
   },
   "manaslu-tsum-valley": {
-    "name": "Manaslu and Tsum Valley",
+    "name": "Manaslu e Vale de Tsum",
     "landmark": "Mu Gompa",
     "elevationFeature": "Larkya La",
-    "angle": "Sacred Tsum monasteries + full Manaslu Circuit",
-    "summary": "Branch east beyond Philim into the hidden Tibetan-Buddhist Tsum Valley—where Tsumba communities uphold a centuries-old non-violence vow—before rejoining the full Manaslu Circuit across Larkya La.",
+    "angle": "Mosteiros sagrados de Tsum + Circuito completo do Manaslu",
+    "summary": "Desvie para leste após Philim rumo ao oculto Vale de Tsum, de cultura budista tibetana — onde comunidades Tsumba mantêm um voto centenário de não violência — antes de retomar o Circuito completo do Manaslu pelo Larkya La.",
     "stages": [
       [
-        "Into the Tsum Valley",
-        "Leave the lower Budhi Gandaki rice terraces behind and climb past terraced barley, buckwheat and millet fields towards Chumling, continuing through Nile to high-valley Mu Gompa."
+        "Entrando no Vale de Tsum",
+        "Deixe os terraços de arroz do baixo Budhi Gandaki e suba por campos de cevada, trigo-sarraceno e painço até Chumling, prosseguindo por Nile até o alto mosteiro de Mu Gompa."
       ],
       [
-        "Rachen Gompa and Ganesh Himal",
-        "Visit Rachen Gompa and hilltop Gumba Lungdang, with an optional day walk towards Ganesh Himal Base Camp before exiting back through Lokpa."
+        "Rachen Gompa e Ganesh Himal",
+        "Visite Rachen Gompa e o mosteiro elevado de Gumba Lungdang, com caminhada opcional de um dia em direção ao Acampamento-Base do Ganesh Himal antes de sair novamente por Lokpa."
       ],
       [
-        "Rejoining Manaslu and Larkya La",
-        "Follow the main Nubri trail through Lho and Samagaon beneath Manaslu’s northeast face, then cross Larkya La down towards Bimthang."
+        "Retomando Manaslu e Larkya La",
+        "Siga a trilha principal de Nubri por Lho e Samagaon sob a face nordeste do Manaslu e cruze o Larkya La descendo em direção a Bimthang."
       ]
     ],
-    "preparation": "This extended route requires both Manaslu and Tsum Valley Restricted Area Permits plus MCAP and ACAP. Compare meal inclusions and guide/porter structure against our 17-day Manaslu Circuit so you know total trip cost upfront.",
+    "preparation": "Esta rota estendida exige as Permissões de Área Restrita do Manaslu e do Vale de Tsum, além das permissões MCAP e ACAP. Compare a inclusão de refeições e o esquema de guia/carregador com nosso Circuito do Manaslu de 17 dias para conhecer o custo total desde o início.",
     "includes": [
-      "Teahouse stays",
-      "A combined guide and porter service",
-      "Trekking permits"
+      "Hospedagem em lodges",
+      "Serviço combinado de guia e carregador",
+      "Permissões de trekking"
     ],
     "excludes": [
-      "Meals on trek",
-      "Extra nights in Kathmandu",
-      "Personal insurance and excess baggage"
+      "Refeições na trilha",
+      "Noites extras em Katmandu",
+      "Seguro pessoal e excesso de bagagem"
     ],
-    "question": "Does the longer Manaslu route include both Tsum Valley and the walk to Ganesh Himal Base Camp, and what should we budget for meals?",
-    "caveat": "Allow for a possible 22nd day depending on roadheads and side walks—we confirm your exact return date, dedicated Kathmandu guiding team, and whether you want trek meals bundled into your quote."
+    "question": "A rota mais longa do Manaslu inclui tanto o Vale de Tsum quanto a caminhada ao Acampamento-Base do Ganesh Himal, e quanto devemos prever para refeições?",
+    "caveat": "Considere a possibilidade de um 22º dia dependendo dos pontos de estrada e caminhadas laterais — confirmamos sua data exata de retorno, a equipe dedicada de guias em Katmandu e se você deseja incluir as refeições na trilha no orçamento."
   },
   "makalu-base-camp": {
-    "name": "Makalu Base Camp",
-    "landmark": "Barun Glacier",
-    "elevationFeature": "Makalu Base Camp",
-    "angle": "Remote Barun Valley · lodges or camping",
-    "summary": "Journey through Makalu Barun National Park—the world’s only protected area rising over 8,000 vertical metres—from Rai and Limbu foothills and Sherpa Tashigaon across misty ridges into the wild Barun Valley directly beneath Makalu’s south and west faces.",
+    "name": "Acampamento-Base do Makalu",
+    "landmark": "Geleira de Barun",
+    "elevationFeature": "Acampamento-Base do Makalu",
+    "angle": "Remoto Vale de Barun · lodges ou acampamento",
+    "summary": "Percorra o Parque Nacional de Makalu Barun — a única área protegida do mundo que sobe mais de 8.000 metros verticais — dos contrafortes Rai e Limbu e da vila sherpa de Tashigaon, por cristas enevoadas, até o selvagem Vale de Barun logo abaixo das faces sul e oeste do Makalu.",
     "stages": [
       [
-        "Num, Tashigaon and Khongma",
-        "Climb from the Arun slopes through Seduwa to Tashigaon—the last permanent village—then pause at Khongma before crossing the Shipton La and Keke La ridges towards Dobato."
+        "Num, Tashigaon e Khongma",
+        "Suba das encostas do Arun por Seduwa até Tashigaon — último vilarejo permanente — e pause em Khongma antes de cruzar as cristas de Shipton La e Keke La rumo a Dobato."
       ],
       [
-        "The upper Barun Valley",
-        "Follow the glaciated Barun Valley past waterfalls and seasonal pastures at Yangri Kharka and Langmale Kharka onto the moraine of Makalu Base Camp."
+        "O alto Vale de Barun",
+        "Siga o glacial Vale de Barun passando por cachoeiras e pastagens sazonais em Yangri Kharka e Langmale Kharka até a morena do Acampamento-Base do Makalu."
       ],
       [
-        "Return through the Barun",
-        "Spend an exploration day below Makalu before retracing the ridge passes and forests back to Num and the transfer to Tumlingtar."
+        "Retorno pelo Barun",
+        "Dedique um dia de exploração abaixo do Makalu antes de refazer os passos de crista e florestas de volta a Num e ao traslado até Tumlingtar."
       ]
     ],
-    "preparation": "Remote trails and basic seasonal lodges mean tented nights and a full kitchen team remain part of many departures. If you want to continue west over glaciated cols into Khumbu, compare our 26-day Sherpani Col traverse.",
+    "preparation": "Trilhas remotas e lodges sazonais simples fazem com que noites em barraca e equipe completa de cozinha integrem muitas saídas. Se você quiser continuar para oeste por colos glaciais até o Khumbu, compare nossa travessia de 26 dias pelo Sherpani Col.",
     "includes": [
-      "Kathmandu to Tumlingtar flight",
-      "Shared tents and mattresses",
-      "Meals, cook and trekking team"
+      "Voo de Katmandu para Tumlingtar",
+      "Barracas compartilhadas e isolantes térmicos",
+      "Refeições, cozinheiro e equipe de trekking"
     ],
     "excludes": [
-      "International flights and Nepal visa",
-      "Personal insurance and walking kit",
-      "Lunch and dinner in Kathmandu",
-      "Staff tips"
+      "Voos internacionais e visto do Nepal",
+      "Seguro pessoal e equipamento de caminhada",
+      "Almoço e jantar em Katmandu",
+      "Gorjetas da equipe"
     ],
-    "question": "Where would we camp in the Barun Valley, and does the quote cover both flights through Tumlingtar?",
-    "caveat": "We confirm both outward and return Tumlingtar flights, the mix of tents versus basic teahouses, and the exact upper exploration turnaround above base camp in writing."
+    "question": "Onde acamparíamos no Vale de Barun, e o orçamento cobre os dois voos via Tumlingtar?",
+    "caveat": "Confirmamos por escrito os voos de ida e volta para Tumlingtar, a combinação entre barracas e lodges simples e o ponto exato de exploração acima do acampamento-base."
   },
   "makalu-sherpani-col": {
-    "name": "Makalu and Sherpani Col",
+    "name": "Makalu e Sherpani Col",
     "landmark": "Sherpani Col",
     "elevationFeature": "West Col",
-    "angle": "Technical glacier traverse · Makalu to Khumbu",
-    "summary": "One of Nepal’s great expedition-grade traverses—linking Makalu Barun National Park across three glaciated high cols (Sherpani Col, West Col and Amphu Laptsa) through the uninhabited Hongu Valley into Sagarmatha National Park.",
+    "angle": "Travessia glacial técnica · do Makalu ao Khumbu",
+    "summary": "Uma das grandes travessias em nível de expedição do Nepal — ligando o Parque Nacional de Makalu Barun por três colos glaciais elevados (Sherpani Col, West Col e Amphu Laptsa) através do desabitado Vale de Hongu até o Parque Nacional de Sagarmatha.",
     "stages": [
       [
-        "Tumlingtar to Makalu Base Camp",
-        "Travel through Khandbari, Num and Tashigaon across the Khongma ridge passes into the upper Barun Valley beneath Makalu."
+        "De Tumlingtar ao Acampamento-Base do Makalu",
+        "Viaje por Khandbari, Num e Tashigaon cruzando os passos de crista de Khongma rumo ao alto Vale de Barun sob o Makalu."
       ],
       [
-        "Sherpani Col, West Col and Amphu Laptsa",
-        "Move onto high glaciated terrain requiring fixed lines, crampons and expedition camps across Sherpani Col and West Col into the Hongu basin, then over Amphu Laptsa down to Chhukung."
+        "Sherpani Col, West Col e Amphu Laptsa",
+        "Avance para terreno glacial elevado que exige cordas fixas, crampons e acampamentos de expedição atravessando Sherpani Col e West Col até a bacia de Hongu e depois o Amphu Laptsa descendo a Chhukung."
       ],
       [
-        "Out through the Khumbu",
-        "Rejoin Sherpa villages at Tengboche and Namche Bazaar, finishing with the mountain flight out of Lukla."
+        "Saída pelo Khumbu",
+        "Reencontre vilarejos sherpas em Tengboche e Namche Bazaar, encerrando com o voo de montanha a partir de Lukla."
       ]
     ],
-    "preparation": "Despite sitting in the Trekking category, this is a serious high-altitude mountaineering traverse requiring crampons, harness, fixed-line competence and cold-camp endurance. Send your prior high-pass and snow experience so our guides can assess readiness.",
+    "preparation": "Embora esteja na categoria Trekking, trata-se de uma travessia séria de montanhismo em alta altitude que exige crampons, arnês, domínio de cordas fixas e resistência em acampamentos frios. Envie sua experiência prévia em passos altos e neve para avaliação dos nossos guias.",
     "includes": [
-      "Flights into Tumlingtar and out of Lukla",
-      "Campsite reservations and meals",
-      "Guides, cook and porters"
+      "Voos de ida para Tumlingtar e volta de Lukla",
+      "Reservas de acampamento e refeições",
+      "Guias, cozinheiro e carregadores"
     ],
     "excludes": [
-      "International flights and Nepal visa",
-      "Personal insurance and walking kit",
-      "Lunch and dinner in Kathmandu and Pokhara",
-      "Staff tips"
+      "Voos internacionais e visto do Nepal",
+      "Seguro pessoal e equipamento de caminhada",
+      "Almoço e jantar em Katmandu e Pokhara",
+      "Gorjetas da equipe"
     ],
-    "question": "What experience and equipment would you want to review before the crossing from Makalu into the Khumbu?",
-    "caveat": "West Col (~6,135–6,143 m) and neighbouring Sherpani Col (~6,110–6,146 m; historical East Col ~6,180 m) are twin glaciated crossings above the Barun–Hongu plateau, followed by steeper Amphu Laptsa (~5,845 m). Exact crossing points, fixed-line rope support and full mountaineering gear lists are confirmed in writing."
+    "question": "Qual experiência e equipamento vocês gostariam de avaliar antes da travessia do Makalu ao Khumbu?",
+    "caveat": "West Col (~6.135–6.143 m) e o vizinho Sherpani Col (~6.110–6.146 m; o histórico East Col tem ~6.180 m) são travessias glaciais gêmeas acima do platô Barun–Hongu, seguidas pelo mais íngreme Amphu Laptsa (~5.845 m). Pontos exatos de travessia, apoio de cordas fixas e lista completa de equipamentos de montanhismo são confirmados por escrito."
   },
   "dhaulagiri-circuit": {
-    "name": "Dhaulagiri Circuit",
+    "name": "Circuito do Dhaulagiri",
     "landmark": "Hidden Valley",
     "elevationFeature": "French Pass",
-    "angle": "Full tented glacier circuit · French & Dhampus passes",
-    "summary": "A true expedition-style camping circuit around Dhaulagiri I (8,167 m)—climbing from Magar villages along the Myagdi Khola onto the Chonbardan Glacier, crossing French Pass into barren Hidden Valley, and exiting over Dhampus Pass to Marpha.",
+    "angle": "Circuito glacial completo em barracas · French e Dhampus Pass",
+    "summary": "Um autêntico circuito de acampamento em estilo expedição ao redor do Dhaulagiri I (8.167 m) — subindo de vilarejos Magar ao longo do Myagdi Khola até a Geleira Chonbardan, cruzando o French Pass para o árido Hidden Valley e saindo pelo Dhampus Pass até Marpha.",
     "stages": [
       [
-        "Darbang to Muri",
-        "Start west of Pokhara in Myagdi district, linking Magar villages through Dharapani (Myagdi) and Muri before climbing forested river cliffs towards Dobang."
+        "De Darbang a Muri",
+        "Comece a oeste de Pokhara, no distrito de Myagdi, conectando vilarejos Magar por Dharapani (Myagdi) e Muri antes de subir paredões fluviais florestados rumo a Dobang."
       ],
       [
-        "Chonbardan Glacier and Base Camp",
-        "Acclimatise at Italian Base Camp beneath Dhaulagiri’s soaring west wall, then move onto glacier moraine past Japanese Base Camp to Dhaulagiri Base Camp."
+        "Geleira Chonbardan e Acampamento-Base",
+        "Aclimate-se no Acampamento-Base Italiano sob a imponente parede oeste do Dhaulagiri e avance pela morena glacial passando pelo Acampamento-Base Japonês até o Acampamento-Base do Dhaulagiri."
       ],
       [
-        "French Pass, Hidden Valley and Dhampus Pass",
-        "Cross French Pass (~5,360 m) into the stark, high-alpine bowl of Hidden Valley, then cross Dhampus Pass (Thapa Pass, ~5,244 m) to descend past Yak Kharka above Marpha into the Kali Gandaki."
+        "French Pass, Hidden Valley e Dhampus Pass",
+        "Cruze o French Pass (~5.360 m) rumo à bacia alpina árida de Hidden Valley e depois o Dhampus Pass (Thapa Pass, ~5.244 m) para descer por Yak Kharka acima de Marpha até o Kali Gandaki."
       ]
     ],
-    "preparation": "There are no permanent lodges between Dobang and the descent to Marpha, with several consecutive tent nights above 4,700 m. Share your prior high-altitude and snow-travel background so we can detail group gear, personal kit and pass support.",
+    "preparation": "Não há lodges permanentes entre Dobang e a descida para Marpha, com várias noites consecutivas em barraca acima de 4.700 m. Compartilhe seu histórico em alta altitude e neve para detalharmos equipamento coletivo, kit pessoal e apoio nos passos.",
     "includes": [
-      "Shared tents and mattresses",
-      "Cook and camp support",
-      "Permits, guides and porters"
+      "Barracas compartilhadas e isolantes térmicos",
+      "Cozinheiro e apoio de acampamento",
+      "Permissões, guias e carregadores"
     ],
     "excludes": [
-      "International flights and Nepal visa",
-      "Personal insurance and walking kit",
-      "Lunch and dinner in Kathmandu",
-      "Staff tips"
+      "Voos internacionais e visto do Nepal",
+      "Seguro pessoal e equipamento de caminhada",
+      "Almoço e jantar em Katmandu",
+      "Gorjetas da equipe"
     ],
-    "question": "How many nights are spent in tents between Italian Base Camp and Marpha, and what experience do you expect for the crossings?",
-    "caveat": "We provide a full camp-by-camp elevation profile for both French Pass and Dhampus Pass, plus confirmed road or air transfers from Mustang back to Pokhara."
+    "question": "Quantas noites são passadas em barracas entre o Acampamento-Base Italiano e Marpha, e qual experiência vocês esperam para as travessias?",
+    "caveat": "Fornecemos perfil completo de altitude acampamento por acampamento para French Pass e Dhampus Pass, além dos traslados rodoviários ou aéreos confirmados de Mustang de volta a Pokhara."
   },
   "langtang-gosaikunda-helambu": {
-    "name": "Langtang, Gosaikunda and Helambu",
+    "name": "Langtang, Gosaikunda e Helambu",
     "landmark": "Gosaikunda",
     "elevationFeature": "Lauribina La",
-    "angle": "No flights · Langtang, sacred lakes & Helambu",
-    "summary": "Link three distinct Himalayan landscapes directly north of Kathmandu without a domestic flight: the glacial Tamang valley of Langtang, the sacred Ramsar-listed alpine lakes of Gosaikunda, and the ridge-top Hyolmo Buddhist villages of Helambu.",
+    "angle": "Sem voos · Langtang, lagos sagrados e Helambu",
+    "summary": "Conecte três paisagens distintas do Himalaia logo ao norte de Katmandu sem voo doméstico: o vale glacial Tamang de Langtang, os lagos alpinos sagrados de Gosaikunda (área Ramsar) e os vilarejos budistas Hyolmo nas cristas de Helambu.",
     "stages": [
       [
-        "Langtang Valley and Kyanjin",
-        "Climb from Syabrubesi through Mundu to Kyanjin Gompa with side-walk options beneath Langtang Lirung before descending to Lama Hotel."
+        "Vale de Langtang e Kyanjin",
+        "Suba de Syabrubesi por Mundu até Kyanjin Gompa com opções de caminhadas laterais sob o Langtang Lirung antes de descer até Lama Hotel."
       ],
       [
-        "Thulo Syabru to Gosaikunda",
-        "Leave the river gorge for Thulo Syabru and Sing Gompa, ascending open ridges to the sacred Hindu and Buddhist lakes of Gosaikunda (~4,380 m)."
+        "De Thulo Syabru a Gosaikunda",
+        "Deixe o desfiladeiro rumo a Thulo Syabru e Sing Gompa, subindo cristas abertas até os lagos sagrados hindus e budistas de Gosaikunda (~4.380 m)."
       ],
       [
-        "Lauribina La into Helambu",
-        "Cross Lauribina La (4,610 m) down to Ghopte, then traverse Hyolmo monastery villages Tarkeghyang and Shermathang towards Melamchi Bazaar for the road back to Kathmandu."
+        "Pelo Lauribina La até Helambu",
+        "Atravesse o Lauribina La (4.610 m) descendo para Ghopte e percorra os vilarejos com mosteiros Hyolmo de Tarkeghyang e Shermathang em direção a Melamchi Bazaar para o retorno por estrada a Katmandu."
       ]
     ],
-    "preparation": "Compare these six extra walking days against the 10-day Langtang Valley trek. Because optional viewpoints above Kyanjin (Kyanjin Ri or Tserko Ri) reach higher than Lauribina La, we confirm which side walks fit your pace.",
+    "preparation": "Compare estes seis dias extras de caminhada com o trekking de 10 dias do Vale de Langtang. Como mirantes opcionais acima de Kyanjin (Kyanjin Ri ou Tserko Ri) alcançam altitudes maiores que o Lauribina La, confirmamos quais caminhadas laterais combinam com o seu ritmo.",
     "includes": [
-      "Three nights in Kathmandu with breakfast",
-      "Guides, porters and trek meals",
-      "Trekking and park fees"
+      "Três noites em Katmandu com café da manhã",
+      "Guias, carregadores e refeições na trilha",
+      "Taxas de trekking e de parque"
     ],
     "excludes": [
-      "International flights and Nepal visa",
-      "Personal insurance and walking kit",
-      "Lunch and dinner in Kathmandu",
-      "Staff tips"
+      "Voos internacionais e visto do Nepal",
+      "Seguro pessoal e equipamento de caminhada",
+      "Almoço e jantar em Katmandu",
+      "Gorjetas da equipe"
     ],
-    "question": "Which high walks are planned from Kyanjin before we turn towards the lakes and cross into Helambu?",
-    "caveat": "Lauribina La (4,610 m) is the mandatory pass crossing between Gosaikunda and Helambu; optional acclimatisation walks above Kyanjin Gompa reach higher—Kyanjin Ri (~4,773 m) or Tserko Ri (~4,985 m)—if included. We confirm your chosen side walks, lodges and Melamchi exit transfer in writing."
+    "question": "Quais caminhadas altas estão previstas a partir de Kyanjin antes de seguir para os lagos e cruzar para Helambu?",
+    "caveat": "O Lauribina La (4.610 m) é o passo obrigatório entre Gosaikunda e Helambu; caminhadas opcionais de aclimatação acima de Kyanjin Gompa chegam mais alto — Kyanjin Ri (~4.773 m) ou Tserko Ri (~4.985 m) — se incluídas. Confirmamos por escrito as caminhadas laterais escolhidas, lodges e traslado de saída por Melamchi."
   },
   "dolpo": {
     "name": "Dolpo",
-    "landmark": "Phoksundo Lake",
+    "landmark": "Lago Phoksundo",
     "elevationFeature": "Kang La (Ngadra La)",
-    "angle": "Trans-Himalayan camping · Phoksundo & Shey Gompa",
-    "summary": "Traverse Shey Phoksundo National Park—Nepal’s largest and only trans-Himalayan park—from the vivid Ramsar waters of Phoksundo Lake over Dolpo’s Kang La (Ngadra La) to Shey Gompa, Bon villages and the high Tarap Valley.",
+    "angle": "Acampamento trans-himalaio · Phoksundo e Shey Gompa",
+    "summary": "Atravesse o Parque Nacional de Shey Phoksundo — o maior e único parque trans-himalaio do Nepal — das vívidas águas Ramsar do Lago Phoksundo, cruzando o Kang La de Dolpo (Ngadra La), até Shey Gompa, vilarejos Bon e o alto Vale de Tarap.",
     "stages": [
       [
-        "Juphal to Phoksundo Lake",
-        "Fly via Nepalgunj to Juphal and trek from Dunai past Ankhe and Renje (Renja) to turquoise Phoksundo Lake—Nepal’s deepest lake—pausing by Ringmo village before following the Phoksundo Khola."
+        "De Juphal ao Lago Phoksundo",
+        "Voe via Nepalgunj até Juphal e caminhe de Dunai por Ankhe e Renje (Renja) até o turquesa Lago Phoksundo — o lago mais profundo do Nepal — parando junto ao vilarejo de Ringmo antes de seguir o Phoksundo Khola."
       ],
       [
-        "Kang La (Ngadra La), Shey Gompa and Saldang",
-        "Cross Dolpo’s Kang La (also called Ngadra La, 5,350 m—distinct from Nar Phu’s pass) to Shey Gompa beneath Crystal Mountain, then continue across barren ridges to the Dolpo-pa villages around Saldang."
+        "Kang La (Ngadra La), Shey Gompa e Saldang",
+        "Cruze o Kang La de Dolpo (também chamado Ngadra La, 5.350 m — distinto do passo de Nar Phu) até Shey Gompa sob a Montanha de Cristal e siga por cristas áridas até os vilarejos Dolpo-pa em torno de Saldang."
       ],
       [
-        "Jeng La to Dho Tarap",
-        "Cross Jeng La (~5,110 m) with distant views of the Dhaulagiri massif, descending through Tokyu and Dho Tarap along the river gorge back towards Dunai."
+        "Do Jeng La a Dho Tarap",
+        "Atravesse o Jeng La (~5.110 m) com vistas distantes do maciço do Dhaulagiri, descendo por Tokyu e Dho Tarap ao longo do desfiladeiro de volta a Dunai."
       ]
     ],
-    "preparation": "Upper Dolpo requires Lower and Upper Restricted Area Permits, a national park permit and expedition-style camping support across most upper stages. Build buffer days around weather-sensitive Nepalgunj–Juphal flights.",
+    "preparation": "Upper Dolpo exige Permissões de Área Restrita de Lower e Upper Dolpo, permissão de parque nacional e apoio completo de acampamento em estilo expedição na maior parte das etapas altas. Reserve dias de margem para os voos Nepalgunj–Juphal, sensíveis ao clima.",
     "includes": [
-      "Domestic flights via Nepalgunj",
-      "Special permits and park fees",
-      "Trek meals, teahouses and camp equipment"
+      "Voos domésticos via Nepalgunj",
+      "Permissões especiais e taxas de parque",
+      "Refeições na trilha, lodges e equipamento de acampamento"
     ],
     "excludes": [
-      "International flights and Nepal visa",
-      "Personal insurance and walking kit",
-      "Lunch and dinner in Kathmandu",
-      "Staff tips"
+      "Voos internacionais e visto do Nepal",
+      "Seguro pessoal e equipamento de caminhada",
+      "Almoço e jantar em Katmandu",
+      "Gorjetas da equipe"
     ],
-    "question": "Where are the camping nights between Phoksundo and Dho Tarap, and which permits are included?",
-    "caveat": "We confirm your exact acclimatisation rhythm before Kang La (Ngadra La), campsites around Jeng La, and how flight-delay buffer nights are handled."
+    "question": "Onde ficam as noites de acampamento entre Phoksundo e Dho Tarap, e quais permissões estão incluídas?",
+    "caveat": "Confirmamos o ritmo exato de aclimatação antes do Kang La (Ngadra La), os acampamentos ao redor do Jeng La e como funcionam as noites de margem em caso de atraso de voos."
   },
   "kanchenjunga-circuit": {
-    "name": "Kanchenjunga Circuit",
+    "name": "Circuito do Kanchenjunga",
     "landmark": "Ghunsa",
-    "elevationFeature": "Pangpema North Base Camp",
-    "angle": "Far-eastern RAP circuit · North & South faces",
-    "summary": "Explore both sides of the world’s third-highest mountain inside the community-managed Kanchenjunga Conservation Area—walking from Limbu and Rai valleys to Sherpa Ghunsa, the northern Kanchenjunga Glacier, and over Sele Le to the southern Yalung face.",
+    "elevationFeature": "Acampamento-Base Norte de Pangpema",
+    "angle": "Circuito RAP no extremo leste · faces Norte e Sul",
+    "summary": "Explore os dois lados da terceira montanha mais alta do mundo dentro da Área de Conservação do Kanchenjunga, de gestão comunitária — caminhando dos vales Limbu e Rai à vila sherpa de Ghunsa, à Geleira Norte do Kanchenjunga e por Sele Le até a face sul de Yalung.",
     "stages": [
       [
-        "Ilam, Taplejung and Ghunsa",
-        "Fly to Bhadrapur and drive through Ilam’s tea hills to Taplejung, then trek through Chirwa, Lelep and Gyabla into the Tibetan-Buddhist village of Ghunsa."
+        "Ilam, Taplejung e Ghunsa",
+        "Voe para Bhadrapur e viaje por estrada pelas colinas de chá de Ilam até Taplejung; depois caminhe por Chirwa, Lelep e Gyabla até o vilarejo budista tibetano de Ghunsa."
       ],
       [
-        "Kambachen, Lhonak and the northern glacier",
-        "Acclimatise at Kambachen beneath the dramatic north wall of Jannu (Kumbhakarna), then follow the glacier through Lhonak towards Pangpema North Base Camp before returning to Ghunsa."
+        "Kambachen, Lhonak e a geleira norte",
+        "Aclimate-se em Kambachen sob a imponente parede norte do Jannu (Kumbhakarna) e siga a geleira por Lhonak rumo ao Acampamento-Base Norte de Pangpema antes de retornar a Ghunsa."
       ],
       [
-        "Sele Le and the southern Yalung side",
-        "Cross the Sele Le pass complex towards Cheram and Ramche for viewpoints of Kanchenjunga’s south wall (Oktang), then descend through Torongding."
+        "Sele Le e o lado sul de Yalung",
+        "Cruze o conjunto de passos de Sele Le rumo a Cheram e Ramche para mirantes da parede sul do Kanchenjunga (Oktang) e desça por Torongding."
       ]
     ],
-    "preparation": "Requires both a Kanchenjunga Conservation Area Permit and a Restricted Area Permit with a licensed guide. Expect long road transfers via Ilam and rustic seasonal teahouses supplemented by camps where needed.",
+    "preparation": "Exige tanto a Permissão da Área de Conservação do Kanchenjunga quanto a Permissão de Área Restrita com guia licenciado. Espere longos deslocamentos rodoviários via Ilam e lodges sazonais rústicos complementados por acampamentos onde necessário.",
     "includes": [
-      "Return Bhadrapur flights",
-      "Special permits and park fees",
-      "Guides, porters and trek meals"
+      "Voos de ida e volta a Bhadrapur",
+      "Permissões especiais e taxas de parque",
+      "Guias, carregadores e refeições na trilha"
     ],
     "excludes": [
-      "International flights and Nepal visa",
-      "Personal insurance and walking kit",
-      "Lunch and dinner in Kathmandu",
-      "Staff tips"
+      "Voos internacionais e visto do Nepal",
+      "Seguro pessoal e equipamento de caminhada",
+      "Almoço e jantar em Katmandu",
+      "Gorjetas da equipe"
     ],
-    "question": "How are the visits to the north and south base camps split, and where do we sleep between them?",
-    "caveat": "Pangpema North Base Camp (~5,143 m, visited from Lhonak ~4,780 m) is the circuit’s highest point, ahead of the Sele Le / Sinelapche pass complex (~4,480–4,660 m) and the southern Oktang viewpoint (~4,730 m above Ramche ~4,580 m). We confirm exact turnarounds, lodge vs. tent nights and Kathmandu hotel nights in writing."
+    "question": "Como são divididas as visitas aos acampamentos-base norte e sul, e onde dormimos entre eles?",
+    "caveat": "O Acampamento-Base Norte de Pangpema (~5.143 m, visitado a partir de Lhonak ~4.780 m) é o ponto mais alto do circuito, acima do complexo de passos Sele Le / Sinelapche (~4.480–4.660 m) e do mirante sul de Oktang (~4.730 m acima de Ramche ~4.580 m). Confirmamos por escrito os pontos exatos de retorno, noites em lodges vs. barracas e estadias de hotel em Katmandu."
   },
   "lobuche-east": {
     "name": "Lobuche East",
     "landmark": "Lobuche East",
     "elevationFeature": "Lobuche East",
-    "angle": "Direct Khumbu ridge climb · technical step-up",
-    "summary": "A rewarding, steeper 6,000 m peak above the Khumbu Glacier in Sagarmatha National Park—approached directly via Tengboche for climbers ready for rock scrambling, crampons and fixed-line ridge travel.",
+    "angle": "Escalada direta em crista no Khumbu · avanço técnico",
+    "summary": "Um gratificante e mais íngreme pico de 6.000 m acima da Geleira do Khumbu, no Parque Nacional de Sagarmatha — com aproximação direta via Tengboche para escaladores prontos para trechos de rocha, crampons e progressão em crista com cordas fixas.",
     "stages": [
       [
-        "Namche to Lobuche",
-        "Follow the classic Khumbu trail through Namche Bazaar and Tengboche monastery to acclimatise steadily towards Lobuche village above the glacier moraine."
+        "De Namche a Lobuche",
+        "Siga a trilha clássica do Khumbu por Namche Bazaar e pelo mosteiro de Tengboche para aclimatar-se gradualmente rumo ao vilarejo de Lobuche acima da morena glacial."
       ],
       [
-        "Base camp, high camp and summit ridge",
-        "Move from village lodges into tented base camp and high camp for rope practice and a pre-dawn summit push overlooking Everest, Lhotse, Nuptse and Ama Dablam, returning via Pangboche."
+        "Acampamento-base, acampamento alto e crista de cume",
+        "Passe dos lodges do vilarejo para acampamento-base e acampamento alto em barracas para treino de cordas e ataque ao cume antes do amanhecer com vista para Everest, Lhotse, Nuptse e Ama Dablam, retornando via Pangboche."
       ]
     ],
-    "preparation": "Lobuche East involves crampons, ice axe, fixed-line ascenders and steeper snow/rock ridge terrain. Share your recent snow or alpine climbs—we’ll outline the training day, climbing Sherpa ratio and personal kit you can bring or hire.",
+    "preparation": "O Lobuche East envolve crampons, piolet, ascensores em cordas fixas e terreno mais íngreme de crista em neve e rocha. Compartilhe suas escaladas recentes em neve ou alpinas — detalharemos o dia de treinamento, a proporção de sherpas de escalada e o equipamento pessoal que você pode trazer ou alugar.",
     "includes": [
-      "Airport transfers and three nights in Kathmandu with breakfast",
-      "Return flights to Lukla and climbing permit"
+      "Traslados de aeroporto e três noites em Katmandu com café da manhã",
+      "Voos de ida e volta a Lukla e permissão de escalada"
     ],
     "excludes": [
-      "Lunch and dinner in Kathmandu",
-      "Visa, personal climbing kit and travel insurance"
+      "Almoço e jantar em Katmandu",
+      "Visto, equipamento pessoal de escalada e seguro viagem"
     ],
-    "question": "How much time do we have at Lobuche before moving to high camp?",
-    "caveat": "Most guided climbs finish at the prominent Lobuche East ridge high point (6,090 m) rather than traversing the exposed gap to the 6,119 m true summit—we confirm your exact ridge objective in writing."
+    "question": "Quanto tempo temos em Lobuche antes de subir para o acampamento alto?",
+    "caveat": "A maioria das escaladas guiadas termina no ponto alto proeminente da crista do Lobuche East (6.090 m) em vez de atravessar a fenda exposta até o cume verdadeiro de 6.119 m — confirmamos seu objetivo exato de crista por escrito."
   },
   "lobuche-east-gokyo": {
-    "name": "Lobuche East via Gokyo & Cho La",
+    "name": "Lobuche East via Gokyo e Cho La",
     "landmark": "Lobuche East",
     "elevationFeature": "Lobuche East",
-    "angle": "Adds Gokyo Lakes, Cho La & EBC acclimatisation",
-    "summary": "Give yourself five extra days over the direct route for deeper acclimatisation—walking beside the Ramsar-protected Gokyo Lakes, crossing Cho La and visiting Everest Base Camp before turning to climb Lobuche East.",
+    "angle": "Inclui aclimatação pelos Lagos de Gokyo, Cho La e EBC",
+    "summary": "Garanta cinco dias extras em relação à rota direta para uma aclimatação mais sólida — caminhando junto aos Lagos de Gokyo (área Ramsar), cruzando o Cho La e visitando o Acampamento-Base do Everest antes de seguir para escalar o Lobuche East.",
     "stages": [
       [
-        "The western fork to Gokyo and Cho La",
-        "Follow the Dudh Koshi north from Namche through Dole and Machhermo to Gokyo’s glacial lakes, then cross Cho La (~5,420 m) to Dzongla."
+        "A bifurcação oeste para Gokyo e Cho La",
+        "Siga o Dudh Koshi ao norte de Namche por Dole e Machhermo até os lagos glaciais de Gokyo e cruze o Cho La (~5.420 m) rumo a Dzongla."
       ],
       [
-        "Everest Base Camp to Lobuche climb",
-        "Visit Everest Base Camp well-acclimatised, then move to Lobuche’s climbing camps for fixed-line practice and the summit bid."
+        "Do Acampamento-Base do Everest à escalada do Lobuche",
+        "Visite o Acampamento-Base do Everest já bem aclimatado e siga para os acampamentos de escalada do Lobuche para treino de cordas fixas e tentativa de cume."
       ]
     ],
-    "preparation": "Tell us about your prior high passes and snow/crampon skills. We’ll map rest days between Cho La, base camp and high camp, plus a valley bypass if pass snow slows conditions.",
+    "preparation": "Conte sua experiência anterior em passos altos e habilidade com neve e crampons. Definimos dias de descanso entre o Cho La, o acampamento-base e o acampamento alto, além de um desvio pelo vale caso a neve dificulte o passo.",
     "includes": [
-      "Airport transfers and three nights in Kathmandu with breakfast",
-      "Return flights to Lukla and climbing permit"
+      "Traslados de aeroporto e três noites em Katmandu com café da manhã",
+      "Voos de ida e volta a Lukla e permissão de escalada"
     ],
     "excludes": [
-      "Lunch and dinner in Kathmandu",
-      "Visa, personal climbing kit and travel insurance"
+      "Almoço e jantar em Katmandu",
+      "Visto, equipamento pessoal de escalada e seguro viagem"
     ],
-    "question": "Can we see the plan for Cho La and the days between Everest Base Camp and the climb?",
-    "caveat": "We confirm in writing whether your objective is the standard Lobuche East ridge high point (6,090 m) or the exposed true summit, plus Lukla flight buffer days."
+    "question": "Podemos ver o plano para o Cho La e os dias entre o Acampamento-Base do Everest e a escalada?",
+    "caveat": "Confirmamos por escrito se o objetivo é o ponto alto padrão da crista do Lobuche East (6.090 m) ou o cume verdadeiro exposto, além dos dias de margem para voos a Lukla."
   },
   "island-peak": {
     "name": "Island Peak",
     "landmark": "Island Peak",
     "elevationFeature": "Imja Tse",
-    "angle": "Direct Imja Valley approach · glacier & fixed-line wall",
-    "summary": "Leave the busy Everest trail at Dingboche and head up the Imja Valley to climb Imja Tse (Island Peak)—rising like an island in a sea of ice directly beneath Lhotse’s immense south face.",
+    "angle": "Aproximação direta pelo Vale do Imja · geleira e paredão com cordas fixas",
+    "summary": "Deixe a movimentada trilha do Everest em Dingboche e suba o Vale do Imja para escalar o Imja Tse (Island Peak) — erguendo-se como uma ilha em um mar de gelo diretamente sob a colossal face sul do Lhotse.",
     "stages": [
       [
-        "Dingboche and Chhukung",
-        "Acclimatise through Namche Bazaar and Tengboche monastery before turning east past Dingboche to the stone lodges of Chhukung."
+        "Dingboche e Chhukung",
+        "Aclimate-se por Namche Bazaar e pelo mosteiro de Tengboche antes de virar a leste após Dingboche até os lodges de pedra de Chhukung."
       ],
       [
-        "Imja basin, base camp and summit",
-        "Move to tented Island Peak Base Camp for crampon, ladder and fixed-line practice ahead of the glacier approach and steep snow/ice headwall, returning through Pangboche."
+        "Bacia do Imja, acampamento-base e cume",
+        "Siga para o Acampamento-Base do Island Peak em barracas para treino de crampons, escadas e cordas fixas antes da travessia glacial e do íngreme paredão de neve e gelo, retornando por Pangboche."
       ]
     ],
-    "preparation": "Even though NMA classifies Island Peak as a trekking peak, summit day requires double boots, 12-point crampons, seasonal crevasse ladders and fixed-rope ascender work. Tell us what equipment you have used and what you’d like to hire in Kathmandu or Chhukung.",
+    "preparation": "Mesmo que a NMA classifique o Island Peak como pico de trekking, o dia de cume exige botas duplas, crampons de 12 pontas, escadas sazonais sobre gretas e progressão com ascensor em cordas fixas. Informe qual equipamento você já utilizou e o que gostaria de alugar em Katmandu ou Chhukung.",
     "includes": [
-      "Airport transfers and three nights in Kathmandu with breakfast",
-      "Return flights to Lukla and climbing permit"
+      "Traslados de aeroporto e três noites em Katmandu com café da manhã",
+      "Voos de ida e volta a Lukla e permissão de escalada"
     ],
     "excludes": [
-      "Lunch and dinner in Kathmandu",
-      "Visa, personal climbing kit and travel insurance"
+      "Almoço e jantar em Katmandu",
+      "Visto, equipamento pessoal de escalada e seguro viagem"
     ],
-    "question": "What experience do I need before the practice day at Island Peak?",
-    "caveat": "We confirm practice-day training, climbing Sherpa ratio, weather contingency and Lukla flight buffer days in writing."
+    "question": "Qual experiência preciso ter antes do dia de prática no Island Peak?",
+    "caveat": "Confirmamos por escrito o treinamento do dia de prática, a proporção de sherpas de escalada, a contingência climática e os dias de margem para voos a Lukla."
   },
   "mera-peak": {
     "name": "Mera Peak",
     "landmark": "Mera Peak",
     "elevationFeature": "Mera Peak",
-    "angle": "Classic 6,470 m glacier climb · Hinku Valley endurance",
-    "summary": "Accessed from Lukla yet tucked inside quieter Makalu Barun National Park, the Hinku Valley leads to one of Nepal’s highest classic glacier trekking peaks—a steady climb rewarded with views of five 8,000-metre peaks.",
+    "angle": "Clássica escalada glacial de 6.470 m · resistência no Vale de Hinku",
+    "summary": "Acessado a partir de Lukla, mas inserido no mais tranquilo Parque Nacional de Makalu Barun, o Vale de Hinku conduz a um dos picos de trekking glaciais clássicos mais altos do Nepal — uma escalada constante recompensada com vista para cinco picos de 8.000 metros.",
     "stages": [
       [
-        "Lukla, Zatrwa La and the Hinku Valley",
-        "Turn away from the main Khumbu trails through Chutanga and over Zatrwa La (~4,610 m) into the wooded Hinku Valley past Kothe (Gothey) and Thangnak (Thagnag)."
+        "Lukla, Zatrwa La e o Vale de Hinku",
+        "Afaste-se das trilhas principais do Khumbu por Chutanga e pelo Zatrwa La (~4.610 m) rumo ao arborizado Vale de Hinku, passando por Kothe (Gothey) e Thangnak (Thagnag)."
       ],
       [
-        "Khare, Mera La and high camp",
-        "Pause for acclimatisation and glacier skills at Khare (~5,000 m), climb past Mera La onto the broad Mera Glacier to high camp, and return via Kothe to Lukla."
+        "Khare, Mera La e acampamento alto",
+        "Faça pausa para aclimatação e prática em geleira em Khare (~5.000 m), suba além do Mera La pela ampla Geleira do Mera até o acampamento alto e retorne via Kothe até Lukla."
       ]
     ],
-    "preparation": "Mera Peak is less steep technically than Island Peak or Lobuche East, yet demands strong endurance above 6,000 m in cold pre-dawn glacier conditions. Share your high-altitude background and ask about double-boot rental options in Kathmandu or Khare.",
+    "preparation": "O Mera Peak é tecnicamente menos íngreme que o Island Peak ou o Lobuche East, mas exige forte resistência acima de 6.000 m em frio intenso na geleira antes do amanhecer. Compartilhe seu histórico em alta altitude e pergunte sobre opções de aluguel de botas duplas em Katmandu ou Khare.",
     "includes": [
-      "Airport transfers and three nights in Kathmandu with breakfast",
-      "Return flights to Lukla and climbing permit"
+      "Traslados de aeroporto e três noites em Katmandu com café da manhã",
+      "Voos de ida e volta a Lukla e permissão de escalada"
     ],
     "excludes": [
-      "Lunch and dinner in Kathmandu",
-      "Visa, personal climbing kit and travel insurance"
+      "Almoço e jantar em Katmandu",
+      "Visto, equipamento pessoal de escalada e seguro viagem"
     ],
-    "question": "How much time is set aside at Khare and which climbing equipment can I hire?",
-    "caveat": "Mera has three distinct tops—Mera Central (6,461 m, the standard commercial summit), Mera North (6,476 m) and Mera South (6,065 m)—while the NMA register lists 6,470 m. We confirm which summit and weather contingency days your plan targets."
+    "question": "Quanto tempo fica reservado em Khare e quais equipamentos de escalada posso alugar?",
+    "caveat": "O Mera possui três cumes distintos — Mera Central (6.461 m, o cume comercial padrão), Mera Norte (6.476 m) e Mera Sul (6.065 m) — enquanto o registro da NMA indica 6.470 m. Confirmamos qual cume e quais dias de contingência climática o seu plano contempla."
   },
   "island-peak-kongma-la": {
-    "name": "Island Peak via Everest Base Camp & Kongma La",
+    "name": "Island Peak via Acampamento-Base do Everest e Kongma La",
     "landmark": "Island Peak",
     "elevationFeature": "Imja Tse",
-    "angle": "Adds EBC, Kala Patthar & Kongma La crossing",
-    "summary": "Pair the iconic Khumbu approach—visiting Everest Base Camp and Kala Patthar—with a high-pass crossing over Kongma La (~5,535 m) straight into Chhukung and the Imja Valley to climb Imja Tse (Island Peak).",
+    "angle": "Inclui EBC, Kala Patthar e travessia do Kongma La",
+    "summary": "Combine a icônica aproximação do Khumbu — visitando o Acampamento-Base do Everest e Kala Patthar — com a travessia do alto passo Kongma La (~5.535 m) diretamente para Chhukung e o Vale do Imja para escalar o Imja Tse (Island Peak).",
     "stages": [
       [
-        "Everest Base Camp and Kala Patthar",
-        "Acclimatise through Namche, Pheriche and Lobuche to Gorak Shep for walks to the Khumbu Glacier and Kala Patthar viewpoint."
+        "Acampamento-Base do Everest e Kala Patthar",
+        "Aclimate-se por Namche, Pheriche e Lobuche até Gorak Shep para caminhadas até a Geleira do Khumbu e o mirante de Kala Patthar."
       ],
       [
-        "Kongma La into the Imja Valley",
-        "Cross rugged Kongma La directly to Chhukung—the final lodge stop before glacier practice at Island Peak Base Camp and the fixed-line climb."
+        "Pelo Kongma La até o Vale do Imja",
+        "Cruze o acidentado Kongma La diretamente até Chhukung — última parada em lodge antes da prática em geleira no Acampamento-Base do Island Peak e da escalada em cordas fixas."
       ]
     ],
-    "preparation": "Combining consecutive 5,500 m trekking days with a glaciated 6,000 m peak demands strong aerobic conditioning and fixed-line readiness. We always plan a lower valley bypass via Dingboche if Kongma La is snowbound.",
+    "preparation": "Combinar dias consecutivos de trekking a 5.500 m com um pico glacial de 6.000 m exige ótimo condicionamento aeróbico e preparo em cordas fixas. Sempre prevemos um desvio pelo vale mais baixo via Dingboche caso o Kongma La esteja fechado por neve.",
     "includes": [
-      "Airport transfers and three nights in Kathmandu with breakfast",
-      "Return flights to Lukla and climbing permit"
+      "Traslados de aeroporto e três noites em Katmandu com café da manhã",
+      "Voos de ida e volta a Lukla e permissão de escalada"
     ],
     "excludes": [
-      "Lunch and dinner in Kathmandu",
-      "Visa, personal climbing kit and travel insurance"
+      "Almoço e jantar em Katmandu",
+      "Visto, equipamento pessoal de escalada e seguro viagem"
     ],
-    "question": "How would a change of plan at Kongma La affect the days available for Island Peak?",
-    "caveat": "We confirm contingency days for Kongma La, summit weather and Lukla flights in your written schedule."
+    "question": "Como uma mudança de plano no Kongma La afetaria os dias disponíveis para o Island Peak?",
+    "caveat": "Confirmamos no cronograma por escrito dias de contingência para o Kongma La, clima de cume e voos a Lukla."
   },
   "tent-peak": {
     "name": "Tent Peak",
     "landmark": "Tharpu Chuli (Tent Peak)",
     "elevationFeature": "Tharpu Chuli",
-    "angle": "Annapurna Sanctuary snow peak · Tharpu Chuli",
-    "summary": "Extend the classic Annapurna Sanctuary trail into a climb of Tharpu Chuli (Tent Peak)—rising right in the centre of the glacial amphitheatre surrounded by Annapurna I, Machhapuchhre and Hiunchuli.",
+    "angle": "Pico de neve no Santuário do Annapurna · Tharpu Chuli",
+    "summary": "Estenda a clássica trilha do Santuário do Annapurna para escalar o Tharpu Chuli (Tent Peak) — erguendo-se bem no centro do anfiteatro glacial cercado pelo Annapurna I, Machhapuchhre e Hiunchuli.",
     "stages": [
       [
-        "Up the Modi Khola to the Sanctuary",
-        "Follow teahouse trails above Chhomrong into Annapurna Base Camp beneath the colossal south face of Annapurna I."
+        "Subindo o Modi Khola até o Santuário",
+        "Siga trilhas de lodges acima de Chhomrong até o Acampamento-Base do Annapurna sob a colossal face sul do Annapurna I."
       ],
       [
-        "Tharpu Chuli base and high camp",
-        "Leave the trekking lodges for tented base camp and high camp on the mountain’s flanks for the snow-ridge climb, descending back down the Modi Khola via Dovan."
+        "Acampamento-base e acampamento alto do Tharpu Chuli",
+        "Deixe os lodges de trekking rumo a acampamento-base e acampamento alto em barracas nas encostas da montanha para a escalada em crista de neve, descendo de volta pelo Modi Khola via Dovan."
       ]
     ],
-    "preparation": "Share your prior snow and crampon experience. We detail the transition from teahouses to tents above ABC, porter allowances, current NMA permit requirements for sub-5,800 m peaks, and technical gear hire.",
+    "preparation": "Compartilhe sua experiência prévia em neve e crampons. Detalhamos a transição de lodges para barracas acima do ABC, franquias de carregadores, regras atuais de permissão da NMA para picos abaixo de 5.800 m e aluguel de equipamento técnico.",
     "includes": [
-      "Airport transfers and three nights in Kathmandu with breakfast",
-      "Two nights in Pokhara and a flight back to Kathmandu"
+      "Traslados de aeroporto e três noites em Katmandu com café da manhã",
+      "Duas noites em Pokhara e voo de volta a Katmandu"
     ],
     "excludes": [
-      "Lunch and dinner in Kathmandu",
-      "Visa, personal kit and travel insurance"
+      "Almoço e jantar em Katmandu",
+      "Visto, equipamento pessoal e seguro viagem"
     ],
-    "question": "Where does the lodge walk end and the camping section begin?"
+    "question": "Onde termina a caminhada em lodges e onde começa o trecho de acampamento?"
   },
   "chulu-east": {
     "name": "Chulu East",
     "landmark": "Chulu East",
     "elevationFeature": "Chulu East",
-    "angle": "Remote Damodar climb · Nar Phu & Tilicho exit",
-    "summary": "A remote trans-Himalayan climbing circuit through the restricted valleys of Nar and Phu onto the Chulu massif, returning past high-altitude Tilicho Lake and rugged Mesokanto La towards Jomsom.",
+    "angle": "Escalada remota no Damodar · Nar Phu e saída por Tilicho",
+    "summary": "Um circuito remoto de escalada trans-himalaio pelos vales restritos de Nar e Phu rumo ao maciço do Chulu, retornando pelo elevado Lago Tilicho e pelo acidentado Mesokanto La em direção a Jomsom.",
     "stages": [
       [
-        "Nar, Phu and Kang La",
-        "Leave the Annapurna Circuit at Koto to walk through Nar and Phu under a Restricted Area Permit, crossing Kang La towards the Chulu climbing camps."
+        "Nar, Phu e Kang La",
+        "Deixe o Circuito do Annapurna em Koto para caminhar por Nar e Phu sob Permissão de Área Restrita, cruzando o Kang La em direção aos acampamentos de escalada do Chulu."
       ],
       [
-        "Climb and Tilicho Lake exit",
-        "After the summit bid on the Chulu massif, the proposed return skirts Tilicho Lake (~4,919 m) and crosses technical Mesokanto La down to Jomsom."
+        "Escalada e saída pelo Lago Tilicho",
+        "Após a tentativa de cume no maciço do Chulu, o retorno proposto contorna o Lago Tilicho (~4.919 m) e cruza o técnico Mesokanto La descendo até Jomsom."
       ]
     ],
-    "preparation": "Requires solid snow/ice climbing skills, Nar Phu restricted permits and flexibility for Mesokanto La, which is frequently closed by deep snow (with Thorong La serving as the established alternate exit).",
+    "preparation": "Exige sólido domínio em escalada em neve e gelo, permissões restritas de Nar Phu e flexibilidade para o Mesokanto La, que frequentemente fecha por neve profunda (com o Thorong La servindo como saída alternativa consolidada).",
     "includes": [
-      "Airport transfers and three nights in Kathmandu with breakfast",
-      "Flights from Jomsom to Pokhara and on to Kathmandu"
+      "Traslados de aeroporto e três noites em Katmandu com café da manhã",
+      "Voos de Jomsom para Pokhara e de lá para Katmandu"
     ],
     "excludes": [
-      "Lunch and dinner in Kathmandu",
-      "Laundry, showers and battery charging"
+      "Almoço e jantar em Katmandu",
+      "Lavanderia, banhos quentes e recarga de baterias"
     ],
-    "question": "Which permits cover Nar Phu and what is the alternative if Mesokanto La is closed?",
-    "caveat": "NMA and Nepal Department of Tourism permit registers list Chulu East at 6,584 m (labelled Chulu Central in The Himalayan Database), while some maps label the 6,429 m southeast point as Chulu East and Chulu Far East sits separately at 6,038–6,059 m. We confirm exact summit coordinates, NMA permit peak and the Thorong La fallback if Mesokanto La is snowbound."
+    "question": "Quais permissões cobrem Nar Phu e qual é a alternativa se o Mesokanto La estiver fechado?",
+    "caveat": "Os registros de permissão da NMA e do Department of Tourism do Nepal listam o Chulu East a 6.584 m (chamado Chulu Central no The Himalayan Database), enquanto alguns mapas rotulam o ponto sudeste de 6.429 m como Chulu East e o Chulu Far East fica à parte a 6.038–6.059 m. Confirmamos por escrito as coordenadas exatas do cume, o pico da permissão NMA e a alternativa pelo Thorong La caso o Mesokanto La esteja bloqueado por neve."
   },
   "chulu-west": {
     "name": "Chulu West",
     "landmark": "Chulu West",
     "elevationFeature": "Chulu West",
-    "angle": "Manang glacier peak + Thorong La circuit finish",
-    "summary": "Approach the western snow slopes of the Damodar Himal through the dry rain-shadow valley of Manang, climb Chulu West (6,419 m), then rejoin the Annapurna Circuit over Thorong La into Mustang.",
+    "angle": "Pico glacial em Manang + conclusão pelo circuito do Thorong La",
+    "summary": "Aproxime-se das encostas nevadas ocidentais do Damodar Himal pelo vale seco em sombra de chuva de Manang, escale o Chulu West (6.419 m) e retome o Circuito do Annapurna pelo Thorong La até Mustang.",
     "stages": [
       [
-        "Manang Valley and Chulu camps",
-        "Acclimatise up the Marsyangdi to Manang, then turn north off the main circuit into tented base and high camps on Chulu West’s glaciated flank."
+        "Vale de Manang e acampamentos do Chulu",
+        "Aclimate-se subindo o Marsyangdi até Manang e depois desvie para o norte fora do circuito principal rumo a acampamentos base e alto em barracas no flanco glacial do Chulu West."
       ],
       [
-        "Thorong La to Jomsom",
-        "After descending from the climb, cross Thorong La (5,416 m) down to Muktinath and return via Jomsom and Pokhara."
+        "Do Thorong La a Jomsom",
+        "Após descer da escalada, atravesse o Thorong La (5.416 m) até Muktinath e retorne via Jomsom e Pokhara."
       ]
     ],
-    "preparation": "Chulu West is a sustained, physically demanding 6,400 m snow climb followed by a 5,400 m pass crossing. We outline recovery days between peak and pass plus wind-sensitive Jomsom flight buffers.",
+    "preparation": "O Chulu West é uma escalada em neve sustentada e fisicamente exigente de 6.400 m seguida por uma travessia de passo de 5.400 m. Prevemos dias de recuperação entre o pico e o passo, além de dias de margem para os voos de Jomsom, sensíveis ao vento.",
     "includes": [
-      "Airport transfers and three nights in Kathmandu with breakfast",
-      "Flights from Jomsom to Pokhara and on to Kathmandu"
+      "Traslados de aeroporto e três noites em Katmandu com café da manhã",
+      "Voos de Jomsom para Pokhara e de lá para Katmandu"
     ],
     "excludes": [
-      "Lunch and dinner in Kathmandu",
-      "Laundry, showers and battery charging"
+      "Almoço e jantar em Katmandu",
+      "Lavanderia, banhos quentes e recarga de baterias"
     ],
-    "question": "How much time do we have between the Chulu West climb and Thorong La?"
+    "question": "Quanto tempo temos entre a escalada do Chulu West e o Thorong La?"
   },
   "naya-kanga": {
     "name": "Naya Kanga",
     "landmark": "Naya Kanga",
     "elevationFeature": "Naya Kanga",
-    "angle": "Road-accessed Langtang snow peak · no flights",
-    "summary": "Climb a sharp, scenic snow-and-ice summit rising directly on the southern wall of Langtang National Park above Ganja La—accessed by road from Kathmandu with views stretching across to Shishapangma in Tibet.",
+    "angle": "Pico de neve em Langtang com acesso por estrada · sem voos",
+    "summary": "Escale um cume afilado e cênico de neve e gelo erguendo-se diretamente na parede sul do Parque Nacional de Langtang acima do Ganja La — com acesso por estrada a partir de Katmandu e vistas que alcançam o Shishapangma no Tibete.",
     "stages": [
       [
-        "Along the Langtang Khola",
-        "Trek through forest via Lama Hotel to Kyanjin Gompa, using an acclimatisation walk towards Tserko Ri before moving south."
+        "Ao longo do Langtang Khola",
+        "Caminhe pela floresta via Lama Hotel até Kyanjin Gompa, fazendo uma caminhada de aclimatação rumo ao Tserko Ri antes de seguir para o sul."
       ],
       [
-        "Nyengang Kharka and summit climb",
-        "Cross the river towards tented camps above Nyengang Kharka for the technical ascent of Naya Kanga (Ganja La Chuli), descending out towards Thulo Syabru."
+        "Nyengang Kharka e escalada ao cume",
+        "Cruze o rio em direção aos acampamentos em barracas acima de Nyengang Kharka para a ascensão técnica do Naya Kanga (Ganja La Chuli), descendo rumo a Thulo Syabru."
       ]
     ],
-    "preparation": "Naya Kanga involves steep snow and ice slopes requiring crampons, ice axe and rope competence. Share your recent climbs so we can confirm camp elevations above Kyanjin and exit road transfers.",
+    "preparation": "O Naya Kanga envolve encostas íngremes de neve e gelo que exigem crampons, piolet e segurança em corda. Compartilhe suas escaladas recentes para confirmarmos as altitudes dos acampamentos acima de Kyanjin e os traslados rodoviários de saída.",
     "includes": [
-      "Airport transfers and three nights in Kathmandu with breakfast",
-      "Approach transport and climbing permit"
+      "Traslados de aeroporto e três noites em Katmandu com café da manhã",
+      "Transporte de aproximação e permissão de escalada"
     ],
     "excludes": [
-      "Lunch and dinner in Kathmandu",
-      "Laundry, showers and battery charging"
+      "Almoço e jantar em Katmandu",
+      "Lavanderia, banhos quentes e recarga de baterias"
     ],
-    "question": "Which camp would we use for Naya Kanga and where does the return walk finish?",
-    "caveat": "We confirm exact camp heights between Kyanjin, Nyengang Kharka and high camp in your written daily itinerary."
+    "question": "Qual acampamento usaríamos para o Naya Kanga e onde termina a caminhada de retorno?",
+    "caveat": "Confirmamos no itinerário diário por escrito as altitudes exatas de acampamento entre Kyanjin, Nyengang Kharka e o acampamento alto."
   },
   "pisang-peak": {
     "name": "Pisang Peak",
     "landmark": "Pisang Peak",
     "elevationFeature": "Pisang Peak",
-    "angle": "Annapurna Circuit pyramid + Thorong La crossing",
-    "summary": "Climb the striking snow pyramid towering directly above Upper Pisang village facing Annapurna II, III and IV, then continue west through Manang and over Thorong La into Mustang.",
+    "angle": "Pirâmide no Circuito do Annapurna + travessia do Thorong La",
+    "summary": "Escale a marcante pirâmide de neve que se ergue logo acima do vilarejo de Upper Pisang diante dos Annapurnas II, III e IV, prosseguindo depois para oeste por Manang e pelo Thorong La até Mustang.",
     "stages": [
       [
-        "Above Upper Pisang",
-        "Follow the Marsyangdi from Dharapani to Pisang, leaving the main trail for pine-fringed base camp and high camp on Pisang Peak’s western shoulder."
+        "Acima de Upper Pisang",
+        "Siga o Marsyangdi de Dharapani até Pisang, deixando a trilha principal rumo ao acampamento-base cercado de pinheiros e ao acampamento alto no ombro oeste do Pisang Peak."
       ],
       [
-        "Rejoining the circuit over Thorong La",
-        "Return to the circuit trail past Manang to cross Thorong La (5,416 m) into Muktinath, flying out from Jomsom via Pokhara."
+        "Retomando o circuito pelo Thorong La",
+        "Volte à trilha do circuito passando por Manang para atravessar o Thorong La (5.416 m) até Muktinath, voando de volta a partir de Jomsom via Pokhara."
       ]
     ],
-    "preparation": "Pisang Peak features an exposed, steady snow-and-ice summit ridge requiring crampon and fixed-line confidence. We build weather buffer days between the climb, Thorong La and the Jomsom flight.",
+    "preparation": "O Pisang Peak apresenta uma crista de cume em neve e gelo exposta e contínua que exige confiança com crampons e cordas fixas. Incluímos dias de margem climática entre a escalada, o Thorong La e o voo a partir de Jomsom.",
     "includes": [
-      "Airport transfers and three nights in Kathmandu with breakfast",
-      "Flights from Jomsom to Pokhara and on to Kathmandu"
+      "Traslados de aeroporto e três noites em Katmandu com café da manhã",
+      "Voos de Jomsom para Pokhara e de lá para Katmandu"
     ],
     "excludes": [
-      "Lunch and dinner in Kathmandu",
-      "Laundry, showers and battery charging"
+      "Almoço e jantar em Katmandu",
+      "Lavanderia, banhos quentes e recarga de baterias"
     ],
-    "question": "How do the days above Pisang fit into the rest of the Annapurna Circuit?"
+    "question": "Como os dias acima de Pisang se encaixam no restante do Circuito do Annapurna?"
   },
   "yala-peak": {
     "name": "Yala Peak",
     "landmark": "Yala Peak",
     "elevationFeature": "Yala Peak",
-    "angle": "Introductory Langtang snow peak · no flights",
-    "summary": "A two-week overland journey into Langtang National Park—widely chosen as a first Himalayan snow climb above Kyanjin Gompa, with panoramic views of Langtang Lirung and Shishapangma.",
+    "angle": "Pico introdutório de neve em Langtang · sem voos",
+    "summary": "Uma jornada terrestre de duas semanas no Parque Nacional de Langtang — muito escolhida como primeira escalada em neve no Himalaia acima de Kyanjin Gompa, com vistas panorâmicas do Langtang Lirung e do Shishapangma.",
     "stages": [
       [
-        "Up the Langtang Valley to Kyanjin",
-        "Drive to Syabrubesi and walk through forested gorges via Lama Hotel to Kyanjin Gompa with an acclimatisation day in the upper valley."
+        "Subindo o Vale de Langtang até Kyanjin",
+        "Siga por estrada até Syabrubesi e caminhe por desfiladeiros florestados via Lama Hotel até Kyanjin Gompa, com um dia de aclimatação no alto do vale."
       ],
       [
-        "Yala Base Camp and climb",
-        "Ascend to tented Yala Base Camp for a separate summit day above the glacier, returning down the valley with time in Kathmandu."
+        "Acampamento-Base do Yala e escalada",
+        "Suba até o Acampamento-Base do Yala em barracas para um dia dedicado de cume acima da geleira, retornando pelo vale com tempo em Katmandu."
       ]
     ],
-    "preparation": "Yala Peak is an approachable step onto Himalayan snow for fit trekkers, though steep final rock/snow pitches still require crampons, harness and guide instruction. We confirm current seasonal permit rules for sub-5,800 m peaks.",
+    "preparation": "O Yala Peak é um passo acessível rumo à neve himalaia para praticantes de trekking bem preparados, mas os trechos finais íngremes de rocha e neve ainda exigem crampons, arnês e instrução do guia. Confirmamos as regras sazonais vigentes de permissão para picos abaixo de 5.800 m.",
     "includes": [
-      "Airport transfers and three nights in Kathmandu with breakfast",
-      "Approach transport and climbing permit"
+      "Traslados de aeroporto e três noites em Katmandu com café da manhã",
+      "Transporte de aproximação e permissão de escalada"
     ],
     "excludes": [
-      "Lunch and dinner in Kathmandu",
-      "Laundry, showers and battery charging"
+      "Almoço e jantar em Katmandu",
+      "Lavanderia, banhos quentes e recarga de baterias"
     ],
-    "question": "What experience is expected for Yala and what will we carry to camp?",
-    "caveat": "Nepal’s official Department of Tourism register lists Yala Peak at 5,732 m (28°14′24″N, 85°37′33″E), while many commercial climbs turn around on a lower southern trekking top near 5,500–5,520 m. We confirm your exact target summit, technical kit list and current sub-5,800 m permit and garbage-deposit rules in writing."
+    "question": "Qual experiência é esperada para o Yala e o que carregamos até o acampamento?",
+    "caveat": "O registro oficial do Department of Tourism do Nepal lista o Yala Peak a 5.732 m (28°14′24″N, 85°37′33″E), enquanto muitas escaladas comerciais retornam de um cume sul mais baixo de trekking por volta de 5.500–5.520 m. Confirmamos por escrito seu cume-alvo exato, a lista de equipamento técnico e as regras atuais de permissão e depósito de lixo para picos abaixo de 5.800 m."
   },
   "singu-chuli": {
     "name": "Singu Chuli",
     "landmark": "Singu Chuli",
     "elevationFeature": "Singu Chuli",
-    "angle": "Steep fluted 6,500 m peak deep in Annapurna Sanctuary",
-    "summary": "Known as Fluted Peak, Singu Chuli is a steep, committing 6,500 m alpine objective rising deep inside the Annapurna Sanctuary—reached via Poon Hill and the Modi Khola.",
+    "angle": "Íngreme pico canelado de 6.500 m no interior do Santuário do Annapurna",
+    "summary": "Conhecido como Fluted Peak, o Singu Chuli é um objetivo alpino íngreme e comprometedor de 6.500 m no coração do Santuário do Annapurna — alcançado via Poon Hill e Modi Khola.",
     "stages": [
       [
-        "Poon Hill to Annapurna Base Camp",
-        "Warm up across the Ghorepani ridge and Poon Hill lookout, cross through Chhomrong and follow the Modi Khola into the Sanctuary lodges."
+        "De Poon Hill ao Acampamento-Base do Annapurna",
+        "Faça o aquecimento pela crista de Ghorepani e pelo mirante de Poon Hill, passe por Chhomrong e siga o Modi Khola até os lodges do Santuário."
       ],
       [
-        "High camps on Fluted Peak",
-        "Move beyond the trekking lodges into expedition-style base and high camps above the glacier for the technical ascent, descending back past the Tent Peak camp area."
+        "Acampamentos altos no Fluted Peak",
+        "Avance além dos lodges de trekking para acampamento-base e acampamentos altos em estilo expedição acima da geleira para a ascensão técnica, descendo de volta pela área de acampamento do Tent Peak."
       ]
     ],
-    "preparation": "Singu Chuli is substantially steeper and more technical than neighbouring Tharpu Chuli (Tent Peak). Share your previous steep snow, ice and multi-camp climbing experience so we can confirm camp structure and climbing guide ratios.",
+    "preparation": "O Singu Chuli é substancialmente mais íngreme e técnico do que o vizinho Tharpu Chuli (Tent Peak). Compartilhe sua experiência prévia em neve íngreme, gelo e escaladas com múltiplos acampamentos para confirmarmos a estrutura de acampamentos e a proporção de guias de escalada.",
     "includes": [
-      "Airport transfers and three nights in Kathmandu with breakfast",
-      "Two nights in Pokhara and a flight back to Kathmandu"
+      "Traslados de aeroporto e três noites em Katmandu com café da manhã",
+      "Duas noites em Pokhara e voo de volta a Katmandu"
     ],
     "excludes": [
-      "Lunch and dinner in Kathmandu",
-      "Laundry, showers and battery charging"
+      "Almoço e jantar em Katmandu",
+      "Lavanderia, banhos quentes e recarga de baterias"
     ],
-    "question": "How does the Singu Chuli climb differ from the Tent Peak option?",
-    "caveat": "We confirm where the climbing approach branches from the Tharpu Chuli camp area, high-camp logistics and weather buffer days in writing."
+    "question": "Como a escalada do Singu Chuli difere da opção do Tent Peak?",
+    "caveat": "Confirmamos por escrito onde a aproximação se separa da área de acampamento do Tharpu Chuli, a logística dos acampamentos altos e os dias de margem climática."
   },
   "everest-helicopter": {
-    "name": "Everest by helicopter",
+    "name": "Everest de helicóptero",
     "landmark": "Lukla",
-    "elevationFeature": "EBC & Kala Patthar",
-    "angle": "Single-day scenic Khumbu flight from Kathmandu",
-    "summary": "Fly from Kathmandu via Lukla into the Khumbu Valley for close aerial views of the Everest range in a single day—without multi-week trekking.",
+    "elevationFeature": "EBC e Kala Patthar",
+    "angle": "Voo panorâmico de um dia pelo Khumbu saindo de Katmandu",
+    "summary": "Voe de Katmandu via Lukla para o Vale do Khumbu e aprecie de perto vistas aéreas da cordilheira do Everest em um único dia — sem semanas de trekking.",
     "stages": [
       [
-        "Kathmandu into the upper Khumbu",
-        "Depart Kathmandu via Lukla (~2,860 m) and follow the Dudh Koshi and Imja valleys past Pheriche (~4,371 m, used for passenger shuttles when weight limits apply) for a scenic aerial overflight (~5,300–5,500 m) above the Khumbu Glacier, Everest Base Camp and Kala Patthar."
+        "De Katmandu ao alto Khumbu",
+        "Decole de Katmandu via Lukla (~2.860 m) e acompanhe os vales do Dudh Koshi e do Imja passando por Pheriche (~4.371 m, usada para translados em revezamento de passageiros quando se aplicam limites de peso) para um sobrevoo panorâmico (~5.300–5.500 m) acima da Geleira do Khumbu, do Acampamento-Base do Everest e de Kala Patthar."
       ],
       [
-        "Syangboche stop and return",
-        "Descend for a planned viewing or breakfast break near Syangboche / Hotel Everest View (~3,880 m) before return refuelling at Lukla and flight back to Kathmandu, subject to VFR weather and CAAN rules."
+        "Parada em Syangboche e retorno",
+        "Desça para uma parada prevista de observação ou café da manhã perto de Syangboche / Hotel Everest View (~3.880 m) antes do reabastecimento de volta em Lukla e retorno a Katmandu, sujeito ao clima VFR e às normas da CAAN."
       ]
     ],
-    "preparation": "Share your passenger count, flexible date window and any mobility or access needs. We confirm passenger weight/baggage limits, private vs. shared charter terms, permitted stops and written weather-cancellation policies before booking.",
+    "preparation": "Informe o número de passageiros, uma janela flexível de datas e eventuais necessidades de mobilidade ou acesso. Confirmamos limites de peso e bagagem, termos de fretamento privativo vs. compartilhado, pousos permitidos e política escrita de cancelamento por clima antes da reserva.",
     "includes": [
-      "Kathmandu airport transfers",
-      "Aviation taxes and government VAT"
+      "Traslados ao aeroporto em Katmandu",
+      "Taxas de aviação e imposto governamental VAT"
     ],
     "excludes": [
-      "International flights, visas and personal insurance",
-      "Lunch and dinner in Kathmandu"
+      "Voos internacionais, vistos e seguro pessoal",
+      "Almoço e jantar em Katmandu"
     ],
-    "question": "What flight path and stops are currently permitted, and what happens if the flight cannot go ahead?",
-    "caveat": "Sightseeing landings directly at Everest Base Camp are prohibited; scenic flights overfly EBC and Kala Patthar (~5,300–5,500 m) while landings at Syangboche (~3,880 m), Pheriche (~4,371 m) or regulated Kala Patthar shuttles depend on VFR weather, payload limits and current CAAN regulations. No specific landing or maximum flight ceiling is guaranteed."
+    "question": "Qual trajeto e quais paradas são permitidos atualmente, e o que acontece se o voo não puder ocorrer?",
+    "caveat": "Pousos panorâmicos diretamente no Acampamento-Base do Everest são proibidos; voos turísticos sobrevoam EBC e Kala Patthar (~5.300–5.500 m), enquanto pousos em Syangboche (~3.880 m), Pheriche (~4.371 m) ou shuttles regulamentados em Kala Patthar dependem do clima VFR, limites de carga útil e normas vigentes da CAAN. Nenhum pouso específico ou teto máximo de voo é garantido."
   },
   "everest-expedition": {
-    "name": "Everest Expedition",
-    "landmark": "Mount Everest",
+    "name": "Expedição ao Everest",
+    "landmark": "Monte Everest",
     "elevationFeature": "Everest",
-    "angle": "Nepal South Col route · bespoke 8,000 m enquiry",
-    "summary": "Follow the classic Khumbu trail past Tengboche monastery to Everest Base Camp on the Khumbu Glacier—the launching point for six weeks of acclimatisation rotations and a South Col ascent.",
+    "angle": "Rota nepalesa do Colo Sul · consulta sob medida de 8.000 m",
+    "summary": "Siga a clássica trilha do Khumbu passando pelo mosteiro de Tengboche até o Acampamento-Base do Everest na Geleira do Khumbu — ponto de partida para seis semanas de rotações de aclimatação e ascensão pelo Colo Sul.",
     "stages": [
       [
-        "Lukla to Namche Bazaar",
-        "Cross the Dudh Koshi suspension bridges and climb to Namche Bazaar, with an acclimatisation day in the Sherpa capital."
+        "De Lukla a Namche Bazaar",
+        "Cruze as pontes suspensas do Dudh Koshi e suba a Namche Bazaar, com um dia de aclimatação na capital sherpa."
       ],
       [
-        "Tengboche to Gorak Shep",
-        "Continue past Tengboche monastery, Pheriche and Lobuche along the rocky moraine of the Khumbu Glacier."
+        "De Tengboche a Gorak Shep",
+        "Continue passando pelo mosteiro de Tengboche, Pheriche e Lobuche ao longo da morena rochosa da Geleira do Khumbu."
       ],
       [
-        "Everest Base Camp and South Col climbing window",
-        "Settle into tented base camp inside Sagarmatha National Park. Days 11 to 52 are reserved for Khumbu Icefall rotations, high camps and weather windows before walking out to Lukla."
+        "Acampamento-Base do Everest e janela de escalada do Colo Sul",
+        "Instale-se no acampamento-base em barracas dentro do Parque Nacional de Sagarmatha. Os dias 11 a 52 ficam reservados para rotações na Cascata de Gelo do Khumbu, acampamentos altos e janelas climáticas antes de retornar a pé até Lukla."
       ]
     ],
-    "preparation": "Before planning an Everest climb together, we review extensive climbing experience above 7,000 m. Include dates, routes and roles from prior climbs, and let us know whether you want full guided support or base-camp logistics only.",
+    "preparation": "Antes de planejar uma escalada ao Everest juntos, avaliamos ampla experiência prévia em montanhas acima de 7.000 m. Inclua datas, rotas e funções em escaladas anteriores e diga se procura apoio totalmente guiado ou apenas logística de acampamento-base.",
     "includes": [
-      "Return flights between Kathmandu and Lukla",
-      "Climbing permit and route fees",
-      "An individual base camp tent and a climbing Sherpa per member"
+      "Voos de ida e volta entre Katmandu e Lukla",
+      "Permissão de escalada e taxas de rota",
+      "Barraca individual no acampamento-base e um sherpa de escalada por membro"
     ],
     "excludes": [
-      "International flights",
-      "Personal climbing kit and insurance",
-      "Staff tips and summit bonus"
+      "Voos internacionais",
+      "Equipamento pessoal de escalada e seguro",
+      "Gorjetas da equipe e bônus de cume"
     ],
-    "question": "Which previous expeditions would you like to review, and what support is available beyond base camp?",
-    "caveat": "Services such as supplemental oxygen schedules, extra bottles, base-camp Wi-Fi, high-altitude rescue cover and summit bonuses are itemised in writing before you confirm."
+    "question": "Quais expedições anteriores vocês gostariam de avaliar, e qual apoio está disponível além do acampamento-base?",
+    "caveat": "Serviços como cronogramas de oxigênio suplementar, cilindros extras, Wi-Fi no acampamento-base, cobertura de resgate em alta altitude e bônus de cume são detalhados por escrito antes da confirmação."
   },
   "cho-oyu": {
     "name": "Cho Oyu",
     "landmark": "Cho Oyu",
     "elevationFeature": "Cho Oyu",
-    "angle": "Tibet plateau approach via Lhasa · CTMA permit",
-    "summary": "Approach the world’s sixth-highest mountain from Tibet (China)—acclimatising culturally in Lhasa before driving west past Shigatse across the plateau to Xegar and Cho Oyu’s road-accessible Chinese Base Camp.",
+    "angle": "Aproximação pelo planalto tibetano via Lhasa · permissão CTMA",
+    "summary": "Aproxime-se da sexta montanha mais alta do mundo pelo Tibete (China) — aclimatando-se culturalmente em Lhasa antes de seguir por estrada para oeste por Shigatse pelo planalto até Xegar e o Acampamento-Base Chinês do Cho Oyu, acessível por veículo.",
     "stages": [
       [
-        "Lhasa acclimatisation",
-        "Spend two days at ~3,650 m visiting cultural sites such as Potala Palace and Jokhang Temple before gaining plateau elevation."
+        "Aclimatação em Lhasa",
+        "Passe dois dias a ~3.650 m visitando marcos culturais como o Palácio de Potala e o Templo Jokhang antes de ganhar altitude no planalto."
       ],
       [
-        "Xegar to Chinese and Advanced Base Camp",
-        "Drive west along the Yarlung Tsangpo corridor to Xegar, separating lower Chinese Base Camp from Advanced Base Camp with staged yak-supported moves."
+        "De Xegar aos Acampamentos-Base Chinês e Avançado",
+        "Siga de veículo para oeste pelo corredor do Yarlung Tsangpo até Xegar, separando o Acampamento-Base Chinês inferior do Acampamento-Base Avançado em deslocamentos graduais com apoio de iaques."
       ],
       [
-        "Cho Oyu climbing period and return",
-        "Twenty-five days are reserved for rotations and summit windows on the northwest flank before returning overland towards Kathmandu."
+        "Período de escalada no Cho Oyu e retorno",
+        "Vinte e cinco dias ficam reservados para rotações e janelas de cume no flanco noroeste antes do retorno terrestre em direção a Katmandu."
       ]
     ],
-    "preparation": "We review climbing experience above 7,000 m and verify current China Tibet Mountaineering Association (CTMA) seasonal openings, Tibet permits and local partner logistics before booking flights.",
+    "preparation": "Avaliamos experiência em escaladas acima de 7.000 m e verificamos aberturas sazonais vigentes da China Tibet Mountaineering Association (CTMA), permissões do Tibete e logística de parceiros locais antes da compra de passagens.",
     "includes": [
-      "Climbing permit and Tibet entry fee",
-      "Yak and porter transport between camps on the approach",
-      "An individual tent at base camp"
+      "Permissão de escalada e taxa de entrada no Tibete",
+      "Transporte por iaques e carregadores entre acampamentos na aproximação",
+      "Barraca individual no acampamento-base"
     ],
     "excludes": [
-      "International airfare",
-      "Nepal visa fees",
-      "Personal climbing kit and insurance"
+      "Passagens aéreas internacionais",
+      "Taxas de visto do Nepal",
+      "Equipamento pessoal de escalada e seguro"
     ],
-    "question": "Does the quote include the flight from Kathmandu to Lhasa and the overland journey back to Nepal?",
-    "caveat": "Tibet climbing permits open by seasonal administrative decision—we confirm current access, who books the Kathmandu–Lhasa flight, overland return routing and refund/pivot terms in writing."
+    "question": "O orçamento inclui o voo de Katmandu para Lhasa e o retorno terrestre até o Nepal?",
+    "caveat": "Permissões de escalada no Tibete abrem por decisão administrativa sazonal — confirmamos por escrito o acesso vigente, quem emite o voo Katmandu–Lhasa, a rota terrestre de retorno e as regras de reembolso ou remanejamento."
   },
   "gasherbrum-i": {
     "name": "Gasherbrum I",
     "landmark": "Gasherbrum I",
     "elevationFeature": "Gasherbrum I",
-    "angle": "Karakoram Baltoro approach · Hidden Peak (K5)",
-    "summary": "Traverse the vast 63-kilometre Baltoro Glacier through Central Karakoram National Park to the Gasherbrum group at the head of the Abruzzi Glacier, with nearly a month set aside for Hidden Peak (K5).",
+    "angle": "Aproximação pelo Baltoro no Karakoram · Hidden Peak (K5)",
+    "summary": "Percorra os 63 quilômetros da Geleira Baltoro pelo Parque Nacional do Karakoram Central até o grupo dos Gasherbrums na cabeceira da Geleira Abruzzi, com quase um mês reservado para o Hidden Peak (K5).",
     "stages": [
       [
-        "Islamabad, Skardu and the Braldu Valley",
-        "Travel from Islamabad to Balti hub Skardu and by jeep to Askole, starting the tented glacier walk through Jhola and Paiju."
+        "Islamabad, Skardu e Vale de Braldu",
+        "Viaje de Islamabad ao centro Balti de Skardu e de jipe até Askole, iniciando a caminhada glacial em barracas por Jhola e Paiju."
       ],
       [
-        "Goro II to Gasherbrum Base Camp",
-        "Continue past Urdukas, Goro II and Shagharing to Gasherbrum Base Camp, reserving days 13 to 41 for climbing rotations and weather windows."
+        "De Goro II ao Acampamento-Base do Gasherbrum",
+        "Siga passando por Urdukas, Goro II e Shagharing até o Acampamento-Base do Gasherbrum, reservando os dias 13 a 41 para rotações de escalada e janelas climáticas."
       ],
       [
-        "Return via Askole and Skardu",
-        "Clear base camp and retrace the Baltoro through Goro II and Khuburtze to Askole, Skardu and Islamabad."
+        "Retorno via Askole e Skardu",
+        "Desmonte o acampamento-base e refaça o Baltoro por Goro II e Khuburtze até Askole, Skardu e Islamabad."
       ]
     ],
-    "preparation": "Gasherbrum I and II share the 50-day Baltoro approach. Share your prior 7,000–8,000 m history and confirm whether you want base-camp logistics only or full guided support with our Pakistani ground partner.",
+    "preparation": "Gasherbrum I e II compartilham a aproximação de 50 dias pelo Baltoro. Compartilhe seu histórico em 7.000–8.000 m e informe se busca apenas logística de acampamento-base ou apoio totalmente guiado com nosso parceiro local paquistanês.",
     "includes": [
-      "Climbing permit and park fees",
-      "Porter support to and from base camp",
-      "A climbing Sherpa per member"
+      "Permissão de escalada e taxas de parque",
+      "Apoio de carregadores de ida e volta ao acampamento-base",
+      "Um sherpa de escalada por membro"
     ],
     "excludes": [
-      "Pakistan visa fees",
-      "Lunch and dinner at hotels in Pakistan",
-      "Personal insurance and evacuation costs"
+      "Taxas de visto do Paquistão",
+      "Almoço e jantar em hotéis no Paquistão",
+      "Seguro pessoal e custos de evacuação"
     ],
-    "question": "Which permit and climbing support are specific to Gasherbrum I, and what does the quote cover in Skardu?",
-    "caveat": "Pakistan’s official Gilgit-Baltistan brochure lists 8,068 m while international surveys cite 8,080 m. We confirm your Gasherbrum I-specific permit, local Pakistani handling agency and Skardu hotel/flight contingencies in writing."
+    "question": "Qual permissão e qual apoio de escalada são específicos do Gasherbrum I, e o que o orçamento cobre em Skardu?",
+    "caveat": "O folheto oficial de Gilgit-Baltistão no Paquistão lista 8.068 m, enquanto levantamentos internacionais citam 8.080 m. Confirmamos por escrito sua permissão específica para o Gasherbrum I, a agência local paquistanesa e as contingências de hotel e voo em Skardu."
   },
   "broad-peak": {
     "name": "Broad Peak",
     "landmark": "Broad Peak",
     "elevationFeature": "Broad Peak",
-    "angle": "Baltoro Glacier 8,000er beside K2 & Concordia",
-    "summary": "Rising directly across the Godwin-Austen Glacier from K2 and Gasherbrum IV, Broad Peak (Falchan Kangri) shares the iconic Baltoro Glacier trek to Concordia before turning into its own base camp.",
+    "angle": "Pico de 8.000 m na Geleira Baltoro ao lado do K2 e Concórdia",
+    "summary": "Erguendo-se diretamente do outro lado da Geleira Godwin-Austen diante do K2 e do Gasherbrum IV, o Broad Peak (Falchan Kangri) compartilha o icônico trekking da Geleira Baltoro até Concórdia antes de seguir ao seu próprio acampamento-base.",
     "stages": [
       [
-        "Askole to Paiju",
-        "Travel through Skardu to Askole and trek through Jhola to Paiju, taking a rest day ahead of the Baltoro moraine."
+        "De Askole a Paiju",
+        "Viaje via Skardu até Askole e caminhe por Jhola até Paiju, fazendo um dia de descanso antes da morena do Baltoro."
       ],
       [
-        "Urdukas, Concordia and Broad Peak Base Camp",
-        "Cross the glacier through Urdukas and Goro II to base camp beneath Broad Peak, with 29 days set aside for high-camp rotations."
+        "Urdukas, Concórdia e Acampamento-Base do Broad Peak",
+        "Atravesse a geleira por Urdukas e Goro II até o acampamento-base sob o Broad Peak, com 29 dias reservados para rotações em acampamentos altos."
       ],
       [
-        "Return to Askole and Skardu",
-        "Clear camp and walk out via Khuburtze and Mundung to Askole, continuing by road to Skardu and onwards to Islamabad."
+        "Retorno a Askole e Skardu",
+        "Desmonte o acampamento e caminhe de volta por Khuburtze e Mundung até Askole, prosseguindo por estrada até Skardu e depois para Islamabad."
       ]
     ],
-    "preparation": "Share your prior 7,000–8,000 m background and allow flexibility around weather-sensitive Skardu flights versus Karakoram Highway drives.",
+    "preparation": "Compartilhe seu histórico em 7.000–8.000 m e mantenha flexibilidade entre os voos para Skardu, sensíveis ao clima, e o trajeto rodoviário pela Rodovia do Karakoram.",
     "includes": [
-      "Broad Peak permit and park fees",
-      "Porters to and from base camp",
-      "Hotel accommodation with breakfast in Islamabad and Skardu"
+      "Permissão do Broad Peak e taxas de parque",
+      "Carregadores de ida e volta ao acampamento-base",
+      "Hospedagem em hotel com café da manhã em Islamabad e Skardu"
     ],
     "excludes": [
-      "Lunch and dinner at hotels in Pakistan",
-      "Pakistan visa fees",
-      "Personal insurance and evacuation costs"
+      "Almoço e jantar em hotéis no Paquistão",
+      "Taxas de visto do Paquistão",
+      "Seguro pessoal e custos de evacuação"
     ],
-    "question": "How do we travel from Askole back to Skardu, and which hotel nights does the quote cover?",
-    "caveat": "Broad Peak’s Main Summit stands at 8,051 m under modern international surveys (older Pakistan brochures print 8,047 m [PTDC] or 8,057 m [Gilgit-Baltistan]). Climbs must also distinguish the exposed ridge traverse from the Foresummit / Rocky Summit (~8,028–8,030 m) to the true Main Summit—we confirm target objective, DTS-licensed Pakistani ground partner, current Gilgit-Baltistan individual royalty fees and Askole–Skardu vehicle transfers in writing."
+    "question": "Como viajamos de Askole de volta a Skardu, e quais noites de hotel o orçamento cobre?",
+    "caveat": "O Cume Principal do Broad Peak tem 8.051 m em levantamentos internacionais modernos (materiais antigos do Paquistão imprimem 8.047 m [PTDC] ou 8.057 m [Gilgit-Baltistão]). As escaladas também devem distinguir a travessia de crista exposta do Antecume / Rocky Summit (~8.028–8.030 m) até o verdadeiro Cume Principal — confirmamos por escrito o objetivo-alvo, o parceiro local paquistanês licenciado pelo DTS, as taxas individuais vigentes de Gilgit-Baltistão e os traslados rodoviários Askole–Skardu."
   },
   "shisha-pangma": {
     "name": "Shishapangma",
     "landmark": "Shishapangma",
     "elevationFeature": "Shishapangma",
-    "angle": "Overland Tibet 8,000er via Rasuwagadhi–Kerung",
-    "summary": "The only 8,000-metre peak wholly inside China (Tibet), approached overland north of Kathmandu through Rasuwagadhi–Kerung and Old Tingri to road-accessible Chinese Base Camp and yak-supported Advanced Base Camp.",
+    "angle": "Pico de 8.000 m no Tibete por terra via Rasuwagadhi–Kerung",
+    "summary": "O único pico de 8.000 metros inteiramente situado dentro da China (Tibete), acessado por terra ao norte de Katmandu via Rasuwagadhi–Kerung e Old Tingri até o Acampamento-Base Chinês rodoviário e o Acampamento-Base Avançado com apoio de iaques.",
     "stages": [
       [
-        "Kathmandu to Old Tingri",
-        "Complete Tibet paperwork in Kathmandu before driving north via Timure and Kerung (Gyirong) onto the plateau, pausing to acclimatise at Old Tingri."
+        "De Katmandu a Old Tingri",
+        "Conclua a documentação do Tibete em Katmandu antes de seguir por estrada via Timure e Kerung (Gyirong) até o planalto, pausando para aclimatação em Old Tingri."
       ],
       [
-        "Chinese and Advanced Base Camp",
-        "Drive to lower Chinese Base Camp (~5,000 m), then walk with yaks to Advanced Base Camp for a 20-day climbing window."
+        "Acampamentos-Base Chinês e Avançado",
+        "Siga de veículo ao Acampamento-Base Chinês inferior (~5.000 m) e caminhe com iaques até o Acampamento-Base Avançado para uma janela de escalada de 20 dias."
       ],
       [
-        "Overland return to Kathmandu",
-        "Retrace the plateau highway through Tingri and Kerung back into Nepal, with a debrief day in Kathmandu."
+        "Retorno terrestre a Katmandu",
+        "Refaça a rodovia do planalto por Tingri e Kerung de volta ao Nepal, com um dia de encerramento em Katmandu."
       ]
     ],
-    "preparation": "Shishapangma’s northwest route reaches the Central Summit (~8,008 m) before an exposed ridge traverse to the true Main Summit (8,027 m). Share your prior 7,000 m+ experience and ask for current CTMA access confirmation.",
+    "preparation": "A rota noroeste do Shishapangma alcança o Cume Central (~8.008 m) antes de uma travessia de crista exposta até o verdadeiro Cume Principal (8.027 m). Compartilhe sua experiência prévia acima de 7.000 m+ e solicite confirmação do acesso vigente da CTMA.",
     "includes": [
-      "Climbing permit and Tibet entry fee",
-      "Yak and porter transport between base camps",
-      "Meals on the trek and expedition"
+      "Permissão de escalada e taxa de entrada no Tibete",
+      "Transporte por iaques e carregadores entre os acampamentos-base",
+      "Refeições durante o trekking e a expedição"
     ],
     "excludes": [
-      "International flights",
-      "Nepal entry and re-entry fees",
-      "Personal climbing kit and insurance"
+      "Voos internacionais",
+      "Taxas de entrada e reentrada no Nepal",
+      "Equipamento pessoal de escalada e seguro"
     ],
-    "question": "Which border crossing and entry arrangements are in the current plan, and which summit does the permit cover?",
-    "caveat": "We confirm active border ports (Rasuwagadhi–Kerung), seasonal CTMA permit opening, Central vs. Main Summit objective and China/Tibet partner terms in writing before you book."
+    "question": "Qual posto de fronteira e quais trâmites de entrada constam no plano atual, e qual cume a permissão cobre?",
+    "caveat": "Confirmamos por escrito os postos fronteiriços ativos (Rasuwagadhi–Kerung), a abertura sazonal de permissões da CTMA, o objetivo Cume Central vs. Cume Principal e os termos do parceiro na China/Tibete antes da reserva."
   },
   "annapurna-i": {
     "name": "Annapurna I",
     "landmark": "Annapurna I",
     "elevationFeature": "Annapurna I",
-    "angle": "North Base Camp (Miristi Khola) · heli approach",
-    "summary": "Climb the historic north side of the first 8,000-metre mountain ever summited—approaching Annapurna I North Base Camp in the Miristi Khola (distinct from the southern trekking Sanctuary) via Pokhara, Myagdi’s Tatopani and helicopter.",
+    "angle": "Acampamento-Base Norte (Miristi Khola) · aproximação de helicóptero",
+    "summary": "Escale a histórica face norte da primeira montanha de 8.000 metros jamais conquistada — aproximando-se do Acampamento-Base Norte do Annapurna I no Miristi Khola (distinto do Santuário sul de trekking) via Pokhara, Tatopani em Myagdi e helicóptero.",
     "stages": [
       [
-        "Pokhara to Tatopani (Myagdi)",
-        "Fly from Kathmandu to Pokhara and drive up the Kali Gandaki corridor to Tatopani in Myagdi district ahead of the mountain flight."
+        "De Pokhara a Tatopani (Myagdi)",
+        "Voe de Katmandu a Pokhara e siga por estrada pelo corredor do Kali Gandaki até Tatopani, no distrito de Myagdi, antes do voo de montanha."
       ],
       [
-        "Annapurna I North Base Camp",
-        "Transfer by helicopter into Annapurna I North Base Camp (~4,050–4,190 m, Miristi Khola), reserving days 6 to 37 for acclimatisation and north-face climbing rotations."
+        "Acampamento-Base Norte do Annapurna I",
+        "Faça o traslado de helicóptero para o Acampamento-Base Norte do Annapurna I (~4.050–4.190 m, Miristi Khola), reservando os dias 6 a 37 para aclimatação e rotações na face norte."
       ],
       [
-        "Return via Pokhara",
-        "Fly out by helicopter to Tatopani, drive to Pokhara and return to Kathmandu with a final buffer day."
+        "Retorno via Pokhara",
+        "Retorne de helicóptero a Tatopani, siga de veículo a Pokhara e volte a Katmandu com um dia final de margem."
       ]
     ],
-    "preparation": "Annapurna I’s north face carries serious objective avalanche exposure and demands verified 7,000–8,000 m climbing history. Because helicopter insertion accelerates elevation gain, we plan careful acclimatisation time at North Base Camp.",
+    "preparation": "A face norte do Annapurna I apresenta séria exposição objetiva a avalanches e exige histórico comprovado em montanhas de 7.000–8.000 m. Como a entrada de helicóptero acelera o ganho de altitude, planejamos aclimatação criteriosa no Acampamento-Base Norte.",
     "includes": [
-      "Return flights between Kathmandu and Pokhara",
-      "Expedition permit and park fees",
-      "An individual base camp tent and a climbing Sherpa per member"
+      "Voos de ida e volta entre Katmandu e Pokhara",
+      "Permissão de expedição e taxas de parque",
+      "Barraca individual no acampamento-base e um sherpa de escalada por membro"
     ],
     "excludes": [
-      "International flights and Nepal visa fees",
-      "Personal climbing equipment and insurance",
-      "Summit bonus"
+      "Voos internacionais e taxas de visto do Nepal",
+      "Equipamento pessoal de escalada e seguro",
+      "Bônus de cume"
     ],
-    "question": "Does the quote cover both helicopter transfers between Tatopani and base camp, including any change of dates?",
-    "caveat": "We confirm the exact Myagdi Tatopani pickup point, whether both helicopter legs are included in your quote, and high-camp support ratios in writing."
+    "question": "O orçamento cobre os dois traslados de helicóptero entre Tatopani e o acampamento-base, incluindo eventual mudança de datas?",
+    "caveat": "Confirmamos por escrito o ponto exato de embarque em Tatopani (Myagdi), se ambos os trechos de helicóptero estão incluídos no orçamento e as proporções de apoio nos acampamentos altos."
   },
   "k2": {
     "name": "K2",
     "landmark": "K2",
     "elevationFeature": "K2",
-    "angle": "Baltoro & Concordia to K2 · summer Karakoram",
-    "summary": "Follow Central Karakoram National Park’s 63-kilometre Baltoro Glacier to Concordia and up the Godwin-Austen Glacier past Broad Peak Base Camp for six weeks beneath the world’s second-highest peak.",
+    "angle": "Baltoro e Concórdia rumo ao K2 · verão no Karakoram",
+    "summary": "Siga os 63 quilômetros da Geleira Baltoro no Parque Nacional do Karakoram Central até Concórdia e suba a Geleira Godwin-Austen passando pelo Acampamento-Base do Broad Peak para seis semanas sob a segunda montanha mais alta do mundo.",
     "stages": [
       [
-        "Islamabad, Skardu and Askole",
-        "Travel through Skardu to Askole and begin the Baltoro approach through Jhola and Paiju."
+        "Islamabad, Skardu e Askole",
+        "Viaje via Skardu até Askole e inicie a aproximação do Baltoro por Jhola e Paiju."
       ],
       [
-        "Urdukas, Concordia and Godwin-Austen Glacier",
-        "Pause at Urdukas before crossing Goro II to Concordia (~4,600 m), turning north up the Godwin-Austen Glacier past Broad Peak Base Camp."
+        "Urdukas, Concórdia e Geleira Godwin-Austen",
+        "Faça pausa em Urdukas antes de cruzar Goro II até Concórdia (~4.600 m), virando ao norte pela Geleira Godwin-Austen após o Acampamento-Base do Broad Peak."
       ],
       [
-        "K2 Base Camp and climbing window",
-        "Days 15 to 55 are set aside for acclimatisation, rotations and weather windows on the mountain before retracing the glacier to Skardu."
+        "Acampamento-Base do K2 e janela de escalada",
+        "Os dias 15 a 55 ficam reservados para aclimatação, rotações e janelas climáticas na montanha antes de refazer a geleira de volta a Skardu."
       ]
     ],
-    "preparation": "K2 requires proven prior 8,000 m technical mountaineering experience. Share your climbing resume and ask us to detail our Pakistani ground partner, Sherpa/HAP ratio, oxygen systems and hotel allowances in Skardu and Islamabad.",
+    "preparation": "O K2 exige experiência comprovada em montanhismo técnico de 8.000 m. Compartilhe seu currículo de escalada e peça para detalharmos nosso parceiro local paquistanês, proporção de sherpas/HAP, sistemas de oxigênio e diárias de hotel em Skardu e Islamabad.",
     "includes": [
-      "K2 permit and park entry",
-      "Porters for the walk to and from base camp",
-      "Hotel stays with breakfast in Islamabad and Skardu"
+      "Permissão do K2 e entrada no parque",
+      "Carregadores para a caminhada de ida e volta ao acampamento-base",
+      "Estadias em hotel com café da manhã em Islamabad e Skardu"
     ],
     "excludes": [
-      "Lunch and dinner in Islamabad and Skardu",
-      "Pakistan visa fees and personal insurance",
-      "Summit bonus"
+      "Almoço e jantar em Islamabad e Skardu",
+      "Taxas de visto do Paquistão e seguro pessoal",
+      "Bônus de cume"
     ],
-    "question": "How much flexibility is there for the journey back from Skardu and the international flight home?",
-    "caveat": "Skardu–Islamabad flights frequently cancel in mountain weather—we confirm exact hotel night allowances and Karakoram Highway drive contingencies before you book international airfare."
+    "question": "Qual é a margem de flexibilidade para o retorno desde Skardu e o voo internacional de volta?",
+    "caveat": "Voos Skardu–Islamabad cancelam com frequência devido ao clima de montanha — confirmamos o número exato de noites de hotel incluídas e as contingências terrestres pela Rodovia do Karakoram antes de você emitir a passagem internacional."
   },
   "kanchenjunga": {
     "name": "Kanchenjunga",
     "landmark": "Kanchenjunga",
     "elevationFeature": "Kanchenjunga",
-    "angle": "Far-eastern 8,000er · confirm North vs. South base camp",
-    "summary": "A major far-eastern Himalayan expedition to the world’s third-highest peak inside the Kanchenjunga Conservation Area—reaching the upper glaciers beyond Ghunsa and Kambachen beneath the north wall of Jannu.",
+    "angle": "Pico de 8.000 m no extremo leste · confirmar base Norte vs. Sul",
+    "summary": "Uma grande expedição no extremo leste do Himalaia rumo à terceira montanha mais alta do mundo, dentro da Área de Conservação do Kanchenjunga — alcançando as geleiras superiores além de Ghunsa e Kambachen sob a parede norte do Jannu.",
     "stages": [
       [
-        "Eastern Nepal gateway",
-        "Fly to Bhadrapur and continue overland through Ilam and Taplejung/Suketar to Tapethok where the walking stages begin."
+        "Portal do leste do Nepal",
+        "Voe a Bhadrapur e prossiga por estrada por Ilam e Taplejung/Suketar até Tapethok, onde começam as etapas a pé."
       ],
       [
-        "Ghunsa and Kambachen",
-        "Pause to acclimatise in Sherpa village Ghunsa, then climb to Kambachen beneath the towering north face of Jannu (Kumbhakarna, 7,710 m)."
+        "Ghunsa e Kambachen",
+        "Faça pausa de aclimatação no vilarejo sherpa de Ghunsa e suba até Kambachen sob a imponente face norte do Jannu (Kumbhakarna, 7.710 m)."
       ],
       [
-        "Lhonak and base camp approach",
-        "Follow the Kanchenjunga Glacier through Lhonak to Pangpema, returning via Kambachen and Ghunsa after the climbing window."
+        "Lhonak e aproximação ao acampamento-base",
+        "Acompanhe a Geleira do Kanchenjunga por Lhonak até Pangpema, retornando via Kambachen e Ghunsa após a janela de escalada."
       ]
     ],
-    "preparation": "Kanchenjunga is a long, remote, high-commitment 8,000 m climb demanding extensive prior high-altitude experience. Write with your expedition resume for a confirmed route map, experience threshold and base-camp plan.",
+    "preparation": "O Kanchenjunga é uma escalada longa, remota e de alto comprometimento de 8.000 m que exige ampla experiência prévia em alta altitude. Escreva com seu currículo de expedições para receber o mapa confirmado da rota, os pré-requisitos de experiência e o plano de acampamento-base.",
     "includes": [
-      "Expedition permit and park fees",
-      "Base camp kitchen and porter team",
-      "An individual tent at base camp"
+      "Permissão de expedição e taxas de parque",
+      "Equipe de cozinha e carregadores do acampamento-base",
+      "Barraca individual no acampamento-base"
     ],
     "excludes": [
-      "International flights and Nepal visa fees",
-      "Personal climbing equipment and insurance",
-      "Summit bonus"
+      "Voos internacionais e taxas de visto do Nepal",
+      "Equipamento pessoal de escalada e seguro",
+      "Bônus de cume"
     ],
-    "question": "Which side of Kanchenjunga would we climb from, and how does the approach to Pangpema fit that plan?",
-    "caveat": "Most modern Nepal ascents climb the Southwest Face from Yalung (South) Base Camp while this day plan approaches Pangpema (North)—we confirm the exact climbing face, base camp and difficulty briefing in writing."
+    "question": "Por qual face do Kanchenjunga escalaríamos, e como a aproximação a Pangpema se encaixa nesse plano?",
+    "caveat": "A maioria das ascensões modernas no Nepal escala a Face Sudoeste a partir do Acampamento-Base de Yalung (Sul), enquanto este plano diário segue até Pangpema (Norte) — confirmamos por escrito a face exata de escalada, o acampamento-base e o briefing de dificuldade."
   },
   "lhotse": {
     "name": "Lhotse",
     "landmark": "Lhotse",
     "elevationFeature": "Lhotse",
-    "angle": "Shared Khumbu Icefall & Lhotse Couloir · 8,516 m",
-    "summary": "Include an acclimatisation detour up the Bhote Koshi to Thame before ascending the Khumbu to shared Everest Base Camp—climbing the Khumbu Icefall, Western Cwm and blue-ice Lhotse Face into the steep Lhotse Couloir.",
+    "angle": "Cascata de Gelo do Khumbu compartilhada e Couloir do Lhotse · 8.516 m",
+    "summary": "Inclua um desvio de aclimatação subindo o Bhote Koshi até Thame antes de ascender o Khumbu ao Acampamento-Base compartilhado do Everest — escalando a Cascata de Gelo do Khumbu, o Circo Ocidental e a face de gelo azul do Lhotse até o íngreme Couloir do Lhotse.",
     "stages": [
       [
-        "Namche and Thame acclimatisation",
-        "Acclimatise with an out-and-back walk from Namche Bazaar to historic Thame monastery, then continue through Deboche to Dingboche."
+        "Aclimatação em Namche e Thame",
+        "Aclimate-se com uma caminhada de ida e volta de Namche Bazaar ao histórico mosteiro de Thame e siga por Deboche até Dingboche."
       ],
       [
-        "Lobuche to shared Base Camp",
-        "After resting in Dingboche, follow the Khumbu Glacier past Lobuche and Gorak Shep into the shared Everest–Lhotse base camp."
+        "De Lobuche ao Acampamento-Base compartilhado",
+        "Após descansar em Dingboche, siga a Geleira do Khumbu passando por Lobuche e Gorak Shep até o acampamento-base compartilhado de Everest e Lhotse."
       ],
       [
-        "The Lhotse climbing period",
-        "Days 13 to 44 are reserved for Icefall rotations, the Lhotse Face and the narrow summit couloir before returning through Pangboche and Namche to Lukla."
+        "O período de escalada do Lhotse",
+        "Os dias 13 a 44 ficam reservados para rotações na Cascata de Gelo, a Face do Lhotse e o estreito couloir de cume antes do retorno por Pangboche e Namche até Lukla."
       ]
     ],
-    "preparation": "Share your prior 7,000–8,000 m climbs. We clarify Lhotse-specific high-camp support, oxygen allocation, Icefall fees and shared base-camp facilities in your written proposal.",
+    "preparation": "Compartilhe suas escaladas anteriores em 7.000–8.000 m. Esclarecemos na proposta por escrito o apoio específico nos acampamentos altos do Lhotse, a cota de oxigênio, as taxas da Cascata de Gelo e a estrutura compartilhada do acampamento-base.",
     "includes": [
-      "Return flights between Kathmandu and Lukla",
-      "Climbing permit and porters to and from base camp",
-      "A climbing Sherpa per member"
+      "Voos de ida e volta entre Katmandu e Lukla",
+      "Permissão de escalada e carregadores de ida e volta ao acampamento-base",
+      "Um sherpa de escalada por membro"
     ],
     "excludes": [
-      "International flights",
-      "Personal climbing equipment and insurance",
-      "Staff tips and summit bonus"
+      "Voos internacionais",
+      "Equipamento pessoal de escalada e seguro",
+      "Gorjetas da equipe e bônus de cume"
     ],
-    "question": "Where does the Lhotse plan diverge from the Everest expedition, and what support is specific to Lhotse?"
+    "question": "Onde o plano do Lhotse se separa da expedição ao Everest, e qual apoio é específico para o Lhotse?"
   },
   "makalu": {
     "name": "Makalu",
     "landmark": "Makalu",
     "elevationFeature": "Makalu",
-    "angle": "Barun Valley & remote pyramid · 8,485 m",
-    "summary": "Journey into remote Makalu Barun National Park from Tumlingtar across misty hill passes into the upper Barun Valley, dedicating a month to the world’s fifth-highest peak and its dramatic pyramid.",
+    "angle": "Vale de Barun e pirâmide remota · 8.485 m",
+    "summary": "Adentre o remoto Parque Nacional de Makalu Barun saindo de Tumlingtar por passos enevoados até o alto Vale de Barun, dedicando um mês à quinta montanha mais alta do mundo e sua impressionante pirâmide.",
     "stages": [
       [
-        "Tumlingtar to Tashigaon",
-        "Fly east from Kathmandu to Tumlingtar and travel via Khandbari, Chichila, Num and Seduwa to Sherpa village Tashigaon."
+        "De Tumlingtar a Tashigaon",
+        "Voe para leste de Katmandu a Tumlingtar e siga por Khandbari, Chichila, Num e Seduwa até a vila sherpa de Tashigaon."
       ],
       [
-        "The passes to Mumbuk",
-        "Cross Kauma La, Tutu La and Keke La towards Mumbuk, where high ridges open onto dramatic views of Baruntse and Makalu."
+        "Os passos até Mumbuk",
+        "Cruze Kauma La, Tutu La e Keke La em direção a Mumbuk, onde cristas altas revelam vistas marcantes do Baruntse e do Makalu."
       ],
       [
-        "Upper Barun and Base Camp",
-        "Continue through Shersong to Makalu Base Camp (~4,870 m) and Advanced Base Camp for the climbing window, returning via Mumbuk and Tashigaon to Tumlingtar."
+        "Alto Barun e Acampamento-Base",
+        "Continue por Shersong até o Acampamento-Base do Makalu (~4.870 m) e o Acampamento-Base Avançado para a janela de escalada, retornando via Mumbuk e Tashigaon até Tumlingtar."
       ]
     ],
-    "preparation": "We review technical climbing experience and prior summits in the 6,000 to 7,000 m+ range. Share your climbing history so we can send the current Makalu pass profile, Advanced Base Camp logistics and oxygen/Sherpa plan.",
+    "preparation": "Avaliamos experiência técnica de escalada e cumes anteriores na faixa de 6.000 a 7.000 m+. Compartilhe seu histórico para enviarmos o perfil atual de passos do Makalu, a logística do Acampamento-Base Avançado e o plano de oxigênio e sherpas.",
     "includes": [
-      "Return flights between Kathmandu and Tumlingtar",
-      "Climbing permit and route fees",
-      "Porters and an individual tent at base camp"
+      "Voos de ida e volta entre Katmandu e Tumlingtar",
+      "Permissão de escalada e taxas de rota",
+      "Carregadores e barraca individual no acampamento-base"
     ],
     "excludes": [
-      "International flights and Nepal visa fees",
-      "Personal insurance",
-      "Summit bonus"
+      "Voos internacionais e taxas de visto do Nepal",
+      "Seguro pessoal",
+      "Bônus de cume"
     ],
-    "question": "Could you send the current Makalu route with the pass crossings, camp heights and experience requirements?",
-    "caveat": "We send a verified Makalu route map with base camp, Advanced Base Camp and high-camp elevations confirmed in writing before booking."
+    "question": "Vocês poderiam enviar a rota atual do Makalu com as travessias de passos, altitudes de acampamento e requisitos de experiência?",
+    "caveat": "Enviamos um mapa verificado da rota do Makalu com altitudes confirmadas por escrito para acampamento-base, Acampamento-Base Avançado e acampamentos altos antes da reserva."
   },
   "dhaulagiri": {
     "name": "Dhaulagiri",
     "landmark": "Dhaulagiri I",
     "elevationFeature": "Dhaulagiri I",
-    "angle": "Marpha & Hidden Valley approach · 8,167 m",
-    "summary": "Approach Dhaulagiri I—the highest mountain lying wholly inside Nepal—from the Thakali apple-orchard town of Marpha, climbing over Dhampus Pass into stark, barren Hidden Valley and across French Pass to Base Camp.",
+    "angle": "Aproximação por Marpha e Hidden Valley · 8.167 m",
+    "summary": "Aproxime-se do Dhaulagiri I — a montanha mais alta inteiramente dentro do Nepal — a partir da cidade Thakali de Marpha e seus pomares de maçã, subindo pelo Dhampus Pass até o árido Hidden Valley e cruzando o French Pass ao Acampamento-Base.",
     "stages": [
       [
-        "Beni to Marpha",
-        "Travel from Pokhara up the Kali Gandaki through Beni and Tatopani (Myagdi) with an acclimatisation day in whitewashed Marpha before walking."
+        "De Beni a Marpha",
+        "Viaje de Pokhara subindo o Kali Gandaki por Beni e Tatopani (Myagdi) com um dia de aclimatação na vila caiada de Marpha antes de começar a caminhar."
       ],
       [
-        "Yak Kharka, Dhampus Pass and Hidden Valley",
-        "Climb through forest to the summer grazing pastures of Yak Kharka (~3,680 m), cross Dhampus Pass (Thapa Pass, ~5,244 m) into the barren rock-and-snow bowl of Hidden Valley, then cross French Pass (~5,360 m) onto the glacier below Base Camp."
+        "Yak Kharka, Dhampus Pass e Hidden Valley",
+        "Suba pela floresta até as pastagens de verão de Yak Kharka (~3.680 m), cruze o Dhampus Pass (Thapa Pass, ~5.244 m) rumo à bacia árida de rocha e neve de Hidden Valley e depois o French Pass (~5.360 m) até a geleira abaixo do Acampamento-Base."
       ],
       [
-        "Climbing window and return to Marpha",
-        "After the climbing period on the mountain and camp clearance, retrace French Pass, Hidden Valley and Dhampus Pass back down to Marpha."
+        "Janela de escalada e retorno a Marpha",
+        "Após o período de escalada na montanha e a desmontagem do acampamento, refaça French Pass, Hidden Valley e Dhampus Pass de volta a Marpha."
       ]
     ],
-    "preparation": "Dhaulagiri’s Northeast Ridge demands serious prior high-altitude mountaineering experience and cold-wind resilience. We confirm exact daily camp heights, pass support and Pokhara transport in writing.",
+    "preparation": "A Aresta Nordeste do Dhaulagiri exige séria experiência prévia em montanhismo de alta altitude e resistência a ventos gelados. Confirmamos por escrito as altitudes diárias de acampamento, o apoio nos passos e o transporte a Pokhara.",
     "includes": [
-      "Climbing permit and route fees",
-      "Porters to and from base camp",
-      "An individual tent at base camp"
+      "Permissão de escalada e taxas de rota",
+      "Carregadores de ida e volta ao acampamento-base",
+      "Barraca individual no acampamento-base"
     ],
     "excludes": [
-      "International flights and Nepal visa fees",
-      "Personal insurance",
-      "Summit bonus"
+      "Voos internacionais e taxas de visto do Nepal",
+      "Seguro pessoal",
+      "Bônus de cume"
     ],
-    "question": "Would we travel to Pokhara by road or by air, and could you confirm the camp heights beyond Hidden Valley?",
-    "caveat": "We provide a verified camp-elevation table (base camp through high camps) and confirm whether Kathmandu–Pokhara legs are by road or flight before you confirm."
+    "question": "Iríamos a Pokhara por estrada ou de avião, e vocês poderiam confirmar as altitudes dos acampamentos além de Hidden Valley?",
+    "caveat": "Fornecemos tabela verificada de altitudes dos acampamentos (do acampamento-base aos acampamentos altos) e confirmamos se os trechos Katmandu–Pokhara serão rodoviários ou aéreos antes da sua confirmação."
   },
   "manaslu": {
-    "name": "Manaslu Expedition",
+    "name": "Expedição ao Manaslu",
     "landmark": "Manaslu",
     "elevationFeature": "Manaslu",
-    "angle": "Autumn 8,000er + Larkya La circuit finish",
-    "summary": "Leave the Budhi Gandaki trail at Samagaon for 25 days on Manaslu’s classic northeast face—often chosen as a first autumn 8,000-metre expedition—then rejoin the circuit to cross Larkya La down to the Marsyangdi.",
+    "angle": "Pico de 8.000 m de outono + saída pelo circuito do Larkya La",
+    "summary": "Deixe a trilha do Budhi Gandaki em Samagaon para 25 dias na clássica face nordeste do Manaslu — frequentemente escolhido como primeira expedição de outono de 8.000 metros — e retome o circuito para cruzar o Larkya La até o Marsyangdi.",
     "stages": [
       [
-        "Up the Budhi Gandaki",
-        "Start overland from Kathmandu to the Budhi Gandaki trailhead and walk past Jagat, Deng and Namrung into Nubri country."
+        "Subindo o Budhi Gandaki",
+        "Parta por terra de Katmandu até o início da trilha do Budhi Gandaki e caminhe por Jagat, Deng e Namrung rumo ao território Nubri."
       ],
       [
-        "Samagaon and Manaslu Base Camp",
-        "Pause in Samagaon before climbing moraine trails to Manaslu Base Camp (~4,800 m), reserving 25 days for rotations and summit windows."
+        "Samagaon e Acampamento-Base do Manaslu",
+        "Faça pausa em Samagaon antes de subir trilhas de morena até o Acampamento-Base do Manaslu (~4.800 m), reservando 25 dias para rotações e janelas de cume."
       ],
       [
-        "Over Larkya La to exit",
-        "Return to Samagaon, continue past Samdo across Larkya La (5,160 m) and descend through Bimthang and Dharapani to the Marsyangdi roadhead."
+        "Saída pelo Larkya La",
+        "Retorne a Samagaon, prossiga após Samdo cruzando o Larkya La (5.160 m) e desça por Bimthang e Dharapani até a estrada do Marsyangdi."
       ]
     ],
-    "preparation": "Share your prior 6,000–7,000 m climbs. We confirm true-summit ridge planning, oxygen/Sherpa ratios, recovery time before crossing Larkya La, and overland exit transfers to Kathmandu.",
+    "preparation": "Compartilhe suas escaladas anteriores em 6.000–7.000 m. Confirmamos o planejamento até a crista do cume verdadeiro, proporções de oxigênio e sherpas, tempo de recuperação antes de cruzar o Larkya La e traslados terrestres de saída até Katmandu.",
     "includes": [
-      "Climbing permit and route fees",
-      "Base camp cook and porters",
-      "An individual tent at base camp"
+      "Permissão de escalada e taxas de rota",
+      "Cozinheiro e carregadores do acampamento-base",
+      "Barraca individual no acampamento-base"
     ],
     "excludes": [
-      "International flights and Nepal visa fees",
-      "Personal insurance",
-      "Summit bonus"
+      "Voos internacionais e taxas de visto do Nepal",
+      "Seguro pessoal",
+      "Bônus de cume"
     ],
-    "question": "Does our Manaslu plan finish over Larkya La or return down the Budhi Gandaki, and what high-altitude Sherpa and oxygen support are quoted?",
-    "caveat": "We confirm exact Budhi Gandaki and Marsyangdi roadheads and overland transfer logistics in your written quote."
+    "question": "Nosso plano no Manaslu termina cruzando o Larkya La ou descendo o Budhi Gandaki, e qual apoio de sherpas de alta altitude e oxigênio está orçado?",
+    "caveat": "Confirmamos no seu orçamento por escrito os pontos rodoviários exatos no Budhi Gandaki e no Marsyangdi e a logística dos traslados terrestres."
   },
   "gasherbrum-ii": {
     "name": "Gasherbrum II",
     "landmark": "Gasherbrum II",
     "elevationFeature": "Gasherbrum II",
-    "angle": "Karakoram Baltoro 8,000er · K4 (8,035 m)",
-    "summary": "Walk the Baltoro Glacier past views of Baltoro Kangri and Mitre Peak to Gasherbrum Base Camp for a summer Karakoram ascent of Gasherbrum II (K4)—sharing the first eleven approach days with Gasherbrum I.",
+    "angle": "Pico de 8.000 m no Baltoro, Karakoram · K4 (8.035 m)",
+    "summary": "Caminhe pela Geleira Baltoro com vistas do Baltoro Kangri e do Mitre Peak até o Acampamento-Base do Gasherbrum para uma ascensão de verão no Karakoram ao Gasherbrum II (K4) — compartilhando os onze primeiros dias de aproximação com o Gasherbrum I.",
     "stages": [
       [
-        "Islamabad, Skardu and Askole",
-        "Fly or drive to Skardu, pause for briefing and supplies, then drive to Askole to begin walking to Jhola."
+        "Islamabad, Skardu e Askole",
+        "Voe ou siga por estrada a Skardu, pause para briefing e suprimentos e siga de veículo a Askole para iniciar a caminhada até Jhola."
       ],
       [
-        "Across the Baltoro",
-        "Rest at Paiju before traversing the glacier past Urdukas, Goro II and Shagharing to Gasherbrum Base Camp."
+        "Atravessando o Baltoro",
+        "Descanse em Paiju antes de atravessar a geleira passando por Urdukas, Goro II e Shagharing até o Acampamento-Base do Gasherbrum."
       ],
       [
-        "Climbing window and walk out",
-        "Nearly a month is reserved on the mountain (classic Southwest/Banana Ridge corridor) before clearing camp and retracing the glacier to Askole and Skardu."
+        "Janela de escalada e retorno a pé",
+        "Quase um mês fica reservado na montanha (corredor clássico da Aresta Sudoeste / Banana Ridge) antes de desmontar o acampamento e refazer a geleira até Askole e Skardu."
       ]
     ],
-    "preparation": "We review alpine and high-altitude climbing history before confirming a Gasherbrum II plan—detailing Pakistani ground handling, Gasherbrum II-specific permits, camp ratios and summit bonus guidelines.",
+    "preparation": "Avaliamos histórico alpino e em alta altitude antes de confirmar um plano para o Gasherbrum II — detalhando o operador local paquistanês, permissões específicas do Gasherbrum II, proporções de acampamento e diretrizes de bônus de cume.",
     "includes": [
-      "Climbing permit and park fees",
-      "Porter support and a tent per member at base camp",
-      "A climbing Sherpa per member"
+      "Permissão de escalada e taxas de parque",
+      "Apoio de carregadores e uma barraca por membro no acampamento-base",
+      "Um sherpa de escalada por membro"
     ],
     "excludes": [
-      "Pakistan visa fees",
-      "Lunch and dinner at hotels in Pakistan",
-      "Personal insurance and evacuation costs"
+      "Taxas de visto do Paquistão",
+      "Almoço e jantar em hotéis no Paquistão",
+      "Seguro pessoal e custos de evacuação"
     ],
-    "question": "Which climbing services are included specifically for Gasherbrum II, and what would count as a separate summit bonus?",
-    "caveat": "Your written proposal specifies the Gasherbrum II permit, Pakistani ground operator and Skardu hotel/transport contingencies."
+    "question": "Quais serviços de escalada estão incluídos especificamente para o Gasherbrum II, e o que contaria como bônus de cume à parte?",
+    "caveat": "Sua proposta por escrito especifica a permissão do Gasherbrum II, a operadora local paquistanesa e as contingências de hotel e transporte em Skardu."
   },
   "nanga-parbat": {
     "name": "Nanga Parbat",
     "landmark": "Nanga Parbat",
     "elevationFeature": "Nanga Parbat",
-    "angle": "Western Himalaya · Diamir Face via Kutgali",
-    "summary": "Travel up the Karakoram Highway to Chilas and into the Shina-speaking valleys beneath the vast Diamir (western) face of Nanga Parbat—the western anchor of the entire Himalayan chain—with a short walk-in leaving a full month on the mountain.",
+    "angle": "Himalaia ocidental · Face Diamir via Kutgali",
+    "summary": "Suba a Rodovia do Karakoram até Chilas e adentre os vales de língua shina sob a imensa face Diamir (oeste) do Nanga Parbat — o pilar ocidental de toda a cadeia do Himalaia — com aproximação curta a pé que deixa um mês inteiro na montanha.",
     "stages": [
       [
-        "Islamabad to Chilas and Halala Bridge",
-        "Drive north along the Karakoram Highway to Chilas, continuing by jeep through Bunar Das to the trailhead at Halala Bridge."
+        "De Islamabad a Chilas e Halala Bridge",
+        "Siga para o norte pela Rodovia do Karakoram até Chilas, prosseguindo de jipe por Bunar Das até o início da trilha em Halala Bridge."
       ],
       [
-        "Zangot and Kutgali to Diamir Base Camp",
-        "Trek just two to three days through Zangot and Kutgali to reach grassy Diamir Base Camp (~4,200 m) beneath the Kinshofer Route."
+        "De Zangot e Kutgali ao Acampamento-Base Diamir",
+        "Caminhe apenas dois a três dias por Zangot e Kutgali até alcançar o gramado Acampamento-Base Diamir (~4.200 m) sob a Rota Kinshofer."
       ],
       [
-        "Climbing period and return",
-        "Days 7 to 38 are set aside for rotations and summit windows on the Diamir flank before returning via Kutgali, Halala Bridge and Chilas to Islamabad."
+        "Período de escalada e retorno",
+        "Os dias 7 a 38 ficam reservados para rotações e janelas de cume no flanco Diamir antes do retorno via Kutgali, Halala Bridge e Chilas até Islamabad."
       ]
     ],
-    "preparation": "Nanga Parbat is a serious, technically demanding 8,000er requiring proven high-altitude experience. We confirm the Diamir trailhead schedule, Pakistani partner logistics and Islamabad debrief days in writing.",
+    "preparation": "O Nanga Parbat é um pico de 8.000 m sério e tecnicamente exigente que requer experiência comprovada em alta altitude. Confirmamos por escrito o cronograma do acesso Diamir, a logística do parceiro paquistanês e os dias de encerramento em Islamabad.",
     "includes": [
-      "Climbing permit and park fees",
-      "Transport in Pakistan for the expedition",
-      "Porters and base camp kitchen staff"
+      "Permissão de escalada e taxas de parque",
+      "Transporte no Paquistão para a expedição",
+      "Carregadores e equipe de cozinha no acampamento-base"
     ],
     "excludes": [
-      "Pakistan visa fees",
-      "Lunch and dinner at hotels in Pakistan",
-      "Personal insurance and evacuation costs"
+      "Taxas de visto do Paquistão",
+      "Almoço e jantar em hotéis no Paquistão",
+      "Seguro pessoal e custos de evacuação"
     ],
-    "question": "Where does the walk to Diamir Base Camp start, and which transport and porter costs are covered from Islamabad?"
+    "question": "Onde começa a caminhada até o Acampamento-Base Diamir, e quais custos de transporte e carregadores estão cobertos desde Islamabad?"
   },
   "ama-dablam": {
     "name": "Ama Dablam",
     "landmark": "Ama Dablam",
     "elevationFeature": "Ama Dablam",
-    "angle": "Technical Khumbu rock & ice pyramid · 6,814 m",
-    "summary": "Known in Sherpa as “Mother’s Necklace” for its outstretched ridges and hanging glacier, Ama Dablam leaves the Everest trail near Pangboche for one of the Himalaya’s most celebrated technical alpine climbs.",
+    "angle": "Pirâmide técnica de rocha e gelo no Khumbu · 6.814 m",
+    "summary": "Conhecido em sherpa como “Colar da Mãe” por suas cristas abertas e geleira suspensa, o Ama Dablam sai da trilha do Everest perto de Pangboche para uma das escaladas alpinas técnicas mais célebres do Himalaia.",
     "stages": [
       [
-        "Lukla, Namche and Tengboche",
-        "Follow the Dudh Koshi through Phakding and acclimatise in Namche Bazaar before climbing to Tengboche monastery with Ama Dablam dominating the skyline."
+        "Lukla, Namche e Tengboche",
+        "Siga o Dudh Koshi por Phakding e aclimate-se em Namche Bazaar antes de subir ao mosteiro de Tengboche com o Ama Dablam dominando o horizonte."
       ],
       [
-        "Pangboche to Ama Dablam Base Camp",
-        "Turn off the main Khumbu trail across the Imja Khola onto open grassy slopes at Ama Dablam Base Camp (~4,600 m), pausing to prepare gear and camps."
+        "De Pangboche ao Acampamento-Base do Ama Dablam",
+        "Deixe a trilha principal do Khumbu atravessando o Imja Khola rumo às encostas gramadas abertas do Acampamento-Base do Ama Dablam (~4.600 m), parando para preparar equipamento e acampamentos."
       ],
       [
-        "Technical rock and ice above base camp",
-        "Days 9 to 25 are reserved for steep granite, exposed ridges and mixed ice rotations before returning through Namche and Lukla."
+        "Rocha e gelo técnicos acima do acampamento-base",
+        "Os dias 9 a 25 ficam reservados para granito íngreme, cristas expostas e rotações em terreno misto de gelo antes do retorno por Namche e Lukla."
       ]
     ],
-    "preparation": "Ama Dablam is far more technical than a 6,000 m trekking peak—demanding confident fixed-line movement on steep exposed granite and ice. Share recent rock, ice and 6,000 m climbs so we can confirm the proposed ridge line and Sherpa ratio.",
+    "preparation": "O Ama Dablam é muito mais técnico do que um pico de trekking de 6.000 m — exigindo movimentação segura em cordas fixas sobre granito íngreme exposto e gelo. Compartilhe escaladas recentes em rocha, gelo e picos de 6.000 m para confirmarmos a linha de crista proposta e a proporção de sherpas.",
     "includes": [
-      "Return flights between Kathmandu and Lukla",
-      "Climbing permit and park fees",
-      "A tent at base camp and a climbing Sherpa per member"
+      "Voos de ida e volta entre Katmandu e Lukla",
+      "Permissão de escalada e taxas de parque",
+      "Barraca no acampamento-base e um sherpa de escalada por membro"
     ],
     "excludes": [
-      "International flights and Nepal visa fees",
-      "Personal kit and insurance",
-      "Sherpa bonus"
+      "Voos internacionais e taxas de visto do Nepal",
+      "Equipamento pessoal e seguro",
+      "Bônus de sherpa"
     ],
-    "question": "What recent climbs would you want to discuss before a southwest ridge attempt?"
+    "question": "Quais escaladas recentes vocês gostariam de avaliar antes de uma tentativa pela aresta sudoeste?"
   },
   "pumori": {
     "name": "Pumori",
     "landmark": "Pumori",
     "elevationFeature": "Pumori",
-    "angle": "7,161 m Khumbu pyramid behind Kala Patthar",
-    "summary": "Rising directly behind Kala Patthar above Gorak Shep, Pumori (“Mountain Daughter”) pairs classic Khumbu acclimatisation at Everest Base Camp and Kala Patthar with a symmetrical 7,000-metre alpine objective.",
+    "angle": "Pirâmide de 7.161 m no Khumbu atrás de Kala Patthar",
+    "summary": "Erguendo-se logo atrás de Kala Patthar acima de Gorak Shep, o Pumori (“Filha da Montanha”) combina a clássica aclimatação do Khumbu no Acampamento-Base do Everest e em Kala Patthar com um simétrico objetivo alpino de 7.000 metros.",
     "stages": [
       [
-        "Namche to Lobuche",
-        "Follow the Khumbu trail from Lukla with acclimatisation pauses in Namche Bazaar and Dingboche past Tengboche monastery."
+        "De Namche a Lobuche",
+        "Siga a trilha do Khumbu saindo de Lukla com pausas de aclimatação em Namche Bazaar e Dingboche passando pelo mosteiro de Tengboche."
       ],
       [
-        "Base camp and Kala Patthar acclimatisation",
-        "Use Gorak Shep for visits to Everest Base Camp and an early climb of Kala Patthar before moving into Pumori Base Camp (~5,300 m)."
+        "Aclimatação no acampamento-base e em Kala Patthar",
+        "Use Gorak Shep para visitas ao Acampamento-Base do Everest e uma subida matinal a Kala Patthar antes de avançar para o Acampamento-Base do Pumori (~5.300 m)."
       ],
       [
-        "Pumori climbing window",
-        "Days 11 to 25 are set aside for snow, ice and serac-aware rotations on Pumori before walking back through Dingboche and Namche to Lukla."
+        "Janela de escalada do Pumori",
+        "Os dias 11 a 25 ficam reservados para rotações em neve, gelo e atenção a seracs no Pumori antes de caminhar de volta por Dingboche e Namche até Lukla."
       ]
     ],
-    "preparation": "Pumori requires solid 6,000 m+ snow/ice skills and careful seasonal avalanche assessment. Share your recent climbs so we can confirm approach elevations and guide support.",
+    "preparation": "O Pumori exige sólidas habilidades em neve e gelo acima de 6.000 m+ e cuidadosa avaliação sazonal de avalanches. Compartilhe suas escaladas recentes para confirmarmos altitudes de aproximação e apoio de guias.",
     "includes": [
-      "Return flights between Kathmandu and Lukla",
-      "Climbing permit and park fees",
-      "Porters and a climbing Sherpa per member"
+      "Voos de ida e volta entre Katmandu e Lukla",
+      "Permissão de escalada e taxas de parque",
+      "Carregadores e um sherpa de escalada por membro"
     ],
     "excludes": [
-      "International flights and Nepal visa fees",
-      "Personal kit and insurance",
-      "Sherpa bonus"
+      "Voos internacionais e taxas de visto do Nepal",
+      "Equipamento pessoal e seguro",
+      "Bônus de sherpa"
     ],
-    "question": "How are the visits to Everest Base Camp and Kala Patthar spaced out before the move to Pumori?",
-    "caveat": "We confirm exact approach sleeping elevations around Lobuche, Kala Patthar and Pumori Base Camp in your written daily plan."
+    "question": "Como são distribuídas as visitas ao Acampamento-Base do Everest e a Kala Patthar antes da mudança para o Pumori?",
+    "caveat": "Confirmamos no seu plano diário por escrito as altitudes exatas de pernoite na aproximação em torno de Lobuche, Kala Patthar e Acampamento-Base do Pumori."
   },
   "nuptse": {
     "name": "Nuptse",
     "landmark": "Nuptse",
     "elevationFeature": "Nuptse I",
-    "angle": "Technical Khumbu wall · Nuptse I & ridge peaks",
-    "summary": "Nuptse forms the immense seven-kilometre serrated wall guarding the Western Cwm above the Khumbu Glacier—a steep, highly technical alpine climb where the first step is confirming which of its distinct summits your team targets.",
+    "angle": "Muralha técnica do Khumbu · Nuptse I e picos da crista",
+    "summary": "O Nuptse forma a imensa muralha serrilhada de sete quilômetros que guarda o Circo Ocidental acima da Geleira do Khumbu — uma escalada alpina íngreme e altamente técnica cujo primeiro passo é confirmar qual de seus cumes distintos sua equipe pretende tentar.",
     "stages": [
       [
-        "Up the Imja Valley",
-        "Trek from Lukla through Namche Bazaar, Tengboche and Pangboche to a rest day at Dingboche."
+        "Subindo o Vale do Imja",
+        "Caminhe de Lukla por Namche Bazaar, Tengboche e Pangboche até um dia de descanso em Dingboche."
       ],
       [
-        "Khumbu Glacier base camp",
-        "Ascend via Lobuche to the Khumbu Glacier base camp shared with Everest teams, taking a preparation day before entering the mountain."
+        "Acampamento-base na Geleira do Khumbu",
+        "Suba via Lobuche até o acampamento-base na Geleira do Khumbu compartilhado com equipes do Everest, fazendo um dia de preparação antes de entrar na montanha."
       ],
       [
-        "Nuptse climbing window and return",
-        "Twenty-five days are set aside for high-altitude technical climbing before returning via Lobuche, Pangboche and Namche to Lukla."
+        "Janela de escalada do Nuptse e retorno",
+        "Vinte e cinco dias ficam reservados para escalada técnica em alta altitude antes do retorno por Lobuche, Pangboche e Namche até Lukla."
       ]
     ],
-    "preparation": "Nuptse is an advanced technical climb—not a standard trekking peak. Share your alpine and 6,000–7,000 m resume so we can confirm the target summit along the ridge, base-camp site and shared Icefall arrangements.",
+    "preparation": "O Nuptse é uma escalada técnica avançada — não um pico de trekking padrão. Compartilhe seu currículo alpino em 6.000–7.000 m para confirmarmos o cume-alvo na crista, o local do acampamento-base e o esquema compartilhado da Cascata de Gelo.",
     "includes": [
-      "Return flights between Kathmandu and Lukla",
-      "Climbing permit and park fees",
-      "An individual tent at base camp"
+      "Voos de ida e volta entre Katmandu e Lukla",
+      "Permissão de escalada e taxas de parque",
+      "Barraca individual no acampamento-base"
     ],
     "excludes": [
-      "International flights and Nepal visa fees",
-      "Personal kit and insurance",
-      "Sherpa bonus"
+      "Voos internacionais e taxas de visto do Nepal",
+      "Equipamento pessoal e seguro",
+      "Bônus de sherpa"
     ],
-    "question": "Which summit along the Nuptse ridge is the objective, and where would we establish base camp?",
-    "caveat": "Nuptse I (Main Summit) is widely listed at 7,861 m (Nepal’s Department of Tourism register records 7,855 m and The Himalayan Database records 7,864 m). Because the seven-kilometre ridge also holds lower sub-peaks—including Nuptse II (7,827 m), Nuptse East I (7,795–7,804 m) and Nuptse West II (7,732 m)—we confirm exact summit coordinates, permit peak and climbing line in writing."
+    "question": "Qual cume ao longo da crista do Nuptse é o objetivo, e onde montaríamos o acampamento-base?",
+    "caveat": "O Nuptse I (Cume Principal) é amplamente listado com 7.861 m (o registro do Department of Tourism do Nepal registra 7.855 m e o The Himalayan Database registra 7.864 m). Como a crista de sete quilômetros abriga também subcumes mais baixos — incluindo Nuptse II (7.827 m), Nuptse Leste I (7.795–7.804 m) e Nuptse Oeste II (7.732 m) —, confirmamos por escrito as coordenadas exatas do cume, o pico da permissão e a linha de escalada."
   },
   "baruntse": {
     "name": "Baruntse",
     "landmark": "Baruntse",
     "elevationFeature": "Baruntse",
-    "angle": "7,129 m stepping-stone peak · Hinku & Hongu valleys",
-    "summary": "Approached from Lukla through the quiet Hinku Valley and over Mera La into the wild Hongu basin of Makalu Barun National Park, Baruntse (7,129 m) is a classic four-ridged stepping stone to 8,000-metre mountaineering.",
+    "angle": "Pico de transição de 7.129 m · vales de Hinku e Hongu",
+    "summary": "Acessado a partir de Lukla pelo tranquilo Vale de Hinku e pelo Mera La rumo à selvagem bacia de Hongu no Parque Nacional de Makalu Barun, o Baruntse (7.129 m) é um clássico pico de quatro arestas como degrau para o montanhismo de 8.000 metros.",
     "stages": [
       [
-        "Through the Hinku Valley",
-        "Fly to Lukla and trek away from the main Khumbu villages up the Hinku Valley inside Makalu Barun National Park towards Mera La (~5,415 m)."
+        "Pelo Vale de Hinku",
+        "Voe para Lukla e afaste-se dos vilarejos principais do Khumbu subindo o Vale de Hinku dentro do Parque Nacional de Makalu Barun rumo ao Mera La (~5.415 m)."
       ],
       [
-        "Hongu basin and Baruntse Base Camp",
-        "Cross Mera La past Seto Pokhari into tented Baruntse Base Camp (~5,300 m) with sweeping views of Mera Peak, Chamlang and Makalu, reserving days 11 to 28 for climbing."
+        "Bacia de Hongu e Acampamento-Base do Baruntse",
+        "Cruze o Mera La passando por Seto Pokhari até o Acampamento-Base do Baruntse em barracas (~5.300 m), com amplas vistas do Mera Peak, Chamlang e Makalu, reservando os dias 11 a 28 para a escalada."
       ],
       [
-        "Return to Lukla",
-        "Retrace the valley over four days back to Lukla ahead of the return flight and a Kathmandu buffer day."
+        "Retorno a Lukla",
+        "Refaça o vale ao longo de quatro dias de volta a Lukla antes do voo de retorno e de um dia de margem em Katmandu."
       ]
     ],
-    "preparation": "Baruntse’s classic Southeast Ridge involves steep snow/ice sections and cold expedition camping throughout the Hongu Valley. Share your prior 6,000 m climbs so we can send daily camp heights on both sides of Mera La.",
+    "preparation": "A clássica Aresta Sudeste do Baruntse envolve trechos íngremes de neve e gelo e acampamento frio de expedição por todo o Vale de Hongu. Compartilhe suas escaladas anteriores de 6.000 m para enviarmos as altitudes diárias dos acampamentos nos dois lados do Mera La.",
     "includes": [
-      "Return flights between Kathmandu and Lukla",
-      "Climbing permit and park fees",
-      "Porters and an individual tent at base camp"
+      "Voos de ida e volta entre Katmandu e Lukla",
+      "Permissão de escalada e taxas de parque",
+      "Carregadores e barraca individual no acampamento-base"
     ],
     "excludes": [
-      "International flights and Nepal visa fees",
-      "Personal kit and insurance",
-      "Sherpa bonus"
+      "Voos internacionais e taxas de visto do Nepal",
+      "Equipamento pessoal e seguro",
+      "Bônus de sherpa"
     ],
-    "question": "Could you break down the walk over Mera La and the return to Lukla into daily stages with overnight stops?",
-    "caveat": "We send a complete day-by-day camp and elevation schedule covering the week-long approach, Mera La crossing and return to Lukla before booking."
+    "question": "Vocês poderiam detalhar a caminhada pelo Mera La e o retorno a Lukla em etapas diárias com paradas de pernoite?",
+    "caveat": "Enviamos antes da reserva um cronograma completo dia a dia de acampamentos e altitudes cobrindo a semana de aproximação, a travessia do Mera La e o retorno a Lukla."
   },
   "annapurna-iii": {
     "name": "Annapurna III",
     "landmark": "Annapurna III",
     "elevationFeature": "Annapurna III",
-    "angle": "Manang north approach via Sabche Khola · 7,555 m",
-    "summary": "Branch off the Annapurna Circuit near Pisang into the dramatic Sabche Khola cirque—following the historic 1961 northern approach to Annapurna III (7,555 m) before exiting west through Manang and Muktinath to the Kali Gandaki.",
+    "angle": "Aproximação norte por Manang via Sabche Khola · 7.555 m",
+    "summary": "Desvie do Circuito do Annapurna perto de Pisang rumo ao impressionante circo glacial do Sabche Khola — seguindo a histórica aproximação norte de 1961 ao Annapurna III (7.555 m) antes de sair para oeste por Manang e Muktinath até o Kali Gandaki.",
     "stages": [
       [
-        "Besisahar to Pisang and Sabche Khola",
-        "Follow the Marsyangdi through Jagat, Tal, Chame and Pisang, then turn south into the Sabche Khola glacial cirque to Annapurna III Base Camp."
+        "De Besisahar a Pisang e Sabche Khola",
+        "Acompanhe o Marsyangdi por Jagat, Tal, Chame e Pisang e depois vire para o sul pelo circo glacial do Sabche Khola até o Acampamento-Base do Annapurna III."
       ],
       [
-        "Climbing window",
-        "Days 11 to 29 are reserved for high-camp rotations on Annapurna III before rejoining the Manang trail."
+        "Janela de escalada",
+        "Os dias 11 a 29 ficam reservados para rotações nos acampamentos altos do Annapurna III antes de retomar a trilha de Manang."
       ],
       [
-        "Western exit via Thorong La",
-        "Continue from Thorong Phedi over Thorong La to Muktinath, descending through Jomsom, Kalopani and Tatopani to the road at Beni."
+        "Saída ocidental pelo Thorong La",
+        "Continue de Thorong Phedi cruzando o Thorong La até Muktinath, descendo por Jomsom, Kalopani e Tatopani até a estrada em Beni."
       ]
     ],
-    "preparation": "Annapurna III is a serious 7,500 m Himalayan expedition requiring extensive snow and ice experience. Share your climbing history so we can map the northern climbing plan and the long post-climb exit.",
+    "preparation": "O Annapurna III é uma séria expedição himalaia de 7.500 m que requer ampla experiência em neve e gelo. Compartilhe seu histórico de escalada para detalharmos o plano da face norte e a longa saída pós-escalada.",
     "includes": [
-      "Expedition permit and park fees",
-      "An individual tent at base camp",
-      "A climbing Sherpa per member"
+      "Permissão de expedição e taxas de parque",
+      "Barraca individual no acampamento-base",
+      "Um sherpa de escalada por membro"
     ],
     "excludes": [
-      "International flights and Nepal visa fees",
-      "Personal climbing equipment and insurance",
-      "Summit bonus"
+      "Voos internacionais e taxas de visto do Nepal",
+      "Equipamento pessoal de escalada e seguro",
+      "Bônus de cume"
     ],
-    "question": "How does the route from Manang to Beni fit the schedule, and which stretches would we cover on foot?",
-    "caveat": "We confirm the Annapurna III permit objective, exact daily walking vs. vehicle stages after Manang, and whether Pokhara flights are included in your written quote."
+    "question": "Como a rota de Manang a Beni se encaixa no cronograma, e quais trechos percorreríamos a pé?",
+    "caveat": "Confirmamos no seu orçamento por escrito o objetivo da permissão do Annapurna III, as etapas exatas a pé vs. veículo após Manang e se os voos de Pokhara estão incluídos."
   },
   "muztagh-ata": {
     "name": "Muztagh Ata",
     "landmark": "Muztagh Ata",
     "elevationFeature": "Muztagh Ata",
-    "angle": "Eastern Pamirs 7,546 m dome · Bishkek & Kashgar",
-    "summary": "Travel overland from Bishkek, Kyrgyzstan across Torugart Pass to Silk Road Kashgar in Xinjiang, China, then along the Karakoram Highway past Karakul Lake to Subashi—the camel-supported approach to the broad glaciated dome of Muztagh Ata (7,546 m).",
+    "angle": "Cúpula de 7.546 m no Pamir Oriental · Bisqueque e Kashgar",
+    "summary": "Viaje por terra de Bisqueque, no Quirguistão, atravessando o Passo Torugart até Kashgar, cidade da Rota da Seda em Xinjiang (China), e siga pela Rodovia do Karakoram passando pelo Lago Karakul até Subashi — aproximação com apoio de camelos para a ampla cúpula glacial do Muztagh Ata (7.546 m).",
     "stages": [
       [
-        "Bishkek across Torugart Pass to Kashgar",
-        "Drive past Balykchy and Naryn across the 3,752 m Torugart Pass border into Xinjiang, pausing in historic Uyghur Silk Road city Kashgar."
+        "De Bisqueque pelo Passo Torugart até Kashgar",
+        "Siga por estrada passando por Balykchy e Naryn através da fronteira do Passo Torugart (3.752 m) rumo a Xinjiang, fazendo pausa na histórica cidade uigur da Rota da Seda, Kashgar."
       ],
       [
-        "Subashi and Base Camp",
-        "Follow the Karakoram Highway to Kyrgyz pastures at Subashi and walk with camel baggage support to Base Camp (~4,450 m) for two preparation days ahead of a fortnight on the mountain."
+        "Subashi e Acampamento-Base",
+        "Percorra a Rodovia do Karakoram até as pastagens quirguizes de Subashi e caminhe com transporte de bagagem em camelos até o Acampamento-Base (~4.450 m) para dois dias de preparação antes de duas semanas na montanha."
       ],
       [
-        "Return via Kashgar and Bishkek",
-        "Spend time in Kashgar before crossing Torugart Pass again through Naryn back to Bishkek."
+        "Retorno via Kashgar e Bisqueque",
+        "Reserve tempo em Kashgar antes de cruzar novamente o Passo Torugart por Naryn de volta a Bisqueque."
       ]
     ],
-    "preparation": "Although its gradual snow slopes make it a well-known 7,500 m ski-mountaineering or snowshoe objective, severe Pamir cold and altitude above 7,000 m demand proven high-altitude experience.",
+    "preparation": "Embora suas encostas graduais de neve o tornem um objetivo célebre de esqui-montanhismo ou raquetes de neve de 7.500 m, o frio severo do Pamir e a altitude acima de 7.000 m exigem experiência comprovada em alta altitude.",
     "includes": [
-      "Climbing permits",
-      "Camel transport for supplies between Subashi and base camp",
-      "An individual base camp tent and shared tents higher up"
+      "Permissões de escalada",
+      "Transporte em camelos para suprimentos entre Subashi e o acampamento-base",
+      "Barraca individual no acampamento-base e barracas compartilhadas acima"
     ],
     "excludes": [
-      "Flights and entry visa fees",
-      "Personal climbing or ski equipment",
-      "Porters for personal loads between base camp and Camp 1"
+      "Voos e taxas de visto de entrada",
+      "Equipamento pessoal de escalada ou esqui",
+      "Carregadores para cargas pessoais entre o acampamento-base e o Acampamento 1"
     ],
-    "question": "Who runs the expedition on each side of Torugart, and which transfers and baggage services does the quote cover?",
-    "caveat": "Because this route crosses Kyrgyzstan and Xinjiang (China), we confirm the exact local partner on each side of Torugart Pass, visas, Xinjiang permits and personal high-camp porterage in writing."
+    "question": "Quem opera a expedição de cada lado de Torugart, e quais traslados e serviços de bagagem o orçamento cobre?",
+    "caveat": "Como esta rota cruza o Quirguistão e Xinjiang (China), confirmamos por escrito o parceiro local exato de cada lado do Passo Torugart, vistos, permissões de Xinjiang e transporte pessoal de carga para os acampamentos altos."
   }
 }

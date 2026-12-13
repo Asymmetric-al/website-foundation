@@ -24,6 +24,7 @@ export default defineConfig({
   forbidOnly: Boolean(process.env.CI),
   reporter: "list",
   retries: 0,
+  workers: process.env.CI !== undefined && process.env.CI !== "" ? 2 : 4,
   use: {
     baseURL: externalOrigin ?? baseURL,
     trace: "retain-on-failure",

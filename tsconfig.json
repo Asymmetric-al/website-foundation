@@ -13,6 +13,7 @@
   },
   "include": [
     "*.mts",
+    "collateral/*.mjs",
     "scripts/*.mjs",
     "scripts/**/*.ts",
     "tests/**/*.ts",

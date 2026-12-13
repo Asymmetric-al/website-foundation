@@ -1,110 +1,110 @@
 {
   "everest": {
-    "name": "Everest",
-    "locationLabel": "Everest, Nepal",
-    "planCta": "Plan an Everest trip",
-    "headline": "Two valleys above Namche",
-    "intro": "Inside UNESCO-listed Sagarmatha National Park, the trails divide above Sherpa market town Namche Bazaar. The eastern fork climbs past Tengboche monastery along the Imja Khola towards Everest Base Camp; the western fork follows the Dudh Koshi to the turquoise Ramsar-protected lakes of Gokyo.",
-    "choice": "Choose the classic base camp trail for Tengboche monastery, Khumbu Glacier and the wide Everest panorama from Kala Patthar. Allow extra days for Gokyo’s glacial lakes and Cho La, or link all three valleys over Kongma La, Cho La and Renjo La. If you’re stepping up to a 6,000 m peak—including Mera Peak or Baruntse in neighbouring Makalu Barun National Park—start by sharing your snow and glacier experience, and allow buffer days for weather-sensitive Lukla flights (often routed through Manthali/Ramechhap in peak seasons).",
-    "question": "How much time would the Gokyo detour add, and where would we sleep on either side of Cho La?"
+    "name": "Эверест",
+    "locationLabel": "Эверест, Непал",
+    "planCta": "Спланировать поездку к Эвересту",
+    "headline": "Две долины выше Намче",
+    "intro": "В национальном парке Сагарматха, включённом в список Всемирного наследия ЮНЕСКО, тропы расходятся выше торгового городка шерпов Намче-Базар. Восточная ветка поднимается мимо монастыря Тенгбоче вдоль Имджа-Кхола к базовому лагерю Эвереста, а западная идёт вдоль Дудх-Коси к бирюзовым озёрам Гокио, охраняемым Рамсарской конвенцией.",
+    "choice": "Выберите классический маршрут к базовому лагерю ради монастыря Тенгбоче, ледника Кхумбу и широкой панорамы Эвереста с Кала-Паттар. Закладывайте дополнительные дни на ледниковые озёра Гокио и перевал Чо-Ла либо объедините все три долины через Конгма-Ла, Чо-Ла и Ренджо-Ла. Если вы планируете восхождение на пик 6 000 м — включая Мера-Пик или Барунцзе в соседнем национальном парке Макалу-Барун — начните с рассказа о вашем снежном и ледниковом опыте и заложите запасные дни на зависимые от погоды рейсы в Луклу (в высокий сезон часто выполняемые через Мантхали / Рамечхап).",
+    "question": "Сколько дней добавит ответвление к Гокио и где планируются ночёвки по обе стороны перевала Чо-Ла?"
   },
   "annapurna": {
-    "name": "Annapurna",
-    "locationLabel": "Annapurna, Nepal",
-    "planCta": "Plan an Annapurna trip",
-    "headline": "A ridge, a sanctuary or a circuit",
-    "intro": "Spanning Nepal’s largest protected area, the Annapurna Conservation Area moves from terraced Gurung and Magar foothills into high glacial basins and arid trans-Himalayan valleys. From Ghorepani’s ridge you look across at Dhaulagiri and the Annapurnas; in the sanctuary you walk inside the amphitheatre itself; on the circuit you cross Thorong La into Mustang.",
-    "choice": "Poon Hill suits a shorter 10-day foothill journey with classic stone villages and spring rhododendrons. Annapurna Base Camp follows the Modi Khola straight into the glacial bowl beneath Annapurna I. The full circuit crosses Thorong La (5,416 m), while the restricted-permit side valleys of Nar and Phu explore remote Tibetan-influenced stone villages before rejoining Manang. Because roads now reach parts of both the Marsyangdi and Kali Gandaki valleys, ask us which stages follow off-road trails.",
-    "question": "Could we include a night in Ghandruk, and which days involve the longest flights of stone steps?"
+    "name": "Аннапурна",
+    "locationLabel": "Аннапурна, Непал",
+    "planCta": "Спланировать поездку к Аннапурне",
+    "headline": "Хребет, святилище или большое кольцо",
+    "intro": "Охватывая крупнейшую охраняемую территорию Непала, заповедник Аннапурны ведёт от террасных предгорий гурунгов и магаров к высокогорным ледниковым циркам и засушливым трансгималайским долинам. С хребта Горепани вы смотрите на Дхаулагири и массив Аннапурны, в Святилище оказываетесь внутри самого ледникового амфитеатра, а на Кольце переходите через Торонг-Ла в Мустанг.",
+    "choice": "Пун-Хилл подойдёт для более короткого 10-дневного путешествия по предгорьям с традиционными каменными деревнями и весенними рододендронами. Базовый лагерь Аннапурны следует вдоль Моди-Кхола прямо в ледниковую чашу под стеной Аннапурны I. Полное кольцо пересекает Торонг-Ла (5 416 м), а боковые закрытые долины Нар и Пху знакомят с удалёнными каменными деревнями тибетской культуры перед выходом в Мананг. Поскольку грунтовые дороги теперь доходят до части долин Марсьянди и Кали-Гандаки, уточните у нас, какие этапы проходят по пешим тропам вдали от дорог.",
+    "question": "Можно ли включить ночёвку в Гандруке и на каких днях маршрута самые длинные каменные лестницы?"
   },
   "langtang": {
-    "name": "Langtang",
-    "locationLabel": "Langtang, Nepal",
-    "planCta": "Plan a Langtang trip",
-    "headline": "A river walk into open pasture",
-    "intro": "Directly north of Kathmandu inside Langtang National Park—Nepal’s first Himalayan national park—the trail follows the Langtang Khola from forested gorges into Tamang villages, stone-walled yak pastures and the glacial walls of Langtang Lirung above Kyanjin Gompa.",
-    "choice": "Because the trailhead at Syabrubesi is reached by road from Kathmandu with no domestic flights, Langtang is well suited to tighter schedules and avoids mountain-flight delays. On the 10-day trek you retrace the river valley with time to linger at Kyanjin’s historic yak-cheese dairy and viewpoints. For a longer loop without retracing your steps, continue south past the sacred Ramsar-listed alpine lakes of Gosaikunda and across Lauribina La into the Hyolmo villages of Helambu.",
-    "question": "Can we spend an extra morning in Kyanjin, and how would that change our return to Kathmandu?"
+    "name": "Лангтанг",
+    "locationLabel": "Лангтанг, Непал",
+    "planCta": "Спланировать поездку в Лангтанг",
+    "headline": "Вдоль реки к альпийским пастбищам",
+    "intro": "Прямо к северу от Катманду, в национальном парке Лангтанг — первом гималайском национальном парке Непала — тропа ведёт вдоль реки Лангтанг-Кхола из лесистых ущелий к деревням тамангов, обнесённым каменными стенами ячьим пастбищам и ледовым стенам Лангтанг-Лирунг над Кьянджин-Гомпа.",
+    "choice": "Поскольку к началу тропы в Сьябрубеси добираются по дороге из Катманду без внутренних перелётов, Лангтанг отлично подходит для плотного графика и избавляет от риска задержек горных рейсов. На 10-дневном маршруте вы проходите долину туда и обратно со временем для прогулок у исторической ячьей сыроварни и смотровых точек Кьянджина. Для более длинного кольца без повторения пути продолжите маршрут на юг мимо священных альпийских озёр Госайкунда (в списке Рамсарской конвенции) и через перевал Лаурибина-Ла в деревни хёльмо в Хеламбу.",
+    "question": "Можно ли провести дополнительное утро в Кьянджине и как это повлияет на возвращение в Катманду?"
   },
   "manaslu": {
-    "name": "Manaslu",
-    "locationLabel": "Manaslu, Nepal",
-    "planCta": "Plan a Manaslu trip",
-    "headline": "From river gorge to high pass",
-    "intro": "Following the deep Budhi Gandaki gorge through the Manaslu Conservation Area, the trail climbs from Gurung foothills and suspension bridges into the Tibetan-influenced Nubri villages of Lho, Samagaon and Samdo before swinging west across Larkya La into the Marsyangdi valley.",
-    "choice": "Manaslu offers a quieter, less road-affected high-pass circuit than the lower Annapurna Circuit, requiring a Restricted Area Permit and licensed guide arranged through a registered Kathmandu agency. The longer 21-day route branches east beyond Philim into the sacred Tsum Valley—home to Tsumba monasteries and a living non-violence tradition—before rejoining the main circuit for Larkya La.",
-    "question": "Which villages would we stay in before Larkya La, and where does the walking end for our dates?"
+    "name": "Манаслу",
+    "locationLabel": "Манаслу, Непал",
+    "planCta": "Спланировать поездку к Манаслу",
+    "headline": "От речного ущелья к высокому перевалу",
+    "intro": "Поднимаясь по глубокому ущелью Будхи-Гандаки в заповеднике Манаслу, тропа ведёт от предгорий гурунгов и подвесных мостов в деревни нубри с тибетским культурным укладом — Лхо, Самагаон и Самдо — а затем уходит на запад через перевал Ларкья-Ла в долину Марсьянди.",
+    "choice": "Манаслу предлагает более тихое и меньше затронутое дорогами кольцо с высокогорным перевалом, чем нижняя часть Кольца Аннапурны; здесь требуются разрешение на посещение закрытой зоны и лицензированный гид, оформляемые через зарегистрированное агентство в Катманду. Более длинный 21-дневный маршрут сворачивает на восток после Пхилима в священную долину Цум — край монастырей цумба и живой традиции ненасилия — прежде чем вернуться на основное кольцо к Ларкья-Ла.",
+    "question": "В каких деревнях планируются ночёвки перед Ларкья-Ла и где заканчивается пешая часть на наши даты?"
   },
   "mustang": {
-    "name": "Mustang",
-    "locationLabel": "Mustang, Nepal",
-    "planCta": "Plan a Mustang trip",
-    "headline": "Beyond the orchards of Jomsom",
-    "intro": "Sheltered in the trans-Himalayan rain shadow of both the Annapurna and Dhaulagiri ranges, the upper Kali Gandaki turns from Thakali apple orchards at Marpha and Jomsom into wind-cut ochre cliffs, ancient sky caves and irrigated oasis villages.",
-    "choice": "In Lower Mustang, turn east from Kagbeni up the Jhong Khola to the Hindu and Buddhist pilgrimage shrines of Muktinath—requiring only a standard conservation permit. Upper Mustang continues north under a Restricted Area Permit into Loba Tibetan-Buddhist territory and the medieval walled town of Lo Manthang (a UNESCO World Heritage Tentative Site). Because dry skies make Mustang viable even during summer monsoon and a motor road now runs up the valley, ask us how we route walking days along quieter off-road trails.",
-    "question": "Can we plan more time on foot off the main road, and how do you arrange permits for Lo Manthang?"
+    "name": "Мустанг",
+    "locationLabel": "Мустанг, Непал",
+    "planCta": "Спланировать поездку в Мустанг",
+    "headline": "За яблоневыми садами Джомсома",
+    "intro": "Укрытая в трансгималайской дождевой тени хребтов Аннапурны и Дхаулагири, верхняя долина Кали-Гандаки сменяет яблоневые сады тхакали в Марфе и Джомсоме на выветренные охристые скалы, древние скальные пещеры и орошаемые оазисные деревни.",
+    "choice": "В Нижнем Мустанге сверните от Кагбени на восток вверх по Джонг-Кхола к индуистским и буддийским святыням Муктинатха — для этого достаточно обычного заповедного пермита. Верхний Мустанг продолжается на север уже по разрешению на посещение закрытой зоны в земли тибетско-буддийской культуры лоба и средневековый город за стенами Ло-Мантанг (кандидат в список Всемирного наследия ЮНЕСКО). Поскольку сухое небо позволяет путешествовать по Мустангу даже в летний муссон, а вдоль долины проложена автодорога, спросите нас, как мы прокладываем пешие дни по более тихим тропам в стороне от дороги.",
+    "question": "Можно ли запланировать больше ходовых дней вдали от основной дороги и как вы оформляете пермиты в Ло-Мантанг?"
   },
   "makalu": {
-    "name": "Makalu",
-    "locationLabel": "Makalu, Nepal",
-    "planCta": "Plan a Makalu trip",
-    "headline": "The long approach up the Barun",
-    "intro": "Makalu Barun National Park spans an extraordinary vertical sweep—over 8,000 metres from the subtropical Arun River forests of Rai and Limbu foothills through Sherpa Tashigaon and misty ridge passes into the glacial Barun Valley beneath Makalu.",
-    "choice": "Accessed via Tumlingtar flights and hill roads through Khandbari and Num, the Barun Valley rewards trekkers prepared for remote trails and basic seasonal lodges or tented camps. The 22-day base camp trek returns through the Barun, while the 26-day Sherpani Col traverse continues across glaciated 6,000 m cols into the Khumbu and requires full technical camping support. For a summit attempt on Makalu itself, choose the 51-day expedition.",
-    "question": "How do the equipment, camping and experience requirements differ between Makalu Base Camp and Sherpani Col?"
+    "name": "Макалу",
+    "locationLabel": "Макалу, Непал",
+    "planCta": "Спланировать поездку к Макалу",
+    "headline": "Долгий путь вверх по долине Барун",
+    "intro": "Национальный парк Макалу-Барун охватывает поразительный перепад высот — свыше 8 000 метров от субтропических лесов реки Арун в предгорьях рай и лимбу через шерпскую деревню Ташигаон и туманные хребтовые перевалы к ледниковой долине Барун под стенами Макалу.",
+    "choice": "Доступная через перелёт в Тумлингтар и горные дороги через Кхандбари и Нум, долина Барун вознаграждает треккеров, готовых к удалённым тропам и простым сезонным лоджам или палаточным лагерям. 22-дневный трек к базовому лагерю возвращается обратно через Барун, тогда как 26-дневный траверс через Шерпани-Кол продолжается по ледниковым перевалам 6 000 м в Кхумбу и требует полноценного технического лагерного обеспечения. Для восхождения на сам Макалу выбирайте 51-дневную экспедицию.",
+    "question": "Чем отличаются требования к снаряжению, ночёвкам в палатках и опыту между треком к базовому лагерю Макалу и траверсом через Шерпани-Кол?"
   },
   "dolpo": {
-    "name": "Dolpo",
-    "locationLabel": "Dolpo, Nepal",
-    "planCta": "Plan a Dolpo trip",
-    "headline": "A lake among bare hills",
-    "intro": "Inside Shey Phoksundo National Park—Nepal’s largest and only trans-Himalayan national park—the deep turquoise Ramsar-listed waters of Phoksundo Lake (Nepal’s deepest lake) sit beneath pale limestone cliffs, opening onto Dolpo-pa villages and one of the last living strongholds of pre-Buddhist Bon heritage.",
-    "choice": "Reaching Dolpo involves two weather-sensitive domestic flights via Nepalgunj and Juphal, plus both Lower and Upper Dolpo Restricted Area Permits arranged through Kathmandu. Beyond Phoksundo, the 24-day circuit crosses Dolpo’s Kang La (Ngadra La) to Shey Gompa and Saldang, then Jeng La into Dho Tarap—requiring expedition-style camping support and careful buffer planning.",
-    "question": "Which parts of Dolpo would our permits cover, where do we camp, and how many buffer days should we allow for flights?"
+    "name": "Долпо",
+    "locationLabel": "Долпо, Непал",
+    "planCta": "Спланировать поездку в Долпо",
+    "headline": "Озеро среди суровых склонов",
+    "intro": "В национальном парке Шей-Пхоксундо — крупнейшем и единственном трансгималайском национальном парке Непала — глубокие бирюзовые воды озера Пхоксундо (самого глубокого озера Непала, охраняемого Рамсарской конвенцией) лежат под светлыми известняковыми утёсами, открывая путь к деревням долпо-па и одному из последних живых оплотов добуддийской традиции бон.",
+    "choice": "Дорога в Долпо включает два зависимых от погоды внутренних перелёта через Непалгандж и Джупхал, а также разрешения на посещение закрытых зон Нижнего и Верхнего Долпо, оформляемые через Катманду. За Пхоксундо 24-дневное кольцо пересекает перевал Канг-Ла (Нгадра-Ла) в Долпо на пути к Шей-Гомпа и Салдангу, а затем Дженг-Ла в Дхо-Тарап — маршрут требует экспедиционного палаточного обеспечения и тщательного планирования запасных дней.",
+    "question": "Какие районы Долпо покроют наши пермиты, где предусмотрены ночёвки в палатках и сколько запасных дней заложить на перелёты?"
   },
   "kanchenjunga": {
-    "name": "Kanchenjunga",
-    "locationLabel": "Kanchenjunga, Nepal",
-    "planCta": "Plan a Kanchenjunga trip",
-    "headline": "Two faces of the eastern range",
-    "intro": "In Nepal’s far-eastern Taplejung district, the community-managed Kanchenjunga Conservation Area climbs from Limbu and Rai river valleys into Tibetan-Buddhist Sherpa and Walungpa settlements like Ghunsa beneath the dramatic north wall of Jannu (Kumbhakarna).",
-    "choice": "Approached via Bhadrapur flights and scenic drives through Ilam’s tea hills, the 23-day circuit explores both sides of the world’s third-highest mountain: north from Ghunsa through Kambachen and Lhonak towards Pangpema, then over the Sele Le passes to Cheram and the southern Yalung Glacier views. Both the trek and the 48-day expedition require Restricted Area Permits and careful advance logistics.",
-    "question": "Does the proposed circuit visit both the north and south viewpoints of Kanchenjunga, and where are the longest walking days?"
+    "name": "Канченджанга",
+    "locationLabel": "Канченджанга, Непал",
+    "planCta": "Спланировать поездку к Канченджанге",
+    "headline": "Два склона восточного массива",
+    "intro": "В крайнем восточном районе Тапледжунг общинный заповедник Канченджанги поднимается от речных долин лимбу и рай к тибетско-буддийским поселениям шерпов и валунгпа, таким как Гхунса под грандиозной северной стеной Жанну (Кумбхакарны).",
+    "choice": "23-дневное кольцо, начинающееся с перелёта в Бхадрапур и живописного переезда через чайные холмы Илама, позволяет увидеть третью по высоте вершину мира с обеих сторон: на север от Гхунсы через Камбачен и Лхонак к Пангпеме, а затем через перевалы Селе-Ле к Чераму и видам на южный ледник Ялунг. Как треккинг, так и 48-дневная экспедиция требуют разрешений на посещение закрытой зоны и заблаговременной логистики.",
+    "question": "Включает ли предлагаемое кольцо обе обзорные точки Канченджанги — северную и южную — и где приходятся самые длинные ходовые дни?"
   },
   "dhaulagiri": {
-    "name": "Dhaulagiri",
-    "locationLabel": "Dhaulagiri, Nepal",
-    "planCta": "Plan a Dhaulagiri trip",
-    "headline": "A circuit through Hidden Valley",
-    "intro": "West of the Kali Gandaki Gorge, the Dhaulagiri trails climb out of Magar farming villages in the Myagdi Khola valley onto the raw Chonbardan Glacier beneath Dhaulagiri I—Nepal’s highest peak lying wholly inside the country—before crossing French Pass into barren Hidden Valley.",
-    "choice": "Unlike teahouse corridors, the Dhaulagiri Circuit is a full high-altitude camping trek crossing two 5,000 m passes—French Pass (~5,360 m) and Dhampus Pass (~5,244 m)—before descending into the Thakali apple-orchard town of Marpha. Compare the 19-day circuit with the 41-day summit expedition, which enters from the Marpha side over Dhampus and French passes.",
-    "question": "What camping arrangements and prior glacier or high-pass experience do you recommend for the Dhaulagiri Circuit?"
+    "name": "Дхаулагири",
+    "locationLabel": "Дхаулагири, Непал",
+    "planCta": "Спланировать поездку к Дхаулагири",
+    "headline": "Кольцо через Скрытую долину",
+    "intro": "К западу от ущелья Кали-Гандаки тропы Дхаулагири поднимаются из земледельческих деревень магаров в долине Мьягди-Кхола на суровый ледник Чонбардан под стенами Дхаулагири I — высочайшей вершины, полностью расположенной на территории Непала — прежде чем перевалить через Френч-Пасс в безжизненную Скрытую долину.",
+    "choice": "В отличие от маршрутов с чайными домиками, Кольцо Дхаулагири — это полноценный высокогорный палаточный треккинг через два пятитысячных перевала (5 000 м) — Френч-Пасс (около 5 360 м) и Дхампус-Пасс (около 5 244 м) — со спуском в яблоневый городок тхакали Марфа. Сравните 19-дневное кольцо с 41-дневной экспедицией на вершину, которая заходит со стороны Марфы через перевалы Дхампус-Пасс и Френч-Пасс.",
+    "question": "Как организованы ночёвки в палатках и какой предыдущий ледниковый или перевальный опыт вы рекомендуете для Кольца Дхаулагири?"
   },
   "pakistan": {
-    "name": "Pakistan",
-    "locationLabel": "Pakistan",
-    "planCta": "Plan a Pakistan trip",
-    "headline": "From the Baltoro to Nanga Parbat",
-    "intro": "Gilgit-Baltistan spans two distinct mountain worlds: the vast Karakoram glaciers of Central Karakoram National Park—where the 63-kilometre Baltoro Glacier leads through Balti country to Concordia beneath K2, Broad Peak and the Gasherbrums—and Nanga Parbat anchoring the western Himalaya across the Indus Gorge.",
-    "choice": "These 8,000 m listings are bespoke high-altitude expedition enquiries coordinated through DTS-licensed Pakistani ground partners. Under Gilgit-Baltistan’s updated individual per-climber royalty structure, expeditions also require a Pakistan Mountaineering and Trekking visa, a mandatory government Liaison Officer, Central Karakoram National Park waste fees, and schedule buffers for weather-sensitive Skardu flights versus the two-day Karakoram Highway drive. Start with your target peak and prior 7,000–8,000 m history so we can confirm current season fees, ground partners and support above base camp.",
-    "question": "Which local partner and lead team handle the expedition in Pakistan, and what support is included above base camp?"
+    "name": "Пакистан",
+    "locationLabel": "Пакистан",
+    "planCta": "Спланировать поездку в Пакистан",
+    "headline": "От ледника Балторо до Нанга-Парбат",
+    "intro": "Гилгит-Балтистан объединяет два разных горных мира: грандиозные ледники Каракорума в национальном парке Центральный Каракорум — где 63-километровый ледник Балторо ведёт через земли балти к Конкордии под К2, Броуд-Пиком и Гашербрумами — и Нанга-Парбат, венчающий Западные Гималаи по другую сторону ущелья Инда.",
+    "choice": "Эти маршруты на восьмитысячники (8 000 м) представляют собой индивидуальные высотные экспедиционные запросы, координируемые через лицензированных DTS пакистанских наземных партнёров. По обновлённой системе индивидуальных роялти Гилгит-Балтистана за каждого альпиниста экспедиции также требуют пакистанскую альпинистскую и треккинговую визу, обязательного правительственного офицера связи, экологические сборы национального парка Центральный Каракорум и запасные дни на случай отмены зависимых от погоды рейсов в Скарду (альтернатива — двухдневный переезд по Каракорумскому шоссе). Начните с указания целевой вершины и вашего опыта на высотах 7 000–8 000 м, чтобы мы подтвердили актуальные сезонные сборы, наземных партнёров и поддержку выше базового лагеря.",
+    "question": "Какой местный партнёр и руководящая команда ведут экспедицию в Пакистане и какая поддержка включена выше базового лагеря?"
   },
   "tibet": {
-    "name": "Tibet",
-    "locationLabel": "Tibet (China)",
-    "planCta": "Plan a Tibet trip",
-    "headline": "Expeditions from the Tibetan plateau",
-    "intro": "Across the Himalayan crest in the Tibet Autonomous Region of China, the northern approaches to Cho Oyu and Shishapangma cross the high arid plateau above 4,000 metres—either via cultural acclimatisation in Lhasa and Shigatse or overland from Nepal through the Rasuwagadhi–Kerung (Gyirong) border.",
-    "choice": "Tibet climbing permits (CTMA), Tibet Travel Permits, Aliens’ Travel Permits and overland border crossings (Gyirong/Kerung or Zhangmu/Kodari) open, close and shift by administrative and weather decision—and foreign permits for Cho Oyu and Shishapangma have seen strict recent seasonal closures. Entering from Nepal also requires a China Group Visa processed in Kathmandu (which requires physical passports, in-person biometrics, several working days and group-size compliance, and cancels any existing Chinese visa). Treat these listings as bespoke seasonal enquiries: write early with your climbing resume so we can verify current access and local reception before you book flights.",
-    "question": "Which Tibetan peaks are open for permit applications in our target season, and how is the border and base-camp access arranged?"
+    "name": "Тибет",
+    "locationLabel": "Тибет (Китай)",
+    "planCta": "Спланировать поездку в Тибет",
+    "headline": "Экспедиции с Тибетского нагорья",
+    "intro": "По ту сторону главного гималайского хребта, в Тибетском автономном районе Китая, северные подходы к Чо-Ойю и Шишапангме пересекают высокое засушливое нагорье выше 4 000 метров — либо с культурной акклиматизацией в Лхасе и Шигадзе, либо по суше из Непала через пограничный переход Расувагадхи–Керунг (Гиронг).",
+    "choice": "Тибетские пермиты на восхождение (CTMA), разрешения на въезд в Тибет, разрешения для иностранцев и сухопутные погранпереходы (Гиронг/Керунг или Чжанму/Кодари) открываются, закрываются и меняют правила по административным и погодным решениям — а иностранные пермиты на Чо-Ойю и Шишапангму в последние сезоны сталкивались со строгими закрытиями. Въезд из Непала также требует оформления китайской групповой визы в Катманду (с подачей оригиналов паспортов, биометрией, сроком несколько рабочих дней, соблюдением групповых правил и аннулированием любой действующей китайской визы). Относитесь к этим программам как к индивидуальным сезонным запросам: напишите заранее с вашим альпинистским резюме, чтобы мы проверили текущий доступ и местный приём до покупки авиабилетов.",
+    "question": "Какие тибетские вершины открыты для подачи заявок на пермиты в наш целевой сезон и как организуется переход границы и доступ к базовому лагерю?"
   },
   "china": {
-    "name": "China",
-    "locationLabel": "Xinjiang, China",
-    "planCta": "Plan a China trip",
-    "headline": "The Pamir peaks of Xinjiang",
-    "intro": "In far-western Xinjiang, China, the glaciated dome of Muztagh Ata rises above Karakul Lake and Kyrgyz pastoral grasslands in the Eastern Pamirs—distinct in geography, culture and logistics from the Tibetan plateau.",
-    "choice": "Our Muztagh Ata itinerary starts overland in Bishkek, Kyrgyzstan, crosses Torugart Pass into Kashgar, and follows the Karakoram Highway to Subashi. Foreign climbs require official Xinjiang Mountaineering Association (XMA/CMA) approval applied for at least two to three months ahead, an individual Chinese visa, a Kashgar border-area pass for the Pamir highway checkpoints, and pre-arranged licensed vehicle handovers on both sides of Torugart Pass. Enquire early so we can confirm current seasonal access, local operators on each side of the border, and high-camp support.",
-    "question": "How are the Kyrgyzstan-to-Kashgar border handover, local operators and high-camp logistics arranged for Muztagh Ata?"
+    "name": "Китай",
+    "locationLabel": "Синьцзян, Китай",
+    "planCta": "Спланировать поездку в Китай",
+    "headline": "Памирские вершины Синьцзяна",
+    "intro": "На крайнем западе Синьцзяна (Китай) ледовый купол Музтаг-Аты возвышается над озером Каракуль и кыргызскими пастбищами Восточного Памира — регионом, совершенно отличным от Тибетского нагорья по географии, культуре и логистике.",
+    "choice": "Наш маршрут на Музтаг-Ату начинается по суше в Бишкеке (Кыргызстан), пересекает перевал Торугарт в сторону Кашгара и идёт по Каракорумскому шоссе к Субаши. Иностранным командам требуются официальное согласование Ассоциации альпинизма Синьцзяна (XMA/CMA), подаваемое минимум за два-три месяца, индивидуальная китайская виза, пограничный пропуск Кашгара для контрольно-пропускных пунктов Памирского тракта и заранее согласованная передача транспорта лицензированными операторами по обе стороны перевала Торугарт. Обращайтесь заранее, чтобы мы подтвердили актуальный сезонный доступ, местных операторов с обеих сторон границы и логистику высотных лагерей.",
+    "question": "Как организованы передача группы на границе Кыргызстана и Кашгара, работа местных операторов и логистика высотных лагерей на Музтаг-Ате?"
   }
 }

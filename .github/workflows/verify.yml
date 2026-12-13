@@ -35,6 +35,8 @@ jobs:
       - run: bun run check
       - run: bun run check:enforcement
       - run: bun run doctor
+      - run: bun run i18n:verify
+      - run: bun run test:unit
       - run: bun run setup
       - run: bun run typecheck
       - run: bun run build
@@ -51,7 +53,7 @@ jobs:
           curl --fail --silent --show-error --retry 15 --retry-all-errors --retry-delay 1 --max-time 10 "$origin/pages/foundation" > /dev/null
           CMS_VERIFY_BOOTSTRAP=1 CMS_VERIFY_ORIGIN="$origin" node apps/web/src/cms/verify.ts
           bun run seo:routes "$origin"
-          bun run seo:audit "$origin/"
+          bun run seo:audit -- --multilingual "$origin/"
       - name: Audit production indexing mode (SITE_INDEXABLE=true)
         env:
           PAYLOAD_DATABASE_URL: "file:///tmp/website-indexable.sqlite"
@@ -76,5 +78,6 @@ jobs:
           name: website-verification
           path: |
             artifacts/lighthouse.json
+            artifacts/lighthouse-multilingual.json
             test-results/
           if-no-files-found: ignore
