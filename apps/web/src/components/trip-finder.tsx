@@ -1,6 +1,7 @@
 "use client";
 
 import { CalendarDays, MapPin, MountainSnow, Search } from "lucide-react";
+import { useLocale } from "next-intl";
 import Form from "next/form";
 import { useState } from "react";
 import type { ReactNode } from "react";
@@ -15,42 +16,63 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
-import { activities, durations, regions } from "@/lib/region-constants";
+import { getPathname } from "@/i18n/navigation";
+import {
+  activityIds,
+  durationIds,
+  englishActivityLabels,
+  englishDurationLabels,
+  englishRegionLabels,
+  regionIds,
+} from "@/lib/canonical-ids";
+import type { ActivityId, DurationId, RegionId } from "@/lib/canonical-ids";
 import type { TripFacet } from "@/lib/trip-paths";
 
 type FilterKey = "region" | "activity" | "duration";
+
+interface FilterValues {
+  region: RegionId | "";
+  activity: ActivityId | "";
+  duration: DurationId | "";
+}
 
 const filters: {
   name: FilterKey;
   label: string;
   placeholder: string;
-  options: string[];
+  options: { id: string; label: string }[];
   icon: typeof MapPin;
 }[] = [
   {
     name: "region",
     label: "Destination",
     placeholder: "All regions",
-    options: regions,
+    options: regionIds.map((id) => ({ id, label: englishRegionLabels[id] })),
     icon: MapPin,
   },
   {
     name: "activity",
     label: "Activity",
     placeholder: "All activities",
-    options: activities,
+    options: activityIds.map((id) => ({
+      id,
+      label: englishActivityLabels[id],
+    })),
     icon: MountainSnow,
   },
   {
     name: "duration",
     label: "Duration",
     placeholder: "Any duration",
-    options: durations,
+    options: durationIds.map((id) => ({
+      id,
+      label: englishDurationLabels[id],
+    })),
     icon: CalendarDays,
   },
 ];
 
-const countMatches = (facets: TripFacet[], chosen: Record<FilterKey, string>) =>
+const countMatches = (facets: TripFacet[], chosen: FilterValues) =>
   facets.filter(
     (facet) =>
       (!chosen.region || facet.region === chosen.region) &&
@@ -65,11 +87,14 @@ const TripFinderShell = ({
   leading,
 }: {
   facets: TripFacet[];
-  initialValues?: Partial<Record<FilterKey, string>>;
+  initialValues?: Partial<FilterValues>;
   hasQuery?: boolean;
   leading?: ReactNode;
 }) => {
-  const [chosen, setChosen] = useState<Record<FilterKey, string>>({
+  const locale = useLocale();
+  const tripsAction = getPathname({ locale, href: "/trips" });
+
+  const [chosen, setChosen] = useState<FilterValues>({
     region: initialValues?.region ?? "",
     activity: initialValues?.activity ?? "",
     duration: initialValues?.duration ?? "",
@@ -89,7 +114,7 @@ const TripFinderShell = ({
       : "Search trips";
 
   return (
-    <Form action="/trips" className="finder" aria-label="Find a trip">
+    <Form action={tripsAction} className="finder" aria-label="Find a trip">
       {leading}
       {filters.map(({ name, label, options, placeholder, icon: Icon }) => {
         const items = [
@@ -99,19 +124,20 @@ const TripFinderShell = ({
             disabled: false,
             display: placeholder,
           },
-          ...options.map((option) => {
+          ...options.map(({ id, label: optionLabel }) => {
             const count = hasFacets
-              ? countMatches(facets, { ...chosen, [name]: option })
+              ? countMatches(facets, { ...chosen, [name]: id })
               : null;
 
-            const isCurrent = chosen[name] === option;
+            const isCurrent = chosen[name] === id;
             const disabled = count === 0 && !isCurrent;
 
             return {
-              value: option,
-              label: option,
+              value: id,
+              label: optionLabel,
               disabled,
-              display: count === null ? option : `${option} (${count})`,
+              display:
+                count === null ? optionLabel : `${optionLabel} (${count})`,
             };
           }),
         ];
@@ -172,7 +198,7 @@ export const CatalogueTripFinder = ({
   facets,
 }: {
   view: "highlights" | "list";
-  values: Record<FilterKey, string>;
+  values: FilterValues;
   search: string;
   facets: TripFacet[];
 }) => {

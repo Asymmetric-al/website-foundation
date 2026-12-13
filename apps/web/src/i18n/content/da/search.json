@@ -1,0 +1,151 @@
+{
+  "groupTitles": {
+    "trips": "Trips",
+    "regions": "Regions",
+    "editorial": "Travel and team"
+  },
+  "editorialItems": [
+    {
+      "href": "/pages/travel-guide",
+      "name": "Travel guide",
+      "note": "Seasons, Lukla flights, grades and quotes",
+      "aliases": [
+        "Planning and preparation",
+        "Lukla",
+        "Ramechhap",
+        "Manthali",
+        "acclimatisation",
+        "acclimatization",
+        "grades",
+        "seasons",
+        "permits",
+        "porter"
+      ]
+    },
+    {
+      "href": "/pages/about",
+      "name": "About Frontier Treks",
+      "note": "Our Kathmandu office and approach",
+      "aliases": ["Our story in Kathmandu", "Boudha", "Business As Mission"]
+    },
+    {
+      "href": "/discover/team",
+      "name": "Our team",
+      "note": "Meet the guides in Kathmandu",
+      "aliases": [
+        "Meet the guides",
+        "Phurpu",
+        "Phurpu AB",
+        "Jenjen",
+        "Jenjen Lama",
+        "Dawa",
+        "Dawa Phinjo Bhote"
+      ]
+    },
+    {
+      "href": "/credentials",
+      "name": "Credentials & licences",
+      "note": "Company registration, licences, affiliations and guide records",
+      "aliases": [
+        "registration",
+        "licence",
+        "license",
+        "OCR",
+        "DoT",
+        "TAAN",
+        "NMA",
+        "KEEP",
+        "HRA",
+        "IFMGA",
+        "NNMGA",
+        "PAN",
+        "VAT",
+        "legal documents",
+        "verification"
+      ]
+    },
+    {
+      "href": "/policies",
+      "name": "Pricing, booking & safety policies",
+      "note": "USD bands, deposits, cancellations, insurance and evacuation",
+      "aliases": [
+        "pricing",
+        "cost",
+        "USD",
+        "deposit",
+        "payment",
+        "cancellation",
+        "refund",
+        "postponement",
+        "transfer",
+        "insurance",
+        "evacuation",
+        "helicopter rescue",
+        "Lukla delay",
+        "force majeure",
+        "response time",
+        "terms"
+      ]
+    },
+    {
+      "href": "/discover/community",
+      "name": "Community work",
+      "note": "Business As Mission & Reaching Himalayas Center",
+      "aliases": [
+        "Faith and local projects",
+        "RHC",
+        "Reaching Himalayas Center",
+        "Business As Mission",
+        "Bhotkhola",
+        "Linggam",
+        "fellowship",
+        "church"
+      ]
+    },
+    {
+      "href": "/discover/partnerships",
+      "name": "Partnerships",
+      "note": "For agencies, walking clubs and groups",
+      "aliases": [
+        "For agencies and groups",
+        "club",
+        "DMC",
+        "fellowship",
+        "church"
+      ]
+    },
+    {
+      "href": "/discover/beyond-nepal",
+      "name": "Beyond Nepal",
+      "note": "India, Tibet, Bhutan, Pakistan and Xinjiang enquiries",
+      "aliases": [
+        "India",
+        "Tibet",
+        "Bhutan",
+        "Pakistan",
+        "Xinjiang",
+        "outbound"
+      ]
+    },
+    {
+      "href": "/discover/planning-notes",
+      "name": "Homestays and tours",
+      "note": "Custom trips, Mardi Himal, Bhotkhola & safaris",
+      "aliases": [
+        "Build a custom trip",
+        "Mardi Himal",
+        "Bhotkhola",
+        "safari",
+        "wildlife",
+        "homestay",
+        "Kathmandu Valley",
+        "day hike"
+      ]
+    }
+  ],
+  "regionExtraAliases": {
+    "china": ["Xinjiang", "Pamirs", "Kashgar"],
+    "tibet": ["Lhasa", "CTMA", "Kerung"],
+    "pakistan": ["Karakoram", "Baltoro", "Skardu"]
+  }
+}

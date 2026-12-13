@@ -1,37 +1,38 @@
 import { ArrowDown, ArrowUpRight } from "lucide-react";
 import Image from "next/image";
-import Link from "next/link";
 import { ViewTransition } from "react";
 
 import { RouteFacts } from "@/components/route-facts";
 import { SaveTrip } from "@/components/saved-trips";
 import { TripGrid } from "@/components/trip-card";
-import { activities } from "@/lib/regions";
+import { Link } from "@/i18n/navigation";
+import { activityIds, englishActivityLabels } from "@/lib/canonical-ids";
+import type { ActivityId } from "@/lib/canonical-ids";
 import { photoPath, tripPath } from "@/lib/trips";
 import type { Trip } from "@/lib/trips";
 
-const activityNotes = new Map([
+const activityNotes = new Map<ActivityId, string>([
   [
-    "Trekking",
+    "trekking",
     "Teahouse and camping trails across Nepal—from 3,210 m foothill viewpoints to 5,000 m+ and glaciated 6,000 m passes.",
   ],
   [
-    "Peak climbing",
+    "peak-climbing",
     "6,000 m Nepal peaks combining multi-day treks with roped glacier and fixed-line summit climbing.",
   ],
   [
-    "Expedition",
+    "expedition",
     "6,800 m to 8,849 m mountaineering objectives—quoted as Base Camp logistics or full guided climbs.",
   ],
   [
-    "Helicopter tour",
+    "helicopter-tour",
     "Scenic mountain flights by private charter or seat sharing, subject to weather windows.",
   ],
 ]);
 
-const flagshipOrder = new Map<string, string[]>([
+const flagshipOrder = new Map<ActivityId, string[]>([
   [
-    "Trekking",
+    "trekking",
     [
       "everest-base-camp",
       "annapurna-base-camp",
@@ -43,7 +44,7 @@ const flagshipOrder = new Map<string, string[]>([
     ],
   ],
   [
-    "Peak climbing",
+    "peak-climbing",
     [
       "mera-peak",
       "island-peak",
@@ -54,7 +55,7 @@ const flagshipOrder = new Map<string, string[]>([
     ],
   ],
   [
-    "Expedition",
+    "expedition",
     [
       "ama-dablam",
       "everest-expedition",
@@ -64,19 +65,19 @@ const flagshipOrder = new Map<string, string[]>([
       "dhaulagiri",
     ],
   ],
-  ["Helicopter tour", ["everest-helicopter"]],
+  ["helicopter-tour", ["everest-helicopter"]],
 ]);
 
 const emptyTrips: Trip[] = [];
 
-const orderHighlights = (activity: string, routes: Trip[]) => {
+const orderHighlights = (activityId: ActivityId, routes: Trip[]) => {
   const shortest = routes.toSorted((a, b) => a.days - b.days);
 
   if (routes.length <= 3) {
     return { cards: shortest, rows: emptyTrips };
   }
 
-  const priority = flagshipOrder.get(activity) ?? [];
+  const priority = flagshipOrder.get(activityId) ?? [];
   const rank = new Map(priority.map((slug, index) => [slug, index]));
 
   const ranked = routes.toSorted((a, b) => {
@@ -97,13 +98,13 @@ const orderHighlights = (activity: string, routes: Trip[]) => {
   return { cards, rows };
 };
 
-const groupByActivity = (items: Trip[]) =>
-  activities
-    .map((activity) => ({
-      activity,
-      id: activity.toLowerCase().replaceAll(" ", "-"),
+const groupByActivity = (items: Trip[]): DirectoryGroup[] =>
+  activityIds
+    .map((id) => ({
+      id,
+      activity: englishActivityLabels[id],
       routes: items
-        .filter((trip) => trip.activity === activity)
+        .filter((trip) => trip.activityId === id)
         .toSorted((a, b) => a.days - b.days),
     }))
     .filter((group) => group.routes.length > 0);
@@ -145,7 +146,7 @@ const DirectoryRows = ({ rows }: { rows: Trip[] }) => (
 );
 
 interface DirectoryGroup {
-  id: string;
+  id: ActivityId;
   activity: string;
   routes: Trip[];
 }
@@ -174,7 +175,7 @@ const ActivityDirectory = ({
     )}
     {groups.map((group) => {
       const { sortLabel, cards, rows } = renderGroup(group);
-      const note = activityNotes.get(group.activity);
+      const note = activityNotes.get(group.id);
 
       return (
         <section key={group.id} id={group.id}>
@@ -201,8 +202,8 @@ export const TripHighlightsDirectory = ({ items }: { items: Trip[] }) => {
   return (
     <ActivityDirectory
       groups={groupByActivity(items)}
-      renderGroup={({ activity, routes }) => {
-        const { cards, rows } = orderHighlights(activity, routes);
+      renderGroup={({ id, routes }) => {
+        const { cards, rows } = orderHighlights(id, routes);
 
         return {
           sortLabel:

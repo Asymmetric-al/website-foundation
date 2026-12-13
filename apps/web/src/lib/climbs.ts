@@ -1,6 +1,6 @@
-import type { Trip } from "./trip-model.ts";
+import type { RawTrip } from "./trip-model.ts";
 
-export const climbs: Trip[] = [
+export const climbs: RawTrip[] = [
   {
     slug: "lobuche-east",
     name: "Lobuche East",

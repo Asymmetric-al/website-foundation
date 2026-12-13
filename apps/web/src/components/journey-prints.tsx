@@ -1,11 +1,11 @@
 import { ArrowUpRight } from "lucide-react";
 import Image from "next/image";
-import Link from "next/link";
 
 import { SharedLandscape } from "@/components/page-turn";
 import { RouteFacts } from "@/components/route-facts";
 import { SaveTrip } from "@/components/saved-trips";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { Link } from "@/i18n/navigation";
 import { locationName } from "@/lib/regions";
 import { findTrip, photoPath, tripPath } from "@/lib/trips";
 
@@ -71,7 +71,7 @@ export const JourneyPrints = () => (
               transitionTypes={["nav-forward", `trip-${trip.slug}`]}
               href={tripPath(trip)}
             >
-              Explore {trip.activity === "Expedition" ? "expedition" : "trek"}{" "}
+              Explore {trip.activityId === "expedition" ? "expedition" : "trek"}{" "}
               <ArrowUpRight size={18} />
             </Link>
             <SaveTrip name={trip.name} slug={trip.slug} showLabel />

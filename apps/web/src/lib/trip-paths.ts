@@ -1,40 +1,52 @@
-import { durations } from "./region-constants.ts";
+import { durationIdForDays, englishDurationLabels } from "./canonical-ids.ts";
+import type { ActivityId, DurationId, RegionId } from "./canonical-ids.ts";
 import type { Trip } from "./trip-model.ts";
 
 export interface TripFacet {
-  region: string;
-  activity: string;
-  duration: string;
+  region: RegionId;
+  activity: ActivityId;
+  duration: DurationId;
 }
 
 export type HeroSlide = Pick<
   Trip,
   | "activity"
+  | "activityId"
   | "days"
   | "elevation"
+  | "elevationKindId"
   | "grade"
+  | "gradeId"
   | "heroImage"
   | "image"
   | "name"
   | "region"
+  | "regionId"
   | "slug"
   | "summary"
 >;
 
-export type PlannerTrip = Pick<Trip, "name" | "question" | "slug">;
+export type PlannerTrip = Pick<
+  Trip,
+  "englishName" | "name" | "question" | "slug"
+>;
 
 export type SavedTripSummary = Pick<
   Trip,
   | "activity"
+  | "activityId"
   | "days"
   | "elevation"
+  | "elevationKindId"
   | "excludes"
   | "grade"
+  | "gradeId"
   | "image"
   | "includes"
   | "name"
   | "question"
   | "region"
+  | "regionId"
   | "slug"
   | "summary"
 >;
@@ -45,21 +57,8 @@ export const photoPath = (image: string) => `/images/${image}.webp`;
 
 export const planPath = (trip: { slug: string }) => `/plan?trip=${trip.slug}`;
 
-export const tripDuration = (days: number) => {
-  if (days <= 12) {
-    return durations[0];
-  }
-
-  if (days <= 17) {
-    return durations[1];
-  }
-
-  if (days <= 24) {
-    return durations[2];
-  }
-
-  return durations[3];
-};
+export const tripDuration = (days: number) =>
+  englishDurationLabels[durationIdForDays(days)];
 
 const listFormatter = new Intl.ListFormat("en-GB");
 

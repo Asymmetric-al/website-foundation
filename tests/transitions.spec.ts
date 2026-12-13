@@ -228,7 +228,7 @@ test("changing layouts rapidly keeps the selected region and focus", async ({
   await views.getByText("List", { exact: true }).click();
   await views.getByText("Highlights").click();
   await views.getByText("List", { exact: true }).click();
-  await expect(page).toHaveURL(/region=Annapurna&view=list$/u);
+  await expect(page).toHaveURL(/region=annapurna&view=list$/u);
   await expect(page.locator(".directory-list article")).toHaveCount(13);
   await views.getByText("Highlights").press("Enter");
   await expect(page).toHaveURL(indexURL);

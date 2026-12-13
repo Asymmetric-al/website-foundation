@@ -50,7 +50,7 @@ test("scan and save from the list without losing filters", async ({ page }) => {
   await page.goto("/trips?region=Annapurna");
   const views = page.getByRole("navigation", { name: "Results layout" });
   await views.getByRole("link", { name: "List", exact: true }).click();
-  await expect(page).toHaveURL(/region=Annapurna.*view=list/u);
+  await expect(page).toHaveURL(/region=annapurna.*view=list/u);
   await expect(page.locator(".directory-list").first()).toBeVisible();
   await expect(page.locator(".directory .trip-card")).toHaveCount(0);
 
@@ -66,7 +66,7 @@ test("scan and save from the list without losing filters", async ({ page }) => {
   await page.getByRole("button", { name: "Dismiss notification" }).click();
   await expect(page.locator(".saved-message")).toHaveCount(0);
   await views.getByRole("link", { name: "Highlights" }).click();
-  await expect(page).toHaveURL(/\/trips\?region=Annapurna$/u);
+  await expect(page).toHaveURL(/\/trips\?region=annapurna$/u);
   await expect(
     page.getByRole("button", { name: "Save Poon Hill", exact: true })
   ).toHaveAttribute("aria-pressed", "true");

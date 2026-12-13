@@ -144,7 +144,7 @@ export const stories: Story[] = [
       },
     ],
     action: "Plan a trip beyond Nepal",
-    href: "/plan?purpose=custom&idea=Beyond+Nepal",
+    href: "/plan?purpose=custom&topic=beyond-nepal",
   },
   {
     slug: "planning-notes",
@@ -183,6 +183,6 @@ export const stories: Story[] = [
       },
     ],
     action: "Plan a custom trip",
-    href: "/plan?purpose=custom&idea=Custom+Nepal+itinerary",
+    href: "/plan?purpose=custom&topic=custom-nepal",
   },
 ];

@@ -1,22 +1,21 @@
 import { LayoutGrid, List } from "lucide-react";
-import Link from "next/link";
+
+import { Link } from "@/i18n/navigation";
+import { encodeFilterParams } from "@/lib/canonical-ids";
+import type { NormalizedFilterParams } from "@/lib/canonical-ids";
 
 interface CatalogueViewsProps {
   view: "highlights" | "list";
-  filters: Record<string, string>;
+  filters: Omit<NormalizedFilterParams, "view">;
 }
 
 export const CatalogueViews = ({ view, filters }: CatalogueViewsProps) => {
-  const query = new URLSearchParams();
+  const galleryQuery = encodeFilterParams({ ...filters, view: "highlights" });
+  const listQuery = encodeFilterParams({ ...filters, view: "list" });
 
-  for (const [key, value] of Object.entries(filters)) {
-    if (value) {
-      query.set(key, value);
-    }
-  }
-
-  const gallery = query.size ? `/trips?${query.toString()}` : "/trips";
-  query.set("view", "list");
+  const gallery = galleryQuery.size
+    ? `/trips?${galleryQuery.toString()}`
+    : "/trips";
 
   return (
     <nav className="catalogue-views" aria-label="Results layout">
@@ -31,7 +30,7 @@ export const CatalogueViews = ({ view, filters }: CatalogueViewsProps) => {
         Highlights
       </Link>
       <Link
-        href={`/trips?${query.toString()}`}
+        href={`/trips?${listQuery.toString()}`}
         prefetch={true}
         transitionTypes={["rearrange"]}
         scroll={false}

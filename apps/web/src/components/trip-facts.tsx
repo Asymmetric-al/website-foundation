@@ -11,12 +11,14 @@ import type { Trip } from "@/lib/trip-model";
 export const TripFacts = ({
   trip,
 }: {
-  trip: Pick<Trip, "activity" | "days" | "elevation" | "grade">;
+  trip: Pick<Trip, "activityId" | "days" | "elevation" | "grade">;
 }) => {
   const elevation = routeElevation(trip);
 
   const GradeIcon =
-    trip.activity === "Helicopter tour" ? Compass : ChartNoAxesColumnIncreasing;
+    trip.activityId === "helicopter-tour"
+      ? Compass
+      : ChartNoAxesColumnIncreasing;
 
   return (
     <ul className="trip-facts">

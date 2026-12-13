@@ -1,5 +1,18 @@
-export const regionalNotes = [
+import type { RegionId } from "./canonical-ids.ts";
+
+export interface RegionalNote {
+  id: RegionId;
+  name: string;
+  image: string;
+  headline: string;
+  intro: string;
+  choice: string;
+  question: string;
+}
+
+export const regionalNotes: RegionalNote[] = [
   {
+    id: "everest",
     name: "Everest",
     image: "gokyo",
     headline: "Two valleys above Namche",
@@ -11,6 +24,7 @@ export const regionalNotes = [
       "How much time would the Gokyo detour add, and where would we sleep on either side of Cho La?",
   },
   {
+    id: "annapurna",
     name: "Annapurna",
     image: "poon-hill",
     headline: "A ridge, a sanctuary or a circuit",
@@ -22,6 +36,7 @@ export const regionalNotes = [
       "Could we include a night in Ghandruk, and which days involve the longest flights of stone steps?",
   },
   {
+    id: "langtang",
     name: "Langtang",
     image: "langtang",
     headline: "A river walk into open pasture",
@@ -33,6 +48,7 @@ export const regionalNotes = [
       "Can we spend an extra morning in Kyanjin, and how would that change our return to Kathmandu?",
   },
   {
+    id: "manaslu",
     name: "Manaslu",
     image: "manaslu",
     headline: "From river gorge to high pass",
@@ -44,6 +60,7 @@ export const regionalNotes = [
       "Which villages would we stay in before Larkya La, and where does the walking end for our dates?",
   },
   {
+    id: "mustang",
     name: "Mustang",
     image: "mustang",
     headline: "Beyond the orchards of Jomsom",
@@ -55,6 +72,7 @@ export const regionalNotes = [
       "Can we plan more time on foot off the main road, and how do you arrange permits for Lo Manthang?",
   },
   {
+    id: "makalu",
     name: "Makalu",
     image: "valley",
     headline: "The long approach up the Barun",
@@ -66,6 +84,7 @@ export const regionalNotes = [
       "How do the equipment, camping and experience requirements differ between Makalu Base Camp and Sherpani Col?",
   },
   {
+    id: "dolpo",
     name: "Dolpo",
     image: "plateau",
     headline: "A lake among bare hills",
@@ -77,6 +96,7 @@ export const regionalNotes = [
       "Which parts of Dolpo would our permits cover, where do we camp, and how many buffer days should we allow for flights?",
   },
   {
+    id: "kanchenjunga",
     name: "Kanchenjunga",
     image: "valley",
     headline: "Two faces of the eastern range",
@@ -88,6 +108,7 @@ export const regionalNotes = [
       "Does the proposed circuit visit both the north and south viewpoints of Kanchenjunga, and where are the longest walking days?",
   },
   {
+    id: "dhaulagiri",
     name: "Dhaulagiri",
     image: "ridge",
     headline: "A circuit through Hidden Valley",
@@ -99,6 +120,7 @@ export const regionalNotes = [
       "What camping arrangements and prior glacier or high-pass experience do you recommend for the Dhaulagiri Circuit?",
   },
   {
+    id: "pakistan",
     name: "Pakistan",
     image: "alpine",
     headline: "From the Baltoro to Nanga Parbat",
@@ -110,6 +132,7 @@ export const regionalNotes = [
       "Which local partner and lead team handle the expedition in Pakistan, and what support is included above base camp?",
   },
   {
+    id: "tibet",
     name: "Tibet",
     image: "plateau",
     headline: "Expeditions from the Tibetan plateau",
@@ -121,6 +144,7 @@ export const regionalNotes = [
       "Which Tibetan peaks are open for permit applications in our target season, and how is the border and base-camp access arranged?",
   },
   {
+    id: "china",
     name: "China",
     image: "plateau",
     headline: "The Pamir peaks of Xinjiang",

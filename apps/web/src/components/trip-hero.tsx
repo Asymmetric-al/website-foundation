@@ -2,7 +2,6 @@
 
 import { ArrowRight, ArrowUpRight, MapPin } from "lucide-react";
 import Image from "next/image";
-import Link from "next/link";
 import { createContext, use, useCallback, useMemo, useState } from "react";
 import type { ComponentProps, ReactNode } from "react";
 
@@ -16,6 +15,7 @@ import {
   CarouselNext,
   CarouselPrevious,
 } from "@/components/ui/carousel";
+import { Link } from "@/i18n/navigation";
 import { locationName } from "@/lib/region-constants";
 import { photoPath, tripPath } from "@/lib/trip-paths";
 import type { HeroSlide } from "@/lib/trip-paths";
@@ -341,7 +341,7 @@ const HeroSpotlight = () => {
                 href={tripPath(trip)}
                 className="cta hero-cta"
               >
-                Explore {trip.activity === "Trekking" ? "trek" : "climb"}{" "}
+                Explore {trip.activityId === "trekking" ? "trek" : "climb"}{" "}
                 <ArrowRight size={18} />
               </Link>
             </div>

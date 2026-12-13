@@ -3,7 +3,7 @@ import type { ReactNode } from "react";
 import { routeElevation } from "@/lib/route-elevation";
 import type { Trip } from "@/lib/trip-model";
 
-type FactTrip = Pick<Trip, "activity" | "days" | "elevation" | "grade">;
+type FactTrip = Pick<Trip, "activityId" | "days" | "elevation" | "grade">;
 
 export const RouteFacts = ({
   trip,
@@ -27,9 +27,11 @@ export const RouteFacts = ({
         <dd>{elevation.value}</dd>
       </div>
       <div>
-        <dt>{trip.activity === "Helicopter tour" ? "Travel mode" : "Grade"}</dt>
+        <dt>
+          {trip.activityId === "helicopter-tour" ? "Travel mode" : "Grade"}
+        </dt>
         <dd>
-          {trip.activity === "Helicopter tour" ? "Helicopter" : trip.grade}
+          {trip.activityId === "helicopter-tour" ? "Helicopter" : trip.grade}
         </dd>
       </div>
       {children}

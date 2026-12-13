@@ -20,6 +20,7 @@ const motionBrowsers =
 
 export default defineConfig({
   testDir: "./tests",
+  testMatch: "**/*.spec.ts",
   forbidOnly: Boolean(process.env.CI),
   reporter: "list",
   retries: 0,

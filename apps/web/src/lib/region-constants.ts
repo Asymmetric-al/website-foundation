@@ -1,47 +1,49 @@
-export const regions = [
-  "Everest",
-  "Annapurna",
-  "Langtang",
-  "Manaslu",
-  "Mustang",
-  "Makalu",
-  "Dolpo",
-  "Kanchenjunga",
-  "Dhaulagiri",
-  "Pakistan",
-  "Tibet",
-  "China",
-];
+import {
+  englishActivityLabels,
+  englishDurationLabels,
+  englishRegionLabels,
+  isAbroadRegion,
+  normalizeRegionId,
+} from "./canonical-ids.ts";
+import type { RegionId } from "./canonical-ids.ts";
 
-export const activities = [
-  "Trekking",
-  "Peak climbing",
-  "Expedition",
-  "Helicopter tour",
-];
+export const regions = Object.values(englishRegionLabels);
 
-export const durations = [
-  "Up to 12 days",
-  "13–17 days",
-  "18–24 days",
-  "25+ days",
-];
+export const activities = Object.values(englishActivityLabels);
 
-export const regionAnchor = (name: string) => `region-${name.toLowerCase()}`;
+export const durations = Object.values(englishDurationLabels);
 
-export const regionPath = (name: string) => `/regions/${name.toLowerCase()}`;
+const toRegionId = (region: string): RegionId | null =>
+  normalizeRegionId(region) || null;
 
-export const isAbroad = (region: string) =>
-  ["Tibet", "Pakistan", "China"].includes(region);
+export const regionAnchor = (region: string) =>
+  `region-${toRegionId(region) ?? region.toLowerCase()}`;
+
+export const regionPath = (region: string) =>
+  `/regions/${toRegionId(region) ?? region.toLowerCase()}`;
+
+export const isAbroad = (region: string) => {
+  const id = toRegionId(region);
+
+  return id !== null && isAbroadRegion(id);
+};
 
 export const locationName = (region: string) => {
-  if (region === "Tibet") {
+  const id = toRegionId(region);
+
+  if (id === "tibet") {
     return "Tibet (China)";
   }
 
-  if (region === "China") {
+  if (id === "china") {
     return "Xinjiang, China";
   }
 
-  return isAbroad(region) ? region : `${region}, Nepal`;
+  if (id === "pakistan") {
+    return "Pakistan";
+  }
+
+  const label = id === null ? region : englishRegionLabels[id];
+
+  return `${label}, Nepal`;
 };

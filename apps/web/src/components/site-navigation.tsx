@@ -2,7 +2,6 @@
 
 import { ArrowUpRight, Heart, Menu } from "lucide-react";
 import Image from "next/image";
-import Link from "next/link";
 import type { ReactNode } from "react";
 import { useState } from "react";
 
@@ -20,22 +19,57 @@ import {
   NavigationMenuList,
   NavigationMenuTrigger,
 } from "@/components/ui/navigation-menu";
-import { activities, regionPath, regions } from "@/lib/region-constants";
+import { Link } from "@/i18n/navigation";
+import {
+  activityIds,
+  englishActivityLabels,
+  englishRegionLabels,
+  regionIds,
+} from "@/lib/canonical-ids";
+import { regionPath } from "@/lib/region-constants";
 
 import { useSavedCount } from "./saved-trips";
 
-const menus = [
+interface NavOption {
+  id: string;
+  label: string;
+  href: string;
+}
+
+const menus: {
+  title: string;
+  feature: {
+    image: string;
+    title: string;
+    href: string;
+    transitionType: "nav-forward" | "reading";
+  };
+  filter: string;
+  showAllTrips: boolean;
+  options: NavOption[];
+}[] = [
   {
     title: "Destinations",
     feature: {
       image: "canyon",
       title: "Upper Mustang",
       href: "/trips/upper-mustang",
-      transitionType: "nav-forward" as const,
+      transitionType: "nav-forward",
     },
     filter: "region",
     showAllTrips: true,
-    options: [...regions, "Beyond Nepal"],
+    options: [
+      ...regionIds.map((id) => ({
+        id,
+        label: englishRegionLabels[id],
+        href: regionPath(id),
+      })),
+      {
+        id: "beyond-nepal",
+        label: "Beyond Nepal",
+        href: "/discover/beyond-nepal",
+      },
+    ],
   },
   {
     title: "Activities",
@@ -43,11 +77,22 @@ const menus = [
       image: "ridge",
       title: "Climb Mera Peak",
       href: "/trips/mera-peak",
-      transitionType: "nav-forward" as const,
+      transitionType: "nav-forward",
     },
     filter: "activity",
     showAllTrips: true,
-    options: [...activities, "Homestays, tours & custom trips"],
+    options: [
+      ...activityIds.map((id) => ({
+        id,
+        label: englishActivityLabels[id],
+        href: `/trips?activity=${id}`,
+      })),
+      {
+        id: "planning-notes",
+        label: "Homestays, tours & custom trips",
+        href: "/discover/planning-notes",
+      },
+    ],
   },
   {
     title: "About us",
@@ -55,39 +100,30 @@ const menus = [
       image: "trek-trail-group",
       title: "Meet your guides",
       href: "/discover/team",
-      transitionType: "reading" as const,
+      transitionType: "reading",
     },
     filter: "company",
     showAllTrips: false,
     options: [
-      "Frontier Treks",
-      "Our team",
-      "Credentials & licences",
-      "Pricing & policies",
-      "Community work",
-      "Partnerships",
+      { id: "about", label: "Frontier Treks", href: "/pages/about" },
+      { id: "team", label: "Our team", href: "/discover/team" },
+      {
+        id: "credentials",
+        label: "Credentials & licences",
+        href: "/credentials",
+      },
+      { id: "policies", label: "Pricing & policies", href: "/policies" },
+      { id: "community", label: "Community work", href: "/discover/community" },
+      {
+        id: "partnerships",
+        label: "Partnerships",
+        href: "/discover/partnerships",
+      },
     ],
   },
 ];
 
 const links = [{ title: "Travel guide", href: "/pages/travel-guide" }];
-
-const destinations = new Map([
-  ["Frontier Treks", "/pages/about"],
-  ["Our team", "/discover/team"],
-  ["Credentials & licences", "/credentials"],
-  ["Pricing & policies", "/policies"],
-  ["Community work", "/discover/community"],
-  ["Partnerships", "/discover/partnerships"],
-  ["Homestays, tours & custom trips", "/discover/planning-notes"],
-  ["Beyond Nepal", "/discover/beyond-nepal"],
-]);
-
-const filterHref = (key: string, value: string) =>
-  destinations.get(value) ??
-  (key === "region"
-    ? regionPath(value)
-    : `/trips?${key}=${encodeURIComponent(value)}`);
 
 export const Wordmark = () => (
   <Link
@@ -117,15 +153,12 @@ const DesktopMenu = () => (
             <div className="nav-options">
               {menu.options.map((option) => (
                 <NavigationMenuLink
-                  key={option}
+                  key={option.id}
                   render={
-                    <Link
-                      href={filterHref(menu.filter, option)}
-                      transitionTypes={["reading"]}
-                    />
+                    <Link href={option.href} transitionTypes={["reading"]} />
                   }
                 >
-                  {option}
+                  {option.label}
                 </NavigationMenuLink>
               ))}
               {menu.showAllTrips && (
@@ -205,12 +238,8 @@ const MobileMenu = () => {
             <div key={menu.filter}>
               <span>{menu.title}</span>
               {menu.options.map((option) => (
-                <Link
-                  href={filterHref(menu.filter, option)}
-                  key={option}
-                  onClick={close}
-                >
-                  {option}
+                <Link href={option.href} key={option.id} onClick={close}>
+                  {option.label}
                 </Link>
               ))}
             </div>
