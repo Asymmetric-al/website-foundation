@@ -13,6 +13,7 @@ import {
   buildAlternates,
   planningBriefPath,
   socialShareImagePath,
+  toAbsoluteCanonicalUrl,
 } from "../apps/web/src/lib/i18n/alternates.ts";
 import { redirects } from "../apps/web/src/lib/redirects.ts";
 import { regionPath, regionalNotes } from "../apps/web/src/lib/regions.ts";
@@ -169,7 +170,7 @@ const assertLocalizedJsonLd = (
 ) => {
   const config = getLocaleConfig(locale);
   const localizedPath = toLocalePath(unprefixedBase, locale);
-  const expectedUrl = new URL(localizedPath, canonicalOrigin).href;
+  const expectedUrl = toAbsoluteCanonicalUrl(localizedPath, canonicalOrigin);
 
   /** @type {unknown} */
   const parsed = JSON.parse(raw);
@@ -338,6 +339,11 @@ const verifyPublicRoutes = async (allRoutes) => {
     assert.ok(
       meta.title.includes("Frontier Treks"),
       `${path} title: ${meta.title}`
+    );
+    assert.equal(
+      meta.title.indexOf("Frontier Treks"),
+      meta.title.lastIndexOf("Frontier Treks"),
+      `${path} duplicate brand suffix in title: ${meta.title}`
     );
     assert.match(meta.description, /\S/u, `${path} description`);
 
@@ -605,7 +611,9 @@ const allLocalizedPublicRoutes = siteLocales.flatMap((locale) =>
 const expectedSitemapUrls =
   canonical === undefined
     ? []
-    : allLocalizedPublicRoutes.map(({ path }) => new URL(path, canonical).href);
+    : allLocalizedPublicRoutes.map(({ path }) =>
+        toAbsoluteCanonicalUrl(path, canonical)
+      );
 
 verifyLegacyRegister();
 

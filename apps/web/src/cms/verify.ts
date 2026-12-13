@@ -873,6 +873,17 @@ const verifyAnonymousRestHardeningHttp = async (
       extraHeaders: { "X-HTTP-Method-Override": "GET" },
       method: "POST",
     }),
+    requestFn("/api/pages?locale="),
+    requestFn("/api/pages?locale=en&where[title.de][contains]=Secret"),
+    requestFn("/api/pages?locale=en&where[title__de][contains]=Secret"),
+    requestFn(
+      `/api/pages?locale=en&where=${encodeURIComponent(JSON.stringify({ "_status.de": { equals: "draft" } }))}`
+    ),
+    requestFn(
+      "/api/pages?locale=en&where[relatedReading.title.de][contains]=Secret"
+    ),
+    requestFn("/api/pages?locale=en&sort=title.de"),
+    requestFn("/api/pages/count?locale=en&where[title.de][contains]=Secret"),
   ]);
 
   for (const probe of hardenedProbes) {

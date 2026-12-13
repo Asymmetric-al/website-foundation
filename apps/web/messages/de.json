@@ -70,8 +70,8 @@
     "travelModeLabel": "Reiseart",
     "helicopterLabel": "Helikopter",
     "close": "Schließen",
-    "previousSlide": "Vorherige Folie",
-    "nextSlide": "Nächste Folie",
+    "previousSlide": "Vorheriges Bild",
+    "nextSlide": "Nächstes Bild",
     "expandImage": "Bild für {title} vergrößern"
   },
   "Navigation": {
@@ -437,7 +437,7 @@
     "requestQuote": "Detailliertes Angebot anfordern",
     "browseTrips": "{count} Reisen entdecken",
     "atAGlanceHeading": "Auf einen Blick",
-    "atAGlanceIntro": "Sechs verbindliche Grundsätze für jeden Trek, jede Gipfelbesteigung, Expedition, Helikoptertour und grenzüberschreitende Reise, die wir von Kathmandu aus planen.",
+    "atAGlanceIntro": "Sechs klare Grundsätze für jeden Trek, jede Gipfelbesteigung, Expedition, Helikoptertour und grenzüberschreitende Reise, die wir von Kathmandu aus planen.",
     "readFullTerms": "Vollständige Bedingungen lesen",
     "policySectionsAria": "Abschnitte der Richtlinien",
     "s1Eyebrow": "01 · Richtpreise",

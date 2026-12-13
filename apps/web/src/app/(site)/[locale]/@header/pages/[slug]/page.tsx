@@ -11,9 +11,5 @@ export default async function CmsPageHeaderSlot({
   const { slug } = await params;
   const availableLocales = await getPagePublishedLocales(slug);
 
-  return (
-    <SiteHeader
-      availableLocales={availableLocales.length > 0 ? availableLocales : ["en"]}
-    />
-  );
+  return <SiteHeader availableLocales={availableLocales} />;
 }

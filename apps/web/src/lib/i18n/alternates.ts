@@ -16,29 +16,44 @@ export const planningBriefPath = (locale: SiteLocale): string =>
 export const socialShareImagePath = (locale: SiteLocale): string =>
   locale === "en" ? "/frontier-share.png" : `/frontier-share-${locale}.png`;
 
+export const toAbsoluteCanonicalUrl = (
+  localizedPath: string,
+  origin: string
+): string => {
+  const url = new URL(localizedPath, origin);
+
+  return url.pathname === "/" && url.search === "" && url.hash === ""
+    ? url.origin
+    : url.href;
+};
+
 export const buildAlternates = (
   unprefixedPath: string,
   locale: SiteLocale,
   origin: string,
   availableLocales: readonly SiteLocale[] = siteLocales
 ): LocalizedAlternates => {
-  const canonical = new URL(toLocalePath(unprefixedPath, locale), origin).href;
+  const canonical = toAbsoluteCanonicalUrl(
+    toLocalePath(unprefixedPath, locale),
+    origin
+  );
+
   const languages: Record<string, string> = {};
 
   for (const candidate of availableLocales) {
     const config = getLocaleConfig(candidate);
 
-    languages[config.hreflang] = new URL(
+    languages[config.hreflang] = toAbsoluteCanonicalUrl(
       toLocalePath(unprefixedPath, candidate),
       origin
-    ).href;
+    );
   }
 
   if (availableLocales.includes("en")) {
-    languages["x-default"] = new URL(
+    languages["x-default"] = toAbsoluteCanonicalUrl(
       toLocalePath(unprefixedPath, "en"),
       origin
-    ).href;
+    );
   }
 
   return { canonical, languages };

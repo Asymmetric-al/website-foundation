@@ -5,6 +5,7 @@ import {
 } from "@/i18n/locales";
 import type { SiteLocale } from "@/i18n/locales";
 import { contact } from "@/lib/contact";
+import { toAbsoluteCanonicalUrl } from "@/lib/i18n/alternates";
 import { canIndexSite, getSiteOrigin } from "@/lib/site";
 
 interface TripSchemaInput {
@@ -35,8 +36,13 @@ const buildSchema = ({
   const unprefixed = stripLocalePrefix(path).pathname;
   const schemaType = type ?? (unprefixed === "/" ? "TravelAgency" : "WebPage");
   const inLanguage = getLocaleConfig(locale).bcp47;
-  const localizedUrl = new URL(toLocalePath(unprefixed, locale), origin).href;
-  const homeUrl = new URL(toLocalePath("/", locale), origin).href;
+
+  const localizedUrl = toAbsoluteCanonicalUrl(
+    toLocalePath(unprefixed, locale),
+    origin
+  );
+
+  const homeUrl = toAbsoluteCanonicalUrl(toLocalePath("/", locale), origin);
 
   const agencySummary = {
     "@type": "TravelAgency",

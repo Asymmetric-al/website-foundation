@@ -218,7 +218,7 @@ const DraftPreview = ({
         <div>
           <dt>{t("subjectLabel")}</dt>
           <dd>
-            <span>{subject}</span>
+            <bdi dir="auto">{subject}</bdi>
             <Button
               className="copy-mini"
               onClick={async () => {
@@ -750,7 +750,6 @@ export const TripEnquiryForm = ({
           <FieldLabel>{t("groupSize")}</FieldLabel>
           <Input
             defaultValue={restored.group}
-            dir="ltr"
             max={999}
             min={1}
             name="group"

@@ -25,6 +25,12 @@ test("Arabic routes render RTL document direction, flipped hero scrim, WCAG AA c
 
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto("/ar");
+  await page.evaluate(async () => {
+    await document.fonts.ready;
+  });
+  await expect(
+    page.locator(".print-panel:not([hidden]) .print-brief")
+  ).toHaveCSS("opacity", "1");
 
   const docState = await page.evaluate(() => ({
     lang: document.documentElement.lang,
@@ -123,6 +129,9 @@ test("Arabic hero carousel, progress bar, and region shelf mirror layout and int
 
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto("/ar");
+  await page.evaluate(async () => {
+    await document.fonts.ready;
+  });
 
   const heroCopyBox = await page.locator(".hero-copy").boundingBox();
   const spotlightBox = await page.locator(".hero-spotlight").boundingBox();
@@ -158,6 +167,10 @@ test("Arabic hero carousel, progress bar, and region shelf mirror layout and int
 
   await navButtons.nth(0).click();
   await expect(counterLocator).toContainText("01 / 04");
+
+  // Park the pointer away from the left-side hero controls so scrolling the RTL
+  // region shelf into view does not accidentally hover #region-mustang first.
+  await page.mouse.move(1, 1);
 
   const shelf = page.locator(".region-shelf");
   await shelf.scrollIntoViewIfNeeded();

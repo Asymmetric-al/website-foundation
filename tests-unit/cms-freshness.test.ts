@@ -244,6 +244,81 @@ await test("isAnonymousReadBlocked blocks draft, locale=all/*, flattenLocales=fa
     true
   );
 
+  // Explicit empty ?locale= and cross-locale where/sort oracles must be rejected.
+  assert.equal(
+    isAnonymousReadBlocked({
+      locale: "",
+    }),
+    true
+  );
+
+  assert.equal(
+    isAnonymousReadBlocked({
+      locale: "en",
+      searchParams: new URLSearchParams("locale="),
+    }),
+    true
+  );
+
+  assert.equal(
+    isAnonymousReadBlocked({
+      locale: "en",
+      searchParams: new URLSearchParams(
+        "locale=en&where[title.de][contains]=Secret"
+      ),
+    }),
+    true
+  );
+
+  assert.equal(
+    isAnonymousReadBlocked({
+      locale: "en",
+      query: { where: { title__de: { contains: "Secret" } } },
+    }),
+    true
+  );
+
+  assert.equal(
+    isAnonymousReadBlocked({
+      locale: "en",
+      query: {
+        where: JSON.stringify({ "_status.de": { equals: "draft" } }),
+      },
+    }),
+    true
+  );
+
+  assert.equal(
+    isAnonymousReadBlocked({
+      locale: "en",
+      query: {
+        where: {
+          and: [{ "relatedReading.title.de": { contains: "Secret" } }],
+        },
+      },
+    }),
+    true
+  );
+
+  assert.equal(
+    isAnonymousReadBlocked({
+      locale: "en",
+      query: { sort: "-title.de" },
+    }),
+    true
+  );
+
+  assert.equal(
+    isAnonymousReadBlocked({
+      locale: "en",
+      query: {
+        where: { slug: { equals: "about" } },
+        sort: "-updatedAt",
+      },
+    }),
+    false
+  );
+
   assert.equal(
     isAnonymousReadBlocked({
       locale: "de",

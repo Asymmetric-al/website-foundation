@@ -190,9 +190,7 @@ export default async function PoliciesPage({ params }: PoliciesProps) {
               <article className="policy-band-card" key={band.tier}>
                 <span className="policy-tag">{band.category}</span>
                 <h3>{band.tier}</h3>
-                <p className="policy-price">
-                  <BdiLtr>{band.bandUsd}</BdiLtr>
-                </p>
+                <p className="policy-price">{band.bandUsd}</p>
                 <dl className="policy-dl">
                   <div>
                     <dt>{t("typicalRoutes")}</dt>
@@ -428,15 +426,11 @@ export default async function PoliciesPage({ params }: PoliciesProps) {
                   </div>
                   <div>
                     <dt>{t("medicalCover")}</dt>
-                    <dd>
-                      <BdiLtr>{tier.medicalMinimum}</BdiLtr>
-                    </dd>
+                    <dd>{tier.medicalMinimum}</dd>
                   </div>
                   <div>
                     <dt>{t("evacuationSar")}</dt>
-                    <dd>
-                      <BdiLtr>{tier.evacuationMinimum}</BdiLtr>
-                    </dd>
+                    <dd>{tier.evacuationMinimum}</dd>
                   </div>
                   <div>
                     <dt>{t("requiredWording")}</dt>

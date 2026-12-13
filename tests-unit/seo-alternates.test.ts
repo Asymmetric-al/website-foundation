@@ -26,6 +26,12 @@ await test("buildAlternates emits canonical, zh-Hans, un-regioned pt, all 11 loc
     `${origin}/trips/everest-base-camp`
   );
   assert.equal(Object.keys(result.languages).length, 12);
+
+  const home = buildAlternates("/", "en", origin);
+  assert.equal(home.canonical, origin);
+  assert.equal(home.languages.en, origin);
+  assert.equal(home.languages["x-default"], origin);
+  assert.equal(home.languages.ar, `${origin}/ar`);
 });
 
 await test("buildAlternates omits unpublished locales and omits x-default when English is absent", () => {

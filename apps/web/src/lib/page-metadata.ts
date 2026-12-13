@@ -55,6 +55,9 @@ export const getCanonicalPageUrl = (
   return new URL(toLocalePath(pagePath(page.slug), locale), origin).href;
 };
 
+const formatPageTitle = (value: string): Metadata["title"] =>
+  value.includes("Frontier Treks") ? { absolute: value } : value;
+
 export const getPageMetadata = (
   page: Page,
   hasMetadataBase: boolean,
@@ -76,7 +79,7 @@ export const getPageMetadata = (
     : undefined;
 
   return {
-    title: resolvedTitle,
+    title: formatPageTitle(resolvedTitle),
     description: resolvedDescription,
     robots: isIndexable ? { index: true, follow: true } : noIndexMetadata,
     alternates,
@@ -115,7 +118,7 @@ export const routeMetadata = (
       : buildAlternates(path, locale, origin, availableLocales);
 
   return {
-    title,
+    title: formatPageTitle(title),
     description,
     openGraph: {
       title,

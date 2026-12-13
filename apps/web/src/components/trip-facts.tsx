@@ -6,7 +6,6 @@ import {
 } from "lucide-react";
 import { useLocale, useTranslations } from "next-intl";
 
-import { BdiLtr } from "@/components/bdi-ltr";
 import { isSiteLocale } from "@/i18n/locales";
 import type { SiteLocale } from "@/i18n/locales";
 import { routeElevationParts } from "@/lib/route-elevation";
@@ -45,7 +44,7 @@ export const TripFacts = ({
       <li>
         <Mountain aria-hidden="true" />
         <span className="sr-only">{elevation.label} </span>
-        {elevation.feature} · <BdiLtr>{elevation.height}</BdiLtr>
+        {elevation.feature} · {elevation.height}
       </li>
       <li>
         <GradeIcon aria-hidden="true" />

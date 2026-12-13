@@ -253,7 +253,7 @@ const isPrimitiveQueryValue = (value: unknown): value is PrimitiveQueryValue =>
   typeof value === "string";
 
 const isBlockedLocaleValue = (value: PrimitiveQueryValue): boolean => {
-  if (value === undefined || value === null || value === "") {
+  if (value === undefined || value === null) {
     return false;
   }
 
@@ -264,8 +264,145 @@ const isBlockedLocaleValue = (value: PrimitiveQueryValue): boolean => {
   const normalized = value.trim().toLowerCase();
 
   return (
-    normalized === "all" || normalized === "*" || !isSiteLocale(normalized)
+    normalized === "" ||
+    normalized === "all" ||
+    normalized === "*" ||
+    !isSiteLocale(normalized)
   );
+};
+
+const hasLocaleQualifiedPath = (rawPath: string): boolean => {
+  const cleaned = rawPath.trim().replace(/^-+/u, "");
+  const segments = cleaned.split(/\.|__/u);
+
+  if (segments.length < 2) {
+    return false;
+  }
+
+  return segments.slice(1).some((segment) => {
+    const normalized = segment.trim().toLowerCase();
+
+    return (
+      normalized === "all" || normalized === "*" || isSiteLocale(normalized)
+    );
+  });
+};
+
+type WhereQueryNode =
+  | PrimitiveQueryValue
+  | readonly WhereQueryNode[]
+  | { readonly [key: string]: WhereQueryNode };
+
+const isWhereRecord = (
+  value: WhereQueryNode
+): value is { readonly [key: string]: WhereQueryNode } =>
+  typeof value === "object" && value !== null && !Array.isArray(value);
+
+const isWhereArray = (
+  value: WhereQueryNode
+): value is readonly WhereQueryNode[] => Array.isArray(value);
+
+const isWhereQueryNode = (value: unknown): value is WhereQueryNode =>
+  isPrimitiveQueryValue(value) ||
+  Array.isArray(value) ||
+  (typeof value === "object" && value !== null);
+
+const isWhereString = (value: WhereQueryNode): value is string =>
+  typeof value === "string";
+
+const isBlockedSortNode = (value: WhereQueryNode): boolean => {
+  if (value === undefined || value === null) {
+    return false;
+  }
+
+  if (isWhereString(value)) {
+    return value.split(",").some((part) => hasLocaleQualifiedPath(part.trim()));
+  }
+
+  if (isWhereArray(value)) {
+    return value.some((item) => isBlockedSortNode(item));
+  }
+
+  return true;
+};
+
+const maxWhereDepth = 12;
+
+const isBlockedWhereNode = (value: WhereQueryNode, depth: number): boolean => {
+  if (depth > maxWhereDepth) {
+    return true;
+  }
+
+  if (value === undefined || value === null) {
+    return false;
+  }
+
+  if (isWhereString(value)) {
+    const trimmed = value.trim();
+
+    if (trimmed.startsWith("{") || trimmed.startsWith("[")) {
+      try {
+        const parsed: unknown = JSON.parse(trimmed);
+
+        return isWhereQueryNode(parsed)
+          ? isBlockedWhereNode(parsed, depth + 1)
+          : true;
+      } catch {
+        return hasLocaleQualifiedPath(trimmed);
+      }
+    }
+
+    return false;
+  }
+
+  if (isWhereArray(value)) {
+    return value.some((item) => isBlockedWhereNode(item, depth + 1));
+  }
+
+  if (!isWhereRecord(value)) {
+    return false;
+  }
+
+  for (const [key, child] of Object.entries(value)) {
+    if (hasLocaleQualifiedPath(key)) {
+      return true;
+    }
+
+    if (isBlockedWhereNode(child, depth + 1)) {
+      return true;
+    }
+  }
+
+  return false;
+};
+
+const isBlockedSortEntry = (entry: { value: unknown }): boolean =>
+  isWhereQueryNode(entry.value) ? isBlockedSortNode(entry.value) : true;
+
+const isBlockedWhereEntry = (entry: {
+  value: unknown;
+  depth: number;
+}): boolean =>
+  isWhereQueryNode(entry.value)
+    ? isBlockedWhereNode(entry.value, entry.depth)
+    : true;
+
+const bracketTokenPattern = /\[(?<token>[^\]]+)\]/gu;
+
+const isBlockedBracketWhereKey = (key: string): boolean => {
+  if (!key.startsWith("where[")) {
+    return false;
+  }
+
+  for (const match of key.matchAll(bracketTokenPattern)) {
+    const token = match.groups?.token ?? "";
+
+    if (hasLocaleQualifiedPath(token)) {
+      return true;
+    }
+  }
+
+  return false;
 };
 
 const isDraftRequested = (value: PrimitiveQueryValue): boolean => {
@@ -310,6 +447,8 @@ export interface AnonymousReadParamBag {
   flattenLocales?: unknown;
   fallbackLocale?: unknown;
   "fallback-locale"?: unknown;
+  where?: unknown;
+  sort?: unknown;
 }
 
 export interface AnonymousReadCheckInput {
@@ -352,7 +491,9 @@ const isParamBagBlocked = (bag: AnonymousReadParamBag | null | undefined) => {
     flattenBlocked ||
     isBlockedLocaleValue(bag.locale) ||
     isFallbackRequested(bag.fallbackLocale) ||
-    isFallbackRequested(bag["fallback-locale"])
+    isFallbackRequested(bag["fallback-locale"]) ||
+    isBlockedSortEntry({ value: bag.sort }) ||
+    isBlockedWhereEntry({ value: bag.where, depth: 0 })
   );
 };
 
@@ -361,6 +502,20 @@ const isSearchParamsBlocked = (
 ) => {
   if (searchParams === undefined || searchParams === null) {
     return false;
+  }
+
+  for (const [key, value] of searchParams.entries()) {
+    if (isBlockedBracketWhereKey(key)) {
+      return true;
+    }
+
+    if (key === "sort" && isBlockedSortEntry({ value })) {
+      return true;
+    }
+
+    if (key === "where" && isBlockedWhereEntry({ value, depth: 0 })) {
+      return true;
+    }
   }
 
   return (

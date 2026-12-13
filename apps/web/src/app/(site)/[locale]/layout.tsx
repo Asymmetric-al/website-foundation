@@ -27,6 +27,7 @@ import { canIndexSite, getSiteOrigin } from "@/lib/site";
 import "../site.css";
 import "../field-guide.css";
 import "../journeys.css";
+import "../scripts.css";
 import "../transitions.css";
 
 export const generateStaticParams = () =>

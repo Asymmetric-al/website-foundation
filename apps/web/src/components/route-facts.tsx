@@ -1,7 +1,6 @@
 import { useLocale, useTranslations } from "next-intl";
 import type { ReactNode } from "react";
 
-import { BdiLtr } from "@/components/bdi-ltr";
 import { isSiteLocale } from "@/i18n/locales";
 import type { SiteLocale } from "@/i18n/locales";
 import { routeElevationParts } from "@/lib/route-elevation";
@@ -39,7 +38,7 @@ export const RouteFacts = ({
       <div>
         <dt>{elevation.label}</dt>
         <dd>
-          {elevation.feature} · <BdiLtr>{elevation.height}</BdiLtr>
+          {elevation.feature} · {elevation.height}
         </dd>
       </div>
       <div>

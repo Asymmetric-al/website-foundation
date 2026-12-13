@@ -132,3 +132,36 @@ test("LocaleSwitcher works on CMS pages without producing broken 404 targets", a
 
   expect(germanHref === "/de/pages/about" || germanHref === "/de").toBe(true);
 });
+
+test("soft navigation from an English-only CMS page resets LocaleSwitcher availability on all-locale routes", async ({
+  page,
+  isMobile,
+}) => {
+  test.skip(
+    isMobile,
+    "Header link soft-navigation check runs once on desktop."
+  );
+
+  await page.goto("/pages/foundation");
+  await page.locator('[data-locale-switcher="header"]').click();
+  const foundationDialog = page.getByRole("dialog");
+  await expect(foundationDialog).toBeVisible();
+
+  await expect(
+    foundationDialog.getByRole("link", { name: "Deutsch" })
+  ).toHaveAttribute("data-unavailable", "true");
+
+  await page.keyboard.press("Escape");
+  await expect(foundationDialog).toBeHidden();
+
+  await page.locator(".site-footer a[href='/trips']").click();
+  await expect(page).toHaveURL(/\/trips$/u);
+
+  await page.locator('[data-locale-switcher="header"]').click();
+  const tripsDialog = page.getByRole("dialog");
+  await expect(tripsDialog).toBeVisible();
+
+  const germanTripsLink = tripsDialog.getByRole("link", { name: "Deutsch" });
+  await expect(germanTripsLink).toHaveAttribute("href", "/de/trips");
+  await expect(germanTripsLink).not.toHaveAttribute("data-unavailable", "true");
+});

@@ -5,6 +5,7 @@ import { cache } from "react";
 import { getPagePublishedLocales, getPublicPage } from "@/cms/pages";
 import { PageArticle } from "@/components/page-article";
 import { PageTurn } from "@/components/page-turn";
+import { getLocalizedCollateral } from "@/i18n/catalog";
 import { getLocaleConfig, isSiteLocale } from "@/i18n/locales";
 import type { SiteLocale } from "@/i18n/locales";
 import { getCanonicalPageUrl, getPageMetadata } from "@/lib/page-metadata";
@@ -39,12 +40,19 @@ export const generateMetadata = async (
     notFound();
   }
 
-  const [page, availableLocales] = await Promise.all([
+  const [page, availableLocales, collateral] = await Promise.all([
     readPage(slug, locale),
     getPagePublishedLocales(slug),
+    getLocalizedCollateral(locale),
   ]);
 
-  return getPageMetadata(page, metadataBase !== null, locale, availableLocales);
+  return getPageMetadata(
+    page,
+    metadataBase !== null,
+    locale,
+    availableLocales,
+    collateral.shareCard.socialAlt
+  );
 };
 
 export default async function PublishedPage({ params }: PublishedPageProps) {

@@ -17,46 +17,56 @@ Setup runs `bun run cms:migrate` and `bun run cms:seed`. Apply migrations before
 
 Open `/admin` at the address printed by Next.js and use Payload’s first-user form to create a local editor.
 
-## Pages and preview
+## Pages, localization and preview
 
-Setup publishes new About and travel guide entries at `/pages/about` and `/pages/travel-guide` when absent. Re-running setup preserves saved drafts and published edits. Update links before changing a live slug. The curated itinerary data lives in [trips.ts](../apps/web/src/lib/trips.ts).
+Payload localization is configured across all 11 site locales (`en`, `zh`, `de`, `fr`, `es`, `da`, `sv`, `fi`, `pt`, `ru`, `ar`) with `defaultLocale: "en"`, `fallback: false`, and `rtl: true` for Arabic (`ar`). Payload 4 automatically enables localized publication status (`localizeStatus`) on `Pages` because drafts and localized fields are both enabled.
 
-For an existing database, stop the app and run `bun run cms:migrate` before restarting. The illustration migration fills only the new fields on the non-fixture About and travel guide pages and their latest versions. It carries over the Boudha and Langtang artwork and links each page to the other if the destination is published and non-fixture. Older revisions keep their original content. Clearing either field in the editor is permanent across repeat seeds.
+Setup publishes localized About and travel guide entries across all 11 locales (`/pages/about`, `/{locale}/pages/about`, `/pages/travel-guide`, `/{locale}/pages/travel-guide`) when absent, plus the English-only `foundation` fixture. Arabic Lexical rich text is seeded with `direction: "rtl"`. Re-running setup preserves saved drafts and published edits across every locale. Update links before changing a live slug. The curated itinerary data lives in [trips.ts](../apps/web/src/lib/trips.ts) with localized copy in `apps/web/src/i18n/content/{locale}/*.json`.
 
-- `src/cms/pages.ts` exposes `getPublicPage(slug)`, `getPreviewPage(slug, headers)` and `listPublicPages()`. The single-page queries return a generated `Page` or `null`. The list returns published, non-fixture pages for the sitemap.
-- A page has a lowercase, hyphenated `slug`, `title`, `summary`, Lexical rich-text `body`, optional grouped `seo.title` and `seo.description`, an `isFixture` checkbox, and Payload's draft and publishing controls.
-- **Illustration** is optional. Pick Boudha stupa, Langtang Valley, Gokyo lakes or Upper Mustang from the [local list](../apps/web/src/cms/illustrations.ts). Describe the scene in **Illustration alt text**. Publishing rejects unknown choices and missing or blank descriptions for selected images. Preview omits incomplete artwork. Clear the selection for a text-only page.
-- **Related reading** links to one other Page by ID. Choose a non-fixture page or clear the field. Both the public article and editor preview use a separate anonymous read of the destination's published title and slug. A newer draft of that destination stays private. A missing, draft-only or fixture destination hides the link.
-- `/pages/[slug]` shows the current published revision. In local development the `foundation` fixture is visible at `/pages/foundation`, with `isFixture` excluding it from the sitemap.
-- Save a draft and select **Preview** in the editor to open `/preview/[slug]`. The server authenticates the current Payload session before reading the latest saved draft. The private preview is excluded from search indexing.
-- Select **Publish** to make a revision public. Later draft saves remain private while the published revision stays visible.
+For an existing pre-localization database, take a verified hot backup first, stop the app, and run `bun run cms:migrate` before restarting. Migration `20261213_163000_localize_pages` creates `pages_locales` and `_pages_v_locales`, copies every existing English page and version row (preserving `slug`, `illustration`, `related_reading_id`, and `is_fixture`), and updates status indexes. Note that a schema `down` migration restores only English (`en`) columns; recovering multilingual edits created after migration requires restoring a hot backup snapshot via `bun run cms:backup`.
+
+- `src/cms/pages.ts` exposes `getPublicPage(slug, locale)`, `getPreviewPage(slug, headers, locale)`, `getRelatedReading(page, locale)`, `getPagePublishedLocales(slug)`, `listPublicPagesByLocale()`, `listPublishedCmsSlugsForLocale(locale)`, and `isCmsTranslationStale(page)`. Every public read passes `fallbackLocale: false` and `overrideAccess: false`.
+- **Localized vs. shared fields:** `title`, `summary`, `illustrationAlt`, `body`, `seo.title`, `seo.description`, `syncedEnglishHash`, and `_status` are localized per locale. `slug`, `illustration`, `relatedReading`, `isFixture`, and `englishSourceHash` are shared across locales.
+- **Draft vs. explicit unpublish:** Saving a new draft in one locale keeps that locale's previously published revision live while the signed-in preview renders the draft. Explicitly unpublishing a locale (using `publishAllLocales: false` / per-locale unpublish) removes **only** that locale from public routes (`404`), `getRelatedReading`, `LocaleSwitcher` availability (`@header/pages/[slug]`), `/search-index/{locale}.json`, `hreflang` alternates, and `sitemap.xml` while leaving other published locales live.
+- **Live English freshness tracking:** `syncTranslationFreshness` (`beforeChange` hook on `Pages`) hashes canonical English translatable fields (`title`, `summary`, `illustrationAlt`, `body`, `seo.title`, `seo.description`) into `englishSourceHash` whenever English changes (ignoring non-translatable edits like `illustration` or `relatedReading`). Non-English locales carry `syncedEnglishHash` in the sidebar and are flagged stale by `isCmsTranslationStale(page)` until their translated content is updated or explicitly synced.
+- **REST access hardening:** Anonymous reads on `Pages` are restricted to published non-fixture documents in a single explicit locale. `Pages.access.read` rejects anonymous `draft=true`, `locale=all|*`, explicit empty `locale=`, `flattenLocales=false`, `fallback-locale`/`fallbackLocale`, `POST` `X-HTTP-Method-Override` bypasses, and cross-locale `where`/`sort` paths (such as `where[title.de]`, `where[title__de]`, `where[_status.de]`, `where[relatedReading.title.de]`, and `sort=title.de`) with HTTP `403`. A `beforeOperation` hook defaults omitted REST `req.locale` values to `"en"` to work around Payload `4.0.0-beta.14` setting `req.locale = null` when `localization.fallback` is `false`.
+- **Preview:** Save a draft and select **Preview** in the editor (`PagePreviewButton` reads active `useLocale()`) to open `/preview/[slug]` (for `en`) or `/{locale}/preview/[slug]`. The server authenticates the current Payload session before reading the latest saved draft for that locale. Private previews return `X-Robots-Tag: noindex, nofollow`.
+
+## Hot backup and recovery
+
+Run `scripts/cms-backup.ts` from the repository root before schema migrations or bulk editorial imports:
+
+```sh
+bun run cms:backup create --out backups/payload-2026-12-13.sqlite
+bun run cms:backup restore --in backups/payload-2026-12-13.sqlite
+```
+
+`create` uses SQLite's live `VACUUM INTO` (safe while the server is running in WAL mode), verifies `PRAGMA integrity_check`, and writes a `.sha256` sidecar file. `restore` verifies the SHA-256 checksum and SQLite integrity before removing stale `-wal`/`-shm` files and atomically swapping the restored database into place.
 
 ## Verify the editorial workflow
 
-With the app running against a local test database, set `CMS_VERIFY_EMAIL` and `CMS_VERIFY_PASSWORD` in the shell for a local editor. Set `CMS_VERIFY_ORIGIN` if the app uses a different address from `http://127.0.0.1:3000`.
+Run the isolated proof (no running server required; uses a disposable SQLite file in the OS temp directory):
 
 ```sh
 node apps/web/src/cms/verify.ts
 ```
 
-The script signs in with Payload and creates two disposable pages. It checks slug and illustration validation, the admin preview link, image paths and alt text, published related reading, fixture exclusion and draft privacy in HTML and REST. The related page briefly becomes public on the test server. The script removes both pages when it finishes.
+Isolated mode proves pre-migration English row preservation across `20261213_163000_localize_pages` `up` → `down` → `up`, 11-locale seed and Arabic RTL Lexical direction, per-locale draft vs. explicit unpublish isolation, anonymous REST hardening, live English CMS freshness detection, and hot backup/restore fidelity.
 
-For a disposable database with zero users, set `CMS_VERIFY_BOOTSTRAP=1` instead of supplying credentials. The proof will create a test editor. Use a separate database and discard it after the check.
-
-For example, with a fresh disposable server on port 3100 in PowerShell:
+To run the live HTTP editorial proof against a running server on a disposable test database, set `CMS_VERIFY_BOOTSTRAP=1` (or `CMS_VERIFY_EMAIL`/`CMS_VERIFY_PASSWORD`) and `CMS_VERIFY_ORIGIN`:
 
 ```powershell
 $env:CMS_VERIFY_BOOTSTRAP = '1'
-$env:CMS_VERIFY_ORIGIN = 'http://127.0.0.1:3100'
+$env:CMS_VERIFY_ORIGIN = 'http://127.0.0.1:3101'
 node apps/web/src/cms/verify.ts
 Remove-Item Env:CMS_VERIFY_BOOTSTRAP,Env:CMS_VERIFY_ORIGIN
 ```
 
-To exercise the indexing-enabled path, use an isolated database and build with `SITE_INDEXABLE=true` and `SITE_URL=https://website.example.test`. Start that build on loopback with the same variables. Run the proof with `CMS_VERIFY_CANONICAL_ORIGIN=https://website.example.test` and the loopback origin. The proof checks sitemap eligibility, the canonical URL, parseable WebPage JSON-LD and fixture exclusion. Rebuild with indexing off to return to local review.
+To exercise the indexing-enabled path, use an isolated database and build with `SITE_INDEXABLE=true` and `SITE_URL=https://website.example.test`. Start that build on loopback with the same variables and run the proof with `CMS_VERIFY_CANONICAL_ORIGIN=https://website.example.test`. Rebuild with indexing off to return to local review.
 
 ## Schema boundaries
 
-The editorial site uses a bounded page schema with Lexical text and link content, an editor account collection, and an embedded SQLite adapter. Media uploads, page-builder blocks, navigation globals, and localization depend on the target's approved content model. Before accepting uploads, confirm the storage owner and model descriptions, meaningful alt text, decorative use, source, rights and image dimensions. Document recovery for both database and file storage. Plan public link validation and redirects against the real URL inventory.
+The editorial site uses a bounded 11-locale page schema with Lexical text and link content, an editor account collection (`versions: false`), and an embedded SQLite adapter. Media uploads, page-builder blocks, and navigation globals remain out of scope until an approved storage owner and content model exist.
 
 ## Change the schema
 

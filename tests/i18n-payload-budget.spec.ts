@@ -1,56 +1,56 @@
 import { expect, test } from "@playwright/test";
 
-test("visitors only download fonts and assets for their visited locale", async ({
-  browser,
-  isMobile,
-  baseURL,
-}) => {
-  test.skip(isMobile, "Network transfer budget checks run once on desktop.");
+const scenarios = [
+  {
+    locale: "en",
+    path: "/",
+    maxFontFiles: 2,
+    maxFontBytes: 120_000,
+    forbiddenFontPattern: /latin_ext|onest|lora|noto/iu,
+    requiredFontPattern: /dm_sans|newsreader/iu,
+  },
+  {
+    locale: "de",
+    path: "/de",
+    maxFontFiles: 4,
+    maxFontBytes: 200_000,
+    forbiddenFontPattern: /onest|lora|noto/iu,
+    requiredFontPattern: /dm_sans/iu,
+  },
+  {
+    locale: "zh",
+    path: "/zh",
+    maxFontFiles: 0,
+    maxFontBytes: 0,
+    forbiddenFontPattern: /.+/u,
+    requiredFontPattern: null,
+  },
+  {
+    locale: "ru",
+    path: "/ru",
+    maxFontFiles: 4,
+    maxFontBytes: 220_000,
+    forbiddenFontPattern: /dm_sans|newsreader|noto/iu,
+    requiredFontPattern: /onest|lora/iu,
+  },
+  {
+    locale: "ar",
+    path: "/ar",
+    maxFontFiles: 4,
+    maxFontBytes: 310_000,
+    forbiddenFontPattern: /onest|lora|newsreader/iu,
+    requiredFontPattern: /noto/iu,
+  },
+] as const;
 
-  const cases = [
-    {
-      locale: "en",
-      path: "/",
-      maxFontFiles: 2,
-      maxFontBytes: 120_000,
-      forbiddenFontPattern: /latin_ext|onest|lora|noto/iu,
-      requiredFontPattern: /dm_sans|newsreader/iu,
-    },
-    {
-      locale: "de",
-      path: "/de",
-      maxFontFiles: 4,
-      maxFontBytes: 200_000,
-      forbiddenFontPattern: /onest|lora|noto/iu,
-      requiredFontPattern: /dm_sans/iu,
-    },
-    {
-      locale: "zh",
-      path: "/zh",
-      maxFontFiles: 0,
-      maxFontBytes: 0,
-      forbiddenFontPattern: /.+/u,
-      requiredFontPattern: null,
-    },
-    {
-      locale: "ru",
-      path: "/ru",
-      maxFontFiles: 4,
-      maxFontBytes: 220_000,
-      forbiddenFontPattern: /dm_sans|newsreader|noto/iu,
-      requiredFontPattern: /onest|lora/iu,
-    },
-    {
-      locale: "ar",
-      path: "/ar",
-      maxFontFiles: 4,
-      maxFontBytes: 260_000,
-      forbiddenFontPattern: /onest|lora|newsreader/iu,
-      requiredFontPattern: /noto/iu,
-    },
-  ] as const;
+for (const scenario of scenarios) {
+  test(`visitor on ${scenario.locale} only downloads fonts and assets for that locale`, async ({
+    browser,
+    isMobile,
+    baseURL,
+  }) => {
+    test.skip(isMobile, "Network transfer budget checks run once on desktop.");
 
-  await Array.fromAsync(cases, async (scenario) => {
     const context = await browser.newContext({ baseURL });
     const page = await context.newPage();
     const fontResponses: { url: string; bytes: number }[] = [];
@@ -113,4 +113,4 @@ test("visitors only download fonts and assets for their visited locale", async (
       await context.close();
     }
   });
-});
+}

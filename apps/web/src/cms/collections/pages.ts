@@ -6,6 +6,7 @@ import {
 import type {
   Access,
   CollectionBeforeChangeHook,
+  CollectionBeforeOperationHook,
   CollectionConfig,
   FieldAccess,
 } from "payload";
@@ -45,11 +46,11 @@ const extractTranslatableSource = (
       : originalDoc?.illustrationAlt,
   body: "body" in data ? data.body : originalDoc?.body,
   seoTitle:
-    data.seo !== undefined && "title" in data.seo
+    data.seo !== undefined && data.seo !== null && "title" in data.seo
       ? data.seo.title
       : originalDoc?.seo?.title,
   seoDescription:
-    data.seo !== undefined && "description" in data.seo
+    data.seo !== undefined && data.seo !== null && "description" in data.seo
       ? data.seo.description
       : originalDoc?.seo?.description,
 });
@@ -64,6 +65,18 @@ const extractDocTranslatableSource = (
   seoTitle: doc?.seo?.title,
   seoDescription: doc?.seo?.description,
 });
+
+const defaultMissingRestLocale: CollectionBeforeOperationHook = ({
+  args,
+  req,
+}) => {
+  // Payload 4.0.0-beta.14 leaves req.locale as null on REST calls that omit ?locale=
+  // when localization.fallback is false. Default an absent locale to English ('en')
+  // without substituting a fallback for explicit locales or invalid/blocked probes.
+  req.locale ??= defaultLocale;
+
+  return args;
+};
 
 const syncTranslationFreshness: CollectionBeforeChangeHook<Page> = async ({
   data,
@@ -170,6 +183,7 @@ export const Pages: CollectionConfig = {
   },
   hooks: {
     beforeChange: [syncTranslationFreshness],
+    beforeOperation: [defaultMissingRestLocale],
   },
   versions: { drafts: true },
   fields: [

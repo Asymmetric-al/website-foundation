@@ -1,7 +1,7 @@
 {
   "policyPageMeta": {
     "title": "Priser, booking & sikkerhedspolitik",
-    "description": "Vejledende prisrammer i USD, frister for depositum og restbetaling, gennemskuelig afbestillingsberegning uden dobbeltberegning, regler ved flyforsinkelser, lovpligtige forsikringskrav og svartider fra Kathmandu.",
+    "description": "Vejledende prisrammer i USD, frister for depositum og restbetaling, gennemskuelig afbestillingsberegning uden dobbeltberegning, regler ved flyforsinkelser, obligatoriske forsikringskrav og svartider fra Kathmandu.",
     "eyebrow": "Klare vilkår fra Boudha, Kathmandu",
     "intro": "Før du køber flybilletter eller overfører depositum, bør du vide, hvad en rejse i Himalaya realistisk koster, hvornår betalinger forfalder, hvordan afbestillinger og vejr-forsinkelser ved Lukla fungerer, og hvad der sker, hvis nogen bliver syg på stien."
   },
@@ -36,7 +36,7 @@
     },
     {
       "topic": "Forsikring & evakuering",
-      "summary": "Lovpligtig redningsforsikring tilpasset højden",
+      "summary": "Obligatorisk redningsforsikring tilpasset højden",
       "detail": "Nedstigning er altid første indsats ved højdesyge. Helikopterevakuering kræver dagslys og sigtbarhed samt en betalingsgaranti fra forsikringsselskabet eller direkte betaling."
     },
     {
@@ -180,7 +180,7 @@
   "standardExclusions": [
     "Internationale fly til og fra Kathmandu (eller grænseoverskridende startbyer som Islamabad, Lhasa, Paro, Leh eller Bishkek)",
     "Visumgebyrer til Nepal og eventuelle udenlandske visa (Kina/Tibet, Pakistan, Bhutan eller Indien hvor det ikke er indregnet)",
-    "Lovpligtig rejse-, syge- og højalpin nødevakueringsforsikring (skal være på plads før afrejse)",
+    "Obligatorisk rejse-, syge- og højalpin nødevakueringsforsikring (skal være på plads før afrejse)",
     "Frokost og aftensmad i Kathmandu eller Pokhara (ud over eventuelt angivet velkomst- eller afskedsmiddag)",
     "Personligt vandre- eller teknisk klatreudstyr, dobbeltstøvler, sovepose og personlig medicin (leje i Kathmandu/Khare prissættes separat ved behov)",
     "Personlige ekstraudgifter på stien: varme bade, batteriopladning, Wi-Fi, flaske- eller kogt drikkevand, drikkevarer, snacks og tøjvask",
@@ -480,7 +480,7 @@
     {
       "step": "Trin 4",
       "title": "Betalingsgaranti (GoP) & omkostningsansvar",
-      "body": "Kommercielle helikopteroperatører i Nepal og nabolandene sender ikke et fly af sted på et forsikringskort alene – de kræver enten en skriftlig betalingsgaranti (GoP) fra dit forsikringsselskabs alarmcentral eller direkte betaling / kortreservation fra dig eller din pårørende. (Sæsonåbne klinikker som HRA’s lægeposter yder førstehjælp og radiokontakt, ikke gratis helikoptere eller økonomiske garantier.) Hvis din forsikring fungerer ved efterfølgende refusion frem for direkte betaling, eller hvis et selskab forsinker en GoP i en tidskritisk nødsituation, hæfter den rejsende selv for charter- og hospitalsudgifter på stedet og søger bagefter refusion med vores udspecificerede fakturaer og hændelsesrapport."
+      "body": "Kommercielle helikopteroperatører i Nepal og nabolandene sender ikke en helikopter af sted på et forsikringskort alene – de kræver enten en skriftlig betalingsgaranti (GoP) fra dit forsikringsselskabs alarmcentral eller direkte betaling / kortreservation fra dig eller din pårørende. (Sæsonåbne klinikker som HRA’s lægeposter yder førstehjælp og radiokontakt, ikke gratis helikoptere eller økonomiske garantier.) Hvis din forsikring fungerer ved efterfølgende refusion frem for direkte betaling, eller hvis et selskab forsinker en GoP i en tidskritisk nødsituation, hæfter den rejsende selv for charter- og hospitalsudgifter på stedet og søger bagefter refusion med vores udspecificerede fakturaer og hændelsesrapport."
     }
   ],
   "operationalLimits": [

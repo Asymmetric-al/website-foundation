@@ -216,7 +216,7 @@
       "category": "Vanliga tehusvandringar",
       "deposit": "20% av offererat pris",
       "balanceDue": "14 dagar före ankomst (eller vid ankomst i Katmandu när det uttryckligen avtalats skriftligt på din faktura)",
-      "rationale": "Säkrar guide- och bärarbokning, hotell i Katmandu och tidiga inrikesflygplatser till Lukla/Jomsom."
+      "rationale": "Säkrar guide- och bärarbokning, hotell i Katmandu och tidiga platser på inrikesflyg till Lukla/Jomsom."
     },
     {
       "category": "Avlägsna vandringar och begränsade områden",
@@ -487,7 +487,7 @@
     "Dagsljus och vädergränser för visuell flygning: Räddningshelikoptrar i Himalaya flyger enbart enligt visuella flygregler i dagsljus (VFR). Mörker, dalmoln, snöfall, dålig sikt eller hård vind kan hålla helikoptrar på marken i timmar eller dagar.",
     "Terräng- och höjdgränser: Branta raviner, instabil morän, snöfält och tunn luft ovanför ca 5 000–6 000 m begränsar var helikoptrar kan landa säkert och hur mycket vikt de kan lyfta, vilket ibland kräver nedstigning till fots till en fri landningsplats eller specialiserad höghöjdsräddning när sådan finns tillgänglig.",
     "Helikoptertillgång och täckning i avlägsna dalar: Under högsäsongsmorgnar vår och höst är räddningsbelastningen hög i flera dalar samtidigt, och djupa bergsraviner har fläckvis mobiltäckning – vilket innebär att samordningen kan ta timmar även i klart väder.",
-    "Ärliga ansvarsgränser: Frontier Treks samordnar med licensierade nepalesiska flygoperatörer och lokala regionala partners; vi driver inte en egen privat räddningshelikopterflotta, utlovar aldrig garanterad framkörningstid i minuter och inkluderar ingen expeditionsläkare om det inte uttryckligen har avtalats och namngivits skriftligt i ett särskilt expeditionsavtal."
+    "Ärliga ansvarsgränser: Frontier Treks samordnar med licensierade nepalesiska flygoperatörer och lokala regionala partners; vi driver inte en egen privat räddningshelikopterflotta, utlovar aldrig garanterad ankomsttid i minuter och inkluderar ingen expeditionsläkare om det inte uttryckligen har avtalats och namngivits skriftligt i ett särskilt expeditionsavtal."
   ],
   "responsePolicy": {
     "target": "Inom 2 arbetsdagar i Katmandu",

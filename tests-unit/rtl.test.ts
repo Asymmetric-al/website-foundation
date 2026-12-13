@@ -117,7 +117,12 @@ const findForbiddenPhysicalCss = (
 };
 
 await test("site stylesheets eliminate physical directional CSS properties outside explicit symmetric allowlist", async () => {
-  const files = ["site.css", "field-guide.css", "journeys.css"] as const;
+  const files = [
+    "site.css",
+    "field-guide.css",
+    "journeys.css",
+    "scripts.css",
+  ] as const;
 
   const contents = await Promise.all(
     files.map(async (fileName) => ({
@@ -134,11 +139,12 @@ await test("site stylesheets eliminate physical directional CSS properties outsi
 });
 
 await test("stylesheets implement all 9 architectural RTL, script-typography, and expansion rules", async () => {
-  const [siteCss, fieldGuideCss, journeysCss, transitionsCss] =
+  const [siteCss, fieldGuideCss, journeysCss, scriptsCss, transitionsCss] =
     await Promise.all([
       readFile(path.resolve(siteCssDir, "site.css"), "utf-8"),
       readFile(path.resolve(siteCssDir, "field-guide.css"), "utf-8"),
       readFile(path.resolve(siteCssDir, "journeys.css"), "utf-8"),
+      readFile(path.resolve(siteCssDir, "scripts.css"), "utf-8"),
       readFile(path.resolve(siteCssDir, "transitions.css"), "utf-8"),
     ]);
 
@@ -169,14 +175,14 @@ await test("stylesheets implement all 9 architectural RTL, script-typography, an
     "site.css isolates .wordmark in LTR"
   );
   assert.match(
-    siteCss,
+    scriptsCss,
     /:lang\(ar\)[\s\S]*?letter-spacing:\s*0/u,
-    "site.css disables letter-spacing in Arabic"
+    "scripts.css disables letter-spacing in Arabic"
   );
   assert.match(
-    siteCss,
+    scriptsCss,
     /:lang\(zh\)[\s\S]*?line-break:\s*strict/u,
-    "site.css enables strict kinsoku line-break for Chinese"
+    "scripts.css enables strict kinsoku line-break for Chinese"
   );
   assert.match(
     siteCss,
