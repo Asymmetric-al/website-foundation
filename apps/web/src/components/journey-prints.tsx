@@ -1,83 +1,109 @@
 import { ArrowUpRight } from "lucide-react";
+import { getLocale, getTranslations } from "next-intl/server";
 import Image from "next/image";
 
 import { SharedLandscape } from "@/components/page-turn";
 import { RouteFacts } from "@/components/route-facts";
 import { SaveTrip } from "@/components/saved-trips";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { getLocalizedTrips } from "@/i18n/catalog";
+import { isSiteLocale } from "@/i18n/locales";
+import type { SiteLocale } from "@/i18n/locales";
 import { Link } from "@/i18n/navigation";
-import { locationName } from "@/lib/regions";
-import { findTrip, photoPath, tripPath } from "@/lib/trips";
+import { photoPath, tripPath } from "@/lib/trip-paths";
 
-const prints = [
+const printConfigs = [
   {
     slug: "manaslu-circuit",
-    subject: "High passes",
-    title: "Circuit over the Larkya La",
+    subjectKey: "printManasluSubject",
+    titleKey: "printManasluTitle",
   },
   {
     slug: "gokyo-lakes",
-    subject: "Glacial lakes",
-    title: "High valleys beside the Ngozumpa",
+    subjectKey: "printGokyoSubject",
+    titleKey: "printGokyoTitle",
   },
   {
     slug: "ama-dablam",
-    subject: "Expeditions",
-    title: "Technical Khumbu pyramid",
+    subjectKey: "printAmaSubject",
+    titleKey: "printAmaTitle",
   },
-].flatMap(({ slug, subject, title }) => {
-  const trip = findTrip(slug);
+] as const;
 
-  return trip ? [{ trip, subject, title }] : [];
-});
+export const JourneyPrints = async ({
+  locale: explicitLocale,
+}: {
+  locale?: SiteLocale;
+}) => {
+  const rawLocale = explicitLocale ?? (await getLocale());
+  const locale: SiteLocale = isSiteLocale(rawLocale) ? rawLocale : "en";
 
-export const JourneyPrints = () => (
-  <Tabs className="prints" defaultValue="manaslu-circuit">
-    <TabsList aria-label="Choose a landscape" className="print-tabs">
-      {prints.map(({ trip, subject }) => (
-        <TabsTrigger key={trip.slug} value={trip.slug}>
-          {subject}
-        </TabsTrigger>
+  const [localizedTrips, t, tCommon] = await Promise.all([
+    getLocalizedTrips(locale),
+    getTranslations({ locale, namespace: "Home" }),
+    getTranslations({ locale, namespace: "Common" }),
+  ]);
+
+  const tripBySlug = new Map(localizedTrips.map((trip) => [trip.slug, trip]));
+
+  const prints = printConfigs.flatMap(({ slug, subjectKey, titleKey }) => {
+    const trip = tripBySlug.get(slug);
+
+    return trip ? [{ trip, subject: t(subjectKey), title: t(titleKey) }] : [];
+  });
+
+  return (
+    <Tabs className="prints" defaultValue="manaslu-circuit">
+      <TabsList aria-label={t("printsAria")} className="print-tabs">
+        {prints.map(({ trip, subject }) => (
+          <TabsTrigger key={trip.slug} value={trip.slug}>
+            {subject}
+          </TabsTrigger>
+        ))}
+      </TabsList>
+      {prints.map(({ trip, title }) => (
+        <TabsContent
+          className="print-panel"
+          keepMounted
+          key={trip.slug}
+          value={trip.slug}
+        >
+          <figure>
+            <div>
+              <SharedLandscape name={`trip-${trip.slug}`}>
+                <Image
+                  alt=""
+                  fill
+                  sizes="(max-width: 800px) 90vw, 46vw"
+                  src={photoPath(trip.image)}
+                />
+              </SharedLandscape>
+            </div>
+            <figcaption>
+              {tCommon(`regionLocations.${trip.regionId}`)}
+            </figcaption>
+          </figure>
+          <div className="print-brief">
+            <p className="field-voice">{title}</p>
+            <h3>{trip.name}</h3>
+            <p>{trip.summary}</p>
+            <RouteFacts trip={trip} />
+            <div className="detail-actions">
+              <Link
+                className="cta"
+                href={tripPath(trip)}
+                transitionTypes={["nav-forward", `trip-${trip.slug}`]}
+              >
+                {trip.activityId === "expedition"
+                  ? t("exploreExpedition")
+                  : t("exploreTrek")}{" "}
+                <ArrowUpRight aria-hidden="true" data-mirror="" size={18} />
+              </Link>
+              <SaveTrip name={trip.name} showLabel slug={trip.slug} />
+            </div>
+          </div>
+        </TabsContent>
       ))}
-    </TabsList>
-    {prints.map(({ trip, title }) => (
-      <TabsContent
-        key={trip.slug}
-        value={trip.slug}
-        keepMounted
-        className="print-panel"
-      >
-        <figure>
-          <div>
-            <SharedLandscape name={`trip-${trip.slug}`}>
-              <Image
-                src={photoPath(trip.image)}
-                fill
-                sizes="(max-width: 800px) 90vw, 46vw"
-                alt=""
-              />
-            </SharedLandscape>
-          </div>
-          <figcaption>{locationName(trip.region)}</figcaption>
-        </figure>
-        <div className="print-brief">
-          <p className="field-voice">{title}</p>
-          <h3>{trip.name}</h3>
-          <p>{trip.summary}</p>
-          <RouteFacts trip={trip} />
-          <div className="detail-actions">
-            <Link
-              className="cta"
-              transitionTypes={["nav-forward", `trip-${trip.slug}`]}
-              href={tripPath(trip)}
-            >
-              Explore {trip.activityId === "expedition" ? "expedition" : "trek"}{" "}
-              <ArrowUpRight size={18} />
-            </Link>
-            <SaveTrip name={trip.name} slug={trip.slug} showLabel />
-          </div>
-        </div>
-      </TabsContent>
-    ))}
-  </Tabs>
-);
+    </Tabs>
+  );
+};

@@ -9,97 +9,136 @@ import {
   ShieldAlert,
 } from "lucide-react";
 import type { Metadata, ResolvingMetadata } from "next";
-import Link from "next/link";
+import { getTranslations } from "next-intl/server";
+import { notFound } from "next/navigation";
+import type { ReactNode } from "react";
 
+import { BdiLtr } from "@/components/bdi-ltr";
 import { PageSchema } from "@/components/page-schema";
 import { PageTurn } from "@/components/page-turn";
+import { getLocalizedCollateral, getLocalizedPolicies } from "@/i18n/catalog";
+import { isSiteLocale, siteLocales } from "@/i18n/locales";
+import { Link } from "@/i18n/navigation";
 import { contact } from "@/lib/contact";
+import { planningBriefPath } from "@/lib/i18n/alternates";
 import { routeMetadata } from "@/lib/page-metadata";
-import {
-  atAGlance,
-  cancellationFormula,
-  cancellationTiers,
-  changeAndRefundClauses,
-  confirmationSteps,
-  disruptionClauses,
-  evacuationStages,
-  insuranceTiers,
-  insuranceVerificationNote,
-  operationalLimits,
-  paymentMethods,
-  paymentTerms,
-  policyAnchors,
-  policyPageMeta,
-  pricingBands,
-  pricingBasisPoints,
-  rescueIntegrityNote,
-  responsePolicy,
-  shortNoticePaymentNote,
-  standardExclusions,
-  standardInclusions,
-  statutoryRightsNote,
-  trailCashGuide,
-  workedExamples,
-} from "@/lib/policies";
+
+const totalTripCount = 54;
+
+const renderFieldVoice = (chunks: ReactNode) => (
+  <em className="field-voice">{chunks}</em>
+);
+
+interface PoliciesProps {
+  params: Promise<{ locale: string }>;
+}
 
 export const generateMetadata = async (
-  _props: Record<string, never>,
+  { params }: PoliciesProps,
   parent: ResolvingMetadata
 ): Promise<Metadata> => {
-  const { metadataBase } = await parent;
+  const [{ locale: rawLocale }, { metadataBase }] = await Promise.all([
+    params,
+    parent,
+  ]);
+
+  if (!isSiteLocale(rawLocale)) {
+    notFound();
+  }
+
+  const [catalog, collateral] = await Promise.all([
+    getLocalizedPolicies(rawLocale),
+    getLocalizedCollateral(rawLocale),
+  ]);
 
   return routeMetadata(
-    policyPageMeta.path,
-    policyPageMeta.title,
-    policyPageMeta.description,
-    metadataBase !== null
+    catalog.policyPageMeta.path,
+    catalog.policyPageMeta.title,
+    catalog.policyPageMeta.description,
+    metadataBase !== null,
+    rawLocale,
+    siteLocales,
+    collateral.shareCard.socialAlt
   );
 };
 
-export default function PoliciesPage() {
+export default async function PoliciesPage({ params }: PoliciesProps) {
+  const { locale: rawLocale } = await params;
+
+  if (!isSiteLocale(rawLocale)) {
+    notFound();
+  }
+
+  const [catalog, t] = await Promise.all([
+    getLocalizedPolicies(rawLocale),
+    getTranslations({ locale: rawLocale, namespace: "Policies" }),
+  ]);
+
+  const {
+    policyPageMeta,
+    policyAnchors,
+    atAGlance,
+    pricingBasisPoints,
+    pricingBands,
+    standardInclusions,
+    standardExclusions,
+    trailCashGuide,
+    confirmationSteps,
+    paymentTerms,
+    shortNoticePaymentNote,
+    paymentMethods,
+    cancellationFormula,
+    cancellationTiers,
+    workedExamples,
+    changeAndRefundClauses,
+    statutoryRightsNote,
+    disruptionClauses,
+    insuranceTiers,
+    insuranceVerificationNote,
+    rescueIntegrityNote,
+    evacuationStages,
+    operationalLimits,
+    responsePolicy,
+  } = catalog;
+
   return (
     <PageTurn>
       <article className="site-width policy-page">
         <PageSchema
-          path={policyPageMeta.path}
-          name={policyPageMeta.title}
           description={policyPageMeta.description}
+          locale={rawLocale}
+          name={policyPageMeta.title}
+          path={policyPageMeta.path}
         />
 
         <header className="policy-hero">
           <p className="eyebrow">{policyPageMeta.eyebrow}</p>
-          <h1>
-            Pricing, booking &amp;{" "}
-            <em className="field-voice">safety policies</em>
-          </h1>
+          <h1>{t.rich("heroHeading", { em: renderFieldVoice })}</h1>
           <p className="policy-lede">{policyPageMeta.intro}</p>
           <div className="detail-actions">
             <Link
               className="cta cta-accent"
-              transitionTypes={["nav-forward"]}
               href="/plan"
+              transitionTypes={["nav-forward"]}
             >
-              Request an itemised quote{" "}
-              <ArrowUpRight aria-hidden="true" size={18} />
+              {t("requestQuote")}{" "}
+              <ArrowUpRight aria-hidden="true" data-mirror="" size={18} />
             </Link>
             <Link
               className="cta cta-outline"
-              transitionTypes={["reading"]}
               href="/trips"
+              transitionTypes={["reading"]}
             >
-              Browse 54 trips <ArrowRight aria-hidden="true" size={18} />
+              {t("browseTrips", { count: totalTripCount })}{" "}
+              <ArrowRight aria-hidden="true" data-mirror="" size={18} />
             </Link>
           </div>
         </header>
 
-        <section className="policy-glance" aria-labelledby="glance-heading">
+        <section aria-labelledby="glance-heading" className="policy-glance">
           <div className="policy-glance-head">
-            <h2 id="glance-heading">At a glance</h2>
-            <p>
-              Six practical commitments across every trek, peak climb,
-              expedition, helicopter trip and cross-border journey we plan from
-              Kathmandu.
-            </p>
+            <h2 id="glance-heading">{t("atAGlanceHeading")}</h2>
+            <p>{t("atAGlanceIntro")}</p>
           </div>
           <div className="policy-glance-grid">
             {atAGlance.map((item) => (
@@ -112,14 +151,15 @@ export default function PoliciesPage() {
                 <h3>{item.summary}</h3>
                 <p>{item.detail}</p>
                 <span className="policy-glance-more">
-                  Read full terms <ArrowRight aria-hidden="true" size={16} />
+                  {t("readFullTerms")}{" "}
+                  <ArrowRight aria-hidden="true" data-mirror="" size={16} />
                 </span>
               </a>
             ))}
           </div>
         </section>
 
-        <nav className="trail-index" aria-label="Policy sections">
+        <nav aria-label={t("policySectionsAria")} className="trail-index">
           {policyAnchors.map((anchor) => (
             <a href={`#${anchor.id}`} key={anchor.id}>
               {anchor.label}
@@ -130,16 +170,10 @@ export default function PoliciesPage() {
         <section className="policy-section" id="pricing">
           <div className="policy-section-head">
             <div>
-              <p className="eyebrow">01 · Indicative pricing</p>
-              <h2>
-                Indicative pricing bands <em className="field-voice">(USD)</em>
-              </h2>
+              <p className="eyebrow">{t("s1Eyebrow")}</p>
+              <h2>{t.rich("s1Heading", { em: renderFieldVoice })}</h2>
             </div>
-            <p>
-              Every journey is quoted in writing for your exact dates, group
-              size, permits and support style. Use these USD planning bands to
-              budget realistically before requesting an itemised proposal.
-            </p>
+            <p>{t("s1Intro")}</p>
           </div>
 
           <div className="policy-basis-grid">
@@ -156,22 +190,24 @@ export default function PoliciesPage() {
               <article className="policy-band-card" key={band.tier}>
                 <span className="policy-tag">{band.category}</span>
                 <h3>{band.tier}</h3>
-                <p className="policy-price">{band.bandUsd}</p>
+                <p className="policy-price">
+                  <BdiLtr>{band.bandUsd}</BdiLtr>
+                </p>
                 <dl className="policy-dl">
                   <div>
-                    <dt>Typical routes</dt>
+                    <dt>{t("typicalRoutes")}</dt>
                     <dd>{band.examples}</dd>
                   </div>
                   <div>
-                    <dt>Duration</dt>
+                    <dt>{t("duration")}</dt>
                     <dd>{band.duration}</dd>
                   </div>
                   <div>
-                    <dt>Pricing basis</dt>
+                    <dt>{t("pricingBasis")}</dt>
                     <dd>{band.basis}</dd>
                   </div>
                   <div>
-                    <dt>Key assumptions</dt>
+                    <dt>{t("keyAssumptions")}</dt>
                     <dd>{band.assumptions}</dd>
                   </div>
                 </dl>
@@ -181,7 +217,7 @@ export default function PoliciesPage() {
 
           <div className="cost-pair">
             <div>
-              <h3>Typically included in our written quotes</h3>
+              <h3>{t("includedHeading")}</h3>
               <ul>
                 {standardInclusions.map((item) => (
                   <li key={item}>{item}</li>
@@ -189,7 +225,7 @@ export default function PoliciesPage() {
               </ul>
             </div>
             <div>
-              <h3>Usually excluded (budget separately)</h3>
+              <h3>{t("excludedHeading")}</h3>
               <ul>
                 {standardExclusions.map((item) => (
                   <li key={item}>{item}</li>
@@ -212,17 +248,10 @@ export default function PoliciesPage() {
         <section className="policy-section" id="booking">
           <div className="policy-section-head">
             <div>
-              <p className="eyebrow">02 · Booking &amp; payments</p>
-              <h2>
-                Deposits, deadlines &amp;{" "}
-                <em className="field-voice">payment fees</em>
-              </h2>
+              <p className="eyebrow">{t("s2Eyebrow")}</p>
+              <h2>{t.rich("s2Heading", { em: renderFieldVoice })}</h2>
             </div>
-            <p>
-              Deposit percentages and final balance dates reflect when Nepali
-              and neighbouring authorities require permits, climbing royalties,
-              flights and local crews to be funded.
-            </p>
+            <p>{t("s2Intro")}</p>
           </div>
 
           <div className="policy-basis-grid">
@@ -234,24 +263,22 @@ export default function PoliciesPage() {
             ))}
           </div>
 
-          <h3 className="policy-subhead">
-            Deposit &amp; final balance schedule by trip category
-          </h3>
+          <h3 className="policy-subhead">{t("depositScheduleHeading")}</h3>
           <div className="policy-schedule-grid">
             {paymentTerms.map((term) => (
               <div className="policy-card" key={term.category}>
                 <h4>{term.category}</h4>
                 <dl className="policy-dl">
                   <div>
-                    <dt>Deposit to confirm</dt>
+                    <dt>{t("depositToConfirm")}</dt>
                     <dd>{term.deposit}</dd>
                   </div>
                   <div>
-                    <dt>Final balance due</dt>
+                    <dt>{t("finalBalanceDue")}</dt>
                     <dd>{term.balanceDue}</dd>
                   </div>
                   <div>
-                    <dt>Why timing differs</dt>
+                    <dt>{t("whyTimingDiffers")}</dt>
                     <dd>{term.rationale}</dd>
                   </div>
                 </dl>
@@ -260,24 +287,22 @@ export default function PoliciesPage() {
           </div>
           <p className="trip-caveat">{shortNoticePaymentNote}</p>
 
-          <h3 className="policy-subhead">
-            Accepted payment methods &amp; fee allocation
-          </h3>
+          <h3 className="policy-subhead">{t("paymentMethodsHeading")}</h3>
           <div className="policy-method-grid">
             {paymentMethods.map((method) => (
               <div className="policy-card" key={method.name}>
                 <h4>{method.name}</h4>
                 <dl className="policy-dl">
                   <div>
-                    <dt>Availability</dt>
+                    <dt>{t("availability")}</dt>
                     <dd>{method.availability}</dd>
                   </div>
                   <div>
-                    <dt>Bank &amp; card fees</dt>
+                    <dt>{t("bankCardFees")}</dt>
                     <dd>{method.fees}</dd>
                   </div>
                   <div>
-                    <dt>Important check</dt>
+                    <dt>{t("importantCheck")}</dt>
                     <dd>{method.notes}</dd>
                   </div>
                 </dl>
@@ -289,17 +314,10 @@ export default function PoliciesPage() {
         <section className="policy-section" id="cancellations">
           <div className="policy-section-head">
             <div>
-              <p className="eyebrow">03 · Cancellations &amp; refunds</p>
-              <h2>
-                Cancellations, changes &amp;{" "}
-                <em className="field-voice">refund calculation</em>
-              </h2>
+              <p className="eyebrow">{t("s3Eyebrow")}</p>
+              <h2>{t.rich("s3Heading", { em: renderFieldVoice })}</h2>
             </div>
-            <p>
-              When plans change, you deserve arithmetic you can check yourself—
-              never double-charged permits, and clear options to postpone or
-              transfer your trip where permits allow.
-            </p>
+            <p>{t("s3Intro")}</p>
           </div>
 
           <div className="policy-callout">
@@ -320,12 +338,12 @@ export default function PoliciesPage() {
                 <div className="policy-table-wrap">
                   <table className="policy-table">
                     <caption className="sr-only">
-                      {tier.category} cancellation schedule
+                      {t("tableCaption", { category: tier.category })}
                     </caption>
                     <thead>
                       <tr>
-                        <th scope="col">Written notice received</th>
-                        <th scope="col">Fee on remaining land fee (L)</th>
+                        <th scope="col">{t("tableColNotice")}</th>
+                        <th scope="col">{t("tableColFee")}</th>
                       </tr>
                     </thead>
                     <tbody>
@@ -342,9 +360,7 @@ export default function PoliciesPage() {
             ))}
           </div>
 
-          <h3 className="policy-subhead">
-            Worked examples (showing zero double-counting)
-          </h3>
+          <h3 className="policy-subhead">{t("workedExamplesHeading")}</h3>
           <div className="policy-examples-grid">
             {workedExamples.map((example) => (
               <div className="policy-card" key={example.title}>
@@ -375,17 +391,10 @@ export default function PoliciesPage() {
         <section className="policy-section" id="disruptions">
           <div className="policy-section-head">
             <div>
-              <p className="eyebrow">04 · Weather &amp; disruptions</p>
-              <h2>
-                Flights, route changes &amp;{" "}
-                <em className="field-voice">force majeure</em>
-              </h2>
+              <p className="eyebrow">{t("s4Eyebrow")}</p>
+              <h2>{t.rich("s4Heading", { em: renderFieldVoice })}</h2>
             </div>
-            <p>
-              Himalayan travel runs on weather windows, narrow mountain
-              airstrips and seasonal government clearances. Here is how we
-              handle changes before and during your journey.
-            </p>
+            <p>{t("s4Intro")}</p>
           </div>
 
           <div className="policy-clause-stack">
@@ -401,18 +410,10 @@ export default function PoliciesPage() {
         <section className="policy-section" id="safety">
           <div className="policy-section-head">
             <div>
-              <p className="eyebrow">05 · Insurance &amp; evacuation</p>
-              <h2>
-                Mandatory insurance &amp;{" "}
-                <em className="field-voice">evacuation reality</em>
-              </h2>
+              <p className="eyebrow">{t("s5Eyebrow")}</p>
+              <h2>{t.rich("s5Heading", { em: renderFieldVoice })}</h2>
             </div>
-            <p>
-              Good mountain safety starts with unhurried acclimatisation and
-              early honesty—not marketing promises about helicopters. Every
-              traveller must carry policy cover matched to their route height
-              and technical tier.
-            </p>
+            <p>{t("s5Intro")}</p>
           </div>
 
           <div className="policy-insurance-grid">
@@ -422,19 +423,23 @@ export default function PoliciesPage() {
                 <h3>{tier.tier}</h3>
                 <dl className="policy-dl">
                   <div>
-                    <dt>Applies to</dt>
+                    <dt>{t("appliesTo")}</dt>
                     <dd>{tier.examples}</dd>
                   </div>
                   <div>
-                    <dt>Medical cover</dt>
-                    <dd>{tier.medicalMinimum}</dd>
+                    <dt>{t("medicalCover")}</dt>
+                    <dd>
+                      <BdiLtr>{tier.medicalMinimum}</BdiLtr>
+                    </dd>
                   </div>
                   <div>
-                    <dt>Evacuation &amp; SAR</dt>
-                    <dd>{tier.evacuationMinimum}</dd>
+                    <dt>{t("evacuationSar")}</dt>
+                    <dd>
+                      <BdiLtr>{tier.evacuationMinimum}</BdiLtr>
+                    </dd>
                   </div>
                   <div>
-                    <dt>Required wording</dt>
+                    <dt>{t("requiredWording")}</dt>
                     <dd>{tier.policyWording}</dd>
                   </div>
                 </dl>
@@ -443,13 +448,11 @@ export default function PoliciesPage() {
           </div>
           <p className="trip-caveat">{insuranceVerificationNote}</p>
 
-          <h3 className="policy-subhead">
-            How emergency care &amp; evacuation actually work (4 stages)
-          </h3>
+          <h3 className="policy-subhead">{t("stagesHeading")}</h3>
           <ol className="policy-stages">
             {evacuationStages.map((stage) => (
               <li className="policy-card" key={stage.step}>
-                <span className="step-num" aria-hidden="true">
+                <span aria-hidden="true" className="step-num">
                   {stage.step}
                 </span>
                 <h4>{stage.title}</h4>
@@ -460,8 +463,8 @@ export default function PoliciesPage() {
 
           <div className="policy-callout">
             <h3>
-              <ShieldAlert aria-hidden="true" size={20} /> Rescue integrity
-              &amp; real-world operational limits
+              <ShieldAlert aria-hidden="true" size={20} />{" "}
+              {t("rescueIntegrityHeading")}
             </h3>
             <p>{rescueIntegrityNote}</p>
             <ul className="policy-callout-list">
@@ -475,15 +478,10 @@ export default function PoliciesPage() {
         <section className="policy-section" id="response">
           <div className="policy-section-head">
             <div>
-              <p className="eyebrow">06 · Reply times &amp; contact</p>
-              <h2>
-                When you will hear <em className="field-voice">from Boudha</em>
-              </h2>
+              <p className="eyebrow">{t("s6Eyebrow")}</p>
+              <h2>{t.rich("s6Heading", { em: renderFieldVoice })}</h2>
             </div>
-            <p>
-              Your enquiry is read by our office team and senior guides in
-              Kathmandu—never an automated bot or overseas call centre.
-            </p>
+            <p>{t("s6Intro")}</p>
           </div>
 
           <div className="policy-response-card">
@@ -491,12 +489,13 @@ export default function PoliciesPage() {
               <dl className="policy-dl policy-response-meta">
                 <div>
                   <dt>
-                    <Clock aria-hidden="true" size={16} /> Enquiry reply target
+                    <Clock aria-hidden="true" size={16} />{" "}
+                    {t("replyTargetLabel")}
                   </dt>
                   <dd>{responsePolicy.target}</dd>
                 </div>
                 <div>
-                  <dt>Kathmandu office hours</dt>
+                  <dt>{t("officeHoursLabel")}</dt>
                   <dd>{responsePolicy.hours}</dd>
                 </div>
               </dl>
@@ -504,66 +503,61 @@ export default function PoliciesPage() {
               <p>{responsePolicy.complexNote}</p>
             </div>
             <div className="policy-response-direct">
-              <h3>Urgent pre-departure or on-trip questions</h3>
+              <h3>{t("urgentHeading")}</h3>
               <p>{responsePolicy.urgentNote}</p>
               <address className="policy-contact-list">
                 <a href={`mailto:${contact.email}`}>
                   <Mail aria-hidden="true" size={18} />
-                  {contact.email}
+                  <BdiLtr>{contact.email}</BdiLtr>
                 </a>
                 <a href={`tel:${contact.phone.replaceAll(" ", "")}`}>
                   <Phone aria-hidden="true" size={18} />
-                  {contact.phone}
+                  <BdiLtr>{contact.phone}</BdiLtr>
                 </a>
                 <span>
                   <MapPin aria-hidden="true" size={18} />
-                  {contact.address}
+                  <BdiLtr>{contact.address}</BdiLtr>
                 </span>
               </address>
             </div>
           </div>
         </section>
 
-        <section className="policy-next-band" aria-labelledby="next-steps-head">
+        <section aria-labelledby="next-steps-head" className="policy-next-band">
           <div>
-            <p className="eyebrow">Ready to check your route &amp; quote?</p>
-            <h2 id="next-steps-head">
-              Ask our Kathmandu team for a written proposal
-            </h2>
-            <p>
-              Share your rough dates, group size and experience—we reply with a
-              day-by-day plan, sleeping elevations, inclusions, exclusions and
-              confirmed payment terms before you book a flight.
-            </p>
+            <p className="eyebrow">{t("nextEyebrow")}</p>
+            <h2 id="next-steps-head">{t("nextHeading")}</h2>
+            <p>{t("nextBody")}</p>
             <div className="detail-actions">
               <Link
                 className="cta cta-accent"
-                transitionTypes={["nav-forward"]}
                 href="/plan"
+                transitionTypes={["nav-forward"]}
               >
-                Plan a trip <ArrowUpRight aria-hidden="true" size={18} />
+                {t("planATrip")}{" "}
+                <ArrowUpRight aria-hidden="true" data-mirror="" size={18} />
               </Link>
               <a
                 className="cta cta-outline"
-                href="/planning-brief.pdf"
                 download
+                href={planningBriefPath(rawLocale)}
               >
-                <FileDown aria-hidden="true" size={18} /> Group planning sheet
-                (PDF)
+                <FileDown aria-hidden="true" size={18} />{" "}
+                {t("planningSheetPdf")}
               </a>
             </div>
-            <nav aria-label="Related guides" className="article-links">
-              <Link transitionTypes={["reading"]} href="/trips">
-                Browse 54 trips
+            <nav aria-label={t("relatedGuidesAria")} className="article-links">
+              <Link href="/trips" transitionTypes={["reading"]}>
+                {t("browseTrips", { count: totalTripCount })}
               </Link>
-              <Link transitionTypes={["reading"]} href="/credentials">
-                Credentials &amp; operational standards
+              <Link href="/credentials" transitionTypes={["reading"]}>
+                {t("credentialsLink")}
               </Link>
-              <Link transitionTypes={["reading"]} href="/pages/travel-guide">
-                Nepal travel guide
+              <Link href="/pages/travel-guide" transitionTypes={["reading"]}>
+                {t("travelGuideLink")}
               </Link>
-              <Link transitionTypes={["reading"]} href="/discover/partnerships">
-                Group &amp; agency partnerships
+              <Link href="/discover/partnerships" transitionTypes={["reading"]}>
+                {t("partnershipsLink")}
               </Link>
             </nav>
           </div>

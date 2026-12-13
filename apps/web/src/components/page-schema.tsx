@@ -1,3 +1,9 @@
+import {
+  getLocaleConfig,
+  stripLocalePrefix,
+  toLocalePath,
+} from "@/i18n/locales";
+import type { SiteLocale } from "@/i18n/locales";
 import { contact } from "@/lib/contact";
 import { canIndexSite, getSiteOrigin } from "@/lib/site";
 
@@ -12,6 +18,7 @@ interface SchemaProps {
   path: string;
   name: string;
   description: string;
+  locale?: SiteLocale;
   type?: "ContactPage" | "TravelAgency" | "WebPage";
   trip?: TripSchemaInput;
 }
@@ -21,15 +28,27 @@ const buildSchema = ({
   path,
   name,
   description,
+  locale = "en",
   type,
   trip,
 }: SchemaProps & { origin: string }) => {
-  const schemaType = type ?? (path === "/" ? "TravelAgency" : "WebPage");
+  const unprefixed = stripLocalePrefix(path).pathname;
+  const schemaType = type ?? (unprefixed === "/" ? "TravelAgency" : "WebPage");
+  const inLanguage = getLocaleConfig(locale).bcp47;
+  const localizedUrl = new URL(toLocalePath(unprefixed, locale), origin).href;
+  const homeUrl = new URL(toLocalePath("/", locale), origin).href;
+
+  const agencySummary = {
+    "@type": "TravelAgency",
+    name: "Frontier Treks",
+    url: homeUrl,
+  };
 
   const page = {
     "@context": "https://schema.org",
     "@type": schemaType,
-    url: new URL(path, origin).href,
+    url: localizedUrl,
+    inLanguage,
     name,
     description,
   };
@@ -51,11 +70,14 @@ const buildSchema = ({
   if (trip !== undefined) {
     return {
       ...page,
+      publisher: agencySummary,
       mainEntity: {
         "@type": "TouristTrip",
         name: trip.name,
         description: trip.description,
+        inLanguage,
         touristType: trip.activity,
+        provider: agencySummary,
         itinerary: {
           "@type": "ItemList",
           numberOfItems: trip.stages.length,
@@ -69,7 +91,10 @@ const buildSchema = ({
     };
   }
 
-  return page;
+  return {
+    ...page,
+    publisher: agencySummary,
+  };
 };
 
 export const PageSchema = (props: SchemaProps) => {

@@ -1,73 +1,107 @@
 import { ArrowRight, ArrowUpRight, FileDown } from "lucide-react";
 import type { Metadata, ResolvingMetadata } from "next";
+import { getTranslations } from "next-intl/server";
 import Image from "next/image";
-import Link from "next/link";
 import { notFound } from "next/navigation";
 
 import { LandscapeViewer } from "@/components/landscape-viewer";
 import { PageSchema } from "@/components/page-schema";
 import { PageTurn } from "@/components/page-turn";
+import { getLocalizedCollateral, getLocalizedStories } from "@/i18n/catalog";
+import { isSiteLocale, siteLocales } from "@/i18n/locales";
+import type { SiteLocale } from "@/i18n/locales";
+import { Link } from "@/i18n/navigation";
 import { stories } from "@/lib/company";
+import { planningBriefPath } from "@/lib/i18n/alternates";
 import { routeMetadata } from "@/lib/page-metadata";
-import { photoPath } from "@/lib/trips";
+import { photoPath } from "@/lib/trip-paths";
+
+const totalTripCount = 54;
 
 interface StoryProps {
-  params: Promise<{ slug: string }>;
+  params: Promise<{ locale: string; slug: string }>;
 }
 
-const getStory = async ({ params }: StoryProps) => {
-  const { slug } = await params;
+const getLocalizedStory = async (locale: SiteLocale, slug: string) => {
+  const localizedStories = await getLocalizedStories(locale);
+  const story = localizedStories.find((item) => item.slug === slug);
 
-  return stories.find((item) => item.slug === slug) ?? notFound();
+  if (story === undefined) {
+    notFound();
+  }
+
+  return { story, allStories: localizedStories };
 };
 
 export const generateStaticParams = () => stories.map(({ slug }) => ({ slug }));
 
 export const generateMetadata = async (
-  props: StoryProps,
+  { params }: StoryProps,
   parent: ResolvingMetadata
 ): Promise<Metadata> => {
-  const [story, { metadataBase }] = await Promise.all([
-    getStory(props),
+  const [{ locale: rawLocale, slug }, { metadataBase }] = await Promise.all([
+    params,
     parent,
+  ]);
+
+  if (!isSiteLocale(rawLocale)) {
+    notFound();
+  }
+
+  const [{ story }, collateral] = await Promise.all([
+    getLocalizedStory(rawLocale, slug),
+    getLocalizedCollateral(rawLocale),
   ]);
 
   return routeMetadata(
     `/discover/${story.slug}`,
     story.title,
     story.intro,
-    metadataBase !== null
+    metadataBase !== null,
+    rawLocale,
+    siteLocales,
+    collateral.shareCard.socialAlt
   );
 };
 
-const guidePortraits = [
-  {
-    src: "/images/guide-lead.webp",
-    alt: "Experienced Nepali trekking leader in a dark quilted down jacket standing in a sunlit brick-and-timber courtyard in the Kathmandu Valley with misty foothill ridges behind",
-    aspect: "portrait" as const,
-  },
-  {
-    src: "/images/guide-mountain.webp",
-    alt: "Nepali mountain guide in an olive-and-charcoal weather shell and daypack paused beside a dry-stacked stone trail wall overlooking terraced Himalayan hillsides and distant snow peaks",
-    aspect: "landscape" as const,
-  },
-  {
-    src: "/images/guide-instructor.webp",
-    alt: "Nepali alpine guide in a dark slate softshell jacket with glacier sunglasses clipped to the strap, standing beside a granite boulder on a high-altitude Himalayan moraine above a deep mountain valley",
-    aspect: "landscape" as const,
-  },
-];
+export default async function StoryPage({ params }: StoryProps) {
+  const { locale: rawLocale, slug } = await params;
 
-export default async function StoryPage(props: StoryProps) {
-  const story = await getStory(props);
+  if (!isSiteLocale(rawLocale)) {
+    notFound();
+  }
+
+  const [{ story, allStories }, t] = await Promise.all([
+    getLocalizedStory(rawLocale, slug),
+    getTranslations({ locale: rawLocale, namespace: "Discover" }),
+  ]);
+
+  const guidePortraits = [
+    {
+      src: "/images/guide-lead.webp",
+      alt: t("portraitLeadAlt"),
+      aspect: "portrait" as const,
+    },
+    {
+      src: "/images/guide-mountain.webp",
+      alt: t("portraitMountainAlt"),
+      aspect: "landscape" as const,
+    },
+    {
+      src: "/images/guide-instructor.webp",
+      alt: t("portraitInstructorAlt"),
+      aspect: "landscape" as const,
+    },
+  ];
 
   return (
     <PageTurn key={story.slug}>
       <article className="site-width feature-story">
         <PageSchema
+          description={story.intro}
+          locale={rawLocale}
           name={story.title}
           path={`/discover/${story.slug}`}
-          description={story.intro}
         />
         <header className="story-lead">
           <div>
@@ -76,51 +110,51 @@ export default async function StoryPage(props: StoryProps) {
             <div className="detail-actions">
               <Link
                 className="cta cta-accent"
-                transitionTypes={["nav-forward"]}
                 href={story.href}
+                transitionTypes={["nav-forward"]}
               >
                 {story.action}
-                <ArrowUpRight size={18} />
+                <ArrowUpRight aria-hidden="true" data-mirror="" size={18} />
               </Link>
               {story.slug === "community" && (
                 <Link
                   className="text-link"
-                  transitionTypes={["reading"]}
                   href="/trips"
+                  transitionTypes={["reading"]}
                 >
-                  Browse all 54 trips <ArrowRight size={18} />
+                  {t("browseAllTrips", { count: totalTripCount })}{" "}
+                  <ArrowRight aria-hidden="true" data-mirror="" size={18} />
                 </Link>
               )}
             </div>
           </div>
           <div className="story-image">
             <Image
-              src={photoPath(story.image)}
               alt={story.imageAlt ?? ""}
+              fetchPriority="high"
               fill
               preload
-              fetchPriority="high"
               sizes="(max-width:800px) 96vw, 47vw"
+              src={photoPath(story.image)}
             />
-            <LandscapeViewer title={story.title} src={photoPath(story.image)} />
+            <LandscapeViewer src={photoPath(story.image)} title={story.title} />
           </div>
         </header>
         {story.slug === "team" && (
           <section
+            aria-label={t("teamPortraitsAria")}
             className="team-portraits"
-            aria-label="Guiding and alpine leadership scenes in Nepal"
           >
             {guidePortraits.map((portrait) => (
               <div
-                key={portrait.src}
                 className={
                   portrait.aspect === "portrait"
                     ? "team-portrait-frame team-portrait-tall"
                     : "team-portrait-frame"
                 }
+                key={portrait.src}
               >
                 <Image
-                  src={portrait.src}
                   alt={portrait.alt}
                   fill
                   sizes={
@@ -128,6 +162,7 @@ export default async function StoryPage(props: StoryProps) {
                       ? "(max-width:760px) 92vw, 24vw"
                       : "(max-width:760px) 92vw, 36vw"
                   }
+                  src={portrait.src}
                 />
               </div>
             ))}
@@ -144,53 +179,61 @@ export default async function StoryPage(props: StoryProps) {
             <div className="article-links">
               <Link
                 className="text-link"
-                transitionTypes={["nav-forward"]}
                 href={story.href}
+                transitionTypes={["nav-forward"]}
               >
                 {story.action}
-                <ArrowRight size={18} />
+                <ArrowRight aria-hidden="true" data-mirror="" size={18} />
               </Link>
               {(story.slug === "team" || story.slug === "partnerships") && (
                 <Link
                   className="text-link"
-                  transitionTypes={["reading"]}
                   href="/credentials"
+                  transitionTypes={["reading"]}
                 >
-                  Credentials &amp; licences <ArrowRight size={18} />
+                  {t("credentialsLink")}{" "}
+                  <ArrowRight aria-hidden="true" data-mirror="" size={18} />
                 </Link>
               )}
               {(story.slug === "partnerships" ||
                 story.slug === "planning-notes") && (
-                <a className="text-link" href="/planning-brief.pdf" download>
-                  <FileDown size={18} /> Group planning sheet (PDF, 1 page)
+                <a
+                  className="text-link"
+                  download
+                  href={planningBriefPath(rawLocale)}
+                >
+                  <FileDown aria-hidden="true" size={18} />{" "}
+                  {t("planningSheetPdf")}
                 </a>
               )}
             </div>
           </div>
-          <nav aria-label="Further reading">
-            <h2>More from Frontier Treks</h2>
-            <Link transitionTypes={["reading"]} href="/pages/about">
-              About us
+          <nav aria-label={t("furtherReadingAria")}>
+            <h2>{t("moreFromFrontier")}</h2>
+            <Link href="/pages/about" transitionTypes={["reading"]}>
+              {t("aboutUs")}
             </Link>
-            {stories
-              .filter((item) => item !== story)
-              .map((item) => (
-                <Link
-                  transitionTypes={["reading"]}
-                  href={`/discover/${item.slug}`}
-                  key={item.slug}
-                >
-                  {item.title}
-                </Link>
-              ))}
-            <Link transitionTypes={["reading"]} href="/credentials">
-              Credentials &amp; licences
+            {allStories.flatMap((item) =>
+              item.slug === story.slug
+                ? []
+                : [
+                    <Link
+                      href={`/discover/${item.slug}`}
+                      key={item.slug}
+                      transitionTypes={["reading"]}
+                    >
+                      {item.title}
+                    </Link>,
+                  ]
+            )}
+            <Link href="/credentials" transitionTypes={["reading"]}>
+              {t("credentialsLink")}
             </Link>
-            <Link transitionTypes={["reading"]} href="/policies">
-              Pricing &amp; policies
+            <Link href="/policies" transitionTypes={["reading"]}>
+              {t("policiesLink")}
             </Link>
-            <Link transitionTypes={["reading"]} href="/pages/travel-guide">
-              Travel guide
+            <Link href="/pages/travel-guide" transitionTypes={["reading"]}>
+              {t("travelGuideLink")}
             </Link>
           </nav>
         </div>

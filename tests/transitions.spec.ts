@@ -231,7 +231,7 @@ test("changing layouts rapidly keeps the selected region and focus", async ({
   await expect(page).toHaveURL(/region=annapurna&view=list$/u);
   await expect(page.locator(".directory-list article")).toHaveCount(13);
   await views.getByText("Highlights").press("Enter");
-  await expect(page).toHaveURL(indexURL);
+  await expect(page).toHaveURL(/\/trips\?region=annapurna$/u);
   await expect(views.getByText("Highlights")).toBeFocused();
   await expect(
     page.getByRole("heading", { name: "Poon Hill", exact: true })

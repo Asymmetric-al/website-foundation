@@ -2,20 +2,22 @@ import type { Metadata, ResolvingMetadata } from "next";
 import { notFound } from "next/navigation";
 import { cache } from "react";
 
-import { getPublicPage } from "@/cms/pages";
+import { getPagePublishedLocales, getPublicPage } from "@/cms/pages";
 import { PageArticle } from "@/components/page-article";
 import { PageTurn } from "@/components/page-turn";
+import { getLocaleConfig, isSiteLocale } from "@/i18n/locales";
+import type { SiteLocale } from "@/i18n/locales";
 import { getCanonicalPageUrl, getPageMetadata } from "@/lib/page-metadata";
 import { canIndexSite } from "@/lib/site";
 
 export const dynamic = "force-dynamic";
 
 interface PublishedPageProps {
-  params: Promise<{ slug: string }>;
+  params: Promise<{ locale: string; slug: string }>;
 }
 
-const readPage = cache(async (slug: string) => {
-  const page = await getPublicPage(slug);
+const readPage = cache(async (slug: string, locale: SiteLocale) => {
+  const page = await getPublicPage(slug, locale);
 
   if (!page || (page.isFixture && canIndexSite())) {
     notFound();
@@ -28,15 +30,33 @@ export const generateMetadata = async (
   { params }: PublishedPageProps,
   parent: ResolvingMetadata
 ): Promise<Metadata> => {
-  const [{ slug }, { metadataBase }] = await Promise.all([params, parent]);
+  const [{ locale, slug }, { metadataBase }] = await Promise.all([
+    params,
+    parent,
+  ]);
 
-  return getPageMetadata(await readPage(slug), metadataBase !== null);
+  if (!isSiteLocale(locale)) {
+    notFound();
+  }
+
+  const [page, availableLocales] = await Promise.all([
+    readPage(slug, locale),
+    getPagePublishedLocales(slug),
+  ]);
+
+  return getPageMetadata(page, metadataBase !== null, locale, availableLocales);
 };
 
 export default async function PublishedPage({ params }: PublishedPageProps) {
-  const { slug } = await params;
-  const page = await readPage(slug);
-  const url = getCanonicalPageUrl(page);
+  const { locale, slug } = await params;
+
+  if (!isSiteLocale(locale)) {
+    notFound();
+  }
+
+  const page = await readPage(slug, locale);
+  const url = getCanonicalPageUrl(page, locale);
+  const inLanguage = getLocaleConfig(locale).bcp47;
 
   const schema =
     url === null
@@ -44,6 +64,7 @@ export default async function PublishedPage({ params }: PublishedPageProps) {
       : {
           "@context": "https://schema.org",
           "@type": "WebPage",
+          inLanguage,
           url,
           name: page.title,
           description: page.summary,

@@ -9,25 +9,34 @@ import {
   createToaster,
 } from "@ui-sdk/react/toast";
 import { Heart, X } from "lucide-react";
-import { useRouter } from "next/navigation";
+import { useTranslations } from "next-intl";
 import { useSyncExternalStore } from "react";
 
 import { Toggle } from "@/components/ui/toggle";
+import { useRouter } from "@/i18n/navigation";
 
 export const notifySaved = createToaster({ duration: 5500 });
 
+const SavedToastItem = () => {
+  const t = useTranslations("SavedToast");
+
+  return (
+    <Toast className="saved-message">
+      <Heart aria-hidden size={19} />
+      <ToastTitle />
+      <ToastAction className="saved-action" />
+      <ToastClose aria-label={t("dismiss")}>
+        <X size={16} />
+      </ToastClose>
+    </Toast>
+  );
+};
+
+const renderSavedToast = () => <SavedToastItem />;
+
 export const SavedFeedback = () => (
-  <ToastRegion toaster={notifySaved} className="saved-feedback">
-    {() => (
-      <Toast className="saved-message">
-        <Heart size={19} aria-hidden />
-        <ToastTitle />
-        <ToastAction className="saved-action" />
-        <ToastClose aria-label="Dismiss notification">
-          <X size={16} />
-        </ToastClose>
-      </Toast>
-    )}
+  <ToastRegion className="saved-feedback" toaster={notifySaved}>
+    {renderSavedToast}
   </ToastRegion>
 );
 
@@ -162,6 +171,7 @@ export const SaveTrip = ({
 }) => {
   const isSaved = useIsTripSaved(slug);
   const router = useRouter();
+  const t = useTranslations("SavedToast");
 
   const toggle = (pressed: boolean) => {
     const count = updateSaved(slug, pressed);
@@ -172,35 +182,38 @@ export const SaveTrip = ({
 
     const action = pressed
       ? {
-          label: count > 1 ? "Compare" : "View saved",
+          label: count > 1 ? t("compare") : t("viewSaved"),
           onAction: () => {
             router.push("/saved");
           },
         }
       : {
-          label: "Undo",
+          label: t("undo"),
           onAction: () => {
             updateSaved(slug, true);
           },
         };
 
-    notifySaved((pressed ? "Saved " : "Removed ") + name, {
-      id: "shortlist",
-      action,
-    });
+    notifySaved(
+      pressed ? t("savedMessage", { name }) : t("removedMessage", { name }),
+      {
+        id: "shortlist",
+        action,
+      }
+    );
   };
 
-  const label = isSaved ? `Saved ${name}` : `Save ${name}`;
+  const label = isSaved ? t("savedAria", { name }) : t("saveAria", { name });
 
   return (
     <Toggle
+      aria-label={showLabel ? label : t("saveAria", { name })}
       className={showLabel ? "save-trip save-trip-labeled" : "save-trip"}
-      aria-label={showLabel ? label : `Save ${name}`}
-      pressed={isSaved}
       onPressedChange={toggle}
+      pressed={isSaved}
     >
-      <Heart size={20} aria-hidden="true" />
-      {showLabel && <span>{isSaved ? "Saved" : "Save"}</span>}
+      <Heart aria-hidden="true" size={20} />
+      {showLabel && <span>{isSaved ? t("savedButton") : t("saveButton")}</span>}
     </Toggle>
   );
 };

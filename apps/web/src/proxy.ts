@@ -14,10 +14,7 @@ export default function proxy(request: NextRequest) {
   if (location !== null && location.includes("_rsc=")) {
     const parsed = new URL(location, request.url);
     parsed.searchParams.delete("_rsc");
-    response.headers.set(
-      "location",
-      `${parsed.pathname}${parsed.search}${parsed.hash}`
-    );
+    response.headers.set("location", parsed.toString());
   }
 
   return response;

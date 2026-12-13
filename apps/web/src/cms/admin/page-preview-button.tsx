@@ -1,12 +1,13 @@
 "use client";
 
-import { Button, useDocumentInfo } from "@payloadcms/ui";
+import { Button, useDocumentInfo, useLocale } from "@payloadcms/ui";
 
 import { getPagePreviewPath } from "../page-slug";
 
 export const PagePreviewButton = () => {
   const { data, id } = useDocumentInfo();
-  const destination = getPagePreviewPath(data?.slug);
+  const locale = useLocale();
+  const destination = getPagePreviewPath(data?.slug, locale?.code);
 
   if (id === undefined || id === null || destination === null) {
     return null;

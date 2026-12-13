@@ -1,6 +1,10 @@
 import { ArrowRight } from "lucide-react";
 import type { Metadata, ResolvingMetadata } from "next";
+import { NextIntlClientProvider } from "next-intl";
+import { getMessages, getTranslations } from "next-intl/server";
+import { notFound } from "next/navigation";
 import { ViewTransition } from "react";
+import type { ReactNode } from "react";
 
 import { CatalogueViews } from "@/components/catalogue-views";
 import { GradeGuide } from "@/components/grade-guide";
@@ -12,69 +16,82 @@ import {
 } from "@/components/trip-directory";
 import { CatalogueTripFinder } from "@/components/trip-finder";
 import { Empty, EmptyHeader } from "@/components/ui/empty";
+import { getLocalizedCollateral, getLocalizedTrips } from "@/i18n/catalog";
+import { isSiteLocale, siteLocales } from "@/i18n/locales";
 import { Link } from "@/i18n/navigation";
-import { normalizeFilterParams } from "@/lib/canonical-ids";
+import { pickMessages } from "@/i18n/pick-messages";
+import {
+  englishActivityLabels,
+  englishRegionLabels,
+  normalizeFilterParams,
+} from "@/lib/canonical-ids";
 import { routeMetadata } from "@/lib/page-metadata";
-import { locationName } from "@/lib/regions";
-import { trips, tripFacets } from "@/lib/trips";
+import { locationName } from "@/lib/region-constants";
+import { tripExtraAliases } from "@/lib/search-index";
+import { matchSearchText } from "@/lib/search-matcher";
+import { tripFacets } from "@/lib/trips";
 
-export const generateMetadata = async (
-  _props: TripsProps,
-  parent: ResolvingMetadata
-): Promise<Metadata> => {
-  const { metadataBase } = await parent;
+const tripsClientNamespaces = [
+  "Common",
+  "Finder",
+  "GradeGuide",
+  "SavedToast",
+] as const;
 
-  return routeMetadata(
-    "/trips",
-    "Explore trips",
-    "Compare 54 Himalayan treks, 6,000 m peak climbs, expeditions and flights by region, activity and length. Save routes side by side and request a written quote from Kathmandu.",
-    metadataBase !== null
-  );
-};
-
-const searchAliases = new Map([
-  ["island-peak", "Imja Tse"],
-  ["tent-peak", "Tharpu Chuli"],
-  ["gokyo-lakes", "Everest Base Camp Cho La"],
-  ["three-passes", "Everest Base Camp Kongma La Cho La Renjo La"],
-  ["abc-via-nar-phu-valley", "Nar Phu Chame Kang La"],
-  ["manaslu-circuit", "Larkya La"],
-  ["annapurna-circuit", "Thorong La"],
-  ["k2", "Karakoram Baltoro"],
-  ["muztagh-ata", "Xinjiang China"],
-]);
-
-const ebcPattern = /\bebc\b/gu;
-const abcPattern = /\babc\b/gu;
-
-const tripSearchText = new Map(
-  trips.map((trip) => [
-    trip.slug,
-    [
-      trip.name,
-      trip.region,
-      locationName(trip.region),
-      trip.activity,
-      trip.landmark,
-      trip.elevation.feature,
-      trip.angle ?? "",
-      trip.slug === "abc-via-nar-phu-valley"
-        ? ""
-        : trip.source.replaceAll("-", " "),
-      trip.source.includes("ebc") ? "Everest Base Camp" : "",
-      searchAliases.get(trip.slug) ?? "",
-    ]
-      .join(" ")
-      .toLowerCase(),
-  ])
+const renderFieldVoice = (chunks: ReactNode) => (
+  <em className="field-voice">{chunks}</em>
 );
 
 interface TripsProps {
+  params: Promise<{ locale: string }>;
   searchParams: Promise<Record<string, string | string[] | undefined>>;
 }
 
-export default async function Trips({ searchParams }: TripsProps) {
-  const query = await searchParams;
+export const generateMetadata = async (
+  { params }: TripsProps,
+  parent: ResolvingMetadata
+): Promise<Metadata> => {
+  const [{ locale: rawLocale }, { metadataBase }] = await Promise.all([
+    params,
+    parent,
+  ]);
+
+  if (!isSiteLocale(rawLocale)) {
+    notFound();
+  }
+
+  const [t, collateral] = await Promise.all([
+    getTranslations({ locale: rawLocale, namespace: "Trips" }),
+    getLocalizedCollateral(rawLocale),
+  ]);
+
+  return routeMetadata(
+    "/trips",
+    t("metaTitle"),
+    t("metaDescription"),
+    metadataBase !== null,
+    rawLocale,
+    siteLocales,
+    collateral.shareCard.socialAlt
+  );
+};
+
+export default async function Trips({ params, searchParams }: TripsProps) {
+  const [{ locale: rawLocale }, query] = await Promise.all([
+    params,
+    searchParams,
+  ]);
+
+  if (!isSiteLocale(rawLocale)) {
+    notFound();
+  }
+
+  const [localizedTrips, messages, t, tCommon] = await Promise.all([
+    getLocalizedTrips(rawLocale),
+    getMessages({ locale: rawLocale }),
+    getTranslations({ locale: rawLocale, namespace: "Trips" }),
+    getTranslations({ locale: rawLocale, namespace: "Common" }),
+  ]);
 
   const {
     view,
@@ -97,22 +114,48 @@ export default async function Trips({ searchParams }: TripsProps) {
     }
   }
 
-  const search = term
-    .toLowerCase()
-    .replaceAll(ebcPattern, "everest base camp")
-    .replaceAll(abcPattern, "annapurna base camp");
-
   const results =
-    !search && !region && !activity && !duration
-      ? trips
-      : trips.filter(
-          (trip) =>
-            (!search ||
-              (tripSearchText.get(trip.slug)?.includes(search) ?? false)) &&
-            (!region || trip.regionId === region) &&
-            (!activity || trip.activityId === activity) &&
-            (!duration || trip.durationId === duration)
-        );
+    !term && !region && !activity && !duration
+      ? localizedTrips
+      : localizedTrips.filter((trip) => {
+          if (region && trip.regionId !== region) {
+            return false;
+          }
+
+          if (activity && trip.activityId !== activity) {
+            return false;
+          }
+
+          if (duration && trip.durationId !== duration) {
+            return false;
+          }
+
+          if (!term) {
+            return true;
+          }
+
+          const haystacks = [
+            trip.name,
+            trip.englishName,
+            trip.region,
+            englishRegionLabels[trip.regionId],
+            tCommon(`regionLocations.${trip.regionId}`),
+            locationName(trip.regionId),
+            trip.activity,
+            englishActivityLabels[trip.activityId],
+            trip.landmark,
+            trip.mapQuery,
+            trip.elevation.feature,
+            trip.angle ?? "",
+            trip.slug === "abc-via-nar-phu-valley"
+              ? ""
+              : trip.source.replaceAll("-", " "),
+            trip.source.includes("ebc") ? "Everest Base Camp" : "",
+            ...(tripExtraAliases.get(trip.slug) ?? []),
+          ];
+
+          return matchSearchText(term, haystacks);
+        });
 
   const directory =
     view === "list" ? (
@@ -125,76 +168,71 @@ export default async function Trips({ searchParams }: TripsProps) {
     <PageTurn>
       <section className="catalog site-width">
         <PageSchema
+          description={t("schemaDescription")}
+          locale={rawLocale}
+          name={t("metaTitle")}
           path="/trips"
-          name="Explore trips"
-          description="Himalayan treks, peak climbs, expeditions and flights. Compare 54 routes by destination, length and activity and ask our Kathmandu team for a written quote."
         />
-        <div className="catalog-intro">
-          <h1>
-            Explore <em className="field-voice">trips</em>
-          </h1>
-          <p>
-            Compare 54 Himalayan treks, peak climbs, expeditions and flights.
-            Save routes to compare side by side, then ask our Kathmandu team for
-            a day-by-day plan and written quote.
-          </p>
-          <div className="catalog-tools">
-            <GradeGuide />
-          </div>
-        </div>
-        <CatalogueTripFinder
-          view={view}
-          search={term}
-          facets={tripFacets}
-          key={`${term}/${region}/${activity}/${duration}`}
-          values={{ region, activity, duration }}
-        />
-        <div className="section-heading">
-          <h2>
-            {results.length} {results.length === 1 ? "trip" : "trips"}
-          </h2>
-          {results.length > 0 && (
-            <CatalogueViews
-              view={view}
-              filters={{ q: term, region, activity, duration }}
-            />
-          )}
-          {(term || region || activity || duration) && (
-            <Link className="text-link" href="/trips">
-              Clear filters
-            </Link>
-          )}
-        </div>
-        <ViewTransition
-          key={JSON.stringify([view, term, region, activity, duration])}
-          enter="fade-in"
-          exit="fade-out"
-          default="none"
+        <NextIntlClientProvider
+          locale={rawLocale}
+          messages={pickMessages(messages, tripsClientNamespaces)}
         >
-          <div>
-            {results.length ? (
-              directory
-            ) : (
-              <Empty className="empty-state">
-                <EmptyHeader>
-                  <h3>No trips match those filters</h3>
-                  <p>
-                    Try a shorter keyword, clear a filter to view all 54 routes,
-                    or tell our Kathmandu team your dates and idea and we’ll
-                    propose a custom plan.
-                  </p>
-                  <Link
-                    transitionTypes={["nav-forward"]}
-                    href={`/plan?${request.toString()}`}
-                    className="text-link"
-                  >
-                    Plan a custom trip <ArrowRight size={18} />
-                  </Link>
-                </EmptyHeader>
-              </Empty>
+          <div className="catalog-intro">
+            <h1>{t.rich("heading", { em: renderFieldVoice })}</h1>
+            <p>{t("intro")}</p>
+            <div className="catalog-tools">
+              <GradeGuide />
+            </div>
+          </div>
+          <CatalogueTripFinder
+            facets={tripFacets}
+            key={`${rawLocale}/${term}/${region}/${activity}/${duration}`}
+            search={term}
+            values={{ region, activity, duration }}
+            view={view}
+          />
+          <div className="section-heading">
+            <h2>{tCommon("tripCount", { count: results.length })}</h2>
+            {results.length > 0 && (
+              <CatalogueViews
+                filters={{ q: term, region, activity, duration }}
+                view={view}
+              />
+            )}
+            {(term || region || activity || duration) && (
+              <Link className="text-link" href="/trips">
+                {t("clearFilters")}
+              </Link>
             )}
           </div>
-        </ViewTransition>
+          <ViewTransition
+            default="none"
+            enter="fade-in"
+            exit="fade-out"
+            key={JSON.stringify([view, term, region, activity, duration])}
+          >
+            <div>
+              {results.length ? (
+                directory
+              ) : (
+                <Empty className="empty-state">
+                  <EmptyHeader>
+                    <h3>{t("emptyTitle")}</h3>
+                    <p>{t("emptyBody")}</p>
+                    <Link
+                      className="text-link"
+                      href={`/plan?${request.toString()}`}
+                      transitionTypes={["nav-forward"]}
+                    >
+                      {t("planCustomTrip")}{" "}
+                      <ArrowRight aria-hidden="true" data-mirror="" size={18} />
+                    </Link>
+                  </EmptyHeader>
+                </Empty>
+              )}
+            </div>
+          </ViewTransition>
+        </NextIntlClientProvider>
       </section>
     </PageTurn>
   );

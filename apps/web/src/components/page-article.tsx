@@ -11,14 +11,20 @@ import {
 } from "@payloadcms/richtext-lexical/react";
 import type { JSXConvertersFunction } from "@payloadcms/richtext-lexical/react";
 import { ArrowUpRight, FileDown } from "lucide-react";
+import { NextIntlClientProvider } from "next-intl";
+import { getLocale, getMessages, getTranslations } from "next-intl/server";
 import Image from "next/image";
-import Link from "next/link";
 import { Suspense, ViewTransition } from "react";
 
 import { hasAltText, illustrationPath } from "@/cms/illustrations";
 import { getRelatedReading } from "@/cms/pages";
 import { isSafeLinkUrl } from "@/cms/safe-url";
 import { PublishingGuide } from "@/components/publishing-guide";
+import { isSiteLocale } from "@/i18n/locales";
+import type { SiteLocale } from "@/i18n/locales";
+import { Link } from "@/i18n/navigation";
+import { pickMessages } from "@/i18n/pick-messages";
+import { planningBriefPath } from "@/lib/i18n/alternates";
 import type { Page } from "@/payload-types";
 
 const isInternalAppLink = (href: string, newTab: boolean | undefined) =>
@@ -95,8 +101,16 @@ const safeRichTextConverters: JSXConvertersFunction = () => ({
   unknown: () => null,
 });
 
-const RelatedReading = async ({ page }: { page: Page }) => {
-  const related = await getRelatedReading(page);
+const RelatedReading = async ({
+  page,
+  locale,
+  heading,
+}: {
+  page: Page;
+  locale: SiteLocale;
+  heading: string;
+}) => {
+  const related = await getRelatedReading(page, locale);
 
   if (!related) {
     return null;
@@ -105,44 +119,57 @@ const RelatedReading = async ({ page }: { page: Page }) => {
   return (
     <ViewTransition default="none" enter="slide-up">
       <aside className="mb-8 border-t pt-6">
-        <p className="eyebrow">Related reading</p>
+        <p className="eyebrow">{heading}</p>
         <Link
           className="text-link"
-          transitionTypes={["reading"]}
           href={`/pages/${related.slug}`}
+          transitionTypes={["reading"]}
         >
-          {related.title} <ArrowUpRight aria-hidden="true" size={18} />
+          {related.title}{" "}
+          <ArrowUpRight aria-hidden="true" data-mirror="" size={18} />
         </Link>
       </aside>
     </ViewTransition>
   );
 };
 
-export const PageArticle = ({
+export const PageArticle = async ({
   page,
   preview = false,
+  locale: explicitLocale,
 }: {
   page: Page;
   preview?: boolean;
+  locale?: SiteLocale;
 }) => {
+  const rawLocale = explicitLocale ?? (await getLocale());
+  const locale: SiteLocale = isSiteLocale(rawLocale) ? rawLocale : "en";
+
+  const [t, messages] = await Promise.all([
+    getTranslations({ locale, namespace: "PageArticle" }),
+    page.isFixture ? getMessages({ locale }) : Promise.resolve(null),
+  ]);
+
   const image = illustrationPath(page.illustration);
   const alt = page.illustrationAlt;
 
   return (
     <article className="site-width article-page">
-      {preview && <p className="article-context">Private editorial preview</p>}
-      {page.isFixture && <p className="article-context">Development fixture</p>}
+      {preview && <p className="article-context">{t("previewBanner")}</p>}
+      {page.isFixture && (
+        <p className="article-context">{t("fixtureBanner")}</p>
+      )}
       <h1>{page.title}</h1>
       <p className="lede">{page.summary}</p>
       {image !== null && hasAltText(alt) && (
         <div className="story-image">
           <Image
-            src={image}
+            alt={alt.trim()}
+            fetchPriority="high"
             fill
             preload
-            fetchPriority="high"
-            alt={alt.trim()}
             sizes="(max-width: 960px) 90vw, 860px"
+            src={image}
           />
         </div>
       )}
@@ -152,40 +179,40 @@ export const PageArticle = ({
         data={page.body}
       />
       {page.slug === "about" && (
-        <nav aria-label="Our work" className="article-links">
-          <Link transitionTypes={["reading"]} href="/discover/team">
-            Meet the guides
+        <nav aria-label={t("ourWorkAria")} className="article-links">
+          <Link href="/discover/team" transitionTypes={["reading"]}>
+            {t("meetGuides")}
           </Link>
-          <Link transitionTypes={["reading"]} href="/credentials">
-            Credentials &amp; licences
+          <Link href="/credentials" transitionTypes={["reading"]}>
+            {t("credentials")}
           </Link>
-          <Link transitionTypes={["reading"]} href="/policies">
-            Pricing &amp; policies
+          <Link href="/policies" transitionTypes={["reading"]}>
+            {t("policies")}
           </Link>
-          <Link transitionTypes={["reading"]} href="/discover/community">
-            Community work
+          <Link href="/discover/community" transitionTypes={["reading"]}>
+            {t("communityWork")}
           </Link>
-          <Link transitionTypes={["reading"]} href="/discover/partnerships">
-            Travel partnerships
+          <Link href="/discover/partnerships" transitionTypes={["reading"]}>
+            {t("partnerships")}
           </Link>
         </nav>
       )}
       {page.slug === "travel-guide" && (
-        <nav aria-label="More planning" className="article-links">
-          <Link transitionTypes={["reading"]} href="/policies">
-            Pricing, booking &amp; safety policies
+        <nav aria-label={t("morePlanningAria")} className="article-links">
+          <Link href="/policies" transitionTypes={["reading"]}>
+            {t("policiesFull")}
           </Link>
-          <Link transitionTypes={["reading"]} href="/credentials">
-            Credentials &amp; licences
+          <Link href="/credentials" transitionTypes={["reading"]}>
+            {t("credentials")}
           </Link>
-          <Link transitionTypes={["reading"]} href="/discover/planning-notes">
-            Custom trips and stays
+          <Link href="/discover/planning-notes" transitionTypes={["reading"]}>
+            {t("customTripsStays")}
           </Link>
-          <Link transitionTypes={["reading"]} href="/discover/beyond-nepal">
-            Beyond Nepal
+          <Link href="/discover/beyond-nepal" transitionTypes={["reading"]}>
+            {t("beyondNepal")}
           </Link>
-          <a href="/planning-brief.pdf" download>
-            <FileDown size={17} /> Group planning sheet (PDF)
+          <a download href={planningBriefPath(locale)}>
+            <FileDown aria-hidden="true" size={17} /> {t("planningSheetPdf")}
           </a>
         </nav>
       )}
@@ -193,22 +220,32 @@ export const PageArticle = ({
         <Suspense
           fallback={
             <ViewTransition default="none" exit="slide-down">
-              <p className="reading-pending">Loading related reading…</p>
+              <p className="reading-pending">{t("loadingRelated")}</p>
             </ViewTransition>
           }
         >
-          <RelatedReading page={page} />
+          <RelatedReading
+            heading={t("relatedReading")}
+            locale={locale}
+            page={page}
+          />
         </Suspense>
       )}
-      {page.isFixture ? (
-        <PublishingGuide />
+      {page.isFixture && messages !== null ? (
+        <NextIntlClientProvider
+          locale={locale}
+          messages={pickMessages(messages, ["Common", "PublishingGuide"])}
+        >
+          <PublishingGuide />
+        </NextIntlClientProvider>
       ) : (
         <Link
           className="cta cta-accent"
-          transitionTypes={["nav-forward"]}
           href="/plan"
+          transitionTypes={["nav-forward"]}
         >
-          Plan a trip <ArrowUpRight size={18} />
+          {t("planATrip")}{" "}
+          <ArrowUpRight aria-hidden="true" data-mirror="" size={18} />
         </Link>
       )}
     </article>

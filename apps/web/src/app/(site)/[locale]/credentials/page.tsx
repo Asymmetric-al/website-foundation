@@ -13,23 +13,24 @@ import {
   UserCheck,
 } from "lucide-react";
 import type { Metadata, ResolvingMetadata } from "next";
-import Link from "next/link";
+import { getTranslations } from "next-intl/server";
+import { notFound } from "next/navigation";
+import type { ReactNode } from "react";
 
+import { BdiLtr } from "@/components/bdi-ltr";
 import { PageSchema } from "@/components/page-schema";
 import { PageTurn } from "@/components/page-turn";
 import {
+  getLocalizedCollateral,
+  getLocalizedCredentials,
+} from "@/i18n/catalog";
+import { isSiteLocale, siteLocales } from "@/i18n/locales";
+import { Link } from "@/i18n/navigation";
+import {
   canShowAffiliationBadge,
-  companyIdentity,
   countVerifiedAffiliations,
   countVerifiedStatutoryRecords,
-  documentVaultSlots,
   formatCredentialValue,
-  guideCredentials,
-  industryAffiliations,
-  legalRegistrations,
-  operatingLicences,
-  tourismBoardRecord,
-  verificationSteps,
 } from "@/lib/credentials";
 import type {
   GuideListSlot,
@@ -38,22 +39,59 @@ import type {
 } from "@/lib/credentials";
 import { routeMetadata } from "@/lib/page-metadata";
 
-const pageTitle = "Company credentials, licences & guide records";
+const renderStrong = (chunks: ReactNode) => <strong>{chunks}</strong>;
 
-const pageDescription =
-  "Company legal registration, Nepal Department of Tourism licences, industry affiliations, document verification slots and guide credentials for Frontier Treks & Expedition Pvt. Ltd. in Boudha-6, Kathmandu.";
+const renderRatio = (
+  text: string,
+  verified: number,
+  total: number
+): ReactNode => {
+  const ratio = `${verified} / ${total}`;
+  const index = text.indexOf(ratio);
+
+  if (index === -1) {
+    return text;
+  }
+
+  return (
+    <>
+      {text.slice(0, index)}
+      <BdiLtr>{ratio}</BdiLtr>
+      {text.slice(index + ratio.length)}
+    </>
+  );
+};
+
+interface CredentialsProps {
+  params: Promise<{ locale: string }>;
+}
 
 export const generateMetadata = async (
-  _props: Record<string, never>,
+  { params }: CredentialsProps,
   parent: ResolvingMetadata
 ): Promise<Metadata> => {
-  const { metadataBase } = await parent;
+  const [{ locale: rawLocale }, { metadataBase }] = await Promise.all([
+    params,
+    parent,
+  ]);
+
+  if (!isSiteLocale(rawLocale)) {
+    notFound();
+  }
+
+  const [t, collateral] = await Promise.all([
+    getTranslations({ locale: rawLocale, namespace: "Credentials" }),
+    getLocalizedCollateral(rawLocale),
+  ]);
 
   return routeMetadata(
     "/credentials",
-    pageTitle,
-    pageDescription,
-    metadataBase !== null
+    t("metaTitle"),
+    t("metaDescription"),
+    metadataBase !== null,
+    rawLocale,
+    siteLocales,
+    collateral.shareCard.socialAlt
   );
 };
 
@@ -77,7 +115,21 @@ const formatListSlot = (slot: GuideListSlot): string => {
   return slot.statusLabel;
 };
 
-const StatutoryRecordCard = ({ record }: { record: StatutoryRecord }) => (
+interface StatutoryLabels {
+  legalBasis: string;
+  recordNumber: string;
+  issuedValidThrough: string;
+  issueDatePending: string;
+  renewalDatePending: string;
+}
+
+const StatutoryRecordCard = ({
+  record,
+  labels,
+}: {
+  record: StatutoryRecord;
+  labels: StatutoryLabels;
+}) => (
   <article className="cred-card">
     <div className="cred-card-head">
       <div>
@@ -90,22 +142,22 @@ const StatutoryRecordCard = ({ record }: { record: StatutoryRecord }) => (
     <p className="cred-body">{record.scopeSummary}</p>
     <dl className="cred-meta">
       <div>
-        <dt>Legal basis</dt>
+        <dt>{labels.legalBasis}</dt>
         <dd>{record.legalBasis}</dd>
       </div>
       <div>
-        <dt>Record / licence number</dt>
+        <dt>{labels.recordNumber}</dt>
         <dd className="cred-tabular">
           {formatCredentialValue(record.recordNumber, record.statusLabel)}
         </dd>
       </div>
       <div>
-        <dt>Issued / valid through</dt>
+        <dt>{labels.issuedValidThrough}</dt>
         <dd className="cred-tabular">
           {record.issuedOn !== null || record.validThrough !== null
             ? [
-                record.issuedOn ?? "Issue date pending",
-                record.validThrough ?? "Renewal date pending",
+                record.issuedOn ?? labels.issueDatePending,
+                record.validThrough ?? labels.renewalDatePending,
               ].join(" — ")
             : record.statusLabel}
         </dd>
@@ -115,16 +167,39 @@ const StatutoryRecordCard = ({ record }: { record: StatutoryRecord }) => (
     <a
       className="cred-ext-link"
       href={record.authorityUrl}
-      target="_blank"
       rel="noopener noreferrer"
+      target="_blank"
     >
       {record.authorityLinkLabel}
-      <ExternalLink size={15} aria-hidden="true" />
+      <ExternalLink aria-hidden="true" data-mirror="" size={15} />
     </a>
   </article>
 );
 
-export default function CredentialsPage() {
+export default async function CredentialsPage({ params }: CredentialsProps) {
+  const { locale: rawLocale } = await params;
+
+  if (!isSiteLocale(rawLocale)) {
+    notFound();
+  }
+
+  const [catalog, t] = await Promise.all([
+    getLocalizedCredentials(rawLocale),
+    getTranslations({ locale: rawLocale, namespace: "Credentials" }),
+  ]);
+
+  const {
+    pendingRecordLabel,
+    companyIdentity,
+    legalRegistrations,
+    operatingLicences,
+    tourismBoardRecord,
+    industryAffiliations,
+    documentVaultSlots,
+    guideCredentials,
+    verificationSteps,
+  } = catalog;
+
   const verifiedLegal = countVerifiedStatutoryRecords(legalRegistrations);
   const verifiedLicences = countVerifiedStatutoryRecords(operatingLicences);
   const verifiedAffiliations = countVerifiedAffiliations(industryAffiliations);
@@ -133,118 +208,140 @@ export default function CredentialsPage() {
     (slot) => slot.status === "published" && slot.documentUrl !== null
   ).length;
 
+  const statutoryLabels: StatutoryLabels = {
+    legalBasis: t("legalBasis"),
+    recordNumber: t("recordNumber"),
+    issuedValidThrough: t("issuedValidThrough"),
+    issueDatePending: t("issueDatePending"),
+    renewalDatePending: t("renewalDatePending"),
+  };
+
   return (
     <PageTurn>
       <article className="site-width credentials-page">
         <PageSchema
+          description={t("metaDescription")}
+          locale={rawLocale}
+          name={t("metaTitle")}
           path="/credentials"
-          name={pageTitle}
-          description={pageDescription}
         />
 
         <header className="cred-hero">
           <div className="cred-hero-main">
-            <p className="eyebrow">
-              Boudha-6, Kathmandu · Public Verification Register
-            </p>
-            <h1>{pageTitle}</h1>
-            <p className="cred-lede">
-              Choosing a Himalayan operator from abroad should never require
-              guesswork. We publish our corporate registration framework, Nepal
-              government operating licences, non-governmental industry
-              affiliations, document vault slots and guide credential structure
-              separately and openly—so you can see exactly what is verified here
-              and what we send from our Boudha office before you commit.
-            </p>
+            <p className="eyebrow">{t("heroEyebrow")}</p>
+            <h1>{t("metaTitle")}</h1>
+            <p className="cred-lede">{t("heroLede")}</p>
             <div className="detail-actions">
               <Link
                 className="cta cta-accent"
-                transitionTypes={["nav-forward"]}
                 href="/plan?purpose=partner"
+                transitionTypes={["nav-forward"]}
               >
-                Request verification pack
-                <ArrowUpRight size={18} aria-hidden="true" />
+                {t("requestPack")}
+                <ArrowUpRight aria-hidden="true" data-mirror="" size={18} />
               </Link>
               <Link
                 className="cta cta-outline"
-                transitionTypes={["nav-forward"]}
                 href="/plan?purpose=guide"
+                transitionTypes={["nav-forward"]}
               >
-                Ask about your guide
-                <ArrowUpRight size={18} aria-hidden="true" />
+                {t("askGuide")}
+                <ArrowUpRight aria-hidden="true" data-mirror="" size={18} />
               </Link>
             </div>
           </div>
 
-          <aside className="cred-truth-note" aria-label="Verification standard">
+          <aside
+            aria-label={t("verificationStandardAria")}
+            className="cred-truth-note"
+          >
             <div className="cred-truth-head">
-              <ShieldCheck size={20} aria-hidden="true" />
-              <h2>Our verification rule</h2>
+              <ShieldCheck aria-hidden="true" size={20} />
+              <h2>{t("truthNoteHeading")}</h2>
             </div>
             <p>
-              Every record slot below stays marked{" "}
-              <strong>Pending Kathmandu record</strong> until our Boudha office
-              attaches the primary certificate number, renewal date and scan. We
-              never invent licence numbers, copy association logos without
-              written permission, or blend government licences with voluntary
-              memberships.
+              {t.rich("truthNoteBody", {
+                pendingLabel: pendingRecordLabel,
+                strong: renderStrong,
+              })}
             </p>
             <dl className="cred-counters">
               <div>
-                <dt>Legal records</dt>
+                <dt>{t("counterLegal")}</dt>
                 <dd className="cred-tabular">
-                  {verifiedLegal} / {legalRegistrations.length} published
+                  {renderRatio(
+                    t("publishedRatio", {
+                      verified: verifiedLegal,
+                      total: legalRegistrations.length,
+                    }),
+                    verifiedLegal,
+                    legalRegistrations.length
+                  )}
                 </dd>
               </div>
               <div>
-                <dt>Operating licences</dt>
+                <dt>{t("counterLicences")}</dt>
                 <dd className="cred-tabular">
-                  {verifiedLicences} / {operatingLicences.length} published
+                  {renderRatio(
+                    t("publishedRatio", {
+                      verified: verifiedLicences,
+                      total: operatingLicences.length,
+                    }),
+                    verifiedLicences,
+                    operatingLicences.length
+                  )}
                 </dd>
               </div>
               <div>
-                <dt>Affiliations</dt>
+                <dt>{t("counterAffiliations")}</dt>
                 <dd className="cred-tabular">
-                  {verifiedAffiliations} / {industryAffiliations.length}{" "}
-                  published
+                  {renderRatio(
+                    t("publishedRatio", {
+                      verified: verifiedAffiliations,
+                      total: industryAffiliations.length,
+                    }),
+                    verifiedAffiliations,
+                    industryAffiliations.length
+                  )}
                 </dd>
               </div>
               <div>
-                <dt>Vault PDFs</dt>
+                <dt>{t("counterVault")}</dt>
                 <dd className="cred-tabular">
-                  {publishedDocuments} / {documentVaultSlots.length} uploaded
+                  {renderRatio(
+                    t("uploadedRatio", {
+                      verified: publishedDocuments,
+                      total: documentVaultSlots.length,
+                    }),
+                    publishedDocuments,
+                    documentVaultSlots.length
+                  )}
                 </dd>
               </div>
             </dl>
           </aside>
         </header>
 
-        <nav className="trail-index" aria-label="On this page">
-          <a href="#company-profile">Company profile</a>
-          <a href="#legal-registration">Legal registration</a>
-          <a href="#operating-licences">Operating licences</a>
-          <a href="#affiliations">Industry affiliations</a>
-          <a href="#document-vault">Verification pack</a>
-          <a href="#guide-credentials">Guide records</a>
+        <nav aria-label={t("onThisPageAria")} className="trail-index">
+          <a href="#company-profile">{t("navProfile")}</a>
+          <a href="#legal-registration">{t("navLegal")}</a>
+          <a href="#operating-licences">{t("navLicences")}</a>
+          <a href="#affiliations">{t("navAffiliations")}</a>
+          <a href="#document-vault">{t("navVault")}</a>
+          <a href="#guide-credentials">{t("navGuides")}</a>
         </nav>
 
         <section
+          aria-labelledby="company-profile-heading"
           className="cred-section"
           id="company-profile"
-          aria-labelledby="company-profile-heading"
         >
           <div className="cred-section-head">
             <div>
-              <p className="eyebrow">Confirmed office identity</p>
-              <h2 id="company-profile-heading">
-                Verified company &amp; office profile
-              </h2>
+              <p className="eyebrow">{t("profileEyebrow")}</p>
+              <h2 id="company-profile-heading">{t("profileHeading")}</h2>
             </div>
-            <p>
-              Use these confirmed details to verify that your written proposal,
-              booking agreement and corporate invoice all name the same
-              Kathmandu business.
-            </p>
+            <p>{t("profileIntro")}</p>
           </div>
 
           <div className="cred-profile-layout">
@@ -252,60 +349,64 @@ export default function CredentialsPage() {
               <div className="cred-card-head">
                 <div>
                   <p className="cred-kicker">
-                    <Building2 size={15} aria-hidden="true" /> Registered
-                    commercial entity
+                    <Building2 aria-hidden="true" size={15} />{" "}
+                    {t("registeredEntity")}
                   </p>
-                  <h3>{companyIdentity.legalName}</h3>
+                  <h3>
+                    <BdiLtr>{companyIdentity.legalName}</BdiLtr>
+                  </h3>
                 </div>
                 <span className="cred-status cred-status-verified">
-                  Confirmed office record
+                  {t("confirmedOfficeRecord")}
                 </span>
               </div>
 
               <dl className="plan-facts cred-profile-facts">
                 <div>
-                  <dt>Public trading name</dt>
-                  <dd>{companyIdentity.tradingName}</dd>
+                  <dt>{t("publicTradingName")}</dt>
+                  <dd>
+                    <BdiLtr>{companyIdentity.tradingName}</BdiLtr>
+                  </dd>
                 </div>
                 <div>
-                  <dt>Kathmandu office</dt>
+                  <dt>{t("kathmanduOffice")}</dt>
                   <dd>
                     <span className="cred-inline-icon">
-                      <MapPin size={15} aria-hidden="true" />
-                      {companyIdentity.officeAddress}
+                      <MapPin aria-hidden="true" size={15} />
+                      <BdiLtr>{companyIdentity.officeAddress}</BdiLtr>
                     </span>
                   </dd>
                 </div>
                 <div>
-                  <dt>Direct email</dt>
+                  <dt>{t("directEmail")}</dt>
                   <dd>
                     <a
                       className="cred-inline-link"
                       href={`mailto:${companyIdentity.email}`}
                     >
-                      <Mail size={15} aria-hidden="true" />
-                      {companyIdentity.email}
+                      <Mail aria-hidden="true" size={15} />
+                      <BdiLtr>{companyIdentity.email}</BdiLtr>
                     </a>
                   </dd>
                 </div>
                 <div>
-                  <dt>Office telephone</dt>
+                  <dt>{t("officeTelephone")}</dt>
                   <dd className="cred-tabular">
                     <a
                       className="cred-inline-link"
                       href={`tel:${companyIdentity.phone.replaceAll(" ", "")}`}
                     >
-                      <Phone size={15} aria-hidden="true" />
-                      {companyIdentity.phone}
+                      <Phone aria-hidden="true" size={15} />
+                      <BdiLtr>{companyIdentity.phone}</BdiLtr>
                     </a>
                   </dd>
                 </div>
                 <div>
-                  <dt>Guiding roots</dt>
+                  <dt>{t("guidingRoots")}</dt>
                   <dd>{companyIdentity.guidingRootsNote}</dd>
                 </div>
                 <div>
-                  <dt>OCR incorporation date</dt>
+                  <dt>{t("incorporationDate")}</dt>
                   <dd className="cred-tabular">
                     {formatCredentialValue(
                       companyIdentity.incorporationDate,
@@ -317,118 +418,103 @@ export default function CredentialsPage() {
             </div>
 
             <aside
-              className="cred-boundary-card"
               aria-labelledby="sister-org-heading"
+              className="cred-boundary-card"
             >
-              <p className="eyebrow">Institutional separation</p>
+              <p className="eyebrow">{t("institutionalSeparation")}</p>
               <h3 id="sister-org-heading">
-                Separate from {companyIdentity.sisterOrganisation.name}
+                {t("separateFrom", {
+                  name: companyIdentity.sisterOrganisation.name,
+                })}
               </h3>
               <p>{companyIdentity.sisterOrganisation.relationshipNote}</p>
               <p>{companyIdentity.sisterOrganisation.financialBoundaryNote}</p>
               <p className="cred-boundary-place">
-                Community base: {companyIdentity.sisterOrganisation.location}
+                {t("communityBase", {
+                  location: companyIdentity.sisterOrganisation.location,
+                })}
               </p>
               <Link
                 className="text-link"
-                transitionTypes={["reading"]}
                 href="/discover/community"
+                transitionTypes={["reading"]}
               >
-                Read about community work &amp; RHC
-                <ArrowRight size={17} aria-hidden="true" />
+                {t("readCommunity")}
+                <ArrowRight aria-hidden="true" data-mirror="" size={17} />
               </Link>
             </aside>
           </div>
         </section>
 
         <section
+          aria-labelledby="legal-registration-heading"
           className="cred-section"
           id="legal-registration"
-          aria-labelledby="legal-registration-heading"
         >
           <div className="cred-section-head">
             <div>
-              <p className="eyebrow">Layer 1 · Corporate &amp; tax standing</p>
-              <h2 id="legal-registration-heading">Legal registration</h2>
+              <p className="eyebrow">{t("layer1Eyebrow")}</p>
+              <h2 id="legal-registration-heading">{t("layer1Heading")}</h2>
             </div>
-            <p>
-              In Nepal, a commercial trekking agency must first incorporate as a
-              legal company with the Office of the Company Registrar (OCR),
-              register for tax with the Inland Revenue Department (IRD) and hold
-              local service and banking clearances.
-            </p>
+            <p>{t("layer1Intro")}</p>
           </div>
           <div className="cred-grid">
             {legalRegistrations.map((record) => (
-              <StatutoryRecordCard key={record.id} record={record} />
+              <StatutoryRecordCard
+                key={record.id}
+                labels={statutoryLabels}
+                record={record}
+              />
             ))}
           </div>
         </section>
 
         <section
+          aria-labelledby="operating-licences-heading"
           className="cred-section"
           id="operating-licences"
-          aria-labelledby="operating-licences-heading"
         >
           <div className="cred-section-head">
             <div>
-              <p className="eyebrow">Layer 2 · Statutory tourism authority</p>
-              <h2 id="operating-licences-heading">
-                Government operating licences
-              </h2>
+              <p className="eyebrow">{t("layer2Eyebrow")}</p>
+              <h2 id="operating-licences-heading">{t("layer2Heading")}</h2>
             </div>
-            <p>
-              Company incorporation alone does not authorise commercial trekking
-              or mountaineering. Operating licences are issued and enforced by
-              the Department of Tourism (DoT) and provincial tourism offices
-              under the Ministry of Culture, Tourism and Civil Aviation—separate
-              from the Nepal Tourism Board’s promotional mandate.
-            </p>
+            <p>{t("layer2Intro")}</p>
           </div>
           <div className="cred-grid">
             {operatingLicences.map((record) => (
-              <StatutoryRecordCard key={record.id} record={record} />
+              <StatutoryRecordCard
+                key={record.id}
+                labels={statutoryLabels}
+                record={record}
+              />
             ))}
           </div>
           <div className="cred-steps-panel">
-            <h3>
-              Destination promotion &amp; TIMS coordination (non-licensing
-              statutory body)
-            </h3>
-            <StatutoryRecordCard record={tourismBoardRecord} />
+            <h3>{t("ntbSubheading")}</h3>
+            <StatutoryRecordCard
+              labels={statutoryLabels}
+              record={tourismBoardRecord}
+            />
           </div>
         </section>
 
         <section
+          aria-labelledby="affiliations-heading"
           className="cred-section"
           id="affiliations"
-          aria-labelledby="affiliations-heading"
         >
           <div className="cred-section-head">
             <div>
-              <p className="eyebrow">
-                Layer 3 · Trade, alpine &amp; conservation bodies
-              </p>
-              <h2 id="affiliations-heading">
-                Industry &amp; conservation affiliations
-              </h2>
+              <p className="eyebrow">{t("layer3Eyebrow")}</p>
+              <h2 id="affiliations-heading">{t("layer3Heading")}</h2>
             </div>
-            <p>
-              Associations and NGOs play vital roles in Nepal’s mountain
-              community—from NMA trekking-peak permits to HRA high-altitude aid
-              posts—but they are strictly distinct from government operating
-              licences.
-            </p>
+            <p>{t("layer3Intro")}</p>
           </div>
 
           <div className="cred-distinction-banner" role="note">
-            <Info size={20} aria-hidden="true" />
-            <p>
-              <strong>No unverified badges displayed:</strong> Official marks
-              for TAAN, NMA, KEEP, HRA or NNMGA/IFMGA remain hidden on this site
-              until our Kathmandu office attaches a current membership ID,
-              renewal date and written permission to display the mark.
-            </p>
+            <Info aria-hidden="true" size={20} />
+            <p>{t.rich("noUnverifiedBadges", { strong: renderStrong })}</p>
           </div>
 
           <div className="cred-affiliation-grid">
@@ -439,7 +525,9 @@ export default function CredentialsPage() {
                 <article className="cred-card" key={affiliation.id}>
                   <div className="cred-card-head">
                     <div>
-                      <p className="cred-kicker">{affiliation.acronym}</p>
+                      <p className="cred-kicker">
+                        <BdiLtr>{affiliation.acronym}</BdiLtr>
+                      </p>
                       <h3>{affiliation.name}</h3>
                     </div>
                     <span className={statusClass(affiliation.status)}>
@@ -451,13 +539,11 @@ export default function CredentialsPage() {
                   <p className="cred-hint">{affiliation.whyItMatters}</p>
                   <dl className="cred-meta">
                     <div>
-                      <dt>Regulatory classification</dt>
-                      <dd>
-                        Non-governmental / voluntary (not a government licence)
-                      </dd>
+                      <dt>{t("regulatoryClassification")}</dt>
+                      <dd>{t("nonGovernmentalValue")}</dd>
                     </div>
                     <div>
-                      <dt>Membership / directory ID</dt>
+                      <dt>{t("membershipId")}</dt>
                       <dd className="cred-tabular">
                         {formatCredentialValue(
                           affiliation.membershipId,
@@ -466,7 +552,7 @@ export default function CredentialsPage() {
                       </dd>
                     </div>
                     <div>
-                      <dt>Valid through</dt>
+                      <dt>{t("validThrough")}</dt>
                       <dd className="cred-tabular">
                         {formatCredentialValue(
                           affiliation.validThrough,
@@ -475,22 +561,20 @@ export default function CredentialsPage() {
                       </dd>
                     </div>
                     <div>
-                      <dt>Official mark / badge</dt>
+                      <dt>{t("officialBadge")}</dt>
                       <dd>
-                        {showBadge
-                          ? "Verified mark active"
-                          : "Text record only until evidence attached"}
+                        {showBadge ? t("badgeActive") : t("badgePending")}
                       </dd>
                     </div>
                   </dl>
                   <a
                     className="cred-ext-link"
                     href={affiliation.officialUrl}
-                    target="_blank"
                     rel="noopener noreferrer"
+                    target="_blank"
                   >
                     {affiliation.officialLinkLabel}
-                    <ExternalLink size={15} aria-hidden="true" />
+                    <ExternalLink aria-hidden="true" data-mirror="" size={15} />
                   </a>
                 </article>
               );
@@ -499,24 +583,16 @@ export default function CredentialsPage() {
         </section>
 
         <section
+          aria-labelledby="document-vault-heading"
           className="cred-section"
           id="document-vault"
-          aria-labelledby="document-vault-heading"
         >
           <div className="cred-section-head">
             <div>
-              <p className="eyebrow">
-                Layer 4 · Verification pack &amp; document slots
-              </p>
-              <h2 id="document-vault-heading">Document verification pack</h2>
+              <p className="eyebrow">{t("layer4Eyebrow")}</p>
+              <h2 id="document-vault-heading">{t("layer4Heading")}</h2>
             </div>
-            <p>
-              Whether you are booking privately or completing vendor governance
-              for a walking club, school, agency or fellowship, tell us which
-              records your review requires and we will include current copies
-              with your written proposal. The structured slots below are ready
-              for direct PDF downloads once uploaded by our Kathmandu office.
-            </p>
+            <p>{t("layer4Intro")}</p>
           </div>
 
           <ol className="cred-vault-list">
@@ -526,14 +602,14 @@ export default function CredentialsPage() {
                   <div className="cred-vault-title-row">
                     <span className="cred-vault-cat">{slot.category}</span>
                     <h3>
-                      <FileText size={18} aria-hidden="true" />
+                      <FileText aria-hidden="true" size={18} />
                       {slot.title}
                     </h3>
                   </div>
                   <p className="cred-parent">{slot.issuingBody}</p>
                   <p className="cred-body">{slot.purposeForReviewers}</p>
                   <p className="cred-vault-format">
-                    Expected format: {slot.expectedFormat}
+                    {t("expectedFormat", { format: slot.expectedFormat })}
                   </p>
                 </div>
                 <div className="cred-vault-action">
@@ -544,20 +620,24 @@ export default function CredentialsPage() {
                     <a
                       className="text-link"
                       href={slot.documentUrl}
-                      target="_blank"
                       rel="noopener noreferrer"
+                      target="_blank"
                     >
-                      <FileCheck2 size={17} aria-hidden="true" />
-                      View verified PDF
+                      <FileCheck2 aria-hidden="true" size={17} />
+                      {t("viewVerifiedPdf")}
                     </a>
                   ) : (
                     <Link
                       className="text-link"
-                      transitionTypes={["nav-forward"]}
                       href="/plan?purpose=partner"
+                      transitionTypes={["nav-forward"]}
                     >
-                      Request copy with quote
-                      <ArrowUpRight size={17} aria-hidden="true" />
+                      {t("requestCopyWithQuote")}
+                      <ArrowUpRight
+                        aria-hidden="true"
+                        data-mirror=""
+                        size={17}
+                      />
                     </Link>
                   )}
                 </div>
@@ -567,28 +647,16 @@ export default function CredentialsPage() {
         </section>
 
         <section
+          aria-labelledby="guide-credentials-heading"
           className="cred-section"
           id="guide-credentials"
-          aria-labelledby="guide-credentials-heading"
         >
           <div className="cred-section-head">
             <div>
-              <p className="eyebrow">
-                Layer 5 · Field leadership &amp; languages
-              </p>
-              <h2 id="guide-credentials-heading">
-                Guide credentials &amp; languages directory
-              </h2>
+              <p className="eyebrow">{t("layer5Eyebrow")}</p>
+              <h2 id="guide-credentials-heading">{t("layer5Heading")}</h2>
             </div>
-            <p>
-              In Nepal, commercial trekking guides train through NATHM or the
-              Nepal Mountain Academy and hold renewable Department of Tourism
-              guide ID cards; 6,000 m trekking peaks require NMA-certified
-              climbing guides; and individual IFMGA/UIAGM guides are certified
-              through NNMGA and verifiable at ifmga.info. Below are our named
-              team accounts alongside structured credential slots ready for
-              verified licence IDs and spoken languages.
-            </p>
+            <p>{t("layer5Intro")}</p>
           </div>
 
           <div className="cred-guide-grid">
@@ -597,7 +665,7 @@ export default function CredentialsPage() {
                 <div className="cred-card-head">
                   <div>
                     <p className="cred-kicker">
-                      <UserCheck size={15} aria-hidden="true" />
+                      <UserCheck aria-hidden="true" size={15} />
                       {guide.role}
                     </p>
                     <h3>{guide.name}</h3>
@@ -607,8 +675,8 @@ export default function CredentialsPage() {
                 <p className="cred-body">{guide.confirmedSummary}</p>
 
                 <ul
+                  aria-label={t("confirmedBackgroundAria")}
                   className="cred-focus-list"
-                  aria-label="Confirmed background"
                 >
                   {guide.confirmedFocus.map((item) => (
                     <li key={item}>{item}</li>
@@ -617,7 +685,7 @@ export default function CredentialsPage() {
 
                 <dl className="cred-meta">
                   <div>
-                    <dt>DoT / NATHM Trekking Guide licence</dt>
+                    <dt>{t("dotTrekkingLicence")}</dt>
                     <dd className="cred-tabular">
                       {formatCredentialValue(
                         guide.dotTrekkingLicence.licenceNumber,
@@ -626,17 +694,17 @@ export default function CredentialsPage() {
                     </dd>
                   </div>
                   <div>
-                    <dt>Climbing &amp; alpine certifications</dt>
+                    <dt>{t("climbingCertifications")}</dt>
                     <dd>
                       {formatListSlot(guide.alpineAndClimbingCredentials)}
                     </dd>
                   </div>
                   <div>
-                    <dt>Wilderness first aid &amp; safety</dt>
+                    <dt>{t("firstAidSafety")}</dt>
                     <dd>{formatListSlot(guide.firstAidAndSafetyTraining)}</dd>
                   </div>
                   <div>
-                    <dt>Confirmed spoken languages</dt>
+                    <dt>{t("confirmedLanguages")}</dt>
                     <dd>{formatListSlot(guide.spokenLanguages)}</dd>
                   </div>
                 </dl>
@@ -647,7 +715,7 @@ export default function CredentialsPage() {
           </div>
 
           <div className="cred-steps-panel">
-            <h3>How to verify before you book</h3>
+            <h3>{t("howToVerify")}</h3>
             <ol className="cred-steps-grid">
               {verificationSteps.map((step) => (
                 <li key={step.title}>
@@ -660,57 +728,50 @@ export default function CredentialsPage() {
         </section>
 
         <section
-          className="cred-footer-band"
           aria-labelledby="credentials-next-heading"
+          className="cred-footer-band"
         >
           <div className="cred-footer-copy">
-            <p className="eyebrow">Direct from Boudha, Kathmandu</p>
-            <h2 id="credentials-next-heading">
-              Need registration copies or guide details for your group?
-            </h2>
-            <p>
-              Tell our office your travel dates, route and any due-diligence
-              checklist your club, school, agency or insurer requires. We will
-              reply directly with current company documentation, proposed guide
-              credentials and an itemised written quote.
-            </p>
+            <p className="eyebrow">{t("footerEyebrow")}</p>
+            <h2 id="credentials-next-heading">{t("footerHeading")}</h2>
+            <p>{t("footerBody")}</p>
             <div className="detail-actions">
               <Link
                 className="cta cta-accent"
-                transitionTypes={["nav-forward"]}
                 href="/plan?purpose=partner"
+                transitionTypes={["nav-forward"]}
               >
-                Request verification pack
-                <ArrowUpRight size={18} aria-hidden="true" />
+                {t("requestPack")}
+                <ArrowUpRight aria-hidden="true" data-mirror="" size={18} />
               </Link>
               <Link
                 className="cta cta-outline"
-                transitionTypes={["nav-forward"]}
                 href="/plan?purpose=guide"
+                transitionTypes={["nav-forward"]}
               >
-                Ask about guides &amp; languages
-                <ArrowUpRight size={18} aria-hidden="true" />
+                {t("askGuidesLanguages")}
+                <ArrowUpRight aria-hidden="true" data-mirror="" size={18} />
               </Link>
             </div>
           </div>
 
-          <nav className="cred-related" aria-label="Related pages">
-            <h3>Continue reading</h3>
+          <nav aria-label={t("relatedPagesAria")} className="cred-related">
+            <h3>{t("continueReading")}</h3>
             <div className="article-links">
-              <Link transitionTypes={["reading"]} href="/pages/about">
-                About Frontier Treks
+              <Link href="/pages/about" transitionTypes={["reading"]}>
+                {t("aboutFrontierTreks")}
               </Link>
-              <Link transitionTypes={["reading"]} href="/discover/team">
-                Meet the team
+              <Link href="/discover/team" transitionTypes={["reading"]}>
+                {t("meetTheTeam")}
               </Link>
-              <Link transitionTypes={["reading"]} href="/policies">
-                Booking, safety &amp; operational policies
+              <Link href="/policies" transitionTypes={["reading"]}>
+                {t("policiesLink")}
               </Link>
-              <Link transitionTypes={["reading"]} href="/discover/partnerships">
-                Travel partnerships
+              <Link href="/discover/partnerships" transitionTypes={["reading"]}>
+                {t("partnershipsLink")}
               </Link>
-              <Link transitionTypes={["reading"]} href="/discover/community">
-                Community work &amp; RHC
+              <Link href="/discover/community" transitionTypes={["reading"]}>
+                {t("communityLink")}
               </Link>
             </div>
           </nav>

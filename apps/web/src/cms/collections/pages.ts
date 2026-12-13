@@ -3,34 +3,136 @@ import {
   createCreatedByField,
   createUpdatedByField,
 } from "payload";
-import type { Access, CollectionConfig, FieldAccess } from "payload";
+import type {
+  Access,
+  CollectionBeforeChangeHook,
+  CollectionConfig,
+  FieldAccess,
+} from "payload";
 
+import { defaultLocale } from "../../i18n/locales";
 import { canIndexSite } from "../../lib/site";
 import type { Page } from "../../payload-types";
 import { hasAltText, illustrations } from "../illustrations";
 import {
+  canonicalizeCmsEnglishSource,
+  computeCmsEnglishHash,
   getPagePreviewPath,
+  isAnonymousReadBlocked,
   isNonEmptyString,
   isPageSlug,
   slugifyPageSlug,
 } from "../page-slug";
+import type { CmsEnglishSource } from "../page-slug";
 
 const signedInEditor: Access = ({ req }) => req.user?.collection === "users";
 
 const signedInEditorField: FieldAccess = ({ req }) =>
   req.user?.collection === "users";
 
-const draftFlags = new Set<unknown>([true, "true", "1"]);
-
 const invalidSlugMessage =
   "Use up to 100 lowercase letters, numbers, and single hyphens.";
+
+const extractTranslatableSource = (
+  data: Partial<Page>,
+  originalDoc: Partial<Page> | undefined
+): CmsEnglishSource => ({
+  title: "title" in data ? data.title : originalDoc?.title,
+  summary: "summary" in data ? data.summary : originalDoc?.summary,
+  illustrationAlt:
+    "illustrationAlt" in data
+      ? data.illustrationAlt
+      : originalDoc?.illustrationAlt,
+  body: "body" in data ? data.body : originalDoc?.body,
+  seoTitle:
+    data.seo !== undefined && "title" in data.seo
+      ? data.seo.title
+      : originalDoc?.seo?.title,
+  seoDescription:
+    data.seo !== undefined && "description" in data.seo
+      ? data.seo.description
+      : originalDoc?.seo?.description,
+});
+
+const extractDocTranslatableSource = (
+  doc: Partial<Page> | undefined
+): CmsEnglishSource => ({
+  title: doc?.title,
+  summary: doc?.summary,
+  illustrationAlt: doc?.illustrationAlt,
+  body: doc?.body,
+  seoTitle: doc?.seo?.title,
+  seoDescription: doc?.seo?.description,
+});
+
+const syncTranslationFreshness: CollectionBeforeChangeHook<Page> = async ({
+  data,
+  originalDoc,
+  req,
+}) => {
+  const activeLocale = req.locale ?? defaultLocale;
+
+  if (activeLocale === "all") {
+    return data;
+  }
+
+  if (activeLocale === defaultLocale) {
+    const hash = await computeCmsEnglishHash(
+      extractTranslatableSource(data, originalDoc)
+    );
+
+    return {
+      ...data,
+      englishSourceHash: hash,
+      syncedEnglishHash: hash,
+    };
+  }
+
+  const nextData: Partial<Page> = { ...data };
+  const currentEnglishHash = originalDoc?.englishSourceHash;
+
+  if (isNonEmptyString(currentEnglishHash)) {
+    nextData.englishSourceHash = currentEnglishHash;
+  }
+
+  const explicitSyncHash =
+    isNonEmptyString(data.syncedEnglishHash) &&
+    data.syncedEnglishHash !== originalDoc?.syncedEnglishHash;
+
+  if (explicitSyncHash) {
+    return nextData;
+  }
+
+  const mergedCanonical = canonicalizeCmsEnglishSource(
+    extractTranslatableSource(data, originalDoc)
+  );
+
+  const previousCanonical = canonicalizeCmsEnglishSource(
+    extractDocTranslatableSource(originalDoc)
+  );
+
+  const localizedContentChanged = mergedCanonical !== previousCanonical;
+
+  const publishingWithoutSync =
+    !isNonEmptyString(originalDoc?.syncedEnglishHash) &&
+    data._status === "published";
+
+  if (
+    isNonEmptyString(currentEnglishHash) &&
+    (localizedContentChanged || publishingWithoutSync)
+  ) {
+    nextData.syncedEnglishHash = currentEnglishHash;
+  }
+
+  return nextData;
+};
 
 export const Pages: CollectionConfig = {
   slug: "pages",
   admin: {
     useAsTitle: "title",
     defaultColumns: ["title", "slug", "_status", "updatedAt"],
-    preview: ({ slug }) => getPagePreviewPath(slug),
+    preview: ({ slug }, { locale }) => getPagePreviewPath(slug, locale),
     components: {
       edit: {
         PreviewButton: "/cms/admin/page-preview-button#PagePreviewButton",
@@ -47,13 +149,15 @@ export const Pages: CollectionConfig = {
         return true;
       }
 
-      const bodyRequestsDraft =
-        req.data !== undefined &&
-        Object.entries<unknown>(req.data).some(
-          ([key, value]) => key === "draft" && draftFlags.has(value)
-        );
-
-      if (draftFlags.has(req.query?.draft) || bodyRequestsDraft) {
+      if (
+        isAnonymousReadBlocked({
+          data: req.data,
+          fallbackLocale: req.fallbackLocale,
+          locale: req.locale,
+          query: req.query,
+          searchParams: req.searchParams,
+        })
+      ) {
         return false;
       }
 
@@ -64,9 +168,12 @@ export const Pages: CollectionConfig = {
         : published;
     },
   },
+  hooks: {
+    beforeChange: [syncTranslationFreshness],
+  },
   versions: { drafts: true },
   fields: [
-    { name: "title", type: "text", required: true },
+    { name: "title", type: "text", required: true, localized: true },
     {
       name: "slug",
       type: "slug",
@@ -90,7 +197,7 @@ export const Pages: CollectionConfig = {
       validate: (value: string | null | undefined) =>
         isPageSlug(value) || invalidSlugMessage,
     },
-    { name: "summary", type: "textarea", required: true },
+    { name: "summary", type: "textarea", required: true, localized: true },
     {
       name: "illustration",
       type: "select",
@@ -103,6 +210,7 @@ export const Pages: CollectionConfig = {
       name: "illustrationAlt",
       label: "Illustration alt text",
       type: "text",
+      localized: true,
       admin: {
         description:
           "Describe the scene in a short sentence before publishing.",
@@ -116,7 +224,7 @@ export const Pages: CollectionConfig = {
         hasAltText(value) ||
         "Add alt text for the selected illustration.",
     },
-    { name: "body", type: "richText", required: true },
+    { name: "body", type: "richText", required: true, localized: true },
     {
       name: "relatedReading",
       type: "relationship",
@@ -135,8 +243,8 @@ export const Pages: CollectionConfig = {
       label: "SEO",
       type: "group",
       fields: [
-        { name: "title", type: "text" },
-        { name: "description", type: "textarea" },
+        { name: "title", type: "text", localized: true },
+        { name: "description", type: "textarea", localized: true },
       ],
     },
     {
@@ -148,6 +256,27 @@ export const Pages: CollectionConfig = {
       admin: {
         description: "Keep this demonstration page out of the sitemap.",
         position: "sidebar",
+      },
+    },
+    {
+      name: "englishSourceHash",
+      label: "English source hash",
+      type: "text",
+      admin: {
+        hidden: true,
+        readOnly: true,
+      },
+    },
+    {
+      name: "syncedEnglishHash",
+      label: "Synced English hash",
+      type: "text",
+      localized: true,
+      admin: {
+        description:
+          "SHA-256 fingerprint of the English revision this locale was translated from.",
+        position: "sidebar",
+        readOnly: true,
       },
     },
     createCreatedByField({

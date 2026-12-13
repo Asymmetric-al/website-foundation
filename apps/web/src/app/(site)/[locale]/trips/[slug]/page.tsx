@@ -1,5 +1,6 @@
 import { ArrowLeft, ArrowUpRight, FileDown, MapPin } from "lucide-react";
 import type { Metadata, ResolvingMetadata } from "next";
+import { getTranslations } from "next-intl/server";
 import Image from "next/image";
 import { notFound } from "next/navigation";
 
@@ -9,75 +10,105 @@ import { PageTurn, SharedLandscape } from "@/components/page-turn";
 import { RouteFacts } from "@/components/route-facts";
 import { SaveTrip } from "@/components/saved-trips";
 import { RelatedTrips } from "@/components/trip-card";
+import { getLocalizedCollateral, getLocalizedTrips } from "@/i18n/catalog";
+import { isSiteLocale, siteLocales } from "@/i18n/locales";
+import type { SiteLocale } from "@/i18n/locales";
 import { Link } from "@/i18n/navigation";
+import { planningBriefPath } from "@/lib/i18n/alternates";
 import { routeMetadata } from "@/lib/page-metadata";
-import { regionPath, locationName } from "@/lib/regions";
-import { findTrip, photoPath, planPath, tripPath, trips } from "@/lib/trips";
-import type { Trip } from "@/lib/trips";
+import { locationName, regionPath } from "@/lib/region-constants";
+import type { Trip } from "@/lib/trip-model";
+import { photoPath, planPath, tripPath } from "@/lib/trip-paths";
+import { trips } from "@/lib/trips";
 
 interface TripProps {
-  params: Promise<{ slug: string }>;
+  params: Promise<{ locale: string; slug: string }>;
 }
 
-const readTrip = async ({ params }: TripProps) => {
-  const { slug } = await params;
-  const trip = findTrip(slug);
+const readLocalizedTrip = async (
+  locale: SiteLocale,
+  slug: string
+): Promise<{ trip: Trip; allTrips: Trip[] }> => {
+  const allTrips = await getLocalizedTrips(locale);
+  const trip = allTrips.find((entry) => entry.slug === slug);
 
-  if (!trip) {
+  if (trip === undefined) {
     notFound();
   }
 
-  return trip;
-};
-
-const pricingGuidance = (trip: Trip) => {
-  if (trip.activityId === "helicopter-tour") {
-    return "Ask us to confirm current charter or seat-sharing availability, passenger weight limits, weather windows and whether the flight lands or circles for sightseeing.";
-  }
-
-  if (trip.activityId === "peak-climbing") {
-    return "Peak quotes depend on group size, NMA climbing permit season, Sherpa-to-climber ratio and any technical gear you hire in Kathmandu. Ask us for the day-by-day altitude profile and longest summit day.";
-  }
-
-  if (trip.activityId === "expedition") {
-    return "Expedition quotes vary between Base Camp services only and full guided climbs with high-altitude Sherpa support, royalty fees and camp logistics. Ask us for a line-by-line scope for your team.";
-  }
-
-  return "Broad grades never tell the whole story. Ask us for the longest walking day, sleeping elevations and how our Kathmandu team builds in acclimatisation and weather buffer days.";
-};
-
-const emptyListFallback = (trip: Trip) => {
-  if (trip.activityId === "helicopter-tour") {
-    return "Ask us to confirm which landings, park fees and transfers the flight quote covers.";
-  }
-
-  return "Ask our Kathmandu team for a full line-by-line quote for your dates and group size.";
+  return { trip, allTrips };
 };
 
 export const generateStaticParams = () => trips.map(({ slug }) => ({ slug }));
 
 export const generateMetadata = async (
-  props: TripProps,
+  { params }: TripProps,
   parent: ResolvingMetadata
 ): Promise<Metadata> => {
-  const [trip, { metadataBase }] = await Promise.all([readTrip(props), parent]);
+  const [{ locale: rawLocale, slug }, { metadataBase }] = await Promise.all([
+    params,
+    parent,
+  ]);
+
+  if (!isSiteLocale(rawLocale)) {
+    notFound();
+  }
+
+  const [{ trip }, collateral] = await Promise.all([
+    readLocalizedTrip(rawLocale, slug),
+    getLocalizedCollateral(rawLocale),
+  ]);
 
   return routeMetadata(
     tripPath(trip),
     trip.name,
     trip.summary,
-    metadataBase !== null
+    metadataBase !== null,
+    rawLocale,
+    siteLocales,
+    collateral.shareCard.socialAlt
   );
 };
 
-export default async function TripPage(props: TripProps) {
-  const trip = await readTrip(props);
+export default async function TripPage({ params }: TripProps) {
+  const { locale: rawLocale, slug } = await params;
+
+  if (!isSiteLocale(rawLocale)) {
+    notFound();
+  }
+
+  const [{ trip, allTrips }, t, tCommon] = await Promise.all([
+    readLocalizedTrip(rawLocale, slug),
+    getTranslations({ locale: rawLocale, namespace: "TripDetail" }),
+    getTranslations({ locale: rawLocale, namespace: "Common" }),
+  ]);
+
+  const pricingGuidance = (() => {
+    if (trip.activityId === "helicopter-tour") {
+      return t("guidanceHelicopter");
+    }
+
+    if (trip.activityId === "peak-climbing") {
+      return t("guidancePeakClimbing");
+    }
+
+    if (trip.activityId === "expedition") {
+      return t("guidanceExpedition");
+    }
+
+    return t("guidanceDefault");
+  })();
+
+  const emptyListFallback =
+    trip.activityId === "helicopter-tour"
+      ? t("emptyListHelicopter")
+      : t("emptyListDefault");
 
   const variantOrder = new Map(
-    (trip.variants ?? []).map((slug, index) => [slug, index])
+    (trip.variants ?? []).map((variantSlug, index) => [variantSlug, index])
   );
 
-  const related = trips
+  const related = allTrips
     .filter((candidate) => candidate.slug !== trip.slug)
     .toSorted((a, b) => {
       const aVariant = variantOrder.get(a.slug) ?? 999;
@@ -102,13 +133,16 @@ export default async function TripPage(props: TripProps) {
       return Math.abs(a.days - trip.days) - Math.abs(b.days - trip.days);
     });
 
+  const localizedLocation = tCommon(`regionLocations.${trip.regionId}`);
+
   return (
     <PageTurn key={trip.slug}>
       <article className="site-width detail">
         <PageSchema
-          path={tripPath(trip)}
-          name={trip.name}
           description={trip.summary}
+          locale={rawLocale}
+          name={trip.name}
+          path={tripPath(trip)}
           trip={{
             name: trip.name,
             description: trip.summary,
@@ -118,21 +152,23 @@ export default async function TripPage(props: TripProps) {
         />
         <Link
           className="text-link"
+          href="/trips"
           prefetch={true}
           transitionTypes={["nav-back", `trip-${trip.slug}`]}
-          href="/trips"
         >
-          <ArrowLeft size={17} /> All trips
+          <ArrowLeft aria-hidden="true" data-back="" data-mirror="" size={17} />{" "}
+          {t("allTrips")}
         </Link>
         <div className="detail-intro">
           <div>
             <Link
               className="place"
+              href={regionPath(trip.regionId)}
               transitionTypes={["nav-back"]}
-              href={regionPath(trip.region)}
             >
-              <MapPin size={16} />
-              {locationName(trip.region)} <ArrowUpRight size={15} />
+              <MapPin aria-hidden="true" size={16} />
+              {localizedLocation}{" "}
+              <ArrowUpRight aria-hidden="true" data-mirror="" size={15} />
             </Link>
             <h1>{trip.name}</h1>
             <RouteFacts trip={trip} />
@@ -140,46 +176,44 @@ export default async function TripPage(props: TripProps) {
             <div className="detail-actions">
               <Link
                 className="cta cta-accent"
-                transitionTypes={["nav-forward"]}
                 href={planPath(trip)}
+                transitionTypes={["nav-forward"]}
               >
-                Plan this trip <ArrowUpRight size={19} />
+                {t("planThisTrip")}{" "}
+                <ArrowUpRight aria-hidden="true" data-mirror="" size={19} />
               </Link>
-              <SaveTrip slug={trip.slug} name={trip.name} showLabel />
+              <SaveTrip name={trip.name} showLabel slug={trip.slug} />
             </div>
-            <p className="action-note">
-              Opens an editable email draft to our Kathmandu team—nothing is
-              sent until you choose.
-            </p>
+            <p className="action-note">{t("actionNote")}</p>
           </div>
           <SharedLandscape name={`trip-${trip.slug}`}>
             <div className="detail-photo">
               <Image
-                src={photoPath(trip.image)}
-                className={`scene-${trip.image}`}
-                fill
-                sizes="(max-width: 960px) 92vw, 50vw"
                 alt=""
+                className={`scene-${trip.image}`}
                 fetchPriority="high"
+                fill
                 preload
+                sizes="(max-width: 960px) 92vw, 50vw"
+                src={photoPath(trip.image)}
               />
-              <LandscapeViewer title={trip.name} src={photoPath(trip.image)} />
+              <LandscapeViewer src={photoPath(trip.image)} title={trip.name} />
             </div>
           </SharedLandscape>
         </div>
-        <nav className="trail-index" aria-label="On this trip">
-          <a href="#route">Route highlights</a>
-          <a href="#preparation">Preparation</a>
-          <a href="#costs">Costs</a>
-          <a href="#related">More trips</a>
+        <nav aria-label={t("trailIndexAria")} className="trail-index">
+          <a href="#route">{t("navRoute")}</a>
+          <a href="#preparation">{t("navPreparation")}</a>
+          <a href="#costs">{t("navCosts")}</a>
+          <a href="#related">{t("navRelated")}</a>
         </nav>
         <div className="itinerary">
           <section>
-            <h2 id="route">Along the route</h2>
+            <h2 id="route">{t("alongRouteHeading")}</h2>
             <p className="section-note">
               {trip.activityId === "helicopter-tour"
-                ? `Key flight stages across ${trip.days} ${trip.days === 1 ? "day" : "days"}. Ask our team for current departure times, passenger weight limits and permitted landing stops.`
-                : `Key stages across ${trip.days} ${trip.days === 1 ? "day" : "days"}. Ask our team for a full day-by-day schedule with walking hours and overnight elevations.`}
+                ? t("flightStagesNote", { count: trip.days })
+                : t("routeStagesNote", { count: trip.days })}
             </p>
             <ol>
               {trip.stages.map(([place, description]) => (
@@ -190,22 +224,17 @@ export default async function TripPage(props: TripProps) {
               ))}
             </ol>
             <div className="trip-terms">
-              <h2 id="preparation">Before you go</h2>
+              <h2 id="preparation">{t("beforeYouGoHeading")}</h2>
               <p>{trip.preparation}</p>
               {trip.caveat !== undefined && (
                 <p className="trip-caveat">{trip.caveat}</p>
               )}
-              <h2 id="costs">What to check in your quote</h2>
-              <p>
-                These items come from our published itinerary overview. When you
-                write with your dates and group size, we send an itemised
-                written quote confirming permits, transport, staffing and what
-                to budget separately.
-              </p>
+              <h2 id="costs">{t("costsHeading")}</h2>
+              <p>{t("costsIntro")}</p>
               <div className="cost-pair">
                 {[
-                  { label: "Listed inclusions", items: trip.includes },
-                  { label: "Usually extra", items: trip.excludes },
+                  { label: t("listedInclusions"), items: trip.includes },
+                  { label: t("usuallyExtra"), items: trip.excludes },
                 ].map(({ label, items }) => (
                   <div key={label}>
                     <h3>{label}</h3>
@@ -216,7 +245,7 @@ export default async function TripPage(props: TripProps) {
                         ))}
                       </ul>
                     ) : (
-                      <p>{emptyListFallback(trip)}</p>
+                      <p>{emptyListFallback}</p>
                     )}
                   </div>
                 ))}
@@ -225,31 +254,32 @@ export default async function TripPage(props: TripProps) {
           </section>
           <aside>
             <div className="eyebrow">{trip.activity}</div>
-            <h2>Plan this route with us</h2>
+            <h2>{t("sidebarHeading")}</h2>
             <dl className="plan-facts">
               <div>
-                <dt>Region</dt>
-                <dd>{locationName(trip.region)}</dd>
+                <dt>{t("regionLabel")}</dt>
+                <dd>{localizedLocation}</dd>
               </div>
               {trip.seasons !== undefined && (
                 <div>
-                  <dt>Typical seasons</dt>
+                  <dt>{t("seasonsLabel")}</dt>
                   <dd>{trip.seasons}</dd>
                 </div>
               )}
               <div>
-                <dt>Pricing</dt>
-                <dd>Tailored written quote</dd>
+                <dt>{t("pricingLabel")}</dt>
+                <dd>{t("pricingValue")}</dd>
               </div>
             </dl>
-            <p>{pricingGuidance(trip)}</p>
+            <p>{pricingGuidance}</p>
             <Link
               className="route-question"
-              transitionTypes={["nav-forward"]}
               href={planPath(trip)}
+              transitionTypes={["nav-forward"]}
             >
               <span>
-                Ask the team <ArrowUpRight size={17} />
+                {t("askTheTeam")}{" "}
+                <ArrowUpRight aria-hidden="true" data-mirror="" size={17} />
               </span>
               {trip.question}
             </Link>
@@ -257,44 +287,52 @@ export default async function TripPage(props: TripProps) {
               className="text-link"
               href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${trip.mapQuery}, ${locationName(trip.regionId)}`)}`}
             >
-              Find {trip.landmark} on Google Maps <ArrowUpRight size={18} />
+              {t("findOnMaps", { landmark: trip.landmark })}{" "}
+              <ArrowUpRight aria-hidden="true" data-mirror="" size={18} />
             </a>
             <Link
               className="text-link"
-              transitionTypes={["nav-back"]}
               href={regionPath(trip.regionId)}
+              transitionTypes={["nav-back"]}
             >
-              {trip.region} field guide <ArrowUpRight size={18} />
+              {t("regionFieldGuide", { region: trip.region })}{" "}
+              <ArrowUpRight aria-hidden="true" data-mirror="" size={18} />
             </Link>
             <Link
               className="text-link"
-              transitionTypes={["reading"]}
               href="/policies"
+              transitionTypes={["reading"]}
             >
-              Indicative pricing &amp; booking policies{" "}
-              <ArrowUpRight size={18} />
+              {t("policiesLink")}{" "}
+              <ArrowUpRight aria-hidden="true" data-mirror="" size={18} />
             </Link>
             <Link
               className="text-link"
-              transitionTypes={["reading"]}
               href="/credentials"
+              transitionTypes={["reading"]}
             >
-              Credentials &amp; licences <ArrowUpRight size={18} />
+              {t("credentialsLink")}{" "}
+              <ArrowUpRight aria-hidden="true" data-mirror="" size={18} />
             </Link>
             <Link
               className="text-link"
-              transitionTypes={["reading"]}
               href="/pages/travel-guide"
+              transitionTypes={["reading"]}
             >
-              Nepal travel guide <ArrowUpRight size={18} />
+              {t("travelGuideLink")}{" "}
+              <ArrowUpRight aria-hidden="true" data-mirror="" size={18} />
             </Link>
-            <a className="text-link" href="/planning-brief.pdf" download>
-              <FileDown size={18} /> Group planning sheet (PDF)
+            <a
+              className="text-link"
+              download
+              href={planningBriefPath(rawLocale)}
+            >
+              <FileDown aria-hidden="true" size={18} /> {t("planningSheetPdf")}
             </a>
           </aside>
         </div>
         <section>
-          <h2 id="related">Similar routes to compare</h2>
+          <h2 id="related">{t("relatedHeading")}</h2>
           <RelatedTrips items={related.slice(0, 3)} />
         </section>
       </article>

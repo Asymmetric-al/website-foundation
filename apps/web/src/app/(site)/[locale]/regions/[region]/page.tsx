@@ -1,5 +1,6 @@
 import { ArrowDown, ArrowLeft, ArrowRight, ArrowUpRight } from "lucide-react";
 import type { Metadata, ResolvingMetadata } from "next";
+import { getTranslations } from "next-intl/server";
 import Image from "next/image";
 import { notFound } from "next/navigation";
 
@@ -11,110 +12,146 @@ import {
   SharedLandscape,
 } from "@/components/page-turn";
 import { TripHighlightsDirectory } from "@/components/trip-directory";
+import {
+  getLocalizedCollateral,
+  getLocalizedRegions,
+  getLocalizedTrips,
+} from "@/i18n/catalog";
+import { isSiteLocale, siteLocales } from "@/i18n/locales";
+import type { SiteLocale } from "@/i18n/locales";
 import { Link } from "@/i18n/navigation";
 import { isAbroadRegion, normalizeRegionId } from "@/lib/canonical-ids";
 import { routeMetadata } from "@/lib/page-metadata";
-import {
-  locationName,
-  regionalNotes,
-  regionPath,
-  regionAnchor,
-} from "@/lib/regions";
-import { photoPath, trips } from "@/lib/trips";
+import { regionAnchor, regionPath } from "@/lib/region-constants";
+import { regionalNotes } from "@/lib/regions";
+import { photoPath } from "@/lib/trip-paths";
 
 interface RegionProps {
-  params: Promise<{ region: string }>;
+  params: Promise<{ locale: string; region: string }>;
 }
 
-const getRegion = async ({ params }: RegionProps) => {
-  const { region } = await params;
-  const regionId = normalizeRegionId(region);
+const getLocalizedRegion = async (locale: SiteLocale, regionParam: string) => {
+  const regionId = normalizeRegionId(regionParam);
+  const regions = await getLocalizedRegions(locale);
+  const index = regions.findIndex(({ id }) => id === regionId);
 
-  return regionalNotes.find(({ id }) => id === regionId) ?? notFound();
+  if (index === -1) {
+    notFound();
+  }
+
+  return {
+    note: regions[index],
+    next: regions[(index + 1) % regions.length],
+  };
 };
-
-const planRegionLabel = (name: string) =>
-  `Plan ${/^[AEIOU]/u.test(name) ? "an" : "a"} ${name} trip`;
 
 export const generateStaticParams = () =>
   regionalNotes.map(({ id }) => ({ region: id }));
 
 export const generateMetadata = async (
-  props: RegionProps,
+  { params }: RegionProps,
   parent: ResolvingMetadata
 ): Promise<Metadata> => {
-  const [note, { metadataBase }] = await Promise.all([
-    getRegion(props),
+  const [{ locale: rawLocale, region }, { metadataBase }] = await Promise.all([
+    params,
     parent,
   ]);
 
+  if (!isSiteLocale(rawLocale)) {
+    notFound();
+  }
+
+  const [{ note }, t, collateral] = await Promise.all([
+    getLocalizedRegion(rawLocale, region),
+    getTranslations({ locale: rawLocale, namespace: "Region" }),
+    getLocalizedCollateral(rawLocale),
+  ]);
+
   return routeMetadata(
-    regionPath(note.name),
-    `${note.name} region guide and trips`,
+    regionPath(note.id),
+    t("metaTitle", { region: note.name }),
     note.intro,
-    metadataBase !== null
+    metadataBase !== null,
+    rawLocale,
+    siteLocales,
+    collateral.shareCard.socialAlt
   );
 };
 
-export default async function RegionPage(props: RegionProps) {
-  const note = await getRegion(props);
-  const routes = trips.filter((trip) => trip.regionId === note.id);
+export default async function RegionPage({ params }: RegionProps) {
+  const { locale: rawLocale, region } = await params;
 
-  const next =
-    regionalNotes[(regionalNotes.indexOf(note) + 1) % regionalNotes.length];
+  if (!isSiteLocale(rawLocale)) {
+    notFound();
+  }
+
+  const [{ note, next }, localizedTrips, t, tCommon] = await Promise.all([
+    getLocalizedRegion(rawLocale, region),
+    getLocalizedTrips(rawLocale),
+    getTranslations({ locale: rawLocale, namespace: "Region" }),
+    getTranslations({ locale: rawLocale, namespace: "Common" }),
+  ]);
+
+  const routes = localizedTrips.filter((trip) => trip.regionId === note.id);
 
   return (
     <PageTurn key={note.id}>
       <article className="site-width detail region-page">
         <PageSchema
-          path={regionPath(note.id)}
-          name={note.name}
           description={note.intro}
+          locale={rawLocale}
+          name={note.name}
+          path={regionPath(note.id)}
         />
-        <nav className="region-turn" aria-label="Field guides">
+        <nav aria-label={t("fieldGuidesNavAria")} className="region-turn">
           <Link
-            transitionTypes={["nav-back", `region-${note.id}`]}
-            href={`/#${regionAnchor(note.id)}`}
             className="text-link"
+            href={`/#${regionAnchor(note.id)}`}
+            transitionTypes={["nav-back", `region-${note.id}`]}
           >
-            <ArrowLeft size={18} />
-            All regions
+            <ArrowLeft
+              aria-hidden="true"
+              data-back=""
+              data-mirror=""
+              size={18}
+            />
+            {t("allRegions")}
           </Link>
           <Link
-            transitionTypes={["nav-forward"]}
-            href={regionPath(next.id)}
             className="text-link"
+            href={regionPath(next.id)}
+            transitionTypes={["nav-forward"]}
           >
-            <span>Next guide</span> {next.name}
-            <ArrowRight size={18} />
+            <span>{t("nextGuide")}</span> {next.name}
+            <ArrowRight aria-hidden="true" data-mirror="" size={18} />
           </Link>
         </nav>
         <SharedLandscape name={`region-${note.id}`}>
           <div className="region-cover">
             <Image
-              src={photoPath(note.image)}
               alt=""
-              fill
-              sizes="90vw"
-              preload
               fetchPriority="high"
+              fill
+              preload
+              sizes="90vw"
+              src={photoPath(note.image)}
             />
             <RegionCaption region={note.id}>
               <div>
                 <h1>{note.name}</h1>
                 <p>
                   {isAbroadRegion(note.id)
-                    ? `Beyond Nepal · ${locationName(note.id)}`
-                    : "Nepal"}{" "}
+                    ? t("beyondNepal", { location: note.locationLabel })
+                    : t("nepal")}{" "}
                   <span aria-hidden> / </span>{" "}
                   <a href="#regional-trips">
-                    {routes.length} {routes.length === 1 ? "trip" : "trips"}{" "}
-                    <ArrowDown size={16} />
+                    {tCommon("tripCount", { count: routes.length })}{" "}
+                    <ArrowDown aria-hidden="true" size={16} />
                   </a>
                 </p>
               </div>
             </RegionCaption>
-            <LandscapeViewer title={note.name} src={photoPath(note.image)} />
+            <LandscapeViewer src={photoPath(note.image)} title={note.name} />
           </div>
         </SharedLandscape>
         <div className="region-letter">
@@ -125,24 +162,24 @@ export default async function RegionPage(props: RegionProps) {
           </div>
         </div>
         <section className="regional-routes" id="regional-trips">
-          <h2>Trips in {note.name}</h2>
+          <h2>{t("tripsInRegion", { region: note.name })}</h2>
           <TripHighlightsDirectory items={routes} />
         </section>
         <aside className="guide-question">
-          <span className="eyebrow">Ask our Kathmandu guides</span>
+          <span className="eyebrow">{t("askGuidesEyebrow")}</span>
           <p>{note.question}</p>
           <div className="detail-actions">
             <Link
-              transitionTypes={["nav-forward"]}
               className="cta cta-accent"
               href={`/plan?region=${note.id}`}
+              transitionTypes={["nav-forward"]}
             >
-              {planRegionLabel(note.name)} <ArrowUpRight size={18} />
+              {note.planCta}{" "}
+              <ArrowUpRight aria-hidden="true" data-mirror="" size={18} />
             </Link>
           </div>
           <p className="action-note">
-            Opens a pre-filled email draft for {note.name}—edit your dates and
-            questions before you send.
+            {t("actionNote", { region: note.name })}
           </p>
         </aside>
       </article>

@@ -6,6 +6,9 @@ export interface SiteHeaderProps {
   availableLocales?: readonly SiteLocale[];
 }
 
-export const SiteHeader = ({
-  availableLocales: _availableLocales,
-}: SiteHeaderProps) => <SiteNavigation search={<RouteSearch />} />;
+export const SiteHeader = ({ availableLocales }: SiteHeaderProps) => (
+  <SiteNavigation
+    availableLocales={availableLocales}
+    search={<RouteSearch />}
+  />
+);

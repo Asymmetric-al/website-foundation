@@ -116,10 +116,15 @@ export interface Config {
   db: {
     defaultIDType: number;
   };
-  fallbackLocale: null;
+  fallbackLocale:
+    | ('false' | 'none' | 'null')
+    | false
+    | null
+    | ('en' | 'zh' | 'de' | 'fr' | 'es' | 'da' | 'sv' | 'fi' | 'pt' | 'ru' | 'ar')
+    | ('en' | 'zh' | 'de' | 'fr' | 'es' | 'da' | 'sv' | 'fi' | 'pt' | 'ru' | 'ar')[];
   globals: {};
   globalsSelect: {};
-  locale: null;
+  locale: 'en' | 'zh' | 'de' | 'fr' | 'es' | 'da' | 'sv' | 'fi' | 'pt' | 'ru' | 'ar';
   widgets: {
     welcome: WelcomeWidget;
     collections: CollectionsWidget;
@@ -180,6 +185,11 @@ export interface Page {
    * Keep this demonstration page out of the sitemap.
    */
   isFixture: boolean;
+  englishSourceHash?: string | null;
+  /**
+   * SHA-256 fingerprint of the English revision this locale was translated from.
+   */
+  syncedEnglishHash?: string | null;
   createdBy?: {
     relationTo: 'users';
     value: number | User;
@@ -348,6 +358,8 @@ export interface PagesSelect<T extends boolean = true> {
         description?: T;
       };
   isFixture?: T;
+  englishSourceHash?: T;
+  syncedEnglishHash?: T;
   createdBy?: T;
   updatedBy?: T;
   updatedAt?: T;

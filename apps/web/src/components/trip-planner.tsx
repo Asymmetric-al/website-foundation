@@ -1,6 +1,7 @@
 "use client";
 
 import { ArrowRight, Check, Copy, ExternalLink, Mail } from "lucide-react";
+import { useLocale, useTranslations } from "next-intl";
 import {
   Activity,
   ViewTransition,
@@ -13,6 +14,7 @@ import {
 } from "react";
 import type { KeyboardEvent, ReactNode, RefObject } from "react";
 
+import { BdiLtr } from "@/components/bdi-ltr";
 import { useSavedSnapshot } from "@/components/saved-trips";
 import { Button } from "@/components/ui/button";
 import {
@@ -24,7 +26,20 @@ import {
 } from "@/components/ui/field";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
+import { getLocaleConfig, isSiteLocale } from "@/i18n/locales";
+import type { SiteLocale } from "@/i18n/locales";
 import { contact } from "@/lib/contact";
+import { buildEmailLinks, buildEnquiryDraft } from "@/lib/enquiry";
+import type {
+  DraftTemplates,
+  EnquiryFormatMode,
+  EnquiryInput,
+  TripEnquiryMode,
+} from "@/lib/enquiry";
+import {
+  readPlannerDraft,
+  updatePlannerDraftField,
+} from "@/lib/planner-draft-memory";
 import { describeShortlist } from "@/lib/trip-paths";
 import type { PlannerTrip } from "@/lib/trip-paths";
 
@@ -32,14 +47,7 @@ type CopyKind = "body" | "email" | "subject";
 
 type CopyState = CopyKind | "failed" | null;
 
-type TripMode = "custom" | "guide" | "trip";
-
-const toMailtoAscii = (value: string) =>
-  value
-    .replaceAll(/[‘’]/gu, "'")
-    .replaceAll(/[“”]/gu, '"')
-    .replaceAll(/[–—]/gu, "-")
-    .replaceAll("·", "-");
+const phoneToken = "__FRONTIER_PHONE__";
 
 const readFormText = (form: FormData, field: string) => {
   const value = form.get(field);
@@ -54,84 +62,178 @@ const submitOnShortcut = (event: KeyboardEvent<HTMLTextAreaElement>) => {
   }
 };
 
+const RequiredTextFieldErrors = () => {
+  const t = useTranslations("Planner");
+
+  return (
+    <>
+      <FieldError match="valueMissing">{t("validation.required")}</FieldError>
+      <FieldError match="patternMismatch">
+        {t("validation.required")}
+      </FieldError>
+      <FieldError match="tooLong">{t("validation.tooLong")}</FieldError>
+    </>
+  );
+};
+
+const OptionalNotesFieldErrors = () => {
+  const t = useTranslations("Planner");
+
+  return <FieldError match="tooLong">{t("validation.tooLong")}</FieldError>;
+};
+
+const GroupSizeFieldErrors = () => {
+  const t = useTranslations("Planner");
+
+  return (
+    <>
+      <FieldError match="valueMissing">{t("validation.required")}</FieldError>
+      <FieldError match="rangeUnderflow">{t("validation.groupMin")}</FieldError>
+      <FieldError match="rangeOverflow">{t("validation.groupMax")}</FieldError>
+      <FieldError match="stepMismatch">
+        {t("validation.groupInteger")}
+      </FieldError>
+      <FieldError match="badInput">{t("validation.groupInteger")}</FieldError>
+    </>
+  );
+};
+
+const useDraftTemplates = (): DraftTemplates => {
+  const t = useTranslations("Planner");
+
+  return {
+    greeting: t("draft.greeting"),
+    subjectTrip: t("draft.subjectTrip"),
+    subjectGuide: t("draft.subjectGuide"),
+    subjectCustom: t("draft.subjectCustom"),
+    subjectPartner: t("draft.subjectPartner"),
+    subjectCommunity: t("draft.subjectCommunity"),
+    interestedIn: (topic) => t("draft.interestedIn", { topic }),
+    travelDatesLine: (dates) => t("draft.travelDatesLine", { dates }),
+    groupSizeLine: (group) => t("draft.groupSizeLine", { group }),
+    quoteRequestLine: t("draft.quoteRequestLine"),
+    organisationLine: (organisation) =>
+      t("draft.organisationLine", { organisation }),
+    roleLine: (role) => t("draft.roleLine", { role }),
+    countryLine: (country) => t("draft.countryLine", { country }),
+    partnerRequestLine: t("draft.partnerRequestLine"),
+    communityInterestLine: (topic) =>
+      t("draft.communityInterestLine", { topic }),
+  };
+};
+
 const DraftPreview = ({
   headingRef,
+  locale,
+  draftFormat,
   subject,
   message,
   copyStatus,
+  onChangeFormat,
   onChangeMessage,
   onCopy,
   onEdit,
 }: {
   headingRef: RefObject<HTMLHeadingElement | null>;
+  locale: SiteLocale;
+  draftFormat: EnquiryFormatMode;
   subject: string;
   message: string;
   copyStatus: CopyState;
+  onChangeFormat: (nextFormat: EnquiryFormatMode) => void;
   onChangeMessage: (value: string) => void;
   onCopy: (value: string, kind: CopyKind) => Promise<void>;
   onEdit: () => void;
 }) => {
-  const safeSubject = toMailtoAscii(subject);
-  const safeBody = toMailtoAscii(message);
+  const t = useTranslations("Planner");
+  const localeConfig = getLocaleConfig(locale);
+  const links = buildEmailLinks(contact.email, subject, message);
 
-  const mailtoHref = `mailto:${contact.email}?subject=${encodeURIComponent(safeSubject)}&body=${encodeURIComponent(safeBody)}`;
-  const gmailHref = `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(contact.email)}&su=${encodeURIComponent(safeSubject)}&body=${encodeURIComponent(safeBody)}`;
-  const outlookHref = `https://outlook.live.com/mail/0/deeplink/compose?to=${encodeURIComponent(contact.email)}&subject=${encodeURIComponent(safeSubject)}&body=${encodeURIComponent(safeBody)}`;
-  const mailtoTooLong = mailtoHref.length > 1800;
+  const [afterSendBefore, afterSendAfter = ""] = t("afterSendBody", {
+    phone: phoneToken,
+  }).split(phoneToken);
 
   return (
     <div className="review-enquiry">
       <h2 ref={headingRef} tabIndex={-1}>
-        Your email draft
+        {t("reviewHeading")}
       </h2>
-      <p>
-        Edit any wording below, then open it in your email app, open in webmail
-        or copy it into a new message.
-      </p>
+      <p>{t("reviewIntro")}</p>
+      {locale !== "en" && (
+        <fieldset className="draft-format-toggle">
+          <legend className="sr-only">{t("draftFormatLabel")}</legend>
+          <Button
+            aria-pressed={draftFormat === "english-header"}
+            className="min-h-11"
+            data-draft-format="english-header"
+            onClick={() => {
+              onChangeFormat("english-header");
+            }}
+            type="button"
+            variant={draftFormat === "english-header" ? "default" : "outline"}
+          >
+            {t("formatEnglishHeader")}
+          </Button>
+          <Button
+            aria-pressed={draftFormat === "local"}
+            className="min-h-11"
+            data-draft-format="local"
+            onClick={() => {
+              onChangeFormat("local");
+            }}
+            type="button"
+            variant={draftFormat === "local" ? "default" : "outline"}
+          >
+            {t("formatLocalDraft", { language: localeConfig.nativeLabel })}
+          </Button>
+        </fieldset>
+      )}
       <dl className="draft-headers">
         <div>
-          <dt>To</dt>
+          <dt>{t("toLabel")}</dt>
           <dd>
-            <span>{contact.email}</span>
+            <span>
+              <BdiLtr>{contact.email}</BdiLtr>
+            </span>
             <Button
-              type="button"
-              variant="ghost"
               className="copy-mini"
               onClick={async () => {
                 await onCopy(contact.email, "email");
               }}
+              type="button"
+              variant="ghost"
             >
               {copyStatus === "email" ? (
                 <>
-                  <Check size={14} /> Copied
+                  <Check aria-hidden="true" size={14} /> {t("copied")}
                 </>
               ) : (
                 <>
-                  <Copy size={14} /> Copy email
+                  <Copy aria-hidden="true" size={14} /> {t("copyEmail")}
                 </>
               )}
             </Button>
           </dd>
         </div>
         <div>
-          <dt>Subject</dt>
+          <dt>{t("subjectLabel")}</dt>
           <dd>
             <span>{subject}</span>
             <Button
-              type="button"
-              variant="ghost"
               className="copy-mini"
               onClick={async () => {
                 await onCopy(subject, "subject");
               }}
+              type="button"
+              variant="ghost"
             >
               {copyStatus === "subject" ? (
                 <>
-                  <Check size={14} /> Copied
+                  <Check aria-hidden="true" size={14} /> {t("copied")}
                 </>
               ) : (
                 <>
-                  <Copy size={14} /> Copy subject
+                  <Copy aria-hidden="true" size={14} /> {t("copySubject")}
                 </>
               )}
             </Button>
@@ -139,102 +241,94 @@ const DraftPreview = ({
         </div>
       </dl>
       <div className="draft-editor">
-        <label htmlFor="draft-body">Email message (editable)</label>
+        <label htmlFor="draft-body">{t("bodyLabel")}</label>
         <Textarea
-          id="draft-body"
           className="draft-textarea"
-          rows={11}
-          value={message}
+          dir="auto"
+          id="draft-body"
           onChange={(event) => {
             onChangeMessage(event.currentTarget.value);
           }}
+          rows={11}
+          value={message}
         />
       </div>
-      {mailtoTooLong && (
-        <p className="draft-warning">
-          This draft is longer than some desktop email apps accept in a single
-          link. If your app clips the bottom lines, use Copy message below.
-        </p>
+      {(links.mailtoTooLong || links.webmailTooLong) && (
+        <p className="draft-warning">{t("mailtoTooLong")}</p>
       )}
       <div className="detail-actions">
-        <a className="cta cta-accent" href={mailtoHref}>
-          <Mail size={18} />
-          Open email app
+        <a className="cta cta-accent" href={links.mailtoHref}>
+          <Mail aria-hidden="true" size={18} />
+          {t("openEmailApp")}
         </a>
         <Button
-          type="button"
-          variant="outline"
           className="copy"
           onClick={async () => {
             await onCopy(message, "body");
           }}
+          type="button"
+          variant="outline"
         >
           {copyStatus === "body" ? (
             <>
-              <Check /> Copied
+              <Check aria-hidden="true" /> {t("copied")}
             </>
           ) : (
             <>
-              <Copy /> Copy message
+              <Copy aria-hidden="true" /> {t("copyMessage")}
             </>
           )}
         </Button>
       </div>
       <div className="webmail-links">
-        <span>Or compose in browser:</span>
+        <span>{t("composeInBrowser")}</span>
         <a
-          href={gmailHref}
-          target="_blank"
-          rel="noopener noreferrer"
           className="text-link"
+          href={links.gmailHref}
+          rel="noopener noreferrer"
+          target="_blank"
         >
-          Open in Gmail <ExternalLink size={15} />
+          {t("openGmail")}{" "}
+          <ExternalLink aria-hidden="true" data-mirror="" size={15} />
         </a>
         <a
-          href={outlookHref}
-          target="_blank"
-          rel="noopener noreferrer"
           className="text-link"
+          href={links.outlookHref}
+          rel="noopener noreferrer"
+          target="_blank"
         >
-          Open in Outlook Web <ExternalLink size={15} />
+          {t("openOutlook")}{" "}
+          <ExternalLink aria-hidden="true" data-mirror="" size={15} />
         </a>
       </div>
       <output>
-        {copyStatus === "body" &&
-          "Message copied. Paste it into a new email to send it."}
-        {copyStatus === "email" && `Email address ${contact.email} copied.`}
-        {copyStatus === "subject" && "Subject line copied."}
-        {copyStatus === "failed" &&
-          "Couldn’t copy automatically. Select the text above and copy it manually."}
+        {copyStatus === "body" && t("statusBodyCopied")}
+        {copyStatus === "email" &&
+          t("statusEmailCopied", { email: contact.email })}
+        {copyStatus === "subject" && t("statusSubjectCopied")}
+        {copyStatus === "failed" && t("statusCopyFailed")}
       </output>
       <div className="after-send">
-        <h3>What happens after you send</h3>
+        <h3>{t("afterSendHeading")}</h3>
         <p>
-          Once you send from your own inbox, our Kathmandu team reviews your
-          dates and questions and replies directly with route options and an
-          itemised quote. You can also call us on{" "}
+          {afterSendBefore}
           <a href={`tel:${contact.phone.replaceAll(" ", "")}`}>
-            {contact.phone}
+            <BdiLtr>{contact.phone}</BdiLtr>
           </a>
-          .
+          {afterSendAfter}
         </p>
       </div>
       <Button
-        type="button"
-        variant="link"
         className="min-h-11 px-1"
         onClick={onEdit}
+        type="button"
+        variant="link"
       >
-        Edit enquiry
+        {t("editEnquiry")}
       </Button>
     </div>
   );
 };
-
-interface BuiltDraft {
-  subject: string;
-  body: string;
-}
 
 const noop = () => {
   // Hydration status is static after mount.
@@ -253,22 +347,32 @@ const EnquiryShell = ({
   defaultSubject,
   ready = true,
   primaryFieldRef,
-  buildDraft,
+  collectInput,
   children,
 }: {
   defaultSubject: string;
   ready?: boolean;
   primaryFieldRef: RefObject<HTMLInputElement | null>;
-  buildDraft: (form: FormData) => BuiltDraft;
+  collectInput: (form: FormData) => EnquiryInput;
   children: ReactNode;
 }) => {
+  const rawLocale = useLocale();
+  const locale: SiteLocale = isSiteLocale(rawLocale) ? rawLocale : "en";
+  const t = useTranslations("Planner");
+  const localTemplates = useDraftTemplates();
   const hydrated = useHydrated();
   const isReady = ready && hydrated;
   const [step, setStep] = useState<"build" | "review">("build");
+
+  const [draftFormat, setDraftFormat] = useState<EnquiryFormatMode>(() =>
+    locale === "en" ? "local" : "english-header"
+  );
+
   const [message, setMessage] = useState("");
   const [subject, setSubject] = useState(defaultSubject);
   const [copyStatus, setCopyStatus] = useState<CopyState>(null);
 
+  const lastInput = useRef<EnquiryInput | null>(null);
   const preview = useRef<HTMLHeadingElement>(null);
   const restoreField = useRef(false);
   const copyTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
@@ -313,30 +417,56 @@ const EnquiryShell = ({
     }
   };
 
+  const handleFormatChange = (nextFormat: EnquiryFormatMode) => {
+    setDraftFormat(nextFormat);
+
+    if (lastInput.current === null) {
+      return;
+    }
+
+    const regenerated = buildEnquiryDraft({
+      input: lastInput.current,
+      locale,
+      format: nextFormat,
+      localTemplates,
+    });
+
+    clearCopyTimer();
+    setSubject(regenerated.subject);
+    setMessage(regenerated.body);
+    setCopyStatus(null);
+  };
+
   return (
     <div className="planner-panel">
-      <ol className="form-progress" aria-label="Enquiry steps">
+      <ol aria-label={t("stepsAria")} className="form-progress">
         <li aria-current={step === "review" ? "false" : "step"}>
-          1. Build your draft
+          {t("step1")}
         </li>
         <li aria-current={step === "review" ? "step" : "false"}>
-          2. Check &amp; open in email
+          {t("step2")}
         </li>
       </ol>
-      <noscript>
-        Please email or call the Boudha office above. The draft builder needs
-        JavaScript.
-      </noscript>
+      <noscript>{t("noscript")}</noscript>
       <Activity mode={step === "review" ? "hidden" : "visible"}>
         <ViewTransition default="none" enter="fade-in" exit="fade-out">
           <form
             method="post"
             onSubmit={(event) => {
               event.preventDefault();
-              const next = buildDraft(new FormData(event.currentTarget));
+              const input = collectInput(new FormData(event.currentTarget));
+              lastInput.current = input;
+
+              const next = buildEnquiryDraft({
+                input,
+                locale,
+                format: draftFormat,
+                localTemplates,
+              });
+
               clearCopyTimer();
               startTransition(() => {
-                setSubject(next.subject.replaceAll(/[\r\n]+/gu, " "));
+                setSubject(next.subject);
                 setMessage(next.body);
                 setCopyStatus(null);
                 setStep("review");
@@ -346,16 +476,14 @@ const EnquiryShell = ({
             <fieldset disabled={!isReady}>
               <FieldGroup>{children}</FieldGroup>
             </fieldset>
-            <p>
-              Next step opens an editable preview here—nothing is sent from this
-              website.
-            </p>
+            <p>{t("nextStepNote")}</p>
             <Button
+              className="cta cta-accent"
               disabled={!isReady}
               type="submit"
-              className="cta cta-accent"
             >
-              Preview email draft <ArrowRight />
+              {t("previewButton")}{" "}
+              <ArrowRight aria-hidden="true" data-mirror="" />
             </Button>
           </form>
         </ViewTransition>
@@ -363,10 +491,12 @@ const EnquiryShell = ({
       {step === "review" && (
         <ViewTransition default="none" enter="slide-up" exit="slide-down">
           <DraftPreview
-            headingRef={preview}
-            subject={subject}
-            message={message}
             copyStatus={copyStatus}
+            draftFormat={draftFormat}
+            headingRef={preview}
+            locale={locale}
+            message={message}
+            onChangeFormat={handleFormatChange}
             onChangeMessage={(next) => {
               clearCopyTimer();
               setMessage(next);
@@ -381,6 +511,7 @@ const EnquiryShell = ({
                 setMessage("");
               });
             }}
+            subject={subject}
           />
         </ViewTransition>
       )}
@@ -391,294 +522,424 @@ const EnquiryShell = ({
 const NameAndNotesFields = ({
   detailsLabel,
   placeholder,
-  notes,
+  defaultName,
+  defaultNotes,
+  hasStarterNotes,
+  draftKey,
 }: {
   detailsLabel: string;
   placeholder: string;
-  notes?: string;
-}) => (
-  <>
-    <Field>
-      <FieldLabel>Your name</FieldLabel>
-      <Input
-        required
-        pattern=".*\S.*"
-        name="name"
-        autoComplete="name"
-        maxLength={80}
-      />
-      <FieldError />
-    </Field>
-    <Field>
-      <FieldLabel>
-        {detailsLabel} <span>(Optional)</span>
-      </FieldLabel>
-      <Textarea
-        rows={notes !== undefined && notes.length > 135 ? 6 : 4}
-        name="notes"
-        defaultValue={notes}
-        maxLength={2000}
-        placeholder={placeholder}
-        onKeyDown={submitOnShortcut}
-      />
-      {Boolean(notes) && (
-        <FieldDescription className="field-hint">
-          Pre-filled with a starter question—edit or replace it with your own
-          questions.
-        </FieldDescription>
-      )}
-      <FieldError />
-    </Field>
-  </>
-);
+  defaultName: string;
+  defaultNotes: string;
+  hasStarterNotes: boolean;
+  draftKey: string;
+}) => {
+  const t = useTranslations("Planner");
 
-const tripModeConfig = (mode: TripMode) => {
-  if (mode === "guide") {
-    return {
-      subject: "Guide enquiry",
-      hint: "A route or region",
-      details: "Questions for the guide",
-      example: "Route experience, languages or pacing preferences",
-      includeQuoteLine: false,
-    };
-  }
+  return (
+    <>
+      <Field>
+        <FieldLabel>{t("yourName")}</FieldLabel>
+        <Input
+          autoComplete="name"
+          defaultValue={defaultName}
+          dir="auto"
+          maxLength={80}
+          name="name"
+          onChange={(event) => {
+            updatePlannerDraftField(
+              draftKey,
+              "name",
+              event.currentTarget.value,
+              true
+            );
+          }}
+          pattern=".*\S.*"
+          required
+        />
+        <RequiredTextFieldErrors />
+      </Field>
+      <Field>
+        <FieldLabel>
+          {detailsLabel} <span>{t("optionalTag")}</span>
+        </FieldLabel>
+        <Textarea
+          defaultValue={defaultNotes}
+          dir="auto"
+          maxLength={2000}
+          name="notes"
+          onChange={(event) => {
+            updatePlannerDraftField(
+              draftKey,
+              "notes",
+              event.currentTarget.value,
+              true
+            );
+          }}
+          onKeyDown={submitOnShortcut}
+          placeholder={placeholder}
+          rows={defaultNotes.length > 135 ? 6 : 4}
+        />
+        {hasStarterNotes && (
+          <FieldDescription className="field-hint">
+            {t("notesPreFilledHint")}
+          </FieldDescription>
+        )}
+        <OptionalNotesFieldErrors />
+      </Field>
+    </>
+  );
+};
 
-  if (mode === "custom") {
-    return {
-      subject: "Custom trip",
-      hint: "A route, region or custom idea",
-      details: "Questions or trip notes",
-      example:
-        "Days available, walking pace, lodge preferences and indicative budget",
-      includeQuoteLine: true,
-    };
-  }
+const collectPartnerInput = (form: FormData): EnquiryInput => ({
+  kind: "partner",
+  organisation: readFormText(form, "organisation"),
+  role: readFormText(form, "role"),
+  country: readFormText(form, "country"),
+  name: readFormText(form, "name"),
+  notes: readFormText(form, "notes"),
+});
+
+const collectCommunityInput = (form: FormData): EnquiryInput => ({
+  kind: "community",
+  topic: readFormText(form, "topic"),
+  name: readFormText(form, "name"),
+  notes: readFormText(form, "notes"),
+});
+
+const resolveTripDraftDefaults = (
+  draftKey: string,
+  initial: string | undefined,
+  notes: string | undefined
+) => {
+  const savedDraft = readPlannerDraft(draftKey);
+  const editedFields = new Set(savedDraft?.editedFields);
 
   return {
-    subject: "Trip enquiry",
-    hint: "A route, region or custom idea",
-    details: "Questions or trip notes",
-    example: "Your experience, preferred pace or questions for our team",
-    includeQuoteLine: true,
+    trip: editedFields.has("trip")
+      ? (savedDraft?.fields.trip ?? "")
+      : (initial ?? ""),
+    dates: editedFields.has("dates") ? (savedDraft?.fields.dates ?? "") : "",
+    group: editedFields.has("group") ? (savedDraft?.fields.group ?? "2") : "2",
+    name: editedFields.has("name") ? (savedDraft?.fields.name ?? "") : "",
+    notes: editedFields.has("notes")
+      ? (savedDraft?.fields.notes ?? "")
+      : (notes ?? ""),
   };
 };
 
 export const TripEnquiryForm = ({
   mode = "trip",
   initial,
+  canonicalInitial,
   notes,
+  draftKey,
   ready = true,
 }: {
-  mode?: TripMode;
+  mode?: TripEnquiryMode;
   initial?: string;
+  canonicalInitial?: string;
   notes?: string;
+  draftKey?: string;
   ready?: boolean;
 }) => {
+  const t = useTranslations("Planner");
   const primaryField = useRef<HTMLInputElement>(null);
-  const config = tripModeConfig(mode);
+  const resolvedDraftKey = draftKey ?? `trip:${mode}`;
+  const restored = resolveTripDraftDefaults(resolvedDraftKey, initial, notes);
 
-  const buildDraft = (form: FormData): BuiltDraft => {
-    const tripTopic = readFormText(form, "trip");
-    const noteLine = readFormText(form, "notes");
+  const config = (() => {
+    if (mode === "guide") {
+      return {
+        subject: t("draft.subjectGuide"),
+        hint: t("guideHint"),
+        details: t("guideDetails"),
+        example: t("guideExample"),
+      };
+    }
 
-    const lines = [
-      "Hello Frontier Treks,",
-      "",
-      `I’m interested in ${tripTopic}.`,
-      `Travel dates: ${readFormText(form, "dates")}`,
-      `Group size: ${readFormText(form, "group")}`,
-      ...(noteLine ? ["", noteLine] : []),
-      ...(config.includeQuoteLine
-        ? [
-            "",
-            "Could you send a suggested day-by-day itinerary, guide availability and an itemised written quote?",
-          ]
-        : []),
-      "",
-      readFormText(form, "name"),
-    ];
+    if (mode === "custom") {
+      return {
+        subject: t("draft.subjectCustom"),
+        hint: t("customHint"),
+        details: t("customDetails"),
+        example: t("customExample"),
+      };
+    }
 
     return {
-      subject: tripTopic ? `${config.subject}: ${tripTopic}` : config.subject,
-      body: lines.join("\n"),
+      subject: t("draft.subjectTrip"),
+      hint: t("tripHint"),
+      details: t("tripDetails"),
+      example: t("tripExample"),
+    };
+  })();
+
+  const collectInput = (form: FormData): EnquiryInput => {
+    const topic = readFormText(form, "trip");
+
+    const useCanonical =
+      canonicalInitial !== undefined &&
+      initial !== undefined &&
+      topic === initial.trim();
+
+    return {
+      kind: "trip",
+      mode,
+      topic,
+      canonicalTopic: useCanonical ? canonicalInitial : undefined,
+      dates: readFormText(form, "dates"),
+      group: readFormText(form, "group"),
+      name: readFormText(form, "name"),
+      notes: readFormText(form, "notes"),
     };
   };
 
   return (
     <EnquiryShell
+      collectInput={collectInput}
       defaultSubject={config.subject}
-      ready={ready}
       primaryFieldRef={primaryField}
-      buildDraft={buildDraft}
+      ready={ready}
     >
       <Field>
-        <FieldLabel>Trip or destination</FieldLabel>
+        <FieldLabel>{t("tripOrDestination")}</FieldLabel>
         <Input
-          ref={primaryField}
-          required
-          pattern=".*\S.*"
+          defaultValue={restored.trip}
+          dir="auto"
           maxLength={140}
           name="trip"
-          defaultValue={initial}
+          onChange={(event) => {
+            updatePlannerDraftField(
+              resolvedDraftKey,
+              "trip",
+              event.currentTarget.value,
+              true
+            );
+          }}
+          pattern=".*\S.*"
           placeholder={config.hint}
+          ref={primaryField}
+          required
         />
-        <FieldError />
+        <RequiredTextFieldErrors />
       </Field>
       <div className="field-row">
         <Field>
-          <FieldLabel>Travel dates</FieldLabel>
+          <FieldLabel>{t("travelDates")}</FieldLabel>
           <Input
-            required
-            pattern=".*\S.*"
-            name="dates"
+            defaultValue={restored.dates}
+            dir="auto"
             maxLength={70}
-            placeholder="e.g. Spring (April), Autumn (October) or flexible"
+            name="dates"
+            onChange={(event) => {
+              updatePlannerDraftField(
+                resolvedDraftKey,
+                "dates",
+                event.currentTarget.value,
+                true
+              );
+            }}
+            pattern=".*\S.*"
+            placeholder={t("travelDatesPlaceholder")}
+            required
           />
-          <FieldError />
+          <RequiredTextFieldErrors />
         </Field>
         <Field>
-          <FieldLabel>Group size</FieldLabel>
+          <FieldLabel>{t("groupSize")}</FieldLabel>
           <Input
-            required
+            defaultValue={restored.group}
+            dir="ltr"
             max={999}
-            name="group"
-            type="number"
             min={1}
+            name="group"
+            onChange={(event) => {
+              updatePlannerDraftField(
+                resolvedDraftKey,
+                "group",
+                event.currentTarget.value,
+                true
+              );
+            }}
+            required
             step={1}
-            defaultValue="2"
+            type="number"
           />
-          <FieldError />
+          <GroupSizeFieldErrors />
         </Field>
       </div>
       <NameAndNotesFields
+        defaultName={restored.name}
+        defaultNotes={restored.notes}
         detailsLabel={config.details}
+        draftKey={resolvedDraftKey}
+        hasStarterNotes={Boolean(notes)}
         placeholder={config.example}
-        notes={notes}
       />
     </EnquiryShell>
   );
 };
 
-const buildPartnerDraft = (form: FormData): BuiltDraft => {
-  const organisation = readFormText(form, "organisation");
-  const noteLine = readFormText(form, "notes");
-
-  const lines = [
-    "Hello Frontier Treks,",
-    "",
-    `Organisation: ${organisation}`,
-    `Role: ${readFormText(form, "role")}`,
-    `Country: ${readFormText(form, "country")}`,
-    "I would like to discuss working together.",
-    ...(noteLine ? ["", noteLine] : []),
-    "",
-    readFormText(form, "name"),
-  ];
-
-  return {
-    subject: organisation
-      ? `Travel partnership: ${organisation}`
-      : "Travel partnership",
-    body: lines.join("\n"),
-  };
-};
-
-export const PartnerEnquiryForm = () => {
+export const PartnerEnquiryForm = ({
+  draftKey = "purpose:partner",
+}: {
+  draftKey?: string;
+}) => {
+  const t = useTranslations("Planner");
   const primaryField = useRef<HTMLInputElement>(null);
+
+  const savedDraft = readPlannerDraft(draftKey);
+  const editedFields = new Set(savedDraft?.editedFields);
+
+  const restored = {
+    organisation: editedFields.has("organisation")
+      ? (savedDraft?.fields.organisation ?? "")
+      : "",
+    role: editedFields.has("role") ? (savedDraft?.fields.role ?? "") : "",
+    country: editedFields.has("country")
+      ? (savedDraft?.fields.country ?? "")
+      : "",
+    name: editedFields.has("name") ? (savedDraft?.fields.name ?? "") : "",
+    notes: editedFields.has("notes") ? (savedDraft?.fields.notes ?? "") : "",
+  };
 
   return (
     <EnquiryShell
-      defaultSubject="Travel partnership"
+      collectInput={collectPartnerInput}
+      defaultSubject={t("draft.subjectPartner")}
       primaryFieldRef={primaryField}
-      buildDraft={buildPartnerDraft}
     >
       <Field>
-        <FieldLabel>Organisation</FieldLabel>
+        <FieldLabel>{t("organisation")}</FieldLabel>
         <Input
-          ref={primaryField}
-          required
-          pattern=".*\S.*"
+          defaultValue={restored.organisation}
+          dir="auto"
           maxLength={140}
           name="organisation"
-          placeholder="Agency, church, school or club name"
+          onChange={(event) => {
+            updatePlannerDraftField(
+              draftKey,
+              "organisation",
+              event.currentTarget.value,
+              true
+            );
+          }}
+          pattern=".*\S.*"
+          placeholder={t("organisationPlaceholder")}
+          ref={primaryField}
+          required
         />
-        <FieldError />
+        <RequiredTextFieldErrors />
       </Field>
       <div className="field-row">
         <Field>
-          <FieldLabel>Your role</FieldLabel>
+          <FieldLabel>{t("yourRole")}</FieldLabel>
           <Input
-            required
-            pattern=".*\S.*"
-            name="role"
+            defaultValue={restored.role}
+            dir="auto"
             maxLength={70}
-            placeholder="Job title"
+            name="role"
+            onChange={(event) => {
+              updatePlannerDraftField(
+                draftKey,
+                "role",
+                event.currentTarget.value,
+                true
+              );
+            }}
+            pattern=".*\S.*"
+            placeholder={t("yourRolePlaceholder")}
+            required
           />
-          <FieldError />
+          <RequiredTextFieldErrors />
         </Field>
         <Field>
-          <FieldLabel>Country</FieldLabel>
+          <FieldLabel>{t("country")}</FieldLabel>
           <Input
-            required
-            name="country"
             autoComplete="country-name"
+            defaultValue={restored.country}
+            dir="auto"
             maxLength={60}
+            name="country"
+            onChange={(event) => {
+              updatePlannerDraftField(
+                draftKey,
+                "country",
+                event.currentTarget.value,
+                true
+              );
+            }}
             pattern=".*\S.*"
+            required
           />
-          <FieldError />
+          <RequiredTextFieldErrors />
         </Field>
       </div>
       <NameAndNotesFields
-        detailsLabel="What would you like us to arrange?"
-        placeholder="Group size, preferred dates, support needed and any ground logistics"
+        defaultName={restored.name}
+        defaultNotes={restored.notes}
+        detailsLabel={t("partnerDetailsLabel")}
+        draftKey={draftKey}
+        hasStarterNotes={false}
+        placeholder={t("partnerDetailsPlaceholder")}
       />
     </EnquiryShell>
   );
 };
 
-const buildCommunityDraft = (form: FormData): BuiltDraft => {
-  const topic = readFormText(form, "topic");
-  const noteLine = readFormText(form, "notes");
-
-  const lines = [
-    "Hello Frontier Treks,",
-    "",
-    `I would like to learn more about ${topic}.`,
-    ...(noteLine ? ["", noteLine] : []),
-    "",
-    readFormText(form, "name"),
-  ];
-
-  return {
-    subject: topic ? `Community work: ${topic}` : "Community work",
-    body: lines.join("\n"),
-  };
-};
-
-export const CommunityEnquiryForm = () => {
+export const CommunityEnquiryForm = ({
+  draftKey = "purpose:community",
+}: {
+  draftKey?: string;
+}) => {
+  const t = useTranslations("Planner");
   const primaryField = useRef<HTMLInputElement>(null);
+
+  const savedDraft = readPlannerDraft(draftKey);
+  const editedFields = new Set(savedDraft?.editedFields);
+
+  const restored = {
+    topic: editedFields.has("topic") ? (savedDraft?.fields.topic ?? "") : "",
+    name: editedFields.has("name") ? (savedDraft?.fields.name ?? "") : "",
+    notes: editedFields.has("notes") ? (savedDraft?.fields.notes ?? "") : "",
+  };
 
   return (
     <EnquiryShell
-      defaultSubject="Community work"
+      collectInput={collectCommunityInput}
+      defaultSubject={t("draft.subjectCommunity")}
       primaryFieldRef={primaryField}
-      buildDraft={buildCommunityDraft}
     >
       <Field>
-        <FieldLabel>Project or topic</FieldLabel>
+        <FieldLabel>{t("projectOrTopic")}</FieldLabel>
         <Input
-          ref={primaryField}
-          required
-          pattern=".*\S.*"
+          defaultValue={restored.topic}
+          dir="auto"
           maxLength={140}
           name="topic"
-          placeholder="Education, training or another topic"
+          onChange={(event) => {
+            updatePlannerDraftField(
+              draftKey,
+              "topic",
+              event.currentTarget.value,
+              true
+            );
+          }}
+          pattern=".*\S.*"
+          placeholder={t("projectOrTopicPlaceholder")}
+          ref={primaryField}
+          required
         />
-        <FieldError />
+        <RequiredTextFieldErrors />
       </Field>
       <NameAndNotesFields
-        detailsLabel="Your question"
-        placeholder="Which community projects are active in Bhotkhola?"
+        defaultName={restored.name}
+        defaultNotes={restored.notes}
+        detailsLabel={t("communityDetailsLabel")}
+        draftKey={draftKey}
+        hasStarterNotes={false}
+        placeholder={t("communityDetailsPlaceholder")}
       />
     </EnquiryShell>
   );
@@ -686,20 +947,31 @@ export const CommunityEnquiryForm = () => {
 
 export const ShortlistTripPlanner = ({
   plannerTrips,
+  draftKey = "shortlist:browser",
 }: {
   plannerTrips: PlannerTrip[];
+  draftKey?: string;
 }) => {
+  const rawLocale = useLocale();
+  const locale: SiteLocale = isSiteLocale(rawLocale) ? rawLocale : "en";
+  const t = useTranslations("Planner");
   const snapshot = useSavedSnapshot();
   const saved = new Set(snapshot?.split(",").filter(Boolean));
   const selected = plannerTrips.filter(({ slug }) => saved.has(slug));
-  const { initial, notes } = describeShortlist(selected);
+
+  const { initial, canonicalInitial, notes } = describeShortlist(selected, {
+    locale,
+    formatCompareNotes: (list) => t("shortlistCompareNotes", { list }),
+  });
 
   return (
     <TripEnquiryForm
-      key={snapshot === null ? "pending" : "ready"}
-      ready={snapshot !== null}
+      canonicalInitial={canonicalInitial}
+      draftKey={draftKey}
       initial={initial}
+      key={`${locale}:${snapshot === null ? "pending" : "ready"}`}
       notes={notes}
+      ready={snapshot !== null}
     />
   );
 };

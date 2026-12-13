@@ -5,20 +5,22 @@ import { headers } from "next/headers";
 import { notFound } from "next/navigation";
 import type { ReactNode } from "react";
 
+import { BdiLtr } from "@/components/bdi-ltr";
 import { MotionBody } from "@/components/motion-input";
-import { RouteSearch } from "@/components/route-search";
 import { SavedFeedback } from "@/components/saved-trips";
-import { SiteNavigation, Wordmark } from "@/components/site-navigation";
+import { Wordmark } from "@/components/site-navigation";
+import { getLocalizedCollateral } from "@/i18n/catalog";
 import { getLocaleFontClassName } from "@/i18n/fonts";
 import { getLocaleConfig, siteLocales } from "@/i18n/locales";
 import { Link } from "@/i18n/navigation";
 import { pickMessages } from "@/i18n/pick-messages";
 import { routing } from "@/i18n/routing";
 import { contact } from "@/lib/contact";
+import { planningBriefPath } from "@/lib/i18n/alternates";
 import {
   getReviewMetadataBase,
+  getSocialImage,
   noIndexMetadata,
-  socialImage,
 } from "@/lib/page-metadata";
 import { canIndexSite, getSiteOrigin } from "@/lib/site";
 
@@ -32,6 +34,15 @@ export const generateStaticParams = () =>
 
 const renderEmphasis = (chunks: ReactNode) => <em>{chunks}</em>;
 
+const shellNamespaces = [
+  "Common",
+  "Navigation",
+  "LocaleSwitcher",
+  "Search",
+  "SavedToast",
+  "Error",
+] as const;
+
 export const generateMetadata = async ({
   params,
 }: {
@@ -43,7 +54,11 @@ export const generateMetadata = async ({
     return { robots: noIndexMetadata };
   }
 
-  const t = await getTranslations({ locale, namespace: "Layout" });
+  const [t, collateral] = await Promise.all([
+    getTranslations({ locale, namespace: "Layout" }),
+    getLocalizedCollateral(locale),
+  ]);
+
   const siteOrigin = getSiteOrigin();
 
   let metadataBase = siteOrigin === null ? null : new URL(siteOrigin);
@@ -53,6 +68,8 @@ export const generateMetadata = async ({
     metadataBase = getReviewMetadataBase(requestHeaders.get("host"));
   }
 
+  const image = getSocialImage(locale, collateral.shareCard.socialAlt);
+
   return {
     title: {
       default: "Frontier Treks",
@@ -61,19 +78,21 @@ export const generateMetadata = async ({
     description: t("siteDescription"),
     metadataBase,
     robots: canIndexSite() ? { index: true, follow: true } : noIndexMetadata,
-    openGraph: metadataBase === null ? undefined : { images: [socialImage] },
+    openGraph: metadataBase === null ? undefined : { images: [image] },
     twitter:
       metadataBase === null
         ? undefined
-        : { card: "summary_large_image", images: [socialImage] },
+        : { card: "summary_large_image", images: [image] },
   };
 };
 
 export default async function SiteLayout({
   children,
+  header,
   params,
 }: Readonly<{
   children: ReactNode;
+  header: ReactNode;
   params: Promise<{ locale: string }>;
 }>) {
   const { locale } = await params;
@@ -83,9 +102,13 @@ export default async function SiteLayout({
   }
 
   const localeConfig = getLocaleConfig(locale);
-  const messages = await getMessages();
-  const t = await getTranslations("Layout");
-  const clientMessages = pickMessages(messages, ["Layout", "Error"]);
+
+  const [messages, t] = await Promise.all([
+    getMessages({ locale }),
+    getTranslations({ locale, namespace: "Layout" }),
+  ]);
+
+  const clientMessages = pickMessages(messages, shellNamespaces);
 
   return (
     <html
@@ -94,11 +117,11 @@ export default async function SiteLayout({
       lang={localeConfig.bcp47}
     >
       <MotionBody>
-        <NextIntlClientProvider messages={clientMessages}>
+        <NextIntlClientProvider locale={locale} messages={clientMessages}>
           <a className="skip-link" href="#main-content">
             {t("skipToContent")}
           </a>
-          <SiteNavigation search={<RouteSearch />} />
+          {header}
           <main id="main-content" tabIndex={-1}>
             {children}
           </main>
@@ -128,11 +151,9 @@ export default async function SiteLayout({
                 <div>
                   <Wordmark />
                   <p>
-                    <bdi dir="ltr">
-                      Frontier Treks &amp; Expedition Pvt. Ltd.
-                    </bdi>
+                    <BdiLtr>Frontier Treks &amp; Expedition Pvt. Ltd.</BdiLtr>
                     <br />
-                    <bdi dir="ltr">{contact.address}</bdi>
+                    <BdiLtr>{contact.address}</BdiLtr>
                   </p>
                 </div>
                 <nav aria-label={t("exploreNavLabel")}>
@@ -181,19 +202,21 @@ export default async function SiteLayout({
                   >
                     {t("navCustomItineraries")}
                   </Link>
-                  <a download href="/planning-brief.pdf">
+                  <a download href={planningBriefPath(locale)}>
                     {t("navPlanningSheet")}
                   </a>
                   <a href={`mailto:${contact.email}`}>
-                    <bdi dir="ltr">{contact.email}</bdi>
+                    <BdiLtr>{contact.email}</BdiLtr>
                   </a>
                   <a href={`tel:${contact.phone.replaceAll(" ", "")}`}>
-                    <bdi dir="ltr">{contact.phone}</bdi>
+                    <BdiLtr>{contact.phone}</BdiLtr>
                   </a>
                 </div>
               </div>
               <div className="fine-print">
-                <span>© Frontier Treks</span>
+                <span>
+                  <BdiLtr>© Frontier Treks</BdiLtr>
+                </span>
                 <Link
                   href="/discover/partnerships"
                   transitionTypes={["reading"]}

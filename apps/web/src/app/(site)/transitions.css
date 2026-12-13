@@ -53,6 +53,10 @@
 ::view-transition-old(.nav-back) {
   --slide-offset: 10px;
 }
+:root[dir="rtl"]::view-transition-new(.nav-forward),
+:root[dir="rtl"]::view-transition-old(.nav-back) {
+  --slide-offset: -10px;
+}
 ::view-transition-old(.nav-back) {
   animation:
     var(--crossfade) reverse,
@@ -79,6 +83,9 @@
   animation: none;
   object-fit: none;
   object-position: left top;
+}
+:root[dir="rtl"]::view-transition-new(.same-row) {
+  object-position: right top;
 }
 
 ::view-transition-group(persistent-nav) {
@@ -146,6 +153,9 @@ body:not(:has(.hero)) .site-header {
   object-fit: none;
   object-position: left bottom;
   animation: 130ms ease-out 110ms both fade;
+}
+:root[dir="rtl"]::view-transition-new(.guide-caption) {
+  object-position: right bottom;
 }
 :root[data-keyboard]::view-transition-group(*),
 :root[data-keyboard]::view-transition-image-pair(*),

@@ -9,8 +9,8 @@ import {
   Link2,
   Trash2,
 } from "lucide-react";
+import { useLocale, useTranslations } from "next-intl";
 import Image from "next/image";
-import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 
@@ -24,26 +24,22 @@ import {
 } from "@/components/saved-trips";
 import { Button } from "@/components/ui/button";
 import { Empty, EmptyHeader } from "@/components/ui/empty";
-import { locationName } from "@/lib/region-constants";
+import { isSiteLocale, toLocalePath } from "@/i18n/locales";
+import type { SiteLocale } from "@/i18n/locales";
+import { Link } from "@/i18n/navigation";
+import { planningBriefPath } from "@/lib/i18n/alternates";
 import { photoPath, planPath, tripPath } from "@/lib/trip-paths";
 import type { SavedTripSummary } from "@/lib/trip-paths";
 
 const summariseList = (entries: string[], fallback: string) =>
   entries.length ? entries.slice(0, 4).join(" · ") : fallback;
 
-const shortlistNote = (viewingShared: boolean, count: number) => {
-  if (viewingShared) {
-    return "Compare these routes side by side, or send them to our Kathmandu team for a tailored comparison.";
-  }
-
-  if (count === 1) {
-    return "Saved in this browser. Save a second route to compare inclusions, heights and pace side by side.";
-  }
-
-  return "Saved in this browser. Compare routes side by side, share this list with your group, or ask our Kathmandu team to compare them for your dates.";
-};
-
 export const SavedList = ({ catalog }: { catalog: SavedTripSummary[] }) => {
+  const rawLocale = useLocale();
+  const locale: SiteLocale = isSiteLocale(rawLocale) ? rawLocale : "en";
+  const t = useTranslations("SavedPage");
+  const tToast = useTranslations("SavedToast");
+  const tCommon = useTranslations("Common");
   const rail = useRef<HTMLDivElement>(null);
   const snapshot = useSavedSnapshot();
   const searchParams = useSearchParams();
@@ -79,7 +75,7 @@ export const SavedList = ({ catalog }: { catalog: SavedTripSummary[] }) => {
   };
 
   if (snapshot === null) {
-    return <output>Loading your saved trips…</output>;
+    return <output>{t("loading")}</output>;
   }
 
   const sharedSlugs = new Set(
@@ -104,7 +100,10 @@ export const SavedList = ({ catalog }: { catalog: SavedTripSummary[] }) => {
       return;
     }
 
-    const step = columns[1].offsetLeft - columns[0].offsetLeft;
+    const step =
+      columns[1].getBoundingClientRect().left -
+      columns[0].getBoundingClientRect().left;
+
     rail.current?.scrollBy({ left: step * direction });
   };
 
@@ -122,9 +121,12 @@ export const SavedList = ({ catalog }: { catalog: SavedTripSummary[] }) => {
   };
 
   const copyShareLink = async () => {
-    const url = `${window.location.origin}/saved?trips=${items
-      .map((trip) => trip.slug)
-      .join(",")}`;
+    const sharePath = toLocalePath(
+      `/saved?trips=${items.map((trip) => trip.slug).join(",")}`,
+      locale
+    );
+
+    const url = `${window.location.origin}${sharePath}`;
 
     try {
       await navigator.clipboard.writeText(url);
@@ -138,70 +140,74 @@ export const SavedList = ({ catalog }: { catalog: SavedTripSummary[] }) => {
     ? `/plan?shortlist=1&trips=${items.map((trip) => trip.slug).join(",")}`
     : "/plan?shortlist=1";
 
+  const getShortlistNote = () => {
+    if (viewingShared) {
+      return t("noteShared");
+    }
+
+    if (items.length === 1) {
+      return t("noteSingle");
+    }
+
+    return t("noteMultiple");
+  };
+
   return items.length ? (
     <>
-      <h2 className="sr-only">Your shortlist</h2>
+      <h2 className="sr-only">{t("yourShortlistSr")}</h2>
       {viewingShared && (
         <div className="shared-banner">
-          <p>
-            Viewing a shared shortlist of {items.length}{" "}
-            {items.length === 1 ? "trip" : "trips"}.
-          </p>
+          <p>{t("sharedBanner", { count: items.length })}</p>
           <Button
-            variant="outline"
             className="min-h-11 px-4"
             onClick={() => {
               writeSavedSlugs(items.map((trip) => trip.slug));
               showTransientStatus("saved");
             }}
+            variant="outline"
           >
-            {shareStatus === "saved"
-              ? "Saved to this browser"
-              : "Save to this browser"}
+            {shareStatus === "saved" ? t("savedToBrowser") : t("saveToBrowser")}
           </Button>
         </div>
       )}
       <div className="shortlist-head">
-        <p className="saved-note">
-          {shortlistNote(viewingShared, items.length)}
-        </p>
+        <p className="saved-note">{getShortlistNote()}</p>
         <div className="shortlist-actions">
           <Link
             className="cta cta-accent"
-            transitionTypes={["nav-forward"]}
             href={shortlistPlanHref}
+            transitionTypes={["nav-forward"]}
           >
-            {items.length === 1 ? "Ask about this trip" : "Compare by email"}{" "}
-            <ArrowRight size={18} />
+            {items.length === 1 ? t("askAboutTrip") : t("compareByEmail")}{" "}
+            <ArrowRight aria-hidden="true" data-mirror="" size={18} />
           </Link>
           <Button
-            variant="outline"
             className="shortlist-tool"
             onClick={copyShareLink}
+            variant="outline"
           >
             {shareStatus === "copied" ? (
               <>
-                <Check size={16} /> Link copied
+                <Check aria-hidden="true" size={16} /> {t("linkCopied")}
               </>
             ) : (
               <>
-                <Link2 size={16} /> Copy share link
+                <Link2 aria-hidden="true" size={16} /> {t("copyShareLink")}
               </>
             )}
           </Button>
           {!viewingShared && (
             <Button
-              variant="ghost"
               className="shortlist-tool"
               onClick={() => {
                 const previous = localItems.map((trip) => trip.slug);
                 writeSavedSlugs([]);
                 notifySaved(
-                  `Cleared ${previous.length} saved ${previous.length === 1 ? "trip" : "trips"}`,
+                  tToast("clearedMessage", { count: previous.length }),
                   {
                     id: "shortlist",
                     action: {
-                      label: "Undo",
+                      label: tToast("undo"),
                       onAction: () => {
                         writeSavedSlugs(previous);
                       },
@@ -214,19 +220,17 @@ export const SavedList = ({ catalog }: { catalog: SavedTripSummary[] }) => {
                     ?.focus()
                 );
               }}
+              variant="ghost"
             >
-              <Trash2 size={16} /> Clear list
+              <Trash2 aria-hidden="true" size={16} /> {t("clearList")}
             </Button>
           )}
         </div>
       </div>
       <output className="share-status">
-        {shareStatus === "copied" &&
-          "Shortlist link copied. Send it to travel companions so they see the same routes."}
-        {shareStatus === "saved" &&
-          "Saved these trips to this browser so you can return to them anytime."}
-        {shareStatus === "failed" &&
-          "Couldn’t copy the link. Copy the address from your browser bar instead."}
+        {shareStatus === "copied" && t("statusCopied")}
+        {shareStatus === "saved" && t("statusSaved")}
+        {shareStatus === "failed" && t("statusFailed")}
       </output>
       {items.length > 2 && (
         <div
@@ -234,57 +238,58 @@ export const SavedList = ({ catalog }: { catalog: SavedTripSummary[] }) => {
             items.length === 3 ? "compare-buttons three" : "compare-buttons"
           }
         >
-          <span>Compare {items.length} trips</span>
+          <span>{t("compareCount", { count: items.length })}</span>
           <Button
-            size="icon"
-            variant="outline"
-            aria-label="Show previous trips"
+            aria-label={t("showPrevious")}
             onClick={() => {
               move(-1);
             }}
-          >
-            <ArrowLeft />
-          </Button>
-          <Button
             size="icon"
             variant="outline"
-            aria-label="Show next trips"
+          >
+            <ArrowLeft aria-hidden="true" data-mirror="" />
+          </Button>
+          <Button
+            aria-label={t("showNext")}
             onClick={() => {
               move(1);
             }}
+            size="icon"
+            variant="outline"
           >
-            <ArrowRight />
+            <ArrowRight aria-hidden="true" data-mirror="" />
           </Button>
         </div>
       )}
-      <div ref={rail} className="comparison-scroll">
+      <div className="comparison-scroll" ref={rail}>
         <ul className="shortlist">
           {items.map((trip, index) => (
             <li key={trip.slug}>
               <Link
+                href={tripPath(trip)}
                 id={`saved-${trip.slug}`}
                 transitionTypes={["nav-forward", `trip-${trip.slug}`]}
-                href={tripPath(trip)}
               >
                 <SharedLandscape name={`trip-${trip.slug}`}>
                   <Image
                     alt=""
-                    width={550}
                     height={360}
-                    src={photoPath(trip.image)}
                     sizes="(max-width:680px) 44vw, 390px"
+                    src={photoPath(trip.image)}
+                    width={550}
                   />
                 </SharedLandscape>
                 <span>
-                  {locationName(trip.region)} · {trip.activity}
+                  {tCommon(`regionLocations.${trip.regionId}`)} ·{" "}
+                  {trip.activity}
                 </span>
                 <h3>
-                  {trip.name} <ArrowUpRight size={18} aria-hidden />
+                  {trip.name}{" "}
+                  <ArrowUpRight aria-hidden data-mirror="" size={18} />
                 </h3>
               </Link>
               <SaveTrip
                 name={trip.name}
-                slug={trip.slug}
                 onRemove={
                   viewingShared
                     ? undefined
@@ -292,43 +297,43 @@ export const SavedList = ({ catalog }: { catalog: SavedTripSummary[] }) => {
                         focusNeighbour(index);
                       }
                 }
+                slug={trip.slug}
               />
               <RouteFacts trip={trip}>
                 <div>
-                  <dt>Along the way</dt>
+                  <dt>{t("alongTheWay")}</dt>
                   <dd className="shortlist-copy">{trip.summary}</dd>
                 </div>
                 <div>
-                  <dt>Listed inclusions</dt>
+                  <dt>{t("listedInclusions")}</dt>
                   <dd className="shortlist-copy">
-                    {summariseList(
-                      trip.includes,
-                      "Confirmed in your written quote"
-                    )}
+                    {summariseList(trip.includes, t("confirmedInQuote"))}
                   </dd>
                 </div>
                 <div>
-                  <dt>Usually extra</dt>
+                  <dt>{t("usuallyExtra")}</dt>
                   <dd className="shortlist-copy">
-                    {summariseList(
-                      trip.excludes,
-                      "Confirmed in your written quote"
-                    )}
+                    {summariseList(trip.excludes, t("confirmedInQuote"))}
                   </dd>
                 </div>
                 <div>
-                  <dt>Ask the team</dt>
+                  <dt>{t("askTheTeam")}</dt>
                   <dd className="field-voice">{trip.question}</dd>
                 </div>
                 <div className="shortlist-plan-cell">
-                  <dt className="sr-only">Next step</dt>
+                  <dt className="sr-only">{t("nextStepSr")}</dt>
                   <dd>
                     <Link
                       className="text-link"
-                      transitionTypes={["nav-forward"]}
                       href={planPath(trip)}
+                      transitionTypes={["nav-forward"]}
                     >
-                      Plan this trip <ArrowUpRight size={17} />
+                      {t("planThisTrip")}{" "}
+                      <ArrowUpRight
+                        aria-hidden="true"
+                        data-mirror=""
+                        size={17}
+                      />
                     </Link>
                   </dd>
                 </div>
@@ -340,31 +345,30 @@ export const SavedList = ({ catalog }: { catalog: SavedTripSummary[] }) => {
       <div className="article-links">
         <Link
           className="text-link"
-          transitionTypes={["nav-back"]}
           href="/trips"
+          transitionTypes={["nav-back"]}
         >
-          Find another trip <ArrowRight size={18} />
+          {t("findAnotherTrip")}{" "}
+          <ArrowRight aria-hidden="true" data-mirror="" size={18} />
         </Link>
-        <a className="text-link" href="/planning-brief.pdf" download>
-          <FileDown size={18} /> Group planning sheet (PDF, 1 page)
+        <a className="text-link" download href={planningBriefPath(locale)}>
+          <FileDown aria-hidden="true" size={18} /> {t("planningSheetPdf")}
         </a>
       </div>
     </>
   ) : (
     <Empty className="empty-state">
       <EmptyHeader>
-        <h2>Your shortlist is empty</h2>
-        <p>
-          Select the heart on any trip to save it here and compare routes side
-          by side.
-        </p>
+        <h2>{t("emptyTitle")}</h2>
+        <p>{t("emptyBody")}</p>
         <Link
+          className="text-link"
+          href="/trips"
           id="browse-trips"
           transitionTypes={["nav-back"]}
-          href="/trips"
-          className="text-link"
         >
-          Explore trips <ArrowRight size={18} />
+          {t("exploreTrips")}{" "}
+          <ArrowRight aria-hidden="true" data-mirror="" size={18} />
         </Link>
       </EmptyHeader>
     </Empty>
