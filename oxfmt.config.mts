@@ -12,5 +12,7 @@ export default defineConfig({
     "apps/web/src/cms/migrations/**",
     "scripts/knowledge/vendor/okf/LICENSE.md",
     "apps/web/src/components/ui/LICENSE.md",
+    ".agents/skills/**",
+    "!.agents/skills/foundation-verify/**",
   ],
 });

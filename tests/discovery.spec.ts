@@ -75,7 +75,7 @@ test("switch between trip prints, save the choice and explore a region", async (
   ).toBeVisible();
   await tabs.getByRole("tab", { name: "Glacial lakes" }).click();
   await expect(
-    lakes.getByRole("button", { name: /Save Gokyo/u })
+    lakes.getByRole("button", { name: /Saved? Gokyo/u })
   ).toHaveAttribute("aria-pressed", "true");
   await lakes.getByRole("link").click();
   await expect(page).toHaveURL(/trips\/gokyo-lakes$/u);
@@ -125,7 +125,9 @@ test("use a search with no match to start a custom enquiry", async ({
     .getByRole("dialog")
     .getByRole("link", { name: "Plan a custom trip" })
     .click();
-  await expect(page.getByLabel("Anything else?")).toHaveValue(/Orchid walks/u);
+  await expect(page.getByLabel("Questions or trip notes")).toHaveValue(
+    /Orchid walks/u
+  );
 });
 
 test("move through a long shortlist with a keyboard", async ({ page }) => {
@@ -161,4 +163,46 @@ test("move through a long shortlist with a keyboard", async ({ page }) => {
     .getByRole("button", { name: "Show previous trips" })
     .press("Enter");
   await expect.poll(offset).toBeLessThanOrEqual(start + 1);
+});
+
+test("related climbs, activity guide dialog and expanded search aliases work together", async ({
+  page,
+}) => {
+  await page.goto("/trips/island-peak");
+  const related = page.locator("#related + .trip-grid");
+  await expect(related.getByRole("link", { name: /Mera Peak/u })).toBeVisible();
+  await expect(
+    related.getByRole("link", { name: /Lobuche East/u })
+  ).toBeVisible();
+
+  await page.goto("/trips");
+
+  const guideTrigger = page.getByRole("button", {
+    name: "How to read activities & grades",
+  });
+
+  await guideTrigger.click();
+
+  const guideDialog = page.getByRole("dialog", {
+    name: "How to read activities & grades",
+  });
+
+  await expect(guideDialog).toBeVisible();
+  await page.keyboard.press("Escape");
+  await expect(guideDialog).toBeHidden();
+
+  await page.getByRole("button", { name: "Search Frontier Treks" }).click();
+
+  const search = page.getByRole("combobox", {
+    name: "Search trips, regions and guides",
+  });
+
+  await search.fill("Phurpu");
+  await expect(
+    page.getByRole("dialog").getByRole("option", { name: /^Our team/u })
+  ).toBeVisible();
+  await search.fill("Bhutan");
+  await expect(
+    page.getByRole("dialog").getByRole("option", { name: /^Beyond Nepal/u })
+  ).toBeVisible();
 });

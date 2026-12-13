@@ -34,6 +34,7 @@ On Linux CI, use `bun run test:install --with-deps`. The browser suite boots a p
 
 Open a GitHub issue for proposals or reproducible bugs. For code changes, include the affected checks in your pull request. Keep example content as fixtures and remove credentials or private data from submissions. See [SECURITY.md](SECURITY.md) for private reporting.
 
+- [Brand and messaging guide](docs/brand-and-messaging.md) and [independent research archive](docs/research/README.md)
 - [Source map](docs/source-routes.csv) and [current checks](docs/verification.md)
 - [Earlier two-pass delivery and verification](docs/pass-2.md#delivery-evidence)
 - [Communication templates and exports](collateral/README.md)

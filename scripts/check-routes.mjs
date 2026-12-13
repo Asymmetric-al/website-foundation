@@ -11,6 +11,57 @@ import { trips, tripPath } from "../apps/web/src/lib/trips.ts";
 const origin = new URL(process.argv[2] ?? "http://127.0.0.1:3100");
 const canonical = process.argv.at(3);
 
+/**
+ * @param {string | null} raw JSON-LD script text content.
+ * @param {string} path Requested route path including query string.
+ * @param {string} base Canonical route path without query string.
+ * @param {string} canonicalOrigin Production HTTPS canonical origin.
+ * @param {string | null} expectedName Expected visible route heading or brand name.
+ */
+const assertRouteSchema = (raw, path, base, canonicalOrigin, expectedName) => {
+  let expectedType = "WebPage";
+
+  if (path === "/") {
+    expectedType = "TravelAgency";
+  } else if (base === "/plan") {
+    expectedType = "ContactPage";
+  }
+
+  const baseSchema = {
+    "@context": "https://schema.org",
+    "@type": expectedType,
+    url: canonicalOrigin + base,
+    name: expectedName,
+  };
+
+  if (path === "/") {
+    assert.partialDeepStrictEqual(JSON.parse(raw ?? ""), {
+      ...baseSchema,
+      address: {
+        "@type": "PostalAddress",
+        addressLocality: "Kathmandu",
+        addressCountry: "NP",
+      },
+    });
+
+    return;
+  }
+
+  if (base.startsWith("/trips/")) {
+    assert.partialDeepStrictEqual(JSON.parse(raw ?? ""), {
+      ...baseSchema,
+      mainEntity: {
+        "@type": "TouristTrip",
+        name: expectedName,
+      },
+    });
+
+    return;
+  }
+
+  assert.partialDeepStrictEqual(JSON.parse(raw ?? ""), baseSchema);
+};
+
 assert.equal(origin.hostname, "127.0.0.1");
 
 const browser = await chromium.launch();
@@ -63,6 +114,8 @@ try {
     "/",
     "/trips",
     "/plan",
+    "/credentials",
+    "/policies",
     "/pages/about",
     "/pages/travel-guide",
     ...stories.map((story) => `/discover/${story.slug}`),
@@ -157,20 +210,14 @@ try {
 
       const schema = page.locator('script[type="application/ld+json"]');
 
-      if (indexed && base !== "/plan") {
+      if (indexed) {
         const expectedName =
           path === "/"
             ? "Frontier Treks"
             : await page.locator("h1").textContent();
 
         const raw = await schema.first().textContent();
-
-        assert.partialDeepStrictEqual(JSON.parse(raw ?? ""), {
-          "@context": "https://schema.org",
-          "@type": path === "/" ? "TravelAgency" : "WebPage",
-          url: canonical + base,
-          name: expectedName,
-        });
+        assertRouteSchema(raw, path, base, canonical, expectedName);
       } else {
         assert.equal(await schema.count(), 0);
       }

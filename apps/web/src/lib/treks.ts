@@ -34,6 +34,12 @@ const mustangCosts = [
   "Special permits, guides and porter support",
 ];
 
+const lowerMustangCosts = [
+  "Flight from Jomsom to Pokhara",
+  "Teahouse stays and trek meals",
+  "Conservation area permit, guides and porter support",
+];
+
 const langtangCosts = [
   "Three nights in Kathmandu with breakfast",
   "Guides, porters and trek meals",
@@ -50,28 +56,30 @@ export const treks: Trip[] = [
     days: 15,
     elevation: { kind: "Viewpoint", feature: "Kala Patthar", metres: 5545 },
     grade: "Moderate",
+    angle: "Classic teahouse trail · Tengboche & Kala Patthar",
+    variants: ["gokyo-lakes", "three-passes", "vip-everest-base-camp"],
     question:
       "How do you split the walk from Namche to base camp, and is there time for Kala Patthar?",
     landmark: "Everest Base Camp, Khumbu",
     image: "khumbu",
     summary:
-      "Follow the Dudh Koshi from the footbridges below Lukla to the Khumbu Glacier. The walk to base camp ends on the ice’s edge, but the wide view of Everest comes from Kala Patthar.",
+      "Follow the Dudh Koshi and Imja Khola valleys through UNESCO-listed Sagarmatha National Park to the edge of the Khumbu Glacier. Base camp sits right beside the ice, while the wide panorama of Everest comes from the climb up Kala Patthar.",
     stages: [
       [
         "Lukla to Namche Bazaar",
-        "The river keeps disappearing below the trail as you cross from bank to bank. Namche’s stone lanes climb in a horseshoe above the gorge.",
+        "Cross high suspension bridges above the Dudh Koshi before climbing into Namche Bazaar, the amphitheatre-shaped Sherpa market town that anchors your first acclimatisation pause.",
       ],
       [
         "Tengboche and Dingboche",
-        "Prayer wheels line the way to Tengboche monastery. Beyond the last of the trees, stone walls mark fields at the foot of Ama Dablam.",
+        "Climb to Tengboche monastery beneath Ama Dablam, then follow the Imja Khola beyond the treeline into the stone-walled fields of Dingboche for a second rest day.",
       ],
       [
-        "The glacier and Kala Patthar",
-        "Walk beside the broken grey ice of the Khumbu to base camp. The walk to the Kala Patthar viewpoint climbs from Gorak Shep.",
+        "Khumbu Glacier and Kala Patthar",
+        "Trace the Lobuche Khola along the broken grey ice of the Khumbu Glacier to Everest Base Camp, with a separate morning ascent from Gorak Shep up Kala Patthar for the classic summit view.",
       ],
     ],
     preparation:
-      "Ask for the nights at Namche and Dingboche to be marked on your itinerary. Check how much time you have in Kathmandu after the Lukla flight.",
+      "We mark acclimatisation nights at Namche and Dingboche on your daily schedule and plan Kathmandu buffer time around weather-sensitive Lukla flights (often routed through Manthali/Ramechhap in peak seasons).",
     includes: [
       "Return Lukla flights",
       "Two nights in Kathmandu with breakfast",
@@ -79,7 +87,7 @@ export const treks: Trip[] = [
     ],
     excludes: standardExtras,
     caveat:
-      "The trip is listed as 15 days, but the itinerary ends on day 14. Ask for arrival and departure dates before booking flights.",
+      "Outline schedules vary by Kathmandu arrival and flight-buffer days—we confirm exact day-by-day dates and permit/porter details in writing before you book international flights.",
   },
   {
     slug: "annapurna-base-camp",
@@ -94,33 +102,39 @@ export const treks: Trip[] = [
       metres: 4130,
     },
     grade: "Moderate",
+    angle: "Teahouse trail into the glacial Sanctuary bowl",
+    variants: [
+      "annapurna-base-camp-via-poon-hill",
+      "poon-hill",
+      "annapurna-circuit",
+    ],
     question:
       "How many nights would we spend inside the sanctuary, and where does the walk start?",
     landmark: "Annapurna Base Camp",
     image: "sanctuary",
     heroImage: "sanctuary-wide",
     summary:
-      "From the terraces above Pokhara, trace the Modi Khola into a bowl of snow and rock. At the head of the valley, Annapurna’s south face fills the skyline.",
+      "From the terraced hillsides above Pokhara inside the Annapurna Conservation Area, follow the Modi Khola through Gurung and Magar country into a 360-degree glacial bowl beneath Annapurna I’s immense south face.",
     stages: [
       [
         "Ghorepani and Tadapani",
-        "The approach from Pokhara winds between terraces and wooded ridges, with views of Annapurna South from Tadapani.",
+        "Wind between terraced slopes and mossy rhododendron ridges from the Pokhara side, opening onto views of Annapurna South and Hiunchuli at Tadapani.",
       ],
       [
-        "Through the gorge",
-        "From Chhomrong the path drops towards the river. Bamboo gives way to an open valley as the trail climbs into the sanctuary.",
+        "Through the Modi Khola gorge",
+        "From stone-built Chhomrong, descend and climb the famous flights of stone steps into the river gorge, where bamboo forest gives way to open alpine valley.",
       ],
       [
-        "Inside the sanctuary",
-        "Walk into the amphitheatre beneath Annapurna I. On the way out, look back for a different angle on the twin points of Machapuchare.",
+        "Inside the Annapurna Sanctuary",
+        "Walk past Machhapuchhre Base Camp into the snow-walled amphitheatre beneath Annapurna I. Looking back on the way out gives a striking angle on Machhapuchhre’s twin fishtail peaks.",
       ],
     ],
     preparation:
-      "The route passes through Ghorepani. If you want the sunrise walk to Poon Hill, compare the 13-day version, which sets aside time for it.",
+      "Expect steady stone staircases along the lower ridges and gorge. This 12-day route passes through Ghorepani; if you want a dedicated sunrise climb up Poon Hill, compare our 13-day version.",
     includes: annapurnaLodges,
     excludes: cityExtras,
     caveat:
-      "The outline gives a choice of driving or flying to Pokhara. Check which transfers the quote covers.",
+      "Kathmandu–Pokhara transfers can be arranged by road or domestic flight—we confirm which option your written quote covers.",
   },
   {
     slug: "manaslu-circuit",
@@ -131,35 +145,38 @@ export const treks: Trip[] = [
     days: 17,
     elevation: { kind: "Pass", feature: "Larkya La", metres: 5160 },
     grade: "Moderate",
+    angle: "Quieter restricted-area pass circuit · teahouses",
+    variants: ["manaslu-tsum-valley", "annapurna-circuit", "nar-phu-valley"],
     question:
       "Where would we stay before Larkya La, and how long is the crossing day?",
     landmark: "Samagaon",
     image: "manaslu",
     summary:
-      "The roar of the Budhi Gandaki follows you through the lower gorge. Beyond the villages of the upper valley, Larkya La connects the two sides of the Manaslu range.",
+      "Trace the dramatic Budhi Gandaki gorge through the Manaslu Conservation Area into Tibetan-influenced Nubri villages, then cross Larkya La from the shadows of Manaslu into the wide Marsyangdi valley.",
     stages: [
       [
         "Along the Budhi Gandaki",
-        "Footbridges and cliffside trails follow the river past waterfalls and the stone streets of Jagat.",
+        "Suspension bridges and cliff-cut trails follow the river past waterfalls, Gurung foothills and the stone-paved streets of Jagat.",
       ],
       [
         "Lho to Samdo",
-        "Monasteries rise above the valley floor. The path reaches Samagaon, with Manaslu’s east face above the rooftops, then follows open pastures to Samdo.",
+        "Hilltop monasteries mark your entry into Nubri culture. At Samagaon, Manaslu’s monumental northeast face and glacier rise above the rooftops before open pastures lead to Samdo.",
       ],
       [
-        "Larkya La",
-        "The pass leads over glacial moraine into the wide bowl of Bimthang. The way down winds through rhododendrons towards the Marsyangdi valley.",
+        "Over Larkya La",
+        "Cross glacial moraine over Larkya La into the wide amphitheatre of Bimthang, then descend through rhododendron forest towards the Marsyangdi valley and Annapurna Conservation Area.",
       ],
     ],
     preparation:
-      "Allow for a long day between Dharmashala and Bimthang. Ask for walking times and where the vehicle will meet you after the pass.",
+      "Manaslu requires a Restricted Area Permit and licensed guide arranged through our Kathmandu office. Plan for a long crossing day between Dharmashala and Bimthang—we’ll share walking hours and roadhead pickup points upfront.",
     includes: [
       "Special and conservation area permits",
       "Guides and porter support",
       "Meals on trek",
     ],
     excludes: basicExtras,
-    caveat: "Ask for the planned overnight stops on both sides of Larkya La.",
+    caveat:
+      "We confirm exact overnight villages on both sides of Larkya La and whether your exit vehicle meets you at Dharapani or Besisahar.",
   },
   {
     slug: "gokyo-lakes",
@@ -170,32 +187,34 @@ export const treks: Trip[] = [
     days: 17,
     elevation: { kind: "Viewpoint", feature: "Kala Patthar", metres: 5545 },
     grade: "Difficult",
+    angle: "Turquoise Ramsar lakes, Cho La pass & EBC",
+    variants: ["everest-base-camp", "three-passes", "lobuche-east-gokyo"],
     question:
       "How many extra days does the route through Gokyo and Cho La add to the base camp walk?",
     landmark: "Gokyo Lakes",
     image: "gokyo",
     summary:
-      "Take the western fork beyond Namche to the lakes of Gokyo. The route links two glacier valleys and crosses Cho La on the way to Everest Base Camp.",
+      "Take the quieter western branch above Namche Bazaar to the Ramsar-protected glacial lakes of Gokyo, then cross glaciated Cho La to join the upper Khumbu for Everest Base Camp and Kala Patthar.",
     stages: [
       [
-        "The fork at Namche",
-        "Follow the Dudh Koshi north through Dole and Machhermo. Cho Oyu begins to fill the head of the valley.",
+        "The western fork at Namche",
+        "Follow the Dudh Koshi north through Dole and Machhermo as the massive wall of Cho Oyu rises at the head of the valley.",
       ],
       [
-        "Gokyo’s lakes",
-        "A string of blue lakes sits between the ridge and the rubble of the Ngozumpa Glacier. A lakeside village forms the centre of this stretch.",
+        "Gokyo’s glacial lakes",
+        "Six turquoise lakes sit beside the rubble of the Ngozumpa Glacier—Nepal’s longest glacier—with lakeside teahouses beneath the panoramic ridge of Gokyo Ri.",
       ],
       [
-        "Across Cho La",
-        "The pass connects the Gokyo side to the upper Khumbu. Rejoin the trail through Lobuche to Gorak Shep for base camp and the Kala Patthar walk.",
+        "Across Cho La to the Khumbu",
+        "Cross rocky and glaciated Cho La into the upper Khumbu, rejoining the trail through Lobuche to Gorak Shep for Everest Base Camp and the Kala Patthar viewpoint.",
       ],
     ],
     preparation:
-      "Check the overnight stops on both sides of Cho La. Ask whether you’ll sleep in tents or lodges at the lakes and how much time there is for Gokyo Ri.",
+      "Cho La involves steep rock and seasonal snow or ice where microspikes are often useful. We confirm overnight stops on either side of the pass, whether lodges or tents are planned at Gokyo, and time for both Gokyo Ri and Kala Patthar.",
     includes: khumbuCosts,
     excludes: standardExtras,
     caveat:
-      "Confirm whether the walks above Gokyo and Gorak Shep are both included.",
+      "We confirm in writing whether both Gokyo Ri and Kala Patthar ascents are scheduled, along with Lukla flight buffer days.",
   },
   {
     slug: "upper-mustang",
@@ -204,35 +223,42 @@ export const treks: Trip[] = [
     region: "Mustang",
     activity: "Trekking",
     days: 16,
-    elevation: null,
+    elevation: {
+      kind: "Pass",
+      feature: "Chogo La (Marang La)",
+      metres: 4280,
+      approximate: true,
+    },
     grade: "Moderate",
+    angle: "Rain-shadow walled city of Lo Manthang · RAP",
+    variants: ["lower-mustang", "annapurna-circuit", "dolpo"],
     question:
       "Which stretches to Lo Manthang are on foot, and how are permits arranged?",
     landmark: "Lo Manthang",
     image: "mustang",
     heroImage: "mustang-wide",
     summary:
-      "Walk beyond the apple orchards of the Kali Gandaki into Nepal’s rain shadow. The ochre cliffs here have whole rows of doorways cut into them.",
+      "Walk north of the Kali Gandaki’s apple orchards into the rain shadow of both Annapurna and Dhaulagiri—passing Loba villages, wind-carved ochre cliffs and ancient sky caves to the walled town of Lo Manthang.",
     stages: [
       [
-        "The riverbed",
-        "The broad gravel bed of the Kali Gandaki leads north from Jomsom to Kagbeni, where narrow lanes wind between mud-brick walls.",
+        "The Kali Gandaki riverbed",
+        "Follow the wide gravel valley north from Jomsom to Kagbeni, where mud-brick lanes and a red monastery mark the restricted-area gateway.",
       ],
       [
-        "The red cliffs",
-        "The landscape turns dry and open. Stone cairns mark the ridges between clusters of irrigated fields.",
+        "Red cliffs and high ridges",
+        "Enter arid trans-Himalayan country where cairned passes connect green irrigated oases around Ghami, Tsarang and Drakmar’s iron-red cliffs.",
       ],
       [
         "Lo Manthang",
-        "Enter the walled town through its lanes and courtyards. Ask locally before visiting monasteries or photographing interiors.",
+        "Explore the medieval earthen walled city—on Nepal’s UNESCO World Heritage Tentative List—and its centuries-old Sakya monasteries, following local guidance before entering or photographing interiors.",
       ],
     ],
     preparation:
-      "Ask for a map of the walking sections around Ghami and Tsarang and details of the return via Drakmar. Check how much time you’ll have in Lo Manthang.",
+      "Upper Mustang requires a Restricted Area Permit and licensed guide arranged from Kathmandu, and its rain-shadow climate makes it viable even during summer monsoon. Because roads now reach Lo Manthang, we map quieter off-road footpaths around Ghami, Tsarang and Drakmar.",
     includes: mustangCosts,
     excludes: cityExtras,
     caveat:
-      "The itinerary lists day eight twice. Ask for a dated plan showing the nights in Lo Manthang and check whether the quote covers both Jomsom flights.",
+      "Chogo La / Marang La (~4,230–4,280 m) is the highest pass on the Lo Manthang–Ghar Gompa–Drakmar walking loop, while outbound Nyi La sits around 4,010 m and Lo Manthang itself lies near 3,806–3,840 m. Exact pass crossings depend on your foot-versus-jeep routing; we send a dated day-by-day plan confirming nights in Lo Manthang and whether both Jomsom flights are included.",
   },
   {
     slug: "annapurna-circuit",
@@ -243,32 +269,34 @@ export const treks: Trip[] = [
     days: 20,
     elevation: { kind: "Pass", feature: "Thorong La", metres: 5416 },
     grade: "Moderate",
+    angle: "Full Marsyangdi-to-Kali Gandaki pass classic",
+    variants: ["nar-phu-valley", "manaslu-circuit", "annapurna-base-camp"],
     question:
       "Where do we join the trail, and how much time is set aside before Thorong La?",
     landmark: "Thorong La",
     image: "annapurna",
     summary:
-      "Follow the Marsyangdi upstream through pine and apple country. The far side of Thorong La feels like another world, all bare rock and open sky above Mustang.",
+      "Walk around the Annapurna massif from subtropical Marsyangdi waterfalls through pine forests and Manangi stone villages over Thorong La (5,416 m) into arid Mustang and the deep Kali Gandaki Gorge.",
     stages: [
       [
-        "The Marsyangdi",
-        "A valley of farms and waterfalls gradually closes in. Above Chame, the trail opens into the pine woods near Pisang.",
+        "Up the Marsyangdi Valley",
+        "Climb past terraced farms and waterfalls beyond Chame into the blue-pine woods and upper-route trails around Pisang.",
       ],
       [
-        "Manang",
-        "Stone-built villages line the northern side of the range. See the glacial lake below Gangapurna and the high meadows towards Yak Kharka.",
+        "Manang and acclimatisation",
+        "Pause among Manang’s stone villages beneath the glacial lake of Gangapurna before ascending open alpine meadows towards Yak Kharka.",
       ],
       [
-        "Over Thorong La",
-        "The western descent leads to the temples of Muktinath and then to the broad floor of the Kali Gandaki.",
+        "Over Thorong La to Muktinath",
+        "Cross Thorong La on a crisp early start, descending into the arid hills above the sacred Hindu and Buddhist shrines of Muktinath and the Kali Gandaki valley.",
       ],
       [
-        "Beyond Marpha",
-        "The longer walking finish takes in Tatopani and Ghorepani, then climbs to Poon Hill before turning towards Pokhara.",
+        "Marpha to the foothills",
+        "The full 20-day walking finish continues through Thakali apple-orchard Marpha, Tatopani hot springs, Ghorepani and Poon Hill towards Pokhara.",
       ],
     ],
     preparation:
-      "Compare the walking days after Muktinath with any shorter version you’ve seen. The full outline continues into the foothills beyond the high pass.",
+      "Because roads now run along sections of both valleys, we use quieter upper footpaths where available and compare this full 20-day finish with shorter Jomsom-exit options depending on your time.",
     includes: [
       "Conservation area permit",
       "Guides, porters and trek meals",
@@ -276,7 +304,7 @@ export const treks: Trip[] = [
     ],
     excludes: standardExtras,
     caveat:
-      "The cost list mentions a flight from Jomsom. Confirm whether you’ll fly or continue on foot towards Poon Hill.",
+      "We confirm in writing whether your trip finishes on foot via Tatopani and Poon Hill or ends earlier with a road transfer or flight from Jomsom.",
   },
   {
     slug: "langtang-valley",
@@ -285,32 +313,41 @@ export const treks: Trip[] = [
     region: "Langtang",
     activity: "Trekking",
     days: 10,
-    elevation: null,
+    elevation: {
+      kind: "Viewpoint",
+      feature: "Tserko Ri",
+      metres: 4985,
+      approximate: true,
+    },
     grade: "Moderate",
+    angle: "No domestic flights · Tamang valley & Kyanjin",
+    variants: ["langtang-gosaikunda-helambu", "poon-hill", "yala-peak"],
     question:
       "Could we spend an extra day walking from Kyanjin, and what would it add to the cost?",
     landmark: "Kyanjin Gompa",
     image: "langtang",
     summary:
-      "A river path north of Kathmandu leads from a wooded gorge to the open pastures of Kyanjin. White summits rise directly above the village roofs.",
+      "Reached directly by road north of Kathmandu inside Langtang National Park, this 10-day teahouse walk climbs forested river gorges to rebuilt Tamang villages, stone yak pastures and the hanging glaciers of Langtang Lirung.",
     stages: [
       [
-        "Syabrubesi",
-        "Enter the valley on foot along the Langtang Khola. The forest follows the bends in the river.",
+        "Syabrubesi and the river gorge",
+        "Drive overland from Kathmandu to Syabrubesi and enter the valley on foot along the Langtang Khola beneath oak, maple and rhododendron forest.",
       ],
       [
         "Langtang village",
-        "The trees thin above the river and the path passes long mani walls and grazing grounds.",
+        "The trees thin above the river as the valley widens past carved mani walls and rebuilt Tamang stone settlements.",
       ],
       [
         "Kyanjin Gompa",
-        "Explore the head of the valley, with views of the ice beneath Langtang Lirung, before retracing the river path.",
+        "Reach Kyanjin’s monastery, historic yak-cheese dairy and alpine pastures beneath Langtang Lirung (7,227 m) for day walks before retracing the valley.",
       ],
     ],
     preparation:
-      "The outline allows a day at Kyanjin for a walk towards Tserko Ri. Discuss the viewpoint and the return to Lama Hotel before deciding on extra nights.",
+      "With no mountain flights required, Langtang is an ideal 10-day Nepal journey. We allow an exploration day at Kyanjin for a ridge walk towards Kyanjin Ri or Tserko Ri—tell us if you’d like an extra morning here.",
     includes: langtangCosts,
     excludes: standardExtras,
+    caveat:
+      "Tserko Ri’s main cairn viewpoint sits near 4,985 m (with higher ridge surveys citing up to 5,033 m), while the shorter Kyanjin Ri ridge above Kyanjin Gompa (~3,870 m) reaches ~4,773 m. Your exact Day 6 turnaround depends on pace and weather; we confirm trek lodges and Kathmandu hotel nights in writing.",
   },
   {
     slug: "poon-hill",
@@ -321,32 +358,38 @@ export const treks: Trip[] = [
     days: 10,
     elevation: { kind: "Viewpoint", feature: "Poon Hill", metres: 3210 },
     grade: "Moderate",
+    angle: "Accessible foothill teahouses & sunrise ridge",
+    variants: [
+      "annapurna-base-camp-via-poon-hill",
+      "annapurna-base-camp",
+      "langtang-valley",
+    ],
     question:
       "Where do we stay before the sunrise walk, and how early do we leave Ghorepani?",
     landmark: "Poon Hill",
     image: "poon-hill",
     summary:
-      "A foothill walk through stone villages and rhododendron woods. The first sunlight on Dhaulagiri is the reason to get up early in Ghorepani.",
+      "A rewarding lower-altitude teahouse walk through Magar and Gurung stone villages and old-growth rhododendron forest—culminating in first light sweeping across Dhaulagiri I, Annapurna South and Machhapuchhre from Poon Hill.",
     stages: [
       [
-        "From Pokhara",
-        "Leave the lake behind for the stepped paths above the valley. Terraces wrap the steep slopes near Ulleri.",
+        "From Pokhara into the foothills",
+        "Leave Phewa Lake behind for terraced hillsides and the famous stone staircases climbing through Magar village Ulleri.",
       ],
       [
         "Ghorepani",
-        "The trail runs through stands of old rhododendron to the lodges tucked below the ridge.",
+        "Follow mossy stands of rhododendron—ablaze with crimson and pink blooms in spring—to the teahouses tucked just beneath the ridge.",
       ],
       [
-        "The lookout",
-        "Look across to the Annapurna and Dhaulagiri ranges from Poon Hill. Continue through forest to the stone courtyards of Ghandruk.",
+        "Poon Hill and Ghandruk",
+        "Climb early to the 3,210 m lookout for sweeping views of Dhaulagiri and the Annapurnas, then walk through forest to the slate-roofed Gurung courtyards of Ghandruk.",
       ],
     ],
     preparation:
-      "The ten days include time in Kathmandu and Pokhara. Check the length of the climb to Ghorepani and how the group returns from Ghandruk.",
+      "Ten days leave unhurried room for Kathmandu and Pokhara alongside the trail. While elevations stay well below high-pass treks, the stone staircases up to Ulleri and down towards Ghandruk make trekking poles and steady pacing worthwhile.",
     includes: annapurnaLodges,
     excludes: cityExtras,
     caveat:
-      "Ask where to stay in Ghorepani and when to leave for the viewpoint.",
+      "We confirm your Kathmandu–Pokhara road or flight transfers, trailhead access and overnight lodges at Ghorepani and Ghandruk.",
   },
   {
     slug: "three-passes",
@@ -357,32 +400,34 @@ export const treks: Trip[] = [
     days: 18,
     elevation: { kind: "Viewpoint", feature: "Kala Patthar", metres: 5545 },
     grade: "Moderate",
+    angle: "Full Khumbu loop · Kongma La, Cho La & Renjo La",
+    variants: ["gokyo-lakes", "everest-base-camp", "island-peak-kongma-la"],
     question:
       "Which way round would we walk the three passes, and what happens if we miss a crossing?",
     landmark: "Kongma La",
     image: "lakes",
     summary:
-      "A wide loop takes in the walled fields of Chhukung, the ice beside Everest Base Camp and the blue lakes of Gokyo. Each of the three passes leads into a different valley.",
+      "The complete high-altitude loop across all four upper Khumbu valleys inside Sagarmatha National Park—linking Chhukung, Everest Base Camp, Kala Patthar, the Gokyo Ramsar lakes and Thame over three passes above 5,300 metres.",
     stages: [
       [
         "Kongma La",
-        "Beyond Dingboche the path bends towards Chhukung. The first pass brings the route round to Lobuche and the Khumbu Glacier.",
+        "Beyond Dingboche, turn east to the walled pastures of Chhukung before climbing steep moraine over Kongma La (~5,535 m) to Lobuche and the Khumbu Glacier.",
       ],
       [
         "Base camp and Cho La",
-        "From Gorak Shep, the route visits base camp and Kala Patthar before turning west over Cho La towards the lakes.",
+        "From Gorak Shep, visit Everest Base Camp and Kala Patthar, then head west over glaciated Cho La (~5,420 m) down to Gokyo’s turquoise lakes.",
       ],
       [
-        "Gokyo and Renjo La",
-        "Look back across the lakes from Gokyo Ri. The last crossing takes the walk back towards Namche by a different valley.",
+        "Gokyo Ri and Renjo La",
+        "Climb Gokyo Ri for wide Everest and Cho Oyu views, then cross Renjo La (~5,360 m) into the quiet Sherpa valley of Thame and back to Namche.",
       ],
     ],
     preparation:
-      "Share your experience of consecutive long days at altitude. Ask where the group rests between crossings and which walks can be left out.",
+      "Three consecutive crossings above 5,300 m demand strong multi-day mountain stamina and comfort on long high-altitude days. Share your prior altitude experience so we can build smart rest days and valley bypass options.",
     includes: khumbuCosts,
     excludes: standardExtras,
     caveat:
-      "The Moderate grade covers three high passes. Ask for walking times on each crossing and where the walk up Kala Patthar turns around.",
+      "Weather or snow can close any high pass—we confirm crossing direction, rest days, valley detours and Lukla buffer days in your written plan.",
   },
   {
     slug: "vip-everest-base-camp",
@@ -393,28 +438,30 @@ export const treks: Trip[] = [
     days: 11,
     elevation: { kind: "Viewpoint", feature: "Kala Patthar", metres: 5545 },
     grade: "Moderate",
+    angle: "Walk in to EBC · shared helicopter return",
+    variants: ["everest-base-camp", "everest-helicopter", "gokyo-lakes"],
     question:
       "Where does the shared helicopter collect us, and what is the alternative if it cannot fly?",
     landmark: "Gorak Shep",
     image: "khumbu",
     summary:
-      "Walk up the Khumbu through Namche and Dingboche, with a shared helicopter planned for part of the return to Lukla. The shorter schedule leaves fewer days on the trail.",
+      "Trek up the classic Khumbu trail through Namche Bazaar, Tengboche and Dingboche to Everest Base Camp and Kala Patthar, then save several walking days with a planned shared helicopter flight back down to Lukla.",
     stages: [
       [
-        "The walk in",
-        "The route follows the river from Phakding to Namche and climbs past Tengboche. The outline allows a day at Dingboche before the walk to Lobuche.",
+        "The walk up the Khumbu",
+        "Follow the Dudh Koshi and Imja Khola through Phakding, Namche Bazaar and Tengboche, pausing at Dingboche before ascending towards Lobuche.",
       ],
       [
-        "Gorak Shep",
-        "Base camp and the viewpoint above Gorak Shep are separate walks. The plan puts Kala Patthar on the morning after the base camp visit.",
+        "Base camp and Kala Patthar",
+        "Reach Gorak Shep for the walk beside the Khumbu Glacier to Everest Base Camp, followed by an early morning climb up Kala Patthar.",
       ],
       [
-        "Return to Lukla",
-        "The cost notes name Pheriche as the helicopter pick-up point. Ask for the walking stages between the viewpoint and the flight.",
+        "Helicopter return to Lukla",
+        "Descend towards Pheriche—the planned pick-up point for the shared helicopter back to Lukla—before connecting onwards to Kathmandu.",
       ],
     ],
     preparation:
-      "Check the rest days against the longer Everest walk. Ask which rooms are shared, what the helicopter fare covers and how you’ll get back to Kathmandu.",
+      "Compare the tighter acclimatisation schedule against our 15-day classic Everest trek. We confirm room standards, what the shared helicopter covers, and our overland walking fallback if mountain weather grounds flights.",
     includes: [
       "Shared helicopter from Pheriche to Lukla",
       "Shared hotel room in Kathmandu with breakfast",
@@ -422,7 +469,7 @@ export const treks: Trip[] = [
     ],
     excludes: standardExtras,
     caveat:
-      "Confirm the Kala Patthar walk and which flight takes you on from Lukla.",
+      "Helicopter operations in Khumbu depend on weather, payload limits and civil aviation rules—we confirm Kala Patthar timing, pickup point and onward Lukla–Kathmandu flight details in writing.",
   },
   {
     slug: "annapurna-base-camp-via-poon-hill",
@@ -437,32 +484,34 @@ export const treks: Trip[] = [
       metres: 4130,
     },
     grade: "Difficult",
+    angle: "Combines Poon Hill sunrise & Sanctuary bowl",
+    variants: ["annapurna-base-camp", "poon-hill", "tent-peak"],
     question:
       "Where do we stay after the Poon Hill sunrise walk, and do we sleep at both base camps?",
     landmark: "Ghorepani",
     image: "poon-hill",
     summary:
-      "See the Annapurna range twice, first from the ridge above Ghorepani at sunrise and then from inside the sanctuary. The approach links the two walks through the woods of Tadapani.",
+      "Experience the Annapurna massif from two angles: first from the ridge at Poon Hill (3,210 m) at sunrise, then deep inside the glacial amphitheatre of Annapurna Base Camp, finishing past the hot springs of Jhinu Danda.",
     stages: [
       [
         "Ghorepani and Poon Hill",
-        "The trail climbs from Tikhedhunga to Ghorepani. After the early walk to the lookout, the day continues through rhododendrons to Tadapani.",
+        "Climb the stone steps from Tikhedhunga to Ghorepani, wake early for sunrise on Poon Hill, then continue across forested ridges to Tadapani.",
       ],
       [
-        "Two base camps",
-        "From Chhomrong the path runs through Dovan to Machapuchare Base Camp. Annapurna Base Camp lies higher in the same valley.",
+        "Into the Sanctuary",
+        "Cross Chhomrong and follow the Modi Khola past Dovan to Machhapuchhre Base Camp before climbing into Annapurna Base Camp.",
       ],
       [
         "Bamboo and Jhinu Danda",
-        "The walk out follows the valley down to Bamboo, then turns towards Jhinu Danda and the road back to Pokhara.",
+        "Retrace the lush river valley through Bamboo to the riverside natural hot springs at Jhinu Danda and the drive back to Pokhara.",
       ],
     ],
     preparation:
-      "Compare the early start and onward walk to Tadapani with the 12-day route. Check the arrival night in Kathmandu as the first listed day starts with the drive to Pokhara.",
+      "The early sunrise climb followed by the rolling forest march to Tadapani makes day four a full walking day. Tell us your arrival date in Kathmandu so we can confirm pre-trek hotel nights and Pokhara transfers.",
     includes: annapurnaLodges,
     excludes: cityExtras,
     caveat:
-      "The daily plan describes road transfers to and from Pokhara, while the cost list names flights. Confirm which you’ll use.",
+      "We confirm your Kathmandu arrival night and whether Kathmandu–Pokhara legs are by road or domestic flight in your written quote.",
   },
   {
     slug: "nar-phu-valley",
@@ -473,28 +522,30 @@ export const treks: Trip[] = [
     days: 19,
     elevation: { kind: "Pass", feature: "Thorong La", metres: 5416 },
     grade: "Moderate",
+    angle: "Restricted medieval valleys · Kang La & Thorong La",
+    variants: ["abc-via-nar-phu-valley", "annapurna-circuit", "chulu-east"],
     question:
       "How much time do we spend in Phu and Nar before Kang La, and does this route also cross Thorong La?",
     landmark: "Kang La",
     image: "annapurna",
     summary:
-      "Leave the Annapurna Circuit at Koto to explore Phu and Nar. Kang La leads back to the Manang side, with a second crossing at Thorong La on the way into Mustang.",
+      "Branch off the Annapurna Circuit at Koto into the restricted trans-Himalayan canyons of Phu and Nar—ancient Tibetan-influenced stone villages—before crossing both Kang La and Thorong La into Mustang.",
     stages: [
       [
         "Koto to Phu",
-        "The path branches towards Meta and climbs to Phu. The itinerary sets aside a day in the village, with Tashi Lhakhang monastery nearby.",
+        "Leave the main Marsyangdi trail through steep canyon trails past Meta to Phu (~4,080 m), with an acclimatisation day to visit historic Tashi Lhakhang monastery.",
       ],
       [
         "Nar and Kang La",
-        "After a pause at Nar, cross the pass towards Ngawal and pick up the main trail to Manang.",
+        "Pause in the clustered stone village of Nar before crossing high, panoramic Kang La (~5,320 m) down to Ngawal and the main trail to Manang.",
       ],
       [
-        "Thorong La",
-        "From Yak Kharka and Thorong Phedi, the route crosses into the valley of Muktinath and continues to Jomsom.",
+        "Thorong La to Jomsom",
+        "Continue past Yak Kharka and Thorong Phedi over Thorong La (5,416 m) into Muktinath and down the Kali Gandaki to Jomsom.",
       ],
     ],
     preparation:
-      "Ask how the two pass days compare and where the group will camp. Confirm the permits for the Nar Phu section and the road connections at either end.",
+      "Requires both an ACAP permit and a Restricted Area Permit (RAP) with a licensed guide. Expect basic lodges or mixed camping in Nar and Phu and two demanding 5,300 m+ pass days.",
     includes: [
       "Camping equipment",
       "Teahouse stays and trek meals",
@@ -502,7 +553,7 @@ export const treks: Trip[] = [
     ],
     excludes: cityExtras,
     caveat:
-      "The schedule mentions flying from Jomsom to Pokhara, but the cost list names a different flight. Check both legs through Pokhara.",
+      "We confirm exact lodge vs. camping nights in Nar and Phu, roadhead transfers, and which Pokhara–Jomsom flight legs are covered in your quote.",
   },
   {
     slug: "abc-via-nar-phu-valley",
@@ -511,34 +562,41 @@ export const treks: Trip[] = [
     region: "Annapurna",
     activity: "Trekking",
     days: 19,
-    elevation: null,
+    elevation: {
+      kind: "Pass",
+      feature: "Kang La",
+      metres: 5320,
+      approximate: true,
+    },
     grade: "Moderate",
+    angle: "Nar & Phu restricted loop returning via Chame",
+    variants: ["nar-phu-valley", "annapurna-base-camp", "annapurna-circuit"],
     question:
-      "The trip title mentions Annapurna Base Camp. Does this route return through Chame, or is there a separate extension into the sanctuary?",
+      "Does this Nar Phu loop return directly through Chame, or can it be paired with an Annapurna Sanctuary extension?",
     landmark: "Nar Phedi",
     image: "canyon",
     summary:
-      "A second approach to Nar and Phu loops back to Chame. The published walking stages trace a route from Koto through Khyang to Phu, then south through Nar Phedi.",
+      "A quieter restricted-area loop focused on the medieval villages of Phu and Nar—climbing from Koto via Khyang, pausing at Nar Phedi monastery, crossing Kang La towards Ngawal, and returning down the Marsyangdi through Chame.",
     stages: [
       [
         "Along the Marsyangdi",
-        "The approach starts near Besisahar and follows the valley past Chamje and Bagarchhap towards Koto.",
+        "Begin near Besisahar and climb the forested gorge through Chamje and Bagarchhap to the restricted-area checkpoint at Koto.",
       ],
       [
-        "Phu and Nar",
-        "Beyond Khyang the route reaches Phu. Nar Phedi breaks up the walk between the two high villages.",
+        "Phu and Nar Phedi",
+        "Follow the narrow canyon via Khyang to Phu, then visit the cliffside monastery stop at Nar Phedi between Phu and Nar.",
       ],
       [
-        "Back through Chame",
-        "The stages lead from Kang La Phedi towards Ngawal, then back through Chame and Tal to the road for Besisahar.",
+        "Kang La and return via Chame",
+        "Cross Kang La towards Ngawal, then descend back through Chame and Tal to the roadhead at Besisahar rather than continuing over Thorong La.",
       ],
     ],
     preparation:
-      "Ask for a route map showing the high crossing and all overnight stops. If the sanctuary is your priority, compare the two routes that explicitly visit Annapurna Base Camp.",
+      "Requires a Nar Phu Restricted Area Permit and licensed guide. If walking into Annapurna Base Camp (Sanctuary) is your main goal, compare our dedicated Annapurna Base Camp routes—or ask us about linking both.",
     includes: annapurnaLodges,
     excludes: cityExtras,
     caveat:
-      "Frontier lists this as “ABC via Nar Phu Valley”, but the daily plan has no Annapurna Base Camp visit. Several heights and a flight from Jomsom also need checking.",
+      "This walking loop crosses Manang’s Kang La (~5,306–5,320 m, distinct from Dolpo’s Kang La) and returns via Chame without visiting Annapurna Base Camp. We send a verified stage map with pass heights and roadhead transfers before booking.",
   },
   {
     slug: "lower-mustang",
@@ -547,30 +605,37 @@ export const treks: Trip[] = [
     region: "Mustang",
     activity: "Trekking",
     days: 12,
-    elevation: null,
+    elevation: {
+      kind: "Temple stop",
+      feature: "Muktinath",
+      metres: 3800,
+      approximate: true,
+    },
     grade: "Moderate",
+    angle: "Thakali orchards, Kagbeni & Muktinath · no RAP",
+    variants: ["upper-mustang", "annapurna-circuit", "poon-hill"],
     question:
       "How much time is set aside for Muktinath, and which flights through Pokhara are in the quote?",
     landmark: "Muktinath",
     image: "canyon",
     summary:
-      "The Kali Gandaki runs wide and grey beneath the slopes of Nilgiri. From Kagbeni, the path leaves the river for Jharkot and the pilgrimage site of Muktinath.",
+      "Experience the dramatic trans-Himalayan landscapes of the lower Kali Gandaki without needing Upper Mustang’s restricted permit—linking whitewashed Thakali Marpha, medieval Kagbeni and the sacred shrines of Muktinath beneath Nilgiri and Dhaulagiri.",
     stages: [
       [
         "Marpha and Kagbeni",
-        "The walking notes begin with a trip from Jomsom to Marpha. Follow the gravel valley north to the red monastery at the meeting of two rivers.",
+        "Start from Jomsom with a visit to Marpha’s apple orchards and stone alleys, then follow the gravel valley north to Kagbeni’s red Sakya monastery at the meeting of the Kali Gandaki and Jhong Khola.",
       ],
       [
-        "Muktinath",
-        "Climb through Jharkot to a grove of trees sheltering a temple and Buddhist shrines. The outline allows a day here before the walk back to Jomsom.",
+        "Jharkot and Muktinath",
+        "Climb east past Jharkot to the poplar groves, temples and 108 water spouts of Muktinath—revered by both Hindus and Buddhists—with an unhurried day to explore before returning to Jomsom.",
       ],
     ],
     preparation:
-      "Ask which visits are possible at the shrines and how to plan around local worship. Check where the walking starts before arranging transport.",
-    includes: mustangCosts,
+      "Lower Mustang sits inside the Annapurna Conservation Area and is accessible even in shoulder or drier summer windows. Because motor roads run along the valley floor, ask us how we weave quieter village trails into your days.",
+    includes: lowerMustangCosts,
     excludes: cityExtras,
     caveat:
-      "The introduction names Nayapul, while the daily plan starts walking in Jomsom. Only the flight from Jomsom to Pokhara is clear in the cost list.",
+      "Muktinath’s temple precinct sits near 3,760–3,800 m (with Ranipauwa village just below at ~3,710 m). We confirm your exact starting point (Jomsom fly-in vs. Nayapul overland), village footpaths off the motor road, and which Pokhara flights are covered in writing.",
   },
   {
     slug: "manaslu-tsum-valley",
@@ -581,28 +646,30 @@ export const treks: Trip[] = [
     days: 21,
     elevation: { kind: "Pass", feature: "Larkya La", metres: 5160 },
     grade: "Moderate",
+    angle: "Sacred Tsum monasteries + full Manaslu Circuit",
+    variants: ["manaslu-circuit", "nar-phu-valley", "annapurna-circuit"],
     question:
       "Does the longer Manaslu route include both Tsum Valley and the walk to Ganesh Himal Base Camp, and what should we budget for meals?",
     landmark: "Mu Gompa",
     image: "manaslu",
     summary:
-      "Take the fork beyond Philim into the Tsum Valley. A line of monasteries and a side walk towards Ganesh Himal fill the first half of this longer route around Manaslu.",
+      "Branch east beyond Philim into the hidden Tibetan-Buddhist Tsum Valley—where Tsumba communities uphold a centuries-old non-violence vow—before rejoining the full Manaslu Circuit across Larkya La.",
     stages: [
       [
-        "Into Tsum",
-        "The trail cuts through millet and rice fields to Chumling. Higher up the valley it runs through Nile towards Mu Gompa.",
+        "Into the Tsum Valley",
+        "Leave the lower Budhi Gandaki rice terraces behind and climb past terraced barley, buckwheat and millet fields towards Chumling, continuing through Nile to high-valley Mu Gompa.",
       ],
       [
-        "Ganesh Himal",
-        "Rachen Gompa and Gumba Lungdang mark the way to a day walk towards Ganesh Himal Base Camp. The return leads through Lokpa.",
+        "Rachen Gompa and Ganesh Himal",
+        "Visit Rachen Gompa and hilltop Gumba Lungdang, with an optional day walk towards Ganesh Himal Base Camp before exiting back through Lokpa.",
       ],
       [
-        "Back on the circuit",
-        "Rejoin the main route through Lho and Samagaon. Above Samdo, the track climbs to Larkya La and drops towards Bimthang.",
+        "Rejoining Manaslu and Larkya La",
+        "Follow the main Nubri trail through Lho and Samagaon beneath Manaslu’s northeast face, then cross Larkya La down towards Bimthang.",
       ],
     ],
     preparation:
-      "Compare meal costs with the shorter circuit and ask how the guide and porter roles work. Confirm the permits for both valleys in writing.",
+      "This extended route requires both Manaslu and Tsum Valley Restricted Area Permits plus MCAP and ACAP. Compare meal inclusions and guide/porter structure against our 17-day Manaslu Circuit so you know total trip cost upfront.",
     includes: [
       "Teahouse stays",
       "A combined guide and porter service",
@@ -614,7 +681,7 @@ export const treks: Trip[] = [
       "Personal insurance and excess baggage",
     ],
     caveat:
-      "Allow for a possible 22nd day. The cost notes name another operator. Ask who will run your trek and confirm the return date in writing.",
+      "Allow for a possible 22nd day depending on roadheads and side walks—we confirm your exact return date, dedicated Kathmandu guiding team, and whether you want trek meals bundled into your quote.",
   },
   {
     slug: "makalu-base-camp",
@@ -630,28 +697,30 @@ export const treks: Trip[] = [
       approximate: true,
     },
     grade: "Moderate",
+    angle: "Remote Barun Valley · lodges or camping",
+    variants: ["makalu-sherpani-col", "makalu", "kanchenjunga-circuit"],
     question:
       "Where would we camp in the Barun Valley, and does the quote cover both flights through Tumlingtar?",
     landmark: "Barun Glacier",
     image: "valley",
     summary:
-      "The approach from Num climbs through the villages of Seduwa and Tashigaon, then crosses into the Barun Valley. At base camp the rocky ground lies directly below Makalu’s south face.",
+      "Journey through Makalu Barun National Park—the world’s only protected area rising over 8,000 vertical metres—from Rai and Limbu foothills and Sherpa Tashigaon across misty ridges into the wild Barun Valley directly beneath Makalu’s south and west faces.",
     stages: [
       [
-        "Khongma",
-        "Above Tashigaon the route pauses at Khongma before crossing the ridge towards Dobato.",
+        "Num, Tashigaon and Khongma",
+        "Climb from the Arun slopes through Seduwa to Tashigaon—the last permanent village—then pause at Khongma before crossing the Shipton La and Keke La ridges towards Dobato.",
       ],
       [
-        "The upper Barun",
-        "Follow the valley through Yangri Kharka and Langmale Kharka. The final stretch opens onto the glacier beneath Makalu.",
+        "The upper Barun Valley",
+        "Follow the glaciated Barun Valley past waterfalls and seasonal pastures at Yangri Kharka and Langmale Kharka onto the moraine of Makalu Base Camp.",
       ],
       [
-        "Back through Num",
-        "The return retraces the path through the high pastures and forest to the road back to Tumlingtar.",
+        "Return through the Barun",
+        "Spend an exploration day below Makalu before retracing the ridge passes and forests back to Num and the transfer to Tumlingtar.",
       ],
     ],
     preparation:
-      "Check the number of nights in shared tents and ask what sleeping equipment to bring. For a route that continues into the Khumbu, look at the Sherpani Col crossing.",
+      "Remote trails and basic seasonal lodges mean tented nights and a full kitchen team remain part of many departures. If you want to continue west over glaciated cols into Khumbu, compare our 26-day Sherpani Col traverse.",
     includes: [
       "Kathmandu to Tumlingtar flight",
       "Shared tents and mattresses",
@@ -659,7 +728,7 @@ export const treks: Trip[] = [
     ],
     excludes: standardExtras,
     caveat:
-      "Only the outward flight appears in the included costs. Check the fare back to Kathmandu and where the exploration walk above base camp ends.",
+      "We confirm both outward and return Tumlingtar flights, the mix of tents versus basic teahouses, and the exact upper exploration turnaround above base camp in writing.",
   },
   {
     slug: "makalu-sherpani-col",
@@ -668,30 +737,37 @@ export const treks: Trip[] = [
     region: "Makalu",
     activity: "Trekking",
     days: 26,
-    elevation: null,
+    elevation: {
+      kind: "Pass",
+      feature: "West Col",
+      metres: 6135,
+      approximate: true,
+    },
     grade: "Difficult",
+    angle: "Technical glacier traverse · Makalu to Khumbu",
+    variants: ["makalu-base-camp", "three-passes", "baruntse"],
     question:
       "What experience and equipment would you want to review before the crossing from Makalu into the Khumbu?",
     landmark: "Sherpani Col",
     image: "ridge",
     summary:
-      "From the Arun approaches, a long traverse links Makalu Base Camp to Chhukung. The return follows the Khumbu through Tengboche and Namche to Lukla.",
+      "One of Nepal’s great expedition-grade traverses—linking Makalu Barun National Park across three glaciated high cols (Sherpani Col, West Col and Amphu Laptsa) through the uninhabited Hongu Valley into Sagarmatha National Park.",
     stages: [
       [
-        "Tumlingtar to Makalu",
-        "The approach runs through Khadbari, Num and Tashigaon. Beyond Khongma the route climbs towards the camps below Makalu.",
+        "Tumlingtar to Makalu Base Camp",
+        "Travel through Khandbari, Num and Tashigaon across the Khongma ridge passes into the upper Barun Valley beneath Makalu.",
       ],
       [
-        "Sherpani Col and West Col",
-        "The itinerary links two high cols with the crossing of Amphu Laptsa before descending to Chhukung.",
+        "Sherpani Col, West Col and Amphu Laptsa",
+        "Move onto high glaciated terrain requiring fixed lines, crampons and expedition camps across Sherpani Col and West Col into the Hongu basin, then over Amphu Laptsa down to Chhukung.",
       ],
       [
         "Out through the Khumbu",
-        "The trail rejoins the Everest villages at Tengboche and Namche. The flight back leaves from Lukla.",
+        "Rejoin Sherpa villages at Tengboche and Namche Bazaar, finishing with the mountain flight out of Lukla.",
       ],
     ],
     preparation:
-      "Send a record of previous high crossings and ask for a guide’s assessment. Request a written list of the technical equipment and camping arrangements covered.",
+      "Despite sitting in the Trekking category, this is a serious high-altitude mountaineering traverse requiring crampons, harness, fixed-line competence and cold-camp endurance. Send your prior high-pass and snow experience so our guides can assess readiness.",
     includes: [
       "Flights into Tumlingtar and out of Lukla",
       "Campsite reservations and meals",
@@ -699,7 +775,7 @@ export const treks: Trip[] = [
     ],
     excludes: cityExtras,
     caveat:
-      "The overview and stage notes give different elevations for all three crossings. Confirm the high point and the demands of each stage with the team.",
+      "West Col (~6,135–6,143 m) and neighbouring Sherpani Col (~6,110–6,146 m; historical East Col ~6,180 m) are twin glaciated crossings above the Barun–Hongu plateau, followed by steeper Amphu Laptsa (~5,845 m). Exact crossing points, fixed-line rope support and full mountaineering gear lists are confirmed in writing.",
   },
   {
     slug: "dhaulagiri-circuit",
@@ -715,28 +791,30 @@ export const treks: Trip[] = [
       approximate: true,
     },
     grade: "Difficult",
+    angle: "Full tented glacier circuit · French & Dhampus passes",
+    variants: ["dhaulagiri", "dolpo", "makalu-base-camp"],
     question:
       "How many nights are spent in tents between Italian Base Camp and Marpha, and what experience do you expect for the crossings?",
     landmark: "Hidden Valley",
     image: "alpine",
     summary:
-      "The track from Darbang climbs past a succession of camps below Dhaulagiri. On the far side of French Pass lies Hidden Valley, high above the orchards of Marpha.",
+      "A true expedition-style camping circuit around Dhaulagiri I (8,167 m)—climbing from Magar villages along the Myagdi Khola onto the Chonbardan Glacier, crossing French Pass into barren Hidden Valley, and exiting over Dhampus Pass to Marpha.",
     stages: [
       [
         "Darbang to Muri",
-        "The walking starts beyond Pokhara, linking Dharapani and Muri before turning up the valley towards Dobhan.",
+        "Start west of Pokhara in Myagdi district, linking Magar villages through Dharapani (Myagdi) and Muri before climbing forested river cliffs towards Dobang.",
       ],
       [
-        "Beneath Dhaulagiri",
-        "A pause at Italian Base Camp breaks the climb. The route continues past Japanese Base Camp to the ice and rock below Dhaulagiri.",
+        "Chonbardan Glacier and Base Camp",
+        "Acclimatise at Italian Base Camp beneath Dhaulagiri’s soaring west wall, then move onto glacier moraine past Japanese Base Camp to Dhaulagiri Base Camp.",
       ],
       [
-        "Hidden Valley to Marpha",
-        "Cross French Pass into Hidden Valley. The way out leads towards Yak Kharka, then down to Marpha and the Kali Gandaki.",
+        "French Pass, Hidden Valley and Dhampus Pass",
+        "Cross French Pass (~5,360 m) into the stark, high-alpine bowl of Hidden Valley, then cross Dhampus Pass (Thapa Pass, ~5,244 m) to descend past Yak Kharka above Marpha into the Kali Gandaki.",
       ],
     ],
     preparation:
-      "Discuss previous glacier travel with the team and request a breakdown of group equipment, personal kit and support on the pass days.",
+      "There are no permanent lodges between Dobang and the descent to Marpha, with several consecutive tent nights above 4,700 m. Share your prior high-altitude and snow-travel background so we can detail group gear, personal kit and pass support.",
     includes: [
       "Shared tents and mattresses",
       "Cook and camp support",
@@ -744,7 +822,7 @@ export const treks: Trip[] = [
     ],
     excludes: standardExtras,
     caveat:
-      "Ask for a route profile for both pass crossings, including the planned camps and walking times.",
+      "We provide a full camp-by-camp elevation profile for both French Pass and Dhampus Pass, plus confirmed road or air transfers from Mustang back to Pokhara.",
   },
   {
     slug: "langtang-gosaikunda-helambu",
@@ -753,34 +831,36 @@ export const treks: Trip[] = [
     region: "Langtang",
     activity: "Trekking",
     days: 16,
-    elevation: null,
+    elevation: { kind: "Pass", feature: "Lauribina La", metres: 4610 },
     grade: "Moderate",
+    angle: "No flights · Langtang, sacred lakes & Helambu",
+    variants: ["langtang-valley", "manaslu-circuit", "naya-kanga"],
     question:
       "Which high walks are planned from Kyanjin before we turn towards the lakes and cross into Helambu?",
     landmark: "Gosaikunda",
     image: "walking",
     summary:
-      "Follow the Langtang river to Kyanjin, then turn south towards the sacred lake of Gosaikunda. The walk ends among the villages of Helambu, with a different road back to Kathmandu.",
+      "Link three distinct Himalayan landscapes directly north of Kathmandu without a domestic flight: the glacial Tamang valley of Langtang, the sacred Ramsar-listed alpine lakes of Gosaikunda, and the ridge-top Hyolmo Buddhist villages of Helambu.",
     stages: [
       [
-        "Above Kyanjin",
-        "The route climbs through Mundu to the upper valley. The outline names walks above Kyanjin before the descent to Lama Hotel.",
+        "Langtang Valley and Kyanjin",
+        "Climb from Syabrubesi through Mundu to Kyanjin Gompa with side-walk options beneath Langtang Lirung before descending to Lama Hotel.",
       ],
       [
-        "Thulo Syabru to the lake",
-        "Leave the river valley and climb through Thulo Syabru and Sing Gompa towards Gosaikunda.",
+        "Thulo Syabru to Gosaikunda",
+        "Leave the river gorge for Thulo Syabru and Sing Gompa, ascending open ridges to the sacred Hindu and Buddhist lakes of Gosaikunda (~4,380 m).",
       ],
       [
-        "Across to Helambu",
-        "The pass beyond the lake leads to Ghopte. Walk through Tarkeghyang and Shermathang towards Melamchi Bazaar.",
+        "Lauribina La into Helambu",
+        "Cross Lauribina La (4,610 m) down to Ghopte, then traverse Hyolmo monastery villages Tarkeghyang and Shermathang towards Melamchi Bazaar for the road back to Kathmandu.",
       ],
     ],
     preparation:
-      "Compare the extra walking days with the shorter Langtang Valley trip. Check which viewpoints are optional and where the return drive begins.",
+      "Compare these six extra walking days against the 10-day Langtang Valley trek. Because optional viewpoints above Kyanjin (Kyanjin Ri or Tserko Ri) reach higher than Lauribina La, we confirm which side walks fit your pace.",
     includes: langtangCosts,
     excludes: standardExtras,
     caveat:
-      "The published height describes the pass beyond the lake. The walks above Kyanjin reach higher in the daily plan.",
+      "Lauribina La (4,610 m) is the mandatory pass crossing between Gosaikunda and Helambu; optional acclimatisation walks above Kyanjin Gompa reach higher—Kyanjin Ri (~4,773 m) or Tserko Ri (~4,985 m)—if included. We confirm your chosen side walks, lodges and Melamchi exit transfer in writing.",
   },
   {
     slug: "dolpo",
@@ -789,30 +869,32 @@ export const treks: Trip[] = [
     region: "Dolpo",
     activity: "Trekking",
     days: 24,
-    elevation: { kind: "Pass", feature: "Kang La", metres: 5350 },
+    elevation: { kind: "Pass", feature: "Kang La (Ngadra La)", metres: 5350 },
     grade: "Difficult",
+    angle: "Trans-Himalayan camping · Phoksundo & Shey Gompa",
+    variants: ["upper-mustang", "dhaulagiri-circuit", "kanchenjunga-circuit"],
     question:
       "Where are the camping nights between Phoksundo and Dho Tarap, and which permits are included?",
     landmark: "Phoksundo Lake",
     image: "plateau",
     summary:
-      "A long circuit from Juphal links the shore of Phoksundo Lake with Shey Gompa and the settlements of the Tarap Valley. The way home follows the river back towards Dunai.",
+      "Traverse Shey Phoksundo National Park—Nepal’s largest and only trans-Himalayan park—from the vivid Ramsar waters of Phoksundo Lake over Dolpo’s Kang La (Ngadra La) to Shey Gompa, Bon villages and the high Tarap Valley.",
     stages: [
       [
-        "Phoksundo Lake",
-        "From Dunai the path leads through Ankhe and Renja to the water. The itinerary allows a day by the lake before following the Phoksundo Khola.",
+        "Juphal to Phoksundo Lake",
+        "Fly via Nepalgunj to Juphal and trek from Dunai past Ankhe and Renje (Renja) to turquoise Phoksundo Lake—Nepal’s deepest lake—pausing by Ringmo village before following the Phoksundo Khola.",
       ],
       [
-        "Shey Gompa and Saldang",
-        "Cross Kang La to Shey Gompa, then continue towards the villages around Saldang.",
+        "Kang La (Ngadra La), Shey Gompa and Saldang",
+        "Cross Dolpo’s Kang La (also called Ngadra La, 5,350 m—distinct from Nar Phu’s pass) to Shey Gompa beneath Crystal Mountain, then continue across barren ridges to the Dolpo-pa villages around Saldang.",
       ],
       [
         "Jeng La to Dho Tarap",
-        "Look for Dhaulagiri on the horizon from Jeng La. The descent leads through Tokyu and Dho Tarap before the long walk back to Dunai.",
+        "Cross Jeng La (~5,110 m) with distant views of the Dhaulagiri massif, descending through Tokyu and Dho Tarap along the river gorge back towards Dunai.",
       ],
     ],
     preparation:
-      "Check how the team divides the route between tents and teahouses. Ask for the flight connections through Nepalgunj and how extra nights would affect the quote.",
+      "Upper Dolpo requires Lower and Upper Restricted Area Permits, a national park permit and expedition-style camping support across most upper stages. Build buffer days around weather-sensitive Nepalgunj–Juphal flights.",
     includes: [
       "Domestic flights via Nepalgunj",
       "Special permits and park fees",
@@ -820,7 +902,7 @@ export const treks: Trip[] = [
     ],
     excludes: standardExtras,
     caveat:
-      "Ask how the group will acclimatise before Kang La and where it will camp before crossing Jeng La.",
+      "We confirm your exact acclimatisation rhythm before Kang La (Ngadra La), campsites around Jeng La, and how flight-delay buffer nights are handled.",
   },
   {
     slug: "kanchenjunga-circuit",
@@ -829,30 +911,37 @@ export const treks: Trip[] = [
     region: "Kanchenjunga",
     activity: "Trekking",
     days: 23,
-    elevation: null,
+    elevation: {
+      kind: "Base camp",
+      feature: "Pangpema North Base Camp",
+      metres: 5143,
+      approximate: true,
+    },
     grade: "Difficult",
+    angle: "Far-eastern RAP circuit · North & South faces",
+    variants: ["kanchenjunga", "makalu-base-camp", "dolpo"],
     question:
       "How are the visits to the north and south base camps split, and where do we sleep between them?",
     landmark: "Ghunsa",
     image: "walking",
     summary:
-      "Approach Kanchenjunga from two sides. The northern trail runs through Ghunsa and Lhonak. Back in Ghunsa, turn towards Sele Le for the southern approach from Cheram.",
+      "Explore both sides of the world’s third-highest mountain inside the community-managed Kanchenjunga Conservation Area—walking from Limbu and Rai valleys to Sherpa Ghunsa, the northern Kanchenjunga Glacier, and over Sele Le to the southern Yalung face.",
     stages: [
       [
-        "Taplejung to Ghunsa",
-        "The approach from the east passes through Ilam and Taplejung. The walk climbs from Chirwa through Lelep and Gyabla into Ghunsa.",
+        "Ilam, Taplejung and Ghunsa",
+        "Fly to Bhadrapur and drive through Ilam’s tea hills to Taplejung, then trek through Chirwa, Lelep and Gyabla into the Tibetan-Buddhist village of Ghunsa.",
       ],
       [
-        "The northern glacier",
-        "A pause at Kambachen breaks the walk to Lhonak. The route follows the glacier towards the north base camp before returning to Ghunsa.",
+        "Kambachen, Lhonak and the northern glacier",
+        "Acclimatise at Kambachen beneath the dramatic north wall of Jannu (Kumbhakarna), then follow the glacier through Lhonak towards Pangpema North Base Camp before returning to Ghunsa.",
       ],
       [
-        "Sele Le and Cheram",
-        "Cross towards Cheram for the walk via Ramche to the south side of the mountain. The path then drops through Torongding.",
+        "Sele Le and the southern Yalung side",
+        "Cross the Sele Le pass complex towards Cheram and Ramche for viewpoints of Kanchenjunga’s south wall (Oktang), then descend through Torongding.",
       ],
     ],
     preparation:
-      "Ask how many nights are spent at Ghunsa and Kambachen and what the day walks from Lhonak and Cheram involve. Check the transfer back to Bhadrapur.",
+      "Requires both a Kanchenjunga Conservation Area Permit and a Restricted Area Permit with a licensed guide. Expect long road transfers via Ilam and rustic seasonal teahouses supplemented by camps where needed.",
     includes: [
       "Return Bhadrapur flights",
       "Special permits and park fees",
@@ -860,6 +949,6 @@ export const treks: Trip[] = [
     ],
     excludes: standardExtras,
     caveat:
-      "The southern pass is higher than the advertised maximum. Check its elevation and ask where you’ll sleep in tents and where you’ll stay in teahouses.",
+      "Pangpema North Base Camp (~5,143 m, visited from Lhonak ~4,780 m) is the circuit’s highest point, ahead of the Sele Le / Sinelapche pass complex (~4,480–4,660 m) and the southern Oktang viewpoint (~4,730 m above Ramche ~4,580 m). We confirm exact turnarounds, lodge vs. tent nights and Kathmandu hotel nights in writing.",
   },
 ];

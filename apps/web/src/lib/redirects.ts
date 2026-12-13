@@ -32,8 +32,8 @@ export const redirects = [
     )
   ),
   ...Object.entries({
-    "legal-documents": "/discover/team",
-    "legal-documents-928": "/discover/team",
+    "legal-documents": "/credentials",
+    "legal-documents-928": "/credentials",
     company: "/pages/about",
     "team-members": "/discover/team",
     "mr-jenjen-lama": "/discover/team",

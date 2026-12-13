@@ -14,92 +14,12 @@ import {
   noIndexMetadata,
   socialImage,
 } from "@/lib/page-metadata";
-import { regionalNotes, regionPath } from "@/lib/regions";
 import { canIndexSite, getSiteOrigin } from "@/lib/site";
-import { trips, tripPath, photoPath } from "@/lib/trips";
 
 import "./site.css";
 import "./field-guide.css";
 import "./journeys.css";
 import "./transitions.css";
-
-const searchGroups = [
-  {
-    title: "Trips",
-    items: trips.map((trip) => ({
-      name: trip.name,
-      href: tripPath(trip),
-      note: `${trip.region} · ${trip.days}${trip.days === 1 ? " day" : " days"}`,
-      image: photoPath(trip.image),
-      aliases: [
-        trip.region,
-        trip.activity,
-        trip.landmark,
-        trip.source.replaceAll("-", " "),
-        ...(trip.slug === "everest-base-camp" ? ["EBC"] : []),
-        ...(trip.slug === "annapurna-base-camp" ? ["ABC"] : []),
-      ],
-    })),
-  },
-  {
-    title: "Regions",
-    items: regionalNotes.map((note) => ({
-      name: note.name,
-      href: regionPath(note.name),
-      note: note.headline,
-      image: photoPath(note.image),
-      aliases: [note.headline],
-    })),
-  },
-  {
-    title: "Travel and team",
-    items: [
-      [
-        "Travel guide",
-        "/pages/travel-guide",
-        "Planning and preparation",
-        "map",
-      ],
-      [
-        "About Frontier Treks",
-        "/pages/about",
-        "Our story in Kathmandu",
-        "boudha",
-      ],
-      ["Our team", "/discover/team", "Meet the guides", "walking"],
-      [
-        "Community work",
-        "/discover/community",
-        "Faith and local projects",
-        "valley",
-      ],
-      [
-        "Partnerships",
-        "/discover/partnerships",
-        "For agencies and groups",
-        "ridge",
-      ],
-      [
-        "Beyond Nepal",
-        "/discover/beyond-nepal",
-        "Tibet, China and Pakistan",
-        "plateau",
-      ],
-      [
-        "Homestays and tours",
-        "/discover/planning-notes",
-        "Build a custom trip",
-        "mustang",
-      ],
-    ].map(([name, href, note, image]) => ({
-      name,
-      href,
-      note,
-      image: photoPath(image),
-      aliases: [note],
-    })),
-  },
-];
 
 const dmSans = localFont({
   src: "../../../node_modules/@fontsource-variable/dm-sans/files/dm-sans-latin-wght-normal.woff2",
@@ -113,6 +33,7 @@ const newsreader = localFont({
   weight: "200 800",
   style: "italic",
   display: "swap",
+  adjustFontFallback: "Times New Roman",
   variable: "--font-field",
 });
 
@@ -132,7 +53,7 @@ export const generateMetadata = async (): Promise<Metadata> => {
       template: "%s | Frontier Treks",
     },
     description:
-      "Explore Nepal’s trekking routes, climbing peaks and Himalayan expeditions with Frontier Treks in Kathmandu.",
+      "Guided treks, peak climbs and Himalayan expeditions planned directly with our team in Boudha, Kathmandu.",
     metadataBase,
     robots: canIndexSite() ? { index: true, follow: true } : noIndexMetadata,
     openGraph: metadataBase === null ? undefined : { images: [socialImage] },
@@ -155,21 +76,28 @@ export default function SiteLayout({
         <a className="skip-link" href="#main-content">
           Skip to content
         </a>
-        <SiteNavigation search={<RouteSearch groups={searchGroups} />} />
+        <SiteNavigation search={<RouteSearch />} />
         <main id="main-content" tabIndex={-1}>
           {children}
         </main>
         <footer className="site-footer">
           <div className="site-width footer-invite">
-            <h2>
-              Where will you <em>go next?</em>
-            </h2>
+            <div className="footer-invite-copy">
+              <h2>
+                Ready to plan your <em>Himalayan</em> journey?
+              </h2>
+              <p>
+                Classic treks, 6,000 m climbs, expeditions or custom group
+                itineraries—planned directly with our office in Boudha,
+                Kathmandu.
+              </p>
+            </div>
             <Link
               className="cta"
               transitionTypes={["nav-forward"]}
-              href="/plan?purpose=custom"
+              href="/plan"
             >
-              Design a custom trip <span aria-hidden="true">↗</span>
+              Plan a trip <span aria-hidden="true">↗</span>
             </Link>
           </div>
           <div className="site-width">
@@ -186,7 +114,9 @@ export default function SiteLayout({
                 <Link transitionTypes={["reading"]} href="/trips">
                   All trips
                 </Link>
-                <Link href="/#regions">Regional field guides</Link>
+                <Link transitionTypes={["reading"]} href="/#regions">
+                  Regional field guides
+                </Link>
                 <Link href="/saved">Saved trips</Link>
                 <Link transitionTypes={["reading"]} href="/pages/travel-guide">
                   Travel guide
@@ -196,6 +126,12 @@ export default function SiteLayout({
                 </Link>
                 <Link transitionTypes={["reading"]} href="/discover/team">
                   Our team
+                </Link>
+                <Link transitionTypes={["reading"]} href="/credentials">
+                  Credentials &amp; licences
+                </Link>
+                <Link transitionTypes={["reading"]} href="/policies">
+                  Pricing &amp; policies
                 </Link>
                 <Link transitionTypes={["reading"]} href="/discover/community">
                   Community work
@@ -209,18 +145,14 @@ export default function SiteLayout({
               </nav>
               <div>
                 <Link
-                  transitionTypes={["nav-forward"]}
-                  className="footer-plan"
-                  href="/plan"
-                >
-                  Plan a trip ↗
-                </Link>
-                <Link
                   transitionTypes={["reading"]}
                   href="/discover/planning-notes"
                 >
                   Custom itineraries
                 </Link>
+                <a href="/planning-brief.pdf" download>
+                  Group planning sheet (PDF)
+                </a>
                 <a href={`mailto:${contact.email}`}>{contact.email}</a>
                 <a href={`tel:${contact.phone.replaceAll(" ", "")}`}>
                   {contact.phone}
@@ -230,7 +162,7 @@ export default function SiteLayout({
             <div className="fine-print">
               <span>© Frontier Treks</span>
               <Link transitionTypes={["reading"]} href="/discover/partnerships">
-                Business partnerships ↗
+                Travel partnerships ↗
               </Link>
             </div>
           </div>

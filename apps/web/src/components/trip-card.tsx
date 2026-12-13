@@ -1,42 +1,16 @@
-import {
-  ArrowUpRight,
-  CalendarDays,
-  ChartNoAxesColumnIncreasing,
-  Mountain,
-} from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import type { ReactNode } from "react";
 
 import { SharedLandscape } from "@/components/page-turn";
 import { SaveTrip } from "@/components/saved-trips";
+import { TripFacts } from "@/components/trip-facts";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardHeader } from "@/components/ui/card";
-import { routeElevation } from "@/lib/route-elevation";
-import { photoPath, tripPath } from "@/lib/trips";
-import type { Trip } from "@/lib/trips";
-
-export const TripFacts = ({ trip }: { trip: Trip }) => {
-  const elevation = routeElevation(trip);
-
-  return (
-    <ul className="trip-facts">
-      <li>
-        <CalendarDays aria-hidden="true" />
-        {trip.days} {trip.days === 1 ? "day" : "days"}
-      </li>
-      <li>
-        <Mountain aria-hidden="true" />
-        <span className="sr-only">{elevation.label} </span>
-        {elevation.value}
-      </li>
-      <li>
-        <ChartNoAxesColumnIncreasing aria-hidden="true" />
-        {trip.grade}
-      </li>
-    </ul>
-  );
-};
+import { locationName } from "@/lib/region-constants";
+import type { Trip } from "@/lib/trip-model";
+import { photoPath, tripPath } from "@/lib/trip-paths";
 
 const TripPhoto = ({ trip }: { trip: Trip }) => (
   <div className="card-photo">
@@ -64,10 +38,14 @@ const TripCard = ({
       <Link transitionTypes={transitionTypes} href={tripPath(trip)}>
         {children}
         <CardHeader>
+          <span className="card-region">{locationName(trip.region)}</span>
           <h3>
             {trip.name}
             <ArrowUpRight aria-hidden="true" size={22} />
           </h3>
+          {trip.angle !== undefined && (
+            <p className="card-angle">{trip.angle}</p>
+          )}
           <TripFacts trip={trip} />
         </CardHeader>
       </Link>

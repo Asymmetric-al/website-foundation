@@ -1,10 +1,17 @@
 import type { Access, CollectionConfig } from "payload";
 
+import { getSiteOrigin } from "../../lib/site";
+
 const signedInEditor: Access = ({ req }) => req.user?.collection === "users";
 
 export const Users: CollectionConfig = {
   slug: "users",
-  auth: true,
+  auth: {
+    cookies: {
+      sameSite: "Lax",
+      secure: getSiteOrigin() !== null,
+    },
+  },
   admin: { useAsTitle: "email" },
   access: {
     create: signedInEditor,
@@ -12,5 +19,6 @@ export const Users: CollectionConfig = {
     update: signedInEditor,
     delete: signedInEditor,
   },
+  versions: false,
   fields: [],
 };

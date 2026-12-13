@@ -4,12 +4,60 @@ import type { NextConfig } from "next";
 import { redirects } from "./src/lib/redirects.ts";
 import { canIndexSite } from "./src/lib/site.ts";
 
-const privateRoutes = ["/admin/:path*", "/api/:path*", "/preview/:path*"];
+const privateRoutes = [
+  "/admin/:path*",
+  "/api/:path*",
+  "/preview/:path*",
+  "/search-index.json",
+];
+
 const noIndex = { key: "X-Robots-Tag", value: "noindex, nofollow" };
 const privateCache = { key: "Cache-Control", value: "private, no-store" };
 
+const isDev = process.env.NODE_ENV === "development";
+
+const buildCsp = ({
+  admin = false,
+  upgradeInsecure = false,
+}: {
+  admin?: boolean;
+  upgradeInsecure?: boolean;
+}) =>
+  [
+    "default-src 'self'",
+    `script-src 'self' 'unsafe-inline'${isDev ? " 'unsafe-eval'" : ""}`,
+    "style-src 'self' 'unsafe-inline'",
+    admin
+      ? "img-src 'self' blob: data: https://www.gravatar.com"
+      : "img-src 'self' blob: data:",
+    admin ? "font-src 'self' data:" : "font-src 'self'",
+    "connect-src 'self'",
+    "object-src 'none'",
+    "base-uri 'self'",
+    "form-action 'self'",
+    "frame-ancestors 'none'",
+    ...(upgradeInsecure ? ["upgrade-insecure-requests"] : []),
+  ].join("; ");
+
+const baseSecurityHeaders = (indexable: boolean) => [
+  { key: "X-Content-Type-Options", value: "nosniff" },
+  { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
+  {
+    key: "Permissions-Policy",
+    value: "camera=(), microphone=(), geolocation=()",
+  },
+  { key: "X-Frame-Options", value: "DENY" },
+  ...(indexable
+    ? [
+        {
+          key: "Strict-Transport-Security",
+          value: "max-age=63072000; includeSubDomains",
+        },
+      ]
+    : []),
+];
+
 const config: NextConfig = {
-  experimental: { useTypeScriptCli: true },
   poweredByHeader: false,
   async redirects() {
     const rules = canIndexSite()
@@ -25,14 +73,45 @@ const config: NextConfig = {
     return await Promise.resolve([...redirects, ...rules]);
   },
   async headers() {
+    const indexable = canIndexSite();
+    const sharedHeaders = baseSecurityHeaders(indexable);
+
+    const securityRules = [
+      {
+        source: "/((?!admin(?:/|$)).*)",
+        headers: [
+          ...sharedHeaders,
+          {
+            key: "Content-Security-Policy",
+            value: buildCsp({ upgradeInsecure: indexable }),
+          },
+        ],
+      },
+      {
+        source: "/admin/:path*",
+        headers: [
+          ...sharedHeaders,
+          {
+            key: "Content-Security-Policy",
+            value: buildCsp({ admin: true, upgradeInsecure: indexable }),
+          },
+        ],
+      },
+    ];
+
     const privateHeaders = privateRoutes.map((source) => ({
       source,
-      headers: [noIndex, privateCache],
+      headers:
+        source === "/search-index.json" ? [noIndex] : [noIndex, privateCache],
     }));
 
-    const rules = canIndexSite()
-      ? privateHeaders
-      : [{ source: "/:path*", headers: [noIndex] }, ...privateHeaders];
+    const rules = indexable
+      ? [...securityRules, ...privateHeaders]
+      : [
+          ...securityRules,
+          { source: "/:path*", headers: [noIndex] },
+          ...privateHeaders,
+        ];
 
     return await Promise.resolve(rules);
   },

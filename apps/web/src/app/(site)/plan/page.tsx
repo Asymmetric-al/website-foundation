@@ -1,26 +1,50 @@
-import { FileDown, Mail, MapPin, Phone } from "lucide-react";
+import { ArrowRight, FileDown, Mail, MapPin, Phone } from "lucide-react";
+import type { Metadata, ResolvingMetadata } from "next";
 import Image from "next/image";
+import Link from "next/link";
 
+import { PageSchema } from "@/components/page-schema";
 import { PageTurn } from "@/components/page-turn";
-import { TripPlanner } from "@/components/trip-planner";
+import {
+  CommunityEnquiryForm,
+  PartnerEnquiryForm,
+  ShortlistTripPlanner,
+  TripEnquiryForm,
+} from "@/components/trip-planner";
 import { contact } from "@/lib/contact";
 import { routeMetadata } from "@/lib/page-metadata";
 import { activities, durations, regionalNotes } from "@/lib/regions";
-import { findTrip } from "@/lib/trips";
+import { describeShortlist } from "@/lib/trip-paths";
+import type { PlannerTrip } from "@/lib/trip-paths";
+import { findTrip, trips } from "@/lib/trips";
 
-export const metadata = routeMetadata(
-  "/plan",
-  "Plan a trip",
-  "Get in touch with Frontier Treks in Kathmandu about your preferred route, dates, experience and group."
-);
+const plannerTrips: PlannerTrip[] = trips.map(({ name, question, slug }) => ({
+  name,
+  question,
+  slug,
+}));
+
+export const generateMetadata = async (
+  _props: PlanProps,
+  parent: ResolvingMetadata
+): Promise<Metadata> => {
+  const { metadataBase } = await parent;
+
+  return routeMetadata(
+    "/plan",
+    "Plan a trip",
+    "Start an email draft directly to our Kathmandu team with your preferred route, dates, experience and group size. Request a tailored itinerary and written quote.",
+    metadataBase !== null
+  );
+};
 
 const purposes = [
   {
     key: "guide",
     title: "Ask about your guide",
     intro:
-      "Tell us where you want to walk or climb and when. We can discuss who might be available for your group.",
-    next: "Ask about recent experience on the route, language preferences and the qualifications relevant to your trip.",
+      "Tell our Kathmandu team where you want to walk or climb and roughly when. We’ll reply with who is available to lead your group and their recent experience on the route.",
+    next: "Helpful to mention: preferred languages, past altitude or climbing experience and any pacing or group priorities.",
     prompt:
       "Who could guide our group on this route? What languages do they speak and when did they last lead it?",
   },
@@ -28,45 +52,52 @@ const purposes = [
     key: "partner",
     title: "Work with Frontier Treks",
     intro:
-      "Tell our Kathmandu team about your organisation, the group you have in mind and the support you need.",
-    next: "Ask who would lead the trip, which arrangements your organisation would handle and when to expect a proposal.",
+      "Tell our Kathmandu office about your agency, church, school or club, the group you have in mind and which ground logistics you want us to handle.",
+    next: "Helpful to mention: group size, target dates, whether you need full guiding or Base Camp/ground logistics and what you need in a written proposal.",
   },
   {
     key: "community",
     title: "Ask about community work",
     intro:
-      "Tell us which community project interests you and what you’d like to learn from the people involved.",
-    next: "Ask which projects are active and who runs them locally. You’ll need an invitation from the organisers to visit.",
+      "Write to us about Reaching Himalayas Center or our community work in Bhotkhola and what you’d like to learn from the people involved.",
+    next: "Helpful to know: Frontier Treks and Reaching Himalayas Center are separate organisations, and visits to schools or community projects are strictly by local invitation.",
   },
   {
     key: "custom",
     title: "Plan a custom trip",
     intro:
-      "Start with an idea, a place or simply how many days you have. Include your preferred pace, accommodation and budget range.",
-    next: "Ask for a day-by-day plan with transport, accommodation and costs for your group.",
+      "Start with a region, a rough idea or simply how many days you have in Nepal or beyond. We’ll propose a practical route and itemised written quote around your group.",
+    next: "Helpful to mention: total days available (including buffer days), walking pace, lodge or camping preferences and an indicative budget range.",
   },
 ];
 
 interface PlanProps {
   searchParams: Promise<{
-    trip?: string;
-    region?: string;
-    shortlist?: string;
-    purpose?: string;
-    activity?: string;
-    duration?: string;
+    trip?: string | string[];
+    trips?: string | string[];
+    region?: string | string[];
+    shortlist?: string | string[];
+    purpose?: string | string[];
+    activity?: string | string[];
+    duration?: string | string[];
     idea?: string | string[];
   }>;
 }
 
 type Query = Awaited<PlanProps["searchParams"]>;
 
-const customPlan = (query: Query) => {
-  const region = regionalNotes.find((note) => note.name === query.region);
-  const activity = activities.find((value) => value === query.activity);
-  const duration = durations.find((value) => value === query.duration);
+const firstParam = (value: string | string[] | undefined) =>
+  [value].flat().find((entry): entry is string => typeof entry === "string");
 
-  const idea = [query.idea].flat().at(0)?.trim().slice(0, 70);
+const customPlan = (query: Query) => {
+  const regionName = firstParam(query.region);
+  const activityName = firstParam(query.activity);
+  const durationName = firstParam(query.duration);
+  const region = regionalNotes.find((note) => note.name === regionName);
+  const activity = activities.find((value) => value === activityName);
+  const duration = durations.find((value) => value === durationName);
+
+  const idea = firstParam(query.idea)?.trim().slice(0, 70);
 
   const choices = [idea, activity, duration].filter(Boolean).join(" · ");
 
@@ -79,34 +110,69 @@ const customPlan = (query: Query) => {
 };
 
 const resolvePlan = (query: Query) => {
-  const trip = findTrip(query.trip);
-  const region = regionalNotes.find((note) => note.name === query.region);
+  const tripParam = firstParam(query.trip);
+  const regionParam = firstParam(query.region);
+  const purposeParam = firstParam(query.purpose);
+  const shortlistParam = firstParam(query.shortlist);
+
+  const trip = findTrip(tripParam);
+  const region = regionalNotes.find((note) => note.name === regionParam);
 
   if (trip) {
     return {
       purpose: undefined,
-      shortlist: false,
+      useBrowserShortlist: false,
       initial: trip.name,
       notes: trip.question,
       formKey: trip.slug,
     };
   }
 
-  if (region && query.purpose !== "custom") {
+  if (region && purposeParam !== "custom") {
     return {
       purpose: undefined,
-      shortlist: false,
+      useBrowserShortlist: false,
       initial: region.name,
       notes: region.question,
       formKey: region.name,
     };
   }
 
-  const shortlist = query.shortlist === "1";
+  const shortlist = shortlistParam === "1";
 
-  const purpose = shortlist
-    ? undefined
-    : purposes.find((option) => option.key === query.purpose);
+  const sharedSlugs = new Set(
+    [query.trips]
+      .flat()
+      .filter((value): value is string => typeof value === "string")
+      .flatMap((value) => value.split(","))
+      .map((slug) => slug.trim())
+      .filter(Boolean)
+  );
+
+  if (sharedSlugs.size > 0) {
+    const selected = plannerTrips.filter(({ slug }) => sharedSlugs.has(slug));
+    const { initial, notes } = describeShortlist(selected);
+
+    return {
+      purpose: undefined,
+      useBrowserShortlist: false,
+      initial,
+      notes,
+      formKey: JSON.stringify(["shared", [...sharedSlugs]]),
+    };
+  }
+
+  if (shortlist) {
+    return {
+      purpose: undefined,
+      useBrowserShortlist: true,
+      initial: undefined,
+      notes: undefined,
+      formKey: "browser-shortlist",
+    };
+  }
+
+  const purpose = purposes.find((option) => option.key === purposeParam);
 
   const { initial, notes } =
     purpose?.key === "custom"
@@ -115,33 +181,80 @@ const resolvePlan = (query: Query) => {
 
   return {
     purpose,
-    shortlist,
+    useBrowserShortlist: false,
     initial,
     notes,
-    formKey: JSON.stringify([purpose?.key, shortlist, initial, notes]),
+    formKey: JSON.stringify([purpose?.key, initial, notes]),
   };
 };
 
 export default async function Plan({ searchParams }: PlanProps) {
-  const { purpose, shortlist, initial, notes, formKey } = resolvePlan(
+  const { purpose, useBrowserShortlist, initial, notes, formKey } = resolvePlan(
     await searchParams
   );
+
+  const showWorksheet = purpose?.key !== "community";
+
+  const renderPlanner = () => {
+    if (useBrowserShortlist) {
+      return <ShortlistTripPlanner key={formKey} plannerTrips={plannerTrips} />;
+    }
+
+    if (purpose?.key === "partner") {
+      return <PartnerEnquiryForm key={formKey} />;
+    }
+
+    if (purpose?.key === "community") {
+      return <CommunityEnquiryForm key={formKey} />;
+    }
+
+    const mode =
+      purpose?.key === "custom" || purpose?.key === "guide"
+        ? purpose.key
+        : "trip";
+
+    return (
+      <TripEnquiryForm
+        key={formKey}
+        mode={mode}
+        initial={initial}
+        notes={notes}
+      />
+    );
+  };
 
   return (
     <PageTurn>
       <section className="site-width planner">
+        <PageSchema
+          path="/plan"
+          type="ContactPage"
+          name={purpose?.title ?? "Plan a trip"}
+          description={
+            purpose?.intro ??
+            "Start an email draft directly to our Kathmandu team with your preferred route, dates, experience and group size. Request a tailored itinerary and written quote."
+          }
+        />
         <div className="contact-group">
+          <p className="eyebrow">Direct to Boudha, Kathmandu</p>
           <h1>{purpose?.title ?? "Plan a trip"}</h1>
           <p>
             {purpose?.intro ??
-              "Tell our Kathmandu team where you’d like to go, when you can travel and who’s coming with you."}
+              "Tell our Kathmandu team where you’d like to travel, roughly when you can go and who is coming. We’ll reply with a suggested itinerary, guide options and an itemised written quote."}
+          </p>
+          <p className="planner-reassurance">
+            No account or online payment needed. This form prepares an editable
+            email draft on your device—nothing is sent until you choose.
           </p>
           <Image
             className="planner-photo"
-            alt=""
-            src="/images/map.webp"
-            width={760}
-            height={320}
+            alt="A Nepali mountain guide and two trekkers seated around a weathered wooden teahouse terrace table with mugs of tea, reviewing a folded topographic map with terraced foothills and distant Himalayan peaks behind"
+            src="/images/trek-briefing.webp"
+            sizes="(max-width: 900px) 92vw, 550px"
+            width={1248}
+            height={832}
+            preload
+            fetchPriority="high"
           />
           <address>
             <a href={`mailto:${contact.email}`}>
@@ -159,16 +272,27 @@ export default async function Plan({ searchParams }: PlanProps) {
           </address>
         </div>
         <section className="next-steps">
-          <h2>What to ask</h2>
+          <h2>How planning works</h2>
+          <ol className="planner-steps">
+            <li>
+              <strong>Build and edit your email draft</strong> using the form,
+              then send it from your own email app or webmail.
+            </li>
+            <li>
+              <strong>Receive a direct Kathmandu reply</strong> within two
+              Kathmandu business days (Sunday–Friday, NPT) with day-by-day route
+              options, realistic pacing and a line-by-line quote.
+            </li>
+            <li>
+              <strong>Refine at your own pace</strong>—adjust rest days, lodges
+              or extensions until everything fits before committing.
+            </li>
+          </ol>
           <p>
             {purpose?.next ??
-              "Ask for an itinerary and a quote for your group. Check where the trip starts and ends, what the price includes and how much time to allow for transfers."}
+              "Helpful to ask: start and finish points, longest walking days, sleeping elevations, exact inclusions and how many buffer days to leave for domestic flights."}
           </p>
-          <p>
-            Your draft stays on this page until you open your email app or copy
-            the message. You decide when to send it.
-          </p>
-          {(!purpose || purpose.key === "custom") && (
+          {showWorksheet && (
             <a
               className="text-link worksheet"
               href="/planning-brief.pdf"
@@ -177,14 +301,16 @@ export default async function Plan({ searchParams }: PlanProps) {
               <FileDown size={20} /> Group planning sheet (PDF, 1 page)
             </a>
           )}
+          <div className="article-links">
+            <Link transitionTypes={["reading"]} href="/policies">
+              Pricing, booking &amp; safety policies <ArrowRight size={17} />
+            </Link>
+            <Link transitionTypes={["reading"]} href="/credentials">
+              Credentials &amp; licences <ArrowRight size={17} />
+            </Link>
+          </div>
         </section>
-        <TripPlanner
-          key={formKey}
-          purpose={purpose?.key}
-          shortlist={shortlist}
-          initial={initial}
-          notes={notes}
-        />
+        {renderPlanner()}
       </section>
     </PageTurn>
   );

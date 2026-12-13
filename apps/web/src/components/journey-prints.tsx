@@ -6,23 +6,24 @@ import { SharedLandscape } from "@/components/page-turn";
 import { RouteFacts } from "@/components/route-facts";
 import { SaveTrip } from "@/components/saved-trips";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { locationName } from "@/lib/regions";
 import { findTrip, photoPath, tripPath } from "@/lib/trips";
 
 const prints = [
   {
     slug: "manaslu-circuit",
     subject: "High passes",
-    title: "Around the range",
+    title: "Circuit over the Larkya La",
   },
   {
     slug: "gokyo-lakes",
     subject: "Glacial lakes",
-    title: "Between two valleys",
+    title: "High valleys beside the Ngozumpa",
   },
   {
     slug: "ama-dablam",
     subject: "Expeditions",
-    title: "Up the southwest ridge",
+    title: "Technical Khumbu pyramid",
   },
 ].flatMap(({ slug, subject, title }) => {
   const trip = findTrip(slug);
@@ -57,7 +58,7 @@ export const JourneyPrints = () => (
               />
             </SharedLandscape>
           </div>
-          <figcaption>{trip.region}, Nepal</figcaption>
+          <figcaption>{locationName(trip.region)}</figcaption>
         </figure>
         <div className="print-brief">
           <p className="field-voice">{title}</p>
@@ -73,7 +74,7 @@ export const JourneyPrints = () => (
               Explore {trip.activity === "Expedition" ? "expedition" : "trek"}{" "}
               <ArrowUpRight size={18} />
             </Link>
-            <SaveTrip name={trip.name} slug={trip.slug} />
+            <SaveTrip name={trip.name} slug={trip.slug} showLabel />
           </div>
         </div>
       </TabsContent>

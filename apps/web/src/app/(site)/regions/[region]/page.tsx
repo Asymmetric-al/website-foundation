@@ -1,4 +1,5 @@
-import { ArrowLeft, ArrowRight, ArrowDown } from "lucide-react";
+import { ArrowDown, ArrowLeft, ArrowRight, ArrowUpRight } from "lucide-react";
+import type { Metadata, ResolvingMetadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -10,10 +11,11 @@ import {
   RegionCaption,
   SharedLandscape,
 } from "@/components/page-turn";
-import { TripDirectory } from "@/components/trip-directory";
+import { TripHighlightsDirectory } from "@/components/trip-directory";
 import { routeMetadata } from "@/lib/page-metadata";
 import {
   isAbroad,
+  locationName,
   regionalNotes,
   regionPath,
   regionAnchor,
@@ -33,13 +35,26 @@ const getRegion = async ({ params }: RegionProps) => {
   );
 };
 
-export const generateMetadata = async (props: RegionProps) => {
-  const note = await getRegion(props);
+const planRegionLabel = (name: string) =>
+  `Plan ${/^[AEIOU]/u.test(name) ? "an" : "a"} ${name} trip`;
+
+export const generateStaticParams = () =>
+  regionalNotes.map(({ name }) => ({ region: name.toLowerCase() }));
+
+export const generateMetadata = async (
+  props: RegionProps,
+  parent: ResolvingMetadata
+): Promise<Metadata> => {
+  const [note, { metadataBase }] = await Promise.all([
+    getRegion(props),
+    parent,
+  ]);
 
   return routeMetadata(
     regionPath(note.name),
     `${note.name} region guide and trips`,
-    note.intro
+    note.intro,
+    metadataBase !== null
   );
 };
 
@@ -84,12 +99,15 @@ export default async function RegionPage(props: RegionProps) {
               fill
               sizes="90vw"
               preload
+              fetchPriority="high"
             />
             <RegionCaption region={note.name}>
               <div>
                 <h1>{note.name}</h1>
                 <p>
-                  {isAbroad(note.name) ? "Beyond Nepal" : "Nepal"}{" "}
+                  {isAbroad(note.name)
+                    ? `Beyond Nepal · ${locationName(note.name)}`
+                    : "Nepal"}{" "}
                   <span aria-hidden> / </span>{" "}
                   <a href="#regional-trips">
                     {routes.length} {routes.length === 1 ? "trip" : "trips"}{" "}
@@ -110,18 +128,24 @@ export default async function RegionPage(props: RegionProps) {
         </div>
         <section className="regional-routes" id="regional-trips">
           <h2>Trips in {note.name}</h2>
-          <TripDirectory items={routes} />
+          <TripHighlightsDirectory items={routes} />
         </section>
         <aside className="guide-question">
-          <span className="eyebrow">Ask a guide</span>
+          <span className="eyebrow">Ask our Kathmandu guides</span>
           <p>{note.question}</p>
-          <Link
-            transitionTypes={["nav-forward"]}
-            className="text-link"
-            href={`/plan?region=${note.name}`}
-          >
-            Start with this question <ArrowRight size={18} />
-          </Link>
+          <div className="detail-actions">
+            <Link
+              transitionTypes={["nav-forward"]}
+              className="cta cta-accent"
+              href={`/plan?region=${note.name}`}
+            >
+              {planRegionLabel(note.name)} <ArrowUpRight size={18} />
+            </Link>
+          </div>
+          <p className="action-note">
+            Opens a pre-filled email draft for {note.name}—edit your dates and
+            questions before you send.
+          </p>
         </aside>
       </article>
     </PageTurn>

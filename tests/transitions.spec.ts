@@ -127,7 +127,7 @@ test("the finder, navigation and gallery work without the transition API", async
   await expect(page.getByRole("dialog")).toBeVisible();
   await page.keyboard.press("Escape");
   await expect(expand).toBeFocused();
-  await page.getByRole("link", { name: "Enquire about this trip" }).click();
+  await page.getByRole("link", { name: "Plan this trip" }).click();
   await expect(page.getByLabel("Trip or destination")).toHaveValue("Poon Hill");
 });
 
@@ -161,7 +161,7 @@ test("a newer destination wins during a slow navigation", async ({ page }) => {
   await expect(
     page.getByRole("heading", { level: 1, name: "Annapurna Base Camp" })
   ).toBeVisible();
-  await page.getByRole("link", { name: "Enquire about this trip" }).click();
+  await page.getByRole("link", { name: "Plan this trip" }).click();
   await expect(page.getByLabel("Trip or destination")).toHaveValue(
     "Annapurna Base Camp"
   );
@@ -368,4 +368,169 @@ test("All regions returns to the guide just read, including one beyond the first
   await expect.poll(async () => await panel.evaluate(fillsPanel)).toBe(true);
   await panel.press("Enter");
   await expect(page).toHaveURL("/regions/manaslu");
+});
+
+test("hero brand anchor stays stationary while destinations scroll, wrap, and align their actions", async ({
+  page,
+}) => {
+  await page.emulateMedia({ reducedMotion: "no-preference" });
+  await page.goto("/");
+
+  const brandHeading = page.locator(".hero-copy h1");
+  const spotlight = page.locator(".hero-spotlight");
+
+  // Brand copy and primary CTAs exist once—never duplicated across slides.
+  await expect(page.locator(".hero .hero-copy")).toHaveCount(1);
+  await expect(
+    page.locator(".hero").getByRole("link", { name: "Plan a trip" })
+  ).toHaveCount(1);
+
+  const brandPosition = async () =>
+    await brandHeading.evaluate((el) => {
+      const rect = el.getBoundingClientRect();
+
+      return { x: rect.left + window.scrollX, y: rect.top + window.scrollY };
+    });
+
+  const initialBrandPos = await brandPosition();
+  const initialSpotlightBox = await spotlight.boundingBox();
+  expect(initialSpotlightBox).not.toBeNull();
+
+  // Verify direct horizontal scrolling on the panorama viewport updates the spotlight in both directions.
+  const viewport = page.locator(".hero-viewport");
+  await expect
+    .poll(
+      async () =>
+        await viewport.evaluate((el) => el.scrollLeft >= el.clientWidth)
+    )
+    .toBe(true);
+  await viewport.evaluate((el) => {
+    el.scrollTo({ left: el.scrollLeft + el.clientWidth, behavior: "instant" });
+  });
+  await expect(
+    page.getByRole("heading", { level: 2, name: "Annapurna Base Camp" })
+  ).toBeVisible();
+  await expect(
+    page.locator('.hero-spotlight-item[data-state="active"] .hero-step-counter')
+  ).toHaveText("02 / 04");
+
+  const scrolledBrandPos = await brandPosition();
+  expect(scrolledBrandPos.x).toBeCloseTo(initialBrandPos.x, 1);
+  expect(scrolledBrandPos.y).toBeCloseTo(initialBrandPos.y, 1);
+
+  await expect
+    .poll(
+      async () =>
+        await viewport.evaluate((el) => el.scrollLeft >= el.clientWidth)
+    )
+    .toBe(true);
+  await viewport.evaluate((el) => {
+    el.scrollTo({ left: el.scrollLeft - el.clientWidth, behavior: "instant" });
+  });
+  await expect(
+    page.getByRole("heading", { level: 2, name: "Everest Base Camp" })
+  ).toBeVisible();
+  await expect(
+    page.locator('.hero-spotlight-item[data-state="active"] .hero-step-counter')
+  ).toHaveText("01 / 04");
+
+  // Confirm all four hero panoramas warm and load cleanly without broken or unloaded frames.
+  await expect
+    .poll(
+      async () =>
+        await page
+          .locator(".hero-slide .landscape img")
+          .evaluateAll((images) =>
+            images.every(
+              (img) =>
+                img instanceof HTMLImageElement &&
+                img.complete &&
+                img.naturalWidth > 0
+            )
+          )
+    )
+    .toBe(true);
+
+  // Advance forward through Annapurna -> Mera Peak -> Upper Mustang -> wrap to Everest.
+  const next = page.getByRole("button", { name: "Next trip" });
+  const prev = page.getByRole("button", { name: "Previous trip" });
+
+  await next.click();
+  await expect(
+    page.getByRole("heading", { level: 2, name: "Annapurna Base Camp" })
+  ).toBeVisible();
+  await expect(
+    page.locator(".hero").getByRole("link", { name: "Explore trek" })
+  ).toHaveAttribute("href", "/trips/annapurna-base-camp");
+
+  // Verify zero horizontal/vertical drift of the brand headline and zero height jump on the spotlight.
+  const secondBrandPos = await brandPosition();
+  const secondSpotlightBox = await spotlight.boundingBox();
+  expect(secondBrandPos.x).toBeCloseTo(initialBrandPos.x, 1);
+  expect(secondBrandPos.y).toBeCloseTo(initialBrandPos.y, 1);
+  expect(secondSpotlightBox?.height).toBeCloseTo(
+    initialSpotlightBox?.height ?? 0,
+    1
+  );
+
+  // Rapid clicks forward + wrap back to slide 1.
+  await next.click();
+  await next.click();
+  await expect(
+    page.getByRole("heading", { level: 2, name: "Upper Mustang" })
+  ).toBeVisible();
+  await expect(
+    page.locator(".hero").getByRole("link", { name: "Explore trek" })
+  ).toHaveAttribute("href", "/trips/upper-mustang");
+
+  await next.click();
+  await expect(
+    page.getByRole("heading", { level: 2, name: "Everest Base Camp" })
+  ).toBeVisible();
+
+  // Reverse wrap from slide 1 to slide 4 (Upper Mustang).
+  await prev.click();
+  await expect(
+    page.getByRole("heading", { level: 2, name: "Upper Mustang" })
+  ).toBeVisible();
+  await expect(
+    page.getByRole("tab", { name: "Show Upper Mustang" })
+  ).toHaveAttribute("aria-selected", "true");
+
+  // Jump via filmstrip to Mera Peak and follow aligned CTA, then test browser Back.
+  await page.getByRole("tab", { name: "Show Mera Peak" }).click();
+  await expect(
+    page.getByRole("heading", { level: 2, name: "Mera Peak" })
+  ).toBeVisible();
+  await page
+    .locator(".hero")
+    .getByRole("link", { name: "Explore climb" })
+    .click();
+  await expect(page).toHaveURL("/trips/mera-peak");
+  await expect(
+    page.getByRole("heading", { level: 1, name: "Mera Peak" })
+  ).toBeVisible();
+  await page.goBack();
+  await expect(page).toHaveURL(/\/$/u);
+  await expect(brandHeading).toBeVisible();
+});
+
+test("hero spotlight suppresses transitions under reduced motion and keyboard input", async ({
+  page,
+}) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto("/");
+
+  const next = page.getByRole("button", { name: "Next trip" });
+  await next.press("Enter");
+
+  await expect(
+    page.getByRole("heading", { level: 2, name: "Annapurna Base Camp" })
+  ).toBeVisible();
+
+  const duration = await page
+    .locator('.hero-spotlight-item[data-state="active"]')
+    .evaluate((el) => getComputedStyle(el).transitionDuration);
+
+  expect(duration).toBe("0s");
 });

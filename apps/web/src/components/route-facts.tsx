@@ -1,13 +1,15 @@
 import type { ReactNode } from "react";
 
 import { routeElevation } from "@/lib/route-elevation";
-import type { Trip } from "@/lib/trips";
+import type { Trip } from "@/lib/trip-model";
+
+type FactTrip = Pick<Trip, "activity" | "days" | "elevation" | "grade">;
 
 export const RouteFacts = ({
   trip,
   children,
 }: {
-  trip: Trip;
+  trip: FactTrip;
   children?: ReactNode;
 }) => {
   const elevation = routeElevation(trip);

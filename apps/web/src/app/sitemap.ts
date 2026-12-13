@@ -16,12 +16,20 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     return [];
   }
 
-  const pages = await listPublicPages();
+  let pages: Awaited<ReturnType<typeof listPublicPages>> = [];
+
+  try {
+    pages = await listPublicPages();
+  } catch (error: unknown) {
+    console.error("Failed to list CMS pages for sitemap:", error);
+  }
 
   const routes = [
     "/",
     "/trips",
     "/plan",
+    "/credentials",
+    "/policies",
     ...stories.map((story) => `/discover/${story.slug}`),
     ...trips.map(tripPath),
     ...regionalNotes.map((note) => regionPath(note.name)),

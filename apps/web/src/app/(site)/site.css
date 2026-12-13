@@ -58,6 +58,8 @@
     color: var(--foreground);
     font-family: var(--font-sans);
     line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
   }
   h1,
   h2,
@@ -65,6 +67,7 @@
     line-height: 1.08;
     letter-spacing: -0.04em;
     font-weight: 650;
+    text-wrap: balance;
   }
   h1 {
     font-size: clamp(2.85rem, 5.2vw, 5.3rem);
@@ -82,6 +85,13 @@
   button,
   a {
     cursor: pointer;
+  }
+  button,
+  a,
+  input,
+  textarea,
+  select {
+    touch-action: manipulation;
   }
   a {
     text-underline-offset: 0.24em;
@@ -132,8 +142,10 @@
     background-color 0.18s ease,
     color 0.18s ease;
 }
-.cta:hover {
-  background: #28505d;
+@media (hover: hover) and (pointer: fine) {
+  .cta:hover {
+    background: #28505d;
+  }
 }
 .cta svg,
 .text-link svg,
@@ -149,8 +161,10 @@
   min-height: 44px;
   letter-spacing: -0.02em;
 }
-.text-link:hover {
-  color: #a93710;
+@media (hover: hover) and (pointer: fine) {
+  .text-link:hover {
+    color: #a93710;
+  }
 }
 .site-header {
   color: var(--foreground);
@@ -213,11 +227,14 @@ body:has(.hero) .site-header {
   border-radius: 50%;
   font-size: 0.7rem;
   font-weight: 700;
+  font-variant-numeric: tabular-nums;
   background: var(--orange);
   color: white;
 }
-.icon-link:hover {
-  color: var(--sun);
+@media (hover: hover) and (pointer: fine) {
+  .icon-link:hover {
+    color: var(--sun);
+  }
 }
 .header-cta {
   /* Keep the label legible when the header inverts between routes. */
@@ -231,8 +248,10 @@ body:has(.hero) .header-cta {
   color: var(--foreground);
   background: white;
 }
-body:has(.hero) .header-cta:hover {
-  background: #fbddca;
+@media (hover: hover) and (pointer: fine) {
+  body:has(.hero) .header-cta:hover {
+    background: #fbddca;
+  }
 }
 .nav-list {
   gap: clamp(1.35rem, 2.6vw, 3.2rem);
@@ -247,9 +266,11 @@ body:has(.hero) .header-cta:hover {
   min-height: 44px;
   gap: 0.35rem;
 }
-.nav-list :is(button, a):hover {
-  text-decoration: underline;
-  text-underline-offset: 6px;
+@media (hover: hover) and (pointer: fine) {
+  .nav-list :is(button, a):hover {
+    text-decoration: underline;
+    text-underline-offset: 6px;
+  }
 }
 .nav-list button[data-open] svg {
   transform: rotate(180deg);
@@ -278,6 +299,7 @@ body:has(.hero) .header-cta:hover {
   padding: 0.85rem;
   max-height: var(--panel-height);
   overflow-y: auto;
+  overscroll-behavior: contain;
 }
 .menu-popup a,
 .options [data-slot="select-item"] {
@@ -296,9 +318,13 @@ body:has(.hero) .header-cta:hover {
   border-top: 1px solid var(--border);
   margin-top: 0.4rem;
 }
-.menu-popup a:hover,
 .options [data-highlighted] {
   background: var(--muted);
+}
+@media (hover: hover) and (pointer: fine) {
+  .menu-popup a:hover {
+    background: var(--muted);
+  }
 }
 .menu-popup a:focus-visible {
   outline-offset: -2px;
@@ -354,8 +380,10 @@ body:has(.hero) .header-cta:hover {
 .mobile-drawer nav > a:not(.cta) {
   border-top: 1px solid var(--border);
 }
-.mobile-drawer a:not(.cta):hover {
-  text-decoration: underline;
+@media (hover: hover) and (pointer: fine) {
+  .mobile-drawer a:not(.cta):hover {
+    text-decoration: underline;
+  }
 }
 .hero {
   position: relative;
@@ -484,8 +512,10 @@ body:has(.hero) .header-cta:hover {
   margin-top: 1.45rem;
   gap: 1.8rem;
 }
-.hero-cta:hover {
-  background: #bb370b;
+@media (hover: hover) and (pointer: fine) {
+  .hero-cta:hover {
+    background: #bb370b;
+  }
 }
 .hero-controls {
   position: absolute;
@@ -517,9 +547,14 @@ body:has(.hero) .header-cta:hover {
     background-color 0.2s ease,
     color 0.2s ease;
 }
-.hero-controls button:hover {
-  background: white;
-  color: var(--foreground);
+@media (hover: hover) and (pointer: fine) {
+  .hero-controls button:hover {
+    background: white;
+    color: var(--foreground);
+  }
+  .finder-trigger:hover .finder-text > span:first-child {
+    color: #a93710;
+  }
 }
 .hero :focus-visible,
 body:has(.hero) .site-header .header-actions > :focus-visible,
@@ -527,6 +562,18 @@ body:has(.hero) .site-header .nav-list :focus-visible,
 body:has(.hero) .wordmark:focus-visible,
 .site-footer :focus-visible {
   outline-color: white;
+}
+.regions-band :focus-visible {
+  outline-color: #ffb185;
+}
+#regions,
+#regional-trips,
+.more-places a {
+  scroll-margin-top: 2rem;
+}
+.detail .place {
+  min-height: 2.75rem;
+  margin-block: -0.5rem;
 }
 .finder-home {
   position: relative;
@@ -554,7 +601,6 @@ body:has(.hero) .wordmark:focus-visible,
   padding-inline: clamp(1rem, 2.25vw, 2.3rem);
   position: relative;
 }
-.finder-trigger:hover .finder-text > span:first-child,
 .finder-trigger[data-open] .finder-text > span:first-child {
   color: #a93710;
 }
@@ -595,6 +641,12 @@ body:has(.hero) .wordmark:focus-visible,
   padding-inline: 2.1rem;
   border-radius: 0.8rem;
   gap: 0.75rem;
+  font-variant-numeric: tabular-nums;
+}
+@media (min-width: 961px) {
+  .finder-submit {
+    min-width: 11.75rem;
+  }
 }
 .finder-submit svg {
   width: 1.22rem;
@@ -604,11 +656,13 @@ body:has(.hero) .wordmark:focus-visible,
   width: max(12rem, var(--anchor-width));
   max-height: min(22rem, var(--available-height));
   overflow-y: auto;
+  overscroll-behavior: contain;
   padding: 0.55rem;
+  font-variant-numeric: tabular-nums;
 }
 .options [data-selected] {
   color: #a93710;
-  font-weight: 650;
+  font-weight: 500;
 }
 .featured {
   padding-block: clamp(3.6rem, 5.25vw, 5.5rem) 5.5rem;
@@ -695,8 +749,10 @@ body:has(.hero) .wordmark:focus-visible,
   top: 0.88rem;
   right: 0.9rem;
 }
-.save-trip:hover {
-  background: #fff1e8;
+@media (hover: hover) and (pointer: fine) {
+  .save-trip:hover {
+    background: #fff1e8;
+  }
 }
 .save-trip[aria-pressed="true"] svg {
   fill: var(--orange);
@@ -798,8 +854,10 @@ body:has(.hero) .wordmark:focus-visible,
   align-items: start;
   gap: 0.65rem;
 }
-.footer-columns a:not(.wordmark):hover {
-  text-decoration: underline;
+@media (hover: hover) and (pointer: fine) {
+  .footer-columns a:not(.wordmark):hover {
+    text-decoration: underline;
+  }
 }
 .footer-plan {
   font-weight: 700;
@@ -921,8 +979,10 @@ body:has(.hero) .wordmark:focus-visible,
 .detail-intro .place {
   width: fit-content;
 }
-.detail-intro a.place:hover {
-  text-decoration: underline;
+@media (hover: hover) and (pointer: fine) {
+  .detail-intro a.place:hover {
+    text-decoration: underline;
+  }
 }
 .detail-intro h1 {
   text-wrap: balance;
@@ -1013,7 +1073,7 @@ body:has(.hero) .wordmark:focus-visible,
 .planner address {
   display: grid;
   font-style: normal;
-  gap: 0.9rem;
+  gap: 0.35rem;
   margin-top: 2rem;
 }
 .planner address > * {
@@ -1022,12 +1082,19 @@ body:has(.hero) .wordmark:focus-visible,
   gap: 0.75rem;
   width: fit-content;
 }
+.planner address a {
+  min-height: 2.75rem;
+}
 .planner address svg {
   color: var(--orange);
 }
-.planner address a:hover,
 .article-page a:not(.cta) {
   text-decoration: underline;
+}
+@media (hover: hover) and (pointer: fine) {
+  .planner address a:hover {
+    text-decoration: underline;
+  }
 }
 .planner-panel form,
 .review-enquiry {
@@ -1084,6 +1151,7 @@ body:has(.hero) .wordmark:focus-visible,
 }
 .review-enquiry .copy {
   min-height: 3rem;
+  min-width: 10.5rem;
   padding-inline: 1.1rem;
   border-radius: 999px;
 }
@@ -1234,7 +1302,7 @@ body:has(.hero) .wordmark:focus-visible,
     gap: 0.2rem;
   }
   .header-cta {
-    min-height: 2.5rem;
+    min-height: 2.75rem;
     padding: 0.4rem 0.9rem;
     font-size: 0.82rem;
     gap: 0.3rem;
@@ -1292,7 +1360,7 @@ body:has(.hero) .wordmark:focus-visible,
     margin-top: -2.85rem;
   }
   .finder {
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
     gap: 0.35rem 0;
     padding: 0.7rem;
     border-radius: 1rem;
@@ -1398,7 +1466,6 @@ body:has(.hero) .wordmark:focus-visible,
   }
   .hero-promise {
     font-size: 0.91rem;
-    max-width: 26ch;
     margin-top: 1rem;
   }
   .hero-copy .trip-facts li {
@@ -1418,6 +1485,13 @@ body:has(.hero) .wordmark:focus-visible,
   }
   .field-row {
     grid-template-columns: 1fr;
+  }
+}
+@media (max-width: 420px) {
+  .finder-submit {
+    grid-column: 1 / -1;
+    margin: 0.25rem 0 0;
+    width: 100%;
   }
 }
 @media (max-width: 375px) {
@@ -1597,9 +1671,11 @@ body:has(.hero) .wordmark:focus-visible,
   font-weight: 700;
   margin-bottom: 0.45rem;
 }
-.route-question:hover span,
-.shortlist a:hover h3 {
-  text-decoration: underline;
+@media (hover: hover) and (pointer: fine) {
+  .route-question:hover span,
+  .shortlist a:hover h3 {
+    text-decoration: underline;
+  }
 }
 .worksheet {
   margin-top: 1.2rem;
@@ -1722,8 +1798,10 @@ body:has(.hero) .wordmark:focus-visible,
   padding-block: 0.85rem;
   text-decoration: none;
 }
-.story-columns nav a:hover {
-  text-decoration: underline;
+@media (hover: hover) and (pointer: fine) {
+  .story-columns nav a:hover {
+    text-decoration: underline;
+  }
 }
 .trip-terms h2 {
   margin: 2rem 0 0.9rem;
@@ -1820,8 +1898,10 @@ body:has(.hero) .wordmark:focus-visible,
   min-height: 44px;
   border-bottom: 1px solid var(--border);
 }
-.directory nav a:hover {
-  border-color: var(--orange);
+@media (hover: hover) and (pointer: fine) {
+  .directory nav a:hover {
+    border-color: var(--orange);
+  }
 }
 .directory-heading {
   justify-content: space-between;
@@ -1858,8 +1938,10 @@ body:has(.hero) .wordmark:focus-visible,
   grid-template-columns: 1.1fr 1fr;
   border-radius: 0.3rem;
 }
-.directory-list a:hover h3 {
-  text-decoration: underline;
+@media (hover: hover) and (pointer: fine) {
+  .directory-list a:hover h3 {
+    text-decoration: underline;
+  }
 }
 .directory-list h3 {
   font-size: clamp(1.16rem, 1.6vw, 1.45rem);

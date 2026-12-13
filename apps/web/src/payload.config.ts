@@ -8,6 +8,8 @@ import { buildConfig } from "payload";
 import { Pages } from "./cms/collections/pages";
 import { Users } from "./cms/collections/users";
 import { getDatabaseURL } from "./cms/database";
+import { isSafeLinkUrl, trimLinkUrl } from "./cms/safe-url";
+import { getSiteOrigin } from "./lib/site";
 
 // Next's webpack build does not expose import.meta.dirname.
 // oxlint-disable-next-line unicorn/prefer-import-meta-properties
@@ -20,12 +22,16 @@ if (secret === undefined || secret.trim().length < 32) {
   );
 }
 
+const siteOrigin = getSiteOrigin();
+
 export default buildConfig({
   admin: {
     avatar: "default",
     user: Users.slug,
     importMap: { baseDir: sourceRoot },
   },
+  csrf: siteOrigin === null ? [] : [siteOrigin],
+  serverURL: siteOrigin ?? "",
   collections: [Pages, Users],
   db: sqliteAdapter({
     client: { url: getDatabaseURL(path.resolve(sourceRoot, "..")) },
@@ -37,7 +43,33 @@ export default buildConfig({
       ...defaultFeatures.filter(
         ({ key }) => !["upload", "relationship", "link"].includes(key)
       ),
-      LinkFeature({ enabledCollections: [] }),
+      LinkFeature({
+        enabledCollections: [],
+        fields: ({ defaultFields }) =>
+          defaultFields.map((field) => {
+            if (
+              "name" in field &&
+              field.name === "url" &&
+              field.type === "text" &&
+              field.hasMany !== true
+            ) {
+              return {
+                ...field,
+                hooks: {
+                  ...field.hooks,
+                  beforeValidate: [({ value }) => trimLinkUrl(value)],
+                  // Lexical's default url hook encodes relative/query/anchor URLs on re-save.
+                  beforeChange: [],
+                },
+                validate: (value: string | null | undefined) =>
+                  isSafeLinkUrl(value) ||
+                  "Use an https, http, mailto, tel, relative (/), or anchor (#) link.",
+              };
+            }
+
+            return field;
+          }),
+      }),
     ],
   }),
   graphQL: { disable: true },

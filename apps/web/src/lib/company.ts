@@ -3,6 +3,7 @@ export interface Story {
   title: string;
   intro: string;
   image: string;
+  imageAlt?: string;
   sections: { title: string; body: string }[];
   action: string;
   href: string;
@@ -12,32 +13,34 @@ export const stories: Story[] = [
   {
     slug: "team",
     title: "Meet the team",
-    image: "walking",
+    image: "trek-trail-group",
+    imageAlt:
+      "A Nepali trekking guide pausing on a stone-paved Himalayan mountain trail to point out a distant snow-capped ridge to two trekkers carrying daypacks and trekking poles in clear morning light",
     intro:
-      "Meet three of the people behind Frontier Treks & Expedition, from the founder who works with travel partners overseas to the guides who lead climbs in Nepal.",
+      "When you write to our office in Boudha-6, Kathmandu, you plan directly with the people behind Frontier Treks & Expedition—not an overseas call centre or anonymous reseller.",
     sections: [
       {
-        title: "Phurpu AB",
-        body: "Phurpu traces his guiding career back to 1989, when he first climbed Island Peak. The founder and international managing director also describes helping families in Bhotkhola with schooling and skills training.",
+        title: "Phurpu AB — Founder & International Managing Director",
+        body: "Our founder Phurpu AB traces his guiding career back to 1989, when he first climbed Island Peak (Imja Tse). Alongside planning journeys in Nepal and working with overseas travel partners, he has long been connected with schooling and practical skills training for families in his home region of Bhotkhola, Sankhuwasabha.",
       },
       {
-        title: "Jenjen Lama",
-        body: "Jenjen comes from the Makalu region of Sankhuwasabha. The senior mountain guide describes leading groups through the Arun Valley, Dolpa and Rolwaling. He recalls fixing ropes on Everest with his team on 13 May 2018.",
+        title: "Jenjen Lama — Senior Mountain Guide",
+        body: "Born in the Makalu region of Sankhuwasabha, Jenjen brings deep knowledge of both classic corridors and remote eastern and western valleys—including the Arun Valley, Dolpa and Rolwaling—and has described working on the Everest rope-fixing team on 13 May 2018.",
       },
       {
-        title: "Dawa Phinjo Bhote",
-        body: "Frontier Treks describes Dawa’s work as a mountain guide, instructor and long-line rescue specialist. If your group will move from a walking approach to a technical climb, ask who leads each stage and where the climbing team joins you.",
+        title: "Dawa Phinjo Bhote — Mountain Guide & Instructor",
+        body: "Dawa’s background spans mountain guiding, climbing instruction and long-line rescue work. Whenever an itinerary moves from valley trekking onto glacier or fixed-line terrain, we talk through who leads each stage and where the climbing team joins your group.",
       },
       {
-        title: "Who will walk with you?",
-        body: "Ask the office in Boudha who’s available for your dates. Tell us which languages your group speaks and how much experience you have. Ask about the proposed guide’s qualifications and recent work on the route. For a larger party, ask how the guides would look after people walking at different speeds.",
+        title: "Matching the right guide to your group",
+        body: "Tell us your dates, preferred languages and walking or climbing background. Before you confirm a trip, we confirm who is available to lead your route, share their relevant experience on that trail or peak, and—for larger or mixed-speed groups—plan assistant guide support so no one is rushed or left behind.",
       },
       {
-        title: "Company records and references",
-        body: "For a club or a group booking, you may need a copy of the company registration, a guide’s licence or a recent reference. Name the document you need and any deadline for your review. Check that the company named on the agreement matches the records you receive.",
+        title: "Company records, licences and references",
+        body: "Whether you’re travelling privately or vetting an operator for a walking club, agency or fellowship, you can inspect our public verification structure on our Credentials & licences page or ask our Boudha office for current registration copies, relevant guide licences and references alongside your written proposal.",
       },
     ],
-    action: "Ask about your guide",
+    action: "Plan a trip with our guides",
     href: "/plan?purpose=guide",
   },
   {
@@ -45,31 +48,31 @@ export const stories: Story[] = [
     title: "Community work in the Himalayas",
     image: "valley",
     intro:
-      "Frontier Treks calls its approach “Business As Mission”. To explain how faith shapes its work, the team shares stories from Reaching Himalayas Center (RHC) and the mountain communities it serves.",
+      "We call our approach “Business As Mission”. Every traveller is welcome on our trails regardless of background or belief—there is no religious expectation on any trek or climb—while our faith and roots in mountain communities like Bhotkhola shape how we work and why we stay connected with Reaching Himalayas Center (RHC).",
     sections: [
       {
-        title: "Faith and practical service",
-        body: "RHC describes a vision of spiritual and social change in the high Himalayas. It brings together local organisations, fellowships and individual supporters to help families meet everyday needs and earn a living.",
+        title: "Two distinct organisations, one shared care for high valleys",
+        body: "Frontier Treks & Expedition Pvt. Ltd. is our commercial trekking and climbing company in Kathmandu; Reaching Himalayas Center (RHC) is a separate local organisation focused on spiritual and practical care in remote Himalayan valleys. We keep the two clearly distinct and share RHC’s story openly so you can see where our community ties live.",
       },
       {
-        title: "School close to home",
-        body: "In Linggam, Bhotkhola, the cost of sending children away to study can mean families living apart. RHC describes supporting pupils at Arun Top English School with fees, warm clothing and school bags. It also describes scholarships at Arunodaya Higher Secondary School in the same village.",
+        title: "Schooling close to home in Bhotkhola",
+        body: "In Linggam (Lingam), Bhotkhola—in the upper Arun Valley of Sankhuwasabha—sending young children away for school can separate families for months. RHC supports local education by helping pupils at Arun Top English School with fees, warm clothes and school bags, alongside scholarships at Arunodaya Higher Secondary School in the same village.",
       },
       {
-        title: "Work in the high valleys",
-        body: "The projects range from tailoring and agricultural training to small sums of capital for local businesses. A potato business, a goat herd and a yak transport service are among the examples RHC gives. The aim is for people to earn a living locally and pass skills on to others.",
+        title: "Local livelihoods in the mountain valleys",
+        body: "RHC’s community projects focus on everyday independence rather than short-term charity—from tailoring and agricultural training to small seed capital for local enterprises such as potato farming, goat herding and yak transport, helping families earn a living locally and pass skills on.",
       },
       {
-        title: "Care and relief",
-        body: "RHC describes help with food and clothing for widows, care for children and practical support for families travelling for cleft lip and palate treatment. It also recounts providing shelter, water and blankets after earthquakes. Ask which projects are active today and who organises them locally.",
+        title: "Practical care and relief",
+        body: "Over the years, RHC has also shared accounts of food and clothing support for widows, care for children, practical help with travel expenses for families seeking cleft lip and palate care, and shelter, water and blankets after earthquakes. Because local needs shift from year to year, we’re happy to tell you which initiatives are active today.",
       },
       {
-        title: "How is the work funded?",
-        body: "Frontier Treks describes setting aside part of its income for community work. Ask the Kathmandu team which projects received support last year, how the funds were used and who can share a recent account.",
+        title: "Transparency on funding",
+        body: "We set aside part of Frontier Treks’ income to support community work. Rather than printing an unaudited percentage claim or implying a fixed per-booking donation on this page, we invite anyone who is interested to ask our Kathmandu office directly which projects received support recently and how to hear from local project leaders.",
       },
       {
-        title: "Fellowship and visits",
-        body: "If you’re travelling as a fellowship or interested in a community project, tell us what brings you to Nepal. Ask local organisers what help they’ve requested. Visits to a school, a family or a health camp need a separate invitation.",
+        title: "Fellowships and invitation-only visits",
+        body: "If you’re planning a fellowship trek or want to learn about RHC’s work in Bhotkhola, tell us what brings your group to Nepal. We do not sell drop-in school or village tours—any visit to a school, family or health camp requires an explicit invitation from local organisers, clear safeguarding and appropriate professional oversight.",
       },
     ],
     action: "Ask about community work",
@@ -78,32 +81,34 @@ export const stories: Story[] = [
   {
     slug: "partnerships",
     title: "Travel partnerships",
-    image: "map",
+    image: "trek-briefing",
+    imageAlt:
+      "A Nepali mountain guide and two trekkers seated around a weathered wooden teahouse terrace table with mugs of tea, reviewing a folded topographic map with terraced foothills and distant Himalayan peaks behind",
     intro:
-      "Planning on behalf of an agency, club or visiting group? Write to the Kathmandu office with the part of the journey you’d like Frontier Treks to organise. An outline is enough for a first conversation.",
+      "Organising a Himalayan journey for a travel agency, walking club, school or visiting fellowship? Write to our Boudha office with the support you need on the ground—a rough outline is plenty for a first conversation.",
     sections: [
       {
-        title: "Introduce your organisation",
-        body: "Give your name, role, organisation and country, along with the best way to reply. Say whether you’re gathering ideas for next season or working towards a fixed departure. Include the date by which you need an answer.",
+        title: "Tell us about your organisation",
+        body: "Share your name, role, organisation and country, along with whether you’re exploring options for a future season or working towards fixed departure dates and a review deadline.",
       },
       {
-        title: "Describe the group",
-        body: "A walking club may want two different distances each day. An agency might need a single itinerary for people arriving on three flights. Tell us how many people you expect, what they’ve done before and where the group needs to come together.",
+        title: "Built around real group dynamics",
+        body: "A walking club may want two daily pace options so faster and slower walkers both enjoy the trail; an agency may need one cohesive ground schedule for guests arriving on separate flights. Tell us your expected group size, experience range and where everyone needs to meet.",
       },
       {
-        title: "Agree who does what",
-        body: "List any arrangements you’ve made already. Ask who would meet the group, contract guides, organise permits and book accommodation. If your own leader is travelling, agree who makes decisions on the trail and who contacts the office when plans change.",
+        title: "Clear division of responsibilities",
+        body: "Before anything is booked, we agree clearly on who handles airport pickups, domestic flights, permits, guide and porter contracts, lodging and on-trail decision-making—especially when your own trip leader is travelling alongside our Kathmandu guides.",
       },
       {
-        title: "Get a proposal you can compare",
-        body: "Request a price in a named currency for a specific group size. Ask how it changes if fewer guests travel, what the leader pays and how long the quote stands. Confirm the terms for changes and cancellations in writing before offering places to your group.",
+        title: "What we put in writing for every partner proposal",
+        body: "We prepare an itemised written proposal in your named currency for your target group size—showing how per-person pricing scales if fewer guests travel, leader terms, how long the quote stands, what is included versus extra, and our written change and cancellation terms, plus company registration or guide records whenever your committee needs them.",
       },
       {
-        title: "Working with local hosts",
-        body: "For a fellowship visit or a project involving a health camp, identify the local organiser and the purpose of the visit. Ask which arrangements the hosts have agreed to, who is responsible for the work and what permissions are still outstanding.",
+        title: "Respectful coordination with local hosts",
+        body: "For fellowship visits or trips connected with community work or medical camps, we work with you to identify the local host organiser, confirm written invitations and permissions, and keep professional and safeguarding responsibilities crystal clear.",
       },
     ],
-    action: "Start a partner enquiry",
+    action: "Plan a partner trip",
     href: "/plan?purpose=partner",
   },
   {
@@ -111,69 +116,73 @@ export const stories: Story[] = [
     title: "Beyond Nepal",
     image: "alpine",
     intro:
-      "Frontier Treks lists India, Tibet, Bhutan and Pakistan as destinations for enquiries. Tell the Kathmandu team where you want to begin and end. Ask which parts of the journey they can arrange for your dates.",
+      "Alongside our nine regions inside Nepal, our Kathmandu office handles bespoke enquiries for India, Tibet, Bhutan, Pakistan and Xinjiang (China). Because border ports, permits, royalty rules and local operators shift by season, tell us where you want to start and finish—we’ll tell you plainly what is open, what we run directly and where we coordinate with vetted local partners.",
     sections: [
       {
         title: "India",
-        body: "Start with the region or town you have in mind. If you’d like to add a few walking days to a longer visit, give the dates you can leave your main itinerary and where you need to rejoin it.",
+        body: "Tell us which Indian Himalayan region or town you have in mind—whether a standalone mountain walk or guided days added onto a wider Indian trip. Keep in mind that Indian e-Visas are valid only at designated airports, seaports and select land crossings (not all Nepal overland borders such as Sunauli), restricted border valleys in Sikkim, Ladakh, Uttarakhand and Himachal require state Protected or Inner Line Permits (with minimum-two-foreigner rules in Sikkim), and peak climbs require Indian Mountaineering Foundation booking at least 90 days ahead with a mountaineering visa and Liaison Officer.",
       },
       {
         title: "Tibet",
-        body: "Is your main interest a cultural visit or a mountain approach? Explain what you’d like to see and whether you hope to travel from Nepal. Ask which starting points are possible, who would receive you and which arrangements need separate confirmation.",
+        body: "Let us know whether you’re planning a cultural plateau journey or a mountain approach from Nepal. Foreign travel requires a Tibet Travel Permit through a licensed Tibetan operator, while entering from Nepal requires a China Group Visa issued in Kathmandu (involving physical passports, biometrics, 3–5 working days and group-entry rules—and overriding any existing Chinese visa). Because Gyirong and Zhangmu overland crossings and CTMA climbing permits for Cho Oyu and Shishapangma open and close by administrative decision, we verify live seasonal access before you book flights.",
       },
       {
         title: "Bhutan",
-        body: "If a particular festival is the reason for your visit, include its name and the dates you’re considering. Otherwise, describe the balance you’d like between time in towns and days on foot. Ask how much of the proposed itinerary you’d spend on the road.",
+        body: "Share your preferred balance between monasteries, valleys, festivals and days on foot—plus whether you plan to connect on Drukair or Bhutan Airlines between Kathmandu and Paro. Bhutan’s Sustainable Development Fee is currently set at USD 100 per adult per night (extended through 2029, separate from hotels, transport and trekking crews, alongside a USD 40 visa fee), and Bhutan’s Department of Tourism requires international visitors to travel with a licensed Bhutanese guide throughout Paro, Thimphu and all trekking routes.",
       },
       {
         title: "Pakistan",
-        body: "For a journey into the Karakoram, distinguish between walking to a base camp and joining a climbing expedition. Say what support your group already has and ask who would arrange transport, staff and equipment for the approach.",
+        body: "For the Karakoram and western Himalaya, let us know whether you’re walking to a base camp or planning an 8,000 m expedition, your prior altitude experience, and what ground support you need from Islamabad and Skardu or Chilas. Restricted-zone expeditions work through DTS-licensed Pakistani handling partners under Gilgit-Baltistan’s individual per-climber royalty fees, Liaison Officer mandates and park waste rules—with overland Karakoram Highway buffers recommended around weather-sensitive Skardu flights.",
       },
       {
-        title: "Connecting two trips",
-        body: "Ask for a dated plan naming the operator at each stage, the meeting points and the cost of transfers. Check entry and transit requirements with the relevant authorities before committing to onward travel.",
+        title: "Xinjiang (China)",
+        body: "For Muztagh Ata in the Eastern Pamirs, foreign teams require Xinjiang Mountaineering Association (XMA/CMA) permit approval two to three months in advance, a Chinese visa, Kashgar border-area clearance along the Karakoram Highway, and pre-arranged operator handovers if crossing overland from Kyrgyzstan via Torugart Pass.",
+      },
+      {
+        title: "Clear cross-border handovers",
+        body: "For any journey crossing borders or linking Nepal with a neighbouring country, we set out a dated written plan naming which local operator handles each stage, exact meeting points, transfer costs and which entry visas or permits you’ll arrange with official authorities.",
       },
     ],
-    action: "Enquire about a destination",
-    href: "/plan?purpose=custom",
+    action: "Plan a trip beyond Nepal",
+    href: "/plan?purpose=custom&idea=Beyond+Nepal",
   },
   {
     slug: "planning-notes",
     title: "Plan a trip of your own",
     image: "canyon",
     intro:
-      "Perhaps you have a free afternoon in Kathmandu, a week between flights or a trek you want to extend. Start with the days you have and the one thing you’d most like to make time for.",
+      "Have a free day in Kathmandu, a week between flights, a shorter ridge walk in mind, or a classic route you’d like to slow down? Start with the days you have and what you most want to experience—we’ll shape a realistic plan around you.",
     sections: [
       {
-        title: "A trek in Bhotkhola or Mardi Himal",
-        body: "Bhotkhola and Mardi Himal are possibilities to discuss with the team. Tell us how many days you have and whether you prefer a village walk or a high ridge. Ask for the current approach, overnight stops and cost before choosing.",
+        title: "Bhotkhola or Mardi Himal",
+        body: "Two very different Nepal walks we love discussing beyond the main catalogue: Bhotkhola offers remote cultural village trails in the upper Arun Valley of far-eastern Sankhuwasabha, while Mardi Himal climbs a short, dramatic high ridge above Pokhara directly beneath Machhapuchhre. Tell us your days and preferred style, and we’ll share current routes, overnight stops and costs.",
       },
       {
         title: "A day in the Kathmandu Valley",
-        body: "If you’d like to learn about Newar culture, ask about a guided walk in the valley. If you’d prefer a day hike, tell us where you’re staying, how long you’d like to walk and what time you need to be back.",
+        body: "Explore historic Newar towns, courtyards and UNESCO valley heritage with a local guide, or head out for a rim-trail day hike. Tell us where you’re staying, how long you want to walk and when you need to be back.",
       },
       {
-        title: "A homestay or a wildlife safari",
-        body: "For a homestay, ask who would host you, which meals you’d share and what sort of room to expect. For a wildlife safari, ask how much time you’d have with a local guide once you allow for the journey to and from the park.",
+        title: "Homestays and wildlife safaris",
+        body: "Want to pair mountain walking with a village homestay or a lowland wildlife park? We’ll explain who hosts you, what meals and rooms to expect, and how much actual park time you get once travel to and from the reserve is factored in.",
       },
       {
-        title: "Seeing the mountains by air",
-        body: "Frontier Treks describes both mountain flights and helicopter tours. Ask which options are available, where the flight starts, whether it lands along the way and what happens to your booking if the flight can’t leave.",
+        title: "Mountain flights and helicopter options",
+        body: "We arrange enquiries for both fixed-wing scenic mountain flights and chartered or shared helicopter tours. Before you book, we confirm departure points, any permitted landing stops, baggage limits and written weather-cancellation terms.",
       },
       {
-        title: "What to put in your request",
-        body: "Give your dates, group size and a budget with its currency. Say whether that figure is per person or for everyone. If you want a hotel, specify the room arrangement and meals you’d like. For example, ask for two twin rooms with breakfast and a transfer for four.",
+        title: "Helpful details to share in your first note",
+        body: "Include your rough dates (or season), group size, walking or climbing background, room preferences (for example, two twin rooms with breakfast), and a target budget with its currency—noting whether it’s per person or for the whole group.",
       },
       {
-        title: "Read the plan day by day",
-        body: "Mark the nights you’ll be in town, in lodges or under canvas. Ask for walking times, overnight elevations and a list of what to bring. Check who pays for extra nights or a changed transfer if the group gets back a day late.",
+        title: "What we put in your day-by-day plan",
+        body: "Your written proposal marks every night in town, teahouse lodges or tents, alongside realistic walking times, sleeping elevations, what to pack, and clear expectations on extra nights or changed transfers if mountain weather delays a flight.",
       },
       {
-        title: "Visas and arrival requirements",
-        body: "If you’ve read our visa and arrival notices from 2020 and 2021, check what’s changed with the immigration authority and your carrier. For trips to Upper Mustang, Everest Base Camp or Mardi Himal, ask the team for an updated itinerary for your dates.",
+        title: "Current visas and seasonal route updates",
+        body: "Entry rules, domestic flight routings and trail roads change from season to season. Always verify current visa requirements with official immigration authorities and your airline, and ask our Boudha office for an up-to-date itinerary tailored to your exact travel window.",
       },
     ],
-    action: "Request a custom plan",
-    href: "/plan?purpose=custom",
+    action: "Plan a custom trip",
+    href: "/plan?purpose=custom&idea=Custom+Nepal+itinerary",
   },
 ];
