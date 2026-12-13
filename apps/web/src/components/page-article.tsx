@@ -1,13 +1,99 @@
-import { RichText } from "@payloadcms/richtext-lexical/react";
-import { ArrowUpRight } from "lucide-react";
+import {
+  BlockquoteJSXConverter,
+  HeadingJSXConverter,
+  HorizontalRuleJSXConverter,
+  LinebreakJSXConverter,
+  ListJSXConverter,
+  ParagraphJSXConverter,
+  RichText,
+  TabJSXConverter,
+  TextJSXConverter,
+} from "@payloadcms/richtext-lexical/react";
+import type { JSXConvertersFunction } from "@payloadcms/richtext-lexical/react";
+import { ArrowUpRight, FileDown } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import { Suspense, ViewTransition } from "react";
 
 import { hasAltText, illustrationPath } from "@/cms/illustrations";
 import { getRelatedReading } from "@/cms/pages";
+import { isSafeLinkUrl } from "@/cms/safe-url";
 import { PublishingGuide } from "@/components/publishing-guide";
 import type { Page } from "@/payload-types";
+
+const isInternalAppLink = (href: string, newTab: boolean | undefined) =>
+  newTab !== true &&
+  href.startsWith("/") &&
+  !href.startsWith("//") &&
+  !href.startsWith("/\\") &&
+  !href.toLowerCase().endsWith(".pdf");
+
+const safeRichTextConverters: JSXConvertersFunction = () => ({
+  ...ParagraphJSXConverter,
+  ...TextJSXConverter,
+  ...LinebreakJSXConverter,
+  ...BlockquoteJSXConverter,
+  ...HeadingJSXConverter,
+  ...HorizontalRuleJSXConverter,
+  ...ListJSXConverter,
+  ...TabJSXConverter,
+  autolink: ({ node, nodesToJSX }) => {
+    const children = nodesToJSX({ nodes: node.children });
+    const rawHref = node.fields.url;
+
+    if (!isSafeLinkUrl(rawHref)) {
+      return <span>{children}</span>;
+    }
+
+    const href = rawHref.trim();
+
+    if (isInternalAppLink(href, node.fields.newTab)) {
+      return (
+        <Link href={href} prefetch={false}>
+          {children}
+        </Link>
+      );
+    }
+
+    const rel = node.fields.newTab ? "noopener noreferrer" : undefined;
+    const target = node.fields.newTab ? "_blank" : undefined;
+
+    return (
+      <a href={href} rel={rel} target={target}>
+        {children}
+      </a>
+    );
+  },
+  link: ({ node, nodesToJSX }) => {
+    const children = nodesToJSX({ nodes: node.children });
+    const rawHref = node.fields.url;
+
+    if (!isSafeLinkUrl(rawHref)) {
+      return <span>{children}</span>;
+    }
+
+    const href = rawHref.trim();
+
+    if (isInternalAppLink(href, node.fields.newTab)) {
+      return (
+        <Link href={href} prefetch={false}>
+          {children}
+        </Link>
+      );
+    }
+
+    const rel = node.fields.newTab ? "noopener noreferrer" : undefined;
+    const target = node.fields.newTab ? "_blank" : undefined;
+
+    return (
+      <a href={href} rel={rel} target={target}>
+        {children}
+      </a>
+    );
+  },
+  upload: () => null,
+  unknown: () => null,
+});
 
 const RelatedReading = async ({ page }: { page: Page }) => {
   const related = await getRelatedReading(page);
@@ -53,16 +139,28 @@ export const PageArticle = ({
           <Image
             src={image}
             fill
+            preload
+            fetchPriority="high"
             alt={alt.trim()}
             sizes="(max-width: 960px) 90vw, 860px"
           />
         </div>
       )}
-      <RichText className="rich-text" data={page.body} />
+      <RichText
+        className="rich-text"
+        converters={safeRichTextConverters}
+        data={page.body}
+      />
       {page.slug === "about" && (
         <nav aria-label="Our work" className="article-links">
           <Link transitionTypes={["reading"]} href="/discover/team">
             Meet the guides
+          </Link>
+          <Link transitionTypes={["reading"]} href="/credentials">
+            Credentials &amp; licences
+          </Link>
+          <Link transitionTypes={["reading"]} href="/policies">
+            Pricing &amp; policies
           </Link>
           <Link transitionTypes={["reading"]} href="/discover/community">
             Community work
@@ -74,12 +172,21 @@ export const PageArticle = ({
       )}
       {page.slug === "travel-guide" && (
         <nav aria-label="More planning" className="article-links">
+          <Link transitionTypes={["reading"]} href="/policies">
+            Pricing, booking &amp; safety policies
+          </Link>
+          <Link transitionTypes={["reading"]} href="/credentials">
+            Credentials &amp; licences
+          </Link>
           <Link transitionTypes={["reading"]} href="/discover/planning-notes">
             Custom trips and stays
           </Link>
           <Link transitionTypes={["reading"]} href="/discover/beyond-nepal">
             Beyond Nepal
           </Link>
+          <a href="/planning-brief.pdf" download>
+            <FileDown size={17} /> Group planning sheet (PDF)
+          </a>
         </nav>
       )}
       {Number.isSafeInteger(page.relatedReading) && (
@@ -96,7 +203,11 @@ export const PageArticle = ({
       {page.isFixture ? (
         <PublishingGuide />
       ) : (
-        <Link className="cta" transitionTypes={["nav-forward"]} href="/plan">
+        <Link
+          className="cta cta-accent"
+          transitionTypes={["nav-forward"]}
+          href="/plan"
+        >
           Plan a trip <ArrowUpRight size={18} />
         </Link>
       )}

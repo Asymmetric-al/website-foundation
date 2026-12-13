@@ -1,11 +1,29 @@
-import type { Access, CollectionConfig } from "payload";
+import {
+  ValidationError,
+  createCreatedByField,
+  createUpdatedByField,
+} from "payload";
+import type { Access, CollectionConfig, FieldAccess } from "payload";
 
 import { canIndexSite } from "../../lib/site";
 import type { Page } from "../../payload-types";
 import { hasAltText, illustrations } from "../illustrations";
-import { getPagePreviewPath, isPageSlug } from "../page-slug";
+import {
+  getPagePreviewPath,
+  isNonEmptyString,
+  isPageSlug,
+  slugifyPageSlug,
+} from "../page-slug";
 
 const signedInEditor: Access = ({ req }) => req.user?.collection === "users";
+
+const signedInEditorField: FieldAccess = ({ req }) =>
+  req.user?.collection === "users";
+
+const draftFlags = new Set<unknown>([true, "true", "1"]);
+
+const invalidSlugMessage =
+  "Use up to 100 lowercase letters, numbers, and single hyphens.";
 
 export const Pages: CollectionConfig = {
   slug: "pages",
@@ -29,7 +47,13 @@ export const Pages: CollectionConfig = {
         return true;
       }
 
-      if (req.query?.draft === true || req.query?.draft === "true") {
+      const bodyRequestsDraft =
+        req.data !== undefined &&
+        Object.entries<unknown>(req.data).some(
+          ([key, value]) => key === "draft" && draftFlags.has(value)
+        );
+
+      if (draftFlags.has(req.query?.draft) || bodyRequestsDraft) {
         return false;
       }
 
@@ -45,12 +69,26 @@ export const Pages: CollectionConfig = {
     { name: "title", type: "text", required: true },
     {
       name: "slug",
-      type: "text",
+      type: "slug",
+      useAsSlug: "title",
       required: true,
-      unique: true,
+      slugify: ({ valueToSlugify }) => slugifyPageSlug(valueToSlugify),
+      hooks: {
+        beforeValidate: [
+          ({ req, value }) => {
+            if (isNonEmptyString(value) && !isPageSlug(value)) {
+              throw new ValidationError(
+                {
+                  errors: [{ message: invalidSlugMessage, path: "slug" }],
+                },
+                req.t
+              );
+            }
+          },
+        ],
+      },
       validate: (value: string | null | undefined) =>
-        isPageSlug(value) ||
-        "Use up to 100 lowercase letters, numbers, and single hyphens.",
+        isPageSlug(value) || invalidSlugMessage,
     },
     { name: "summary", type: "textarea", required: true },
     {
@@ -112,5 +150,11 @@ export const Pages: CollectionConfig = {
         position: "sidebar",
       },
     },
+    createCreatedByField({
+      overrides: { access: { read: signedInEditorField } },
+    }),
+    createUpdatedByField({
+      overrides: { access: { read: signedInEditorField } },
+    }),
   ],
 };

@@ -25,7 +25,7 @@ export const getReviewMetadataBase = (host: string | null) => {
   return URL.parse(`http://${host}`);
 };
 
-export const getCanonicalPageUrl = (page: Page) => {
+export const getCanonicalPageUrl = (page: Pick<Page, "isFixture" | "slug">) => {
   const origin = getSiteOrigin();
 
   if (origin === null || !canIndexSite() || page.isFixture) {
@@ -67,9 +67,11 @@ export const getPageMetadata = (
 export const routeMetadata = (
   path: string,
   title: string,
-  description: string
+  description: string,
+  hasMetadataBase?: boolean
 ): Metadata => {
   const origin = canIndexSite() ? getSiteOrigin() : null;
+  const includeImage = hasMetadataBase ?? origin !== null;
 
   return {
     title,
@@ -77,16 +79,22 @@ export const routeMetadata = (
     openGraph: {
       title,
       description,
-      images: [socialImage],
+      images: includeImage ? [socialImage] : undefined,
       type: "website",
       url: origin === null ? undefined : new URL(path, origin),
     },
-    twitter: {
-      card: "summary_large_image",
-      title,
-      description,
-      images: [socialImage],
-    },
+    twitter: includeImage
+      ? {
+          card: "summary_large_image",
+          title,
+          description,
+          images: [socialImage],
+        }
+      : {
+          card: "summary",
+          title,
+          description,
+        },
     alternates:
       origin === null ? undefined : { canonical: new URL(path, origin) },
   };

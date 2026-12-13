@@ -5,7 +5,9 @@ import process from "node:process";
 interface RequestOptions {
   body?: string;
   cookie?: string;
+  extraHeaders?: Record<string, string>;
   method?: "DELETE" | "GET" | "PATCH" | "POST";
+  origin?: string | null;
 }
 
 interface DraftResponse {
@@ -45,16 +47,29 @@ assert.ok(
 
 const request = async (
   path: string,
-  { body, cookie, method = "GET" }: RequestOptions = {}
+  { body, cookie, extraHeaders, method = "GET", origin }: RequestOptions = {}
 ) => {
   const headers = new Headers();
 
   if (cookie !== undefined) {
     headers.set("Cookie", cookie);
+
+    const requestOrigin =
+      origin === undefined ? CMS_VERIFY_CANONICAL_ORIGIN : origin;
+
+    if (requestOrigin !== undefined && requestOrigin !== null) {
+      headers.set("Origin", requestOrigin);
+    }
   }
 
   if (body !== undefined) {
     headers.set("Content-Type", "application/json");
+  }
+
+  if (extraHeaders !== undefined) {
+    for (const [key, value] of Object.entries(extraHeaders)) {
+      headers.set(key, value);
+    }
   }
 
   return await fetch(new URL(path, appURL), {
@@ -103,15 +118,29 @@ const login = await requestOK("/api/users/login", {
   method: "POST",
 });
 
-const cookie = login.headers
+const setCookieHeader = login.headers
   .getSetCookie()
-  .find((value) => value.startsWith("payload-token="))
-  ?.split(";", 1)[0];
+  .find((value) => value.startsWith("payload-token="));
+
+const cookie = setCookieHeader?.split(";", 1)[0];
 
 assert.ok(
   cookie !== undefined && cookie !== "",
   "Payload login did not issue a session cookie."
 );
+
+if (CMS_VERIFY_CANONICAL_ORIGIN !== undefined) {
+  assert.match(
+    setCookieHeader ?? "",
+    /;\s*Secure\b/iu,
+    "HTTPS deployment must issue Secure Payload auth cookies."
+  );
+  assert.match(
+    setCookieHeader ?? "",
+    /;\s*SameSite=Lax\b/iu,
+    "Payload auth cookie must include SameSite=Lax."
+  );
+}
 
 const slug = `editorial-proof-${randomUUID()}`;
 const draftTitle = `First draft ${slug}`;
@@ -241,6 +270,25 @@ const rejectMedia = async (invalid: {
 };
 
 try {
+  const duplicateDraftSlug = await request("/api/pages?draft=true", {
+    cookie,
+    body: JSON.stringify({
+      _status: "draft",
+      body,
+      isFixture: true,
+      slug,
+      summary: "Duplicate draft slug check",
+      title: `Duplicate ${slug}`,
+    }),
+    method: "POST",
+  });
+
+  assert.equal(
+    duplicateDraftSlug.status,
+    400,
+    "Native slug field must reject duplicate draft slugs."
+  );
+
   const relatedID = await createDraft(relatedSlug, privateTitle, false);
   relatedPath = `/api/pages/${relatedID}`;
   const media = { illustration: "boudha", illustrationAlt };
@@ -292,6 +340,17 @@ try {
   const adminPage = await requestOK(`/admin/collections/pages/${id}`, {
     cookie,
   });
+
+  assert.equal(adminPage.headers.get("X-Content-Type-Options"), "nosniff");
+  assert.equal(adminPage.headers.get("X-Frame-Options"), "DENY");
+  assert.match(
+    adminPage.headers.get("Content-Security-Policy") ?? "",
+    /frame-ancestors 'none'/u
+  );
+  assert.match(
+    adminPage.headers.get("Content-Security-Policy") ?? "",
+    /object-src 'none'/u
+  );
 
   const adminHTML = await adminPage.text();
 
@@ -405,6 +464,21 @@ try {
       !publicDocument.includes(privateTitle) &&
       !publicDocument.includes(revisedAlt)
   );
+  assert.ok(
+    !publicDocument.includes('"createdBy"') &&
+      !publicDocument.includes('"updatedBy"'),
+    "Anonymous REST page reads must not expose editor authorship IDs."
+  );
+
+  const authorshipFilter = await request(
+    "/api/pages?where[createdBy.value][equals]=1"
+  );
+
+  assert.equal(
+    authorshipFilter.status,
+    400,
+    "Anonymous REST queries must not filter on private authorship fields."
+  );
 
   const anonymousDraft = await request(`${apiPath}?draft=true`);
 
@@ -417,15 +491,259 @@ try {
     403,
     "Anonymous REST draft read should be denied."
   );
+
+  const methodOverrideDraft = await request(apiPath, {
+    body: JSON.stringify({ draft: true }),
+    extraHeaders: { "X-HTTP-Method-Override": "GET" },
+    method: "POST",
+  });
+
+  assert.equal(
+    methodOverrideDraft.status,
+    403,
+    "Method-override draft read must be denied anonymously."
+  );
+
   assert.equal(
     anonymousVersions.status,
     403,
     "Anonymous version listing should be denied."
   );
 
-  await requestOK(apiPath, {
+  if (CMS_VERIFY_CANONICAL_ORIGIN !== undefined) {
+    const crossOriginPatch = await request(apiPath, {
+      body: JSON.stringify({ title: "Cross-site attempt" }),
+      cookie,
+      method: "PATCH",
+      origin: "https://untrusted.example",
+    });
+
+    assert.equal(
+      crossOriginPatch.status,
+      403,
+      "Cross-origin authenticated mutation must be rejected by CSRF allowlist."
+    );
+  }
+
+  const unsafeLinkBody = {
+    root: {
+      children: [
+        {
+          children: [
+            {
+              children: [
+                {
+                  detail: 0,
+                  format: 0,
+                  mode: "normal",
+                  style: "",
+                  text: "Unsafe link",
+                  type: "text",
+                  version: 1,
+                },
+              ],
+              direction: "ltr",
+              fields: {
+                linkType: "custom",
+                newTab: false,
+                url: "data:text/html,<script>alert(1)</script>",
+              },
+              format: "",
+              indent: 0,
+              type: "link",
+              version: 3,
+            },
+          ],
+          direction: "ltr",
+          format: "",
+          indent: 0,
+          textFormat: 0,
+          textStyle: "",
+          type: "paragraph",
+          version: 1,
+        },
+      ],
+      direction: "ltr",
+      format: "",
+      indent: 0,
+      type: "root",
+      version: 1,
+    },
+  };
+
+  const unsafeLinkResponse = await request(apiPath, {
+    body: JSON.stringify({ _status: "published", body: unsafeLinkBody }),
     cookie,
-    body: JSON.stringify({ _status: "published", ...revision }),
+    method: "PATCH",
+  });
+
+  assert.equal(
+    unsafeLinkResponse.status,
+    400,
+    "Unsafe data: URI links in Lexical rich text must be rejected."
+  );
+
+  const backslashProtocolRelativeBody = {
+    root: {
+      children: [
+        {
+          children: [
+            {
+              children: [
+                {
+                  detail: 0,
+                  format: 0,
+                  mode: "normal",
+                  style: "",
+                  text: "Backslash link",
+                  type: "text",
+                  version: 1,
+                },
+              ],
+              direction: "ltr",
+              fields: {
+                linkType: "custom",
+                newTab: false,
+                url: "/\\evil.example",
+              },
+              format: "",
+              indent: 0,
+              type: "link",
+              version: 3,
+            },
+          ],
+          direction: "ltr",
+          format: "",
+          indent: 0,
+          textFormat: 0,
+          textStyle: "",
+          type: "paragraph",
+          version: 1,
+        },
+      ],
+      direction: "ltr",
+      format: "",
+      indent: 0,
+      type: "root",
+      version: 1,
+    },
+  };
+
+  const backslashLinkResponse = await request(apiPath, {
+    body: JSON.stringify({
+      _status: "published",
+      body: backslashProtocolRelativeBody,
+    }),
+    cookie,
+    method: "PATCH",
+  });
+
+  assert.equal(
+    backslashLinkResponse.status,
+    400,
+    "Protocol-relative /\\ URLs in Lexical rich text must be rejected."
+  );
+
+  const uploadInjectionBody = {
+    root: {
+      children: [
+        {
+          fields: null,
+          format: "",
+          id: "injected-upload",
+          relationTo: "pages",
+          type: "upload",
+          value: {
+            filename: "InjectedPayloadUpload",
+            mimeType: "text/plain",
+            url: ["javascript", "alert(1)"].join(":"),
+          },
+          version: 3,
+        },
+      ],
+      direction: "ltr",
+      format: "",
+      indent: 0,
+      type: "root",
+      version: 1,
+    },
+  };
+
+  await requestOK(`${apiPath}?draft=true`, {
+    body: JSON.stringify({ _status: "draft", body: uploadInjectionBody }),
+    cookie,
+    method: "PATCH",
+  });
+
+  const injectedPreview = await requestOK(previewPath, { cookie });
+  const injectedPreviewHTML = await injectedPreview.text();
+  const scriptScheme = ["javascript", ""].join(":");
+
+  assert.ok(
+    !injectedPreviewHTML.includes("InjectedPayloadUpload") &&
+      !injectedPreviewHTML.includes(scriptScheme),
+    "Disabled Lexical upload nodes must not render unvalidated links."
+  );
+
+  const queryLinkBody = {
+    root: {
+      children: [
+        {
+          children: [
+            {
+              children: [
+                {
+                  detail: 0,
+                  format: 0,
+                  mode: "normal",
+                  style: "",
+                  text: "About with query",
+                  type: "text",
+                  version: 1,
+                },
+              ],
+              direction: "ltr",
+              fields: {
+                linkType: "custom",
+                newTab: false,
+                url: "/pages/about?q=a+b",
+              },
+              format: "",
+              id: "link-resave-proof",
+              indent: 0,
+              type: "link",
+              version: 3,
+            },
+          ],
+          direction: "ltr",
+          format: "",
+          indent: 0,
+          textFormat: 0,
+          textStyle: "",
+          type: "paragraph",
+          version: 1,
+        },
+      ],
+      direction: "ltr",
+      format: "",
+      indent: 0,
+      type: "root",
+      version: 1,
+    },
+  };
+
+  await requestOK(`${apiPath}?draft=true`, {
+    body: JSON.stringify({ _status: "draft", body: queryLinkBody }),
+    cookie,
+    method: "PATCH",
+  });
+  await requestOK(apiPath, {
+    body: JSON.stringify({
+      _status: "published",
+      body: queryLinkBody,
+      ...revision,
+    }),
+    cookie,
     method: "PATCH",
   });
   const revised = await requestOK(publicPath);
@@ -433,6 +751,11 @@ try {
   assert.ok(revisedHTML.includes(laterDraftTitle));
   assertImage(revisedHTML, "langtang", revisedAlt);
   assert.ok(revisedHTML.includes(relatedHref));
+  assert.ok(
+    revisedHTML.includes('href="/pages/about?q=a+b"') &&
+      !revisedHTML.includes("%2Fpages%2Fabout"),
+    "Relative Lexical links with query strings must survive re-save intact."
+  );
 
   await requestOK(relatedPath, {
     cookie,

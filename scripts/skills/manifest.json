@@ -30,6 +30,18 @@
         "license": "MIT",
         "notices": ["LICENSE"],
         "skills": ["skills/turborepo"]
+      },
+      {
+        "source": "vercel-labs/agent-skills",
+        "revision": "18e8440f8e9eebe072fe1617bf19af957e942a97",
+        "license": "MIT",
+        "notices": ["README.md"],
+        "skills": [
+          "skills/react-best-practices",
+          "skills/composition-patterns",
+          "skills/react-view-transitions",
+          "skills/vercel-optimize"
+        ]
       }
     ],
     "site-quality": [

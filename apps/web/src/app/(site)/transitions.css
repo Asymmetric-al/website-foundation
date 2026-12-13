@@ -24,11 +24,25 @@
   }
 }
 
+@keyframes slide-out {
+  from {
+    translate: 0;
+  }
+  to {
+    translate: var(--slide-offset);
+  }
+}
+
 /* Move the detail in and out. Its parent, often a long directory, stays put. */
 ::view-transition-old(.fade-out),
-::view-transition-old(.slide-down),
 ::view-transition-old(.nav-forward) {
   animation: var(--crossfade) reverse;
+}
+::view-transition-old(.slide-down) {
+  --slide-offset: 0 6px;
+  animation:
+    var(--crossfade) reverse,
+    var(--duration-fade) var(--quick-out) both slide-out;
 }
 ::view-transition-new(.fade-in),
 ::view-transition-new(.nav-back) {
@@ -42,7 +56,7 @@
 ::view-transition-old(.nav-back) {
   animation:
     var(--crossfade) reverse,
-    var(--duration-fade) ease-out both slide reverse;
+    var(--duration-fade) var(--quick-out) both slide-out;
 }
 ::view-transition-new(.slide-up) {
   --slide-offset: 0 6px;
@@ -51,7 +65,7 @@
 ::view-transition-new(.nav-forward) {
   animation:
     var(--crossfade),
-    var(--duration-fade) ease-out both slide;
+    var(--duration-fade) var(--quick-out) both slide;
 }
 
 ::view-transition-group(.same-row) {
@@ -71,14 +85,20 @@
   animation: none;
   z-index: 100;
 }
+::view-transition-group(saved-feedback) {
+  animation: none;
+  z-index: 200;
+}
 
 /* A scrolled-away header must not reappear at the new page’s origin. */
 ::view-transition-old(root),
-::view-transition-old(persistent-nav) {
+::view-transition-old(persistent-nav),
+::view-transition-old(saved-feedback) {
   display: none;
 }
 ::view-transition-new(root),
-::view-transition-new(persistent-nav) {
+::view-transition-new(persistent-nav),
+::view-transition-new(saved-feedback) {
   animation: none;
 }
 
@@ -87,6 +107,9 @@
 }
 .site-header {
   view-transition-name: persistent-nav;
+}
+.saved-feedback {
+  view-transition-name: saved-feedback;
 }
 body:not(:has(.hero)) .site-header {
   background: var(--background);
@@ -136,17 +159,29 @@ body:not(:has(.hero)) .site-header {
 :root[data-keyboard]
   :is(
     .print-panel figure,
+    .print-panel .print-brief,
     .comparison-scroll,
     .saved-message,
     .region-shelf a,
-    .region-shelf span
+    .region-shelf span,
+    .hero-spotlight-item,
+    .hero-slide .landscape,
+    .hero-progress-fill,
+    .options,
+    .nav-list button svg
   ) {
   animation: none;
   transition: none;
   scroll-behavior: auto;
 }
-:root[data-keyboard] [role="dialog"],
-.route-search {
+:root[data-keyboard] .hero-slide .landscape {
+  transform: none;
+}
+:root[data-keyboard] :is([role="dialog"], [data-slot="dialog-backdrop"]),
+.route-search,
+body:has(.route-search) [data-slot="dialog-backdrop"],
+.mobile-drawer[data-closed],
+body:has(.mobile-drawer[data-closed]) [data-slot="dialog-backdrop"] {
   animation: none;
 }
 :root[data-keyboard] .print-tabs button::after {
@@ -160,7 +195,11 @@ body:not(:has(.hero)) .site-header {
   ::view-transition-old(*),
   ::view-transition-new(*),
   ::view-transition-group(*) {
+    animation: none !important;
     animation-duration: 0s !important;
     animation-delay: 0s !important;
+  }
+  ::view-transition-old(*) {
+    display: none;
   }
 }

@@ -1,25 +1,75 @@
 import { ArrowRight } from "lucide-react";
+import type { Metadata, ResolvingMetadata } from "next";
 import Link from "next/link";
 import { ViewTransition } from "react";
 
 import { CatalogueViews } from "@/components/catalogue-views";
+import { GradeGuide } from "@/components/grade-guide";
 import { PageSchema } from "@/components/page-schema";
 import { PageTurn } from "@/components/page-turn";
-import { TripDirectory } from "@/components/trip-directory";
-import { TripFinder } from "@/components/trip-finder";
+import {
+  TripHighlightsDirectory,
+  TripListDirectory,
+} from "@/components/trip-directory";
+import { CatalogueTripFinder } from "@/components/trip-finder";
 import { Empty, EmptyHeader } from "@/components/ui/empty";
 import { routeMetadata } from "@/lib/page-metadata";
-import { activities, durations, regions } from "@/lib/regions";
-import { trips, tripDuration } from "@/lib/trips";
+import { activities, durations, locationName, regions } from "@/lib/regions";
+import { trips, tripDuration, tripFacets } from "@/lib/trips";
 
-export const metadata = routeMetadata(
-  "/trips",
-  "Explore trips",
-  "Compare Himalayan treks, climbs, flights and expeditions by region, activity and trip length."
-);
+export const generateMetadata = async (
+  _props: TripsProps,
+  parent: ResolvingMetadata
+): Promise<Metadata> => {
+  const { metadataBase } = await parent;
+
+  return routeMetadata(
+    "/trips",
+    "Explore trips",
+    "Compare 54 Himalayan treks, 6,000 m peak climbs, expeditions and flights by region, activity and length. Save routes side by side and request a written quote from Kathmandu.",
+    metadataBase !== null
+  );
+};
 
 const selected = (value: string | string[] | undefined, options: string[]) =>
   options.find((option) => option === value) ?? "";
+
+const searchAliases = new Map([
+  ["island-peak", "Imja Tse"],
+  ["tent-peak", "Tharpu Chuli"],
+  ["gokyo-lakes", "Everest Base Camp Cho La"],
+  ["three-passes", "Everest Base Camp Kongma La Cho La Renjo La"],
+  ["abc-via-nar-phu-valley", "Nar Phu Chame Kang La"],
+  ["manaslu-circuit", "Larkya La"],
+  ["annapurna-circuit", "Thorong La"],
+  ["k2", "Karakoram Baltoro"],
+  ["muztagh-ata", "Xinjiang China"],
+]);
+
+const ebcPattern = /\bebc\b/gu;
+const abcPattern = /\babc\b/gu;
+
+const tripSearchText = new Map(
+  trips.map((trip) => [
+    trip.slug,
+    [
+      trip.name,
+      trip.region,
+      locationName(trip.region),
+      trip.activity,
+      trip.landmark,
+      trip.elevation.feature,
+      trip.angle ?? "",
+      trip.slug === "abc-via-nar-phu-valley"
+        ? ""
+        : trip.source.replaceAll("-", " "),
+      trip.source.includes("ebc") ? "Everest Base Camp" : "",
+      searchAliases.get(trip.slug) ?? "",
+    ]
+      .join(" ")
+      .toLowerCase(),
+  ])
+);
 
 interface TripsProps {
   searchParams: Promise<Record<string, string | string[] | undefined>>;
@@ -27,7 +77,7 @@ interface TripsProps {
 
 export default async function Trips({ searchParams }: TripsProps) {
   const query = await searchParams;
-  const compact = query.view === "list";
+  const view = query.view === "list" ? "list" : "highlights";
   const term = [query.q].flat().at(0)?.trim().slice(0, 70) ?? "";
   const region = selected(query.region, regions);
   const activity = selected(query.activity, activities);
@@ -48,28 +98,27 @@ export default async function Trips({ searchParams }: TripsProps) {
 
   const search = term
     .toLowerCase()
-    .replaceAll(/\bebc\b/gu, "everest base camp")
-    .replaceAll(/\babc\b/gu, "annapurna base camp");
+    .replaceAll(ebcPattern, "everest base camp")
+    .replaceAll(abcPattern, "annapurna base camp");
 
-  const results = trips.filter(
-    (trip) =>
-      [
-        trip.name,
-        trip.region,
-        trip.activity,
-        trip.landmark,
-        trip.source.replaceAll("-", " "),
-        trip.source.includes("ebc") ? "Everest Base Camp" : "",
-        trip.slug === "gokyo-lakes" ? "Everest Base Camp" : "",
-        trip.slug === "abc-via-nar-phu-valley" ? "Annapurna Base Camp" : "",
-      ]
-        .join(" ")
-        .toLowerCase()
-        .includes(search) &&
-      (!region || trip.region === region) &&
-      (!activity || trip.activity === activity) &&
-      (!duration || tripDuration(trip.days) === duration)
-  );
+  const results =
+    !search && !region && !activity && !duration
+      ? trips
+      : trips.filter(
+          (trip) =>
+            (!search ||
+              (tripSearchText.get(trip.slug)?.includes(search) ?? false)) &&
+            (!region || trip.region === region) &&
+            (!activity || trip.activity === activity) &&
+            (!duration || tripDuration(trip.days) === duration)
+        );
+
+  const directory =
+    view === "list" ? (
+      <TripListDirectory items={results} />
+    ) : (
+      <TripHighlightsDirectory items={results} />
+    );
 
   return (
     <PageTurn>
@@ -77,20 +126,25 @@ export default async function Trips({ searchParams }: TripsProps) {
         <PageSchema
           path="/trips"
           name="Explore trips"
-          description="Himalayan treks, climbs, expeditions and flights. Compare routes by destination, length and activity. Ask for a quote for your group."
+          description="Himalayan treks, peak climbs, expeditions and flights. Compare 54 routes by destination, length and activity and ask our Kathmandu team for a written quote."
         />
         <div className="catalog-intro">
           <h1>
             Explore <em className="field-voice">trips</em>
           </h1>
           <p>
-            Save trips to compare them. Ask for a quote for your dates and group
-            size.
+            Compare 54 Himalayan treks, peak climbs, expeditions and flights.
+            Save routes to compare side by side, then ask our Kathmandu team for
+            a day-by-day plan and written quote.
           </p>
+          <div className="catalog-tools">
+            <GradeGuide />
+          </div>
         </div>
-        <TripFinder
-          compact={compact}
+        <CatalogueTripFinder
+          view={view}
           search={term}
+          facets={tripFacets}
           key={`${term}/${region}/${activity}/${duration}`}
           values={{ region, activity, duration }}
         />
@@ -100,7 +154,7 @@ export default async function Trips({ searchParams }: TripsProps) {
           </h2>
           {results.length > 0 && (
             <CatalogueViews
-              compact={compact}
+              view={view}
               filters={{ q: term, region, activity, duration }}
             />
           )}
@@ -111,21 +165,22 @@ export default async function Trips({ searchParams }: TripsProps) {
           )}
         </div>
         <ViewTransition
-          key={JSON.stringify([compact, term, region, activity, duration])}
+          key={JSON.stringify([view, term, region, activity, duration])}
           enter="fade-in"
           exit="fade-out"
           default="none"
         >
           <div>
             {results.length ? (
-              <TripDirectory compact={compact} items={results} />
+              directory
             ) : (
               <Empty className="empty-state">
                 <EmptyHeader>
                   <h3>No trips match those filters</h3>
                   <p>
-                    Search for part of the name, clear a filter or ask us to
-                    plan a route around your dates.
+                    Try a shorter keyword, clear a filter to view all 54 routes,
+                    or tell our Kathmandu team your dates and idea and we’ll
+                    propose a custom plan.
                   </p>
                   <Link
                     transitionTypes={["nav-forward"]}

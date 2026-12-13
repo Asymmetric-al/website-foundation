@@ -78,7 +78,9 @@ export const getRelatedReading = async ({ id, relatedReading }: Page) => {
   return page && isPageSlug(page.slug) && page.title.trim() ? page : null;
 };
 
-export const listPublicPages = async (): Promise<Page[]> => {
+export const listPublicPages = async (): Promise<
+  Pick<Page, "isFixture" | "slug">[]
+> => {
   const payload = await getPayload({ config });
 
   const { docs } = await payload.find({
@@ -87,6 +89,7 @@ export const listPublicPages = async (): Promise<Page[]> => {
     draft: false,
     overrideAccess: false,
     pagination: false,
+    select: { isFixture: true, slug: true },
     sort: "slug",
     where: { _status: { equals: "published" }, isFixture: { equals: false } },
   });

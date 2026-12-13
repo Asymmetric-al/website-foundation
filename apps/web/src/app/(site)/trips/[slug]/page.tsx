@@ -1,4 +1,5 @@
-import { ArrowLeft, ArrowUpRight, MapPin } from "lucide-react";
+import { ArrowLeft, ArrowUpRight, FileDown, MapPin } from "lucide-react";
+import type { Metadata, ResolvingMetadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -12,6 +13,7 @@ import { RelatedTrips } from "@/components/trip-card";
 import { routeMetadata } from "@/lib/page-metadata";
 import { regionPath, locationName } from "@/lib/regions";
 import { findTrip, photoPath, planPath, tripPath, trips } from "@/lib/trips";
+import type { Trip } from "@/lib/trips";
 
 interface TripProps {
   params: Promise<{ slug: string }>;
@@ -28,26 +30,77 @@ const readTrip = async ({ params }: TripProps) => {
   return trip;
 };
 
-export const generateMetadata = async (props: TripProps) => {
-  const trip = await readTrip(props);
+const pricingGuidance = (trip: Trip) => {
+  if (trip.activity === "Helicopter tour") {
+    return "Ask us to confirm current charter or seat-sharing availability, passenger weight limits, weather windows and whether the flight lands or circles for sightseeing.";
+  }
 
-  return routeMetadata(tripPath(trip), trip.name, trip.summary);
+  if (trip.activity === "Peak climbing") {
+    return "Peak quotes depend on group size, NMA climbing permit season, Sherpa-to-climber ratio and any technical gear you hire in Kathmandu. Ask us for the day-by-day altitude profile and longest summit day.";
+  }
+
+  if (trip.activity === "Expedition") {
+    return "Expedition quotes vary between Base Camp services only and full guided climbs with high-altitude Sherpa support, royalty fees and camp logistics. Ask us for a line-by-line scope for your team.";
+  }
+
+  return "Broad grades never tell the whole story. Ask us for the longest walking day, sleeping elevations and how our Kathmandu team builds in acclimatisation and weather buffer days.";
+};
+
+const emptyListFallback = (trip: Trip) => {
+  if (trip.activity === "Helicopter tour") {
+    return "Ask us to confirm which landings, park fees and transfers the flight quote covers.";
+  }
+
+  return "Ask our Kathmandu team for a full line-by-line quote for your dates and group size.";
+};
+
+export const generateStaticParams = () => trips.map(({ slug }) => ({ slug }));
+
+export const generateMetadata = async (
+  props: TripProps,
+  parent: ResolvingMetadata
+): Promise<Metadata> => {
+  const [trip, { metadataBase }] = await Promise.all([readTrip(props), parent]);
+
+  return routeMetadata(
+    tripPath(trip),
+    trip.name,
+    trip.summary,
+    metadataBase !== null
+  );
 };
 
 export default async function TripPage(props: TripProps) {
   const trip = await readTrip(props);
 
+  const variantOrder = new Map(
+    (trip.variants ?? []).map((slug, index) => [slug, index])
+  );
+
   const related = trips
-    .filter(
-      (candidate) =>
-        candidate.slug !== trip.slug &&
-        (candidate.region === trip.region ||
-          candidate.activity === trip.activity)
-    )
-    .toSorted(
-      (a, b) =>
-        Number(b.region === trip.region) - Number(a.region === trip.region)
-    );
+    .filter((candidate) => candidate.slug !== trip.slug)
+    .toSorted((a, b) => {
+      const aVariant = variantOrder.get(a.slug) ?? 999;
+      const bVariant = variantOrder.get(b.slug) ?? 999;
+
+      if (aVariant !== bVariant) {
+        return aVariant - bVariant;
+      }
+
+      const aScore =
+        (a.activity === trip.activity ? 4 : 0) +
+        (a.region === trip.region ? 2 : 0);
+
+      const bScore =
+        (b.activity === trip.activity ? 4 : 0) +
+        (b.region === trip.region ? 2 : 0);
+
+      if (aScore !== bScore) {
+        return bScore - aScore;
+      }
+
+      return Math.abs(a.days - trip.days) - Math.abs(b.days - trip.days);
+    });
 
   return (
     <PageTurn key={trip.slug}>
@@ -56,9 +109,16 @@ export default async function TripPage(props: TripProps) {
           path={tripPath(trip)}
           name={trip.name}
           description={trip.summary}
+          trip={{
+            name: trip.name,
+            description: trip.summary,
+            activity: trip.activity,
+            stages: trip.stages,
+          }}
         />
         <Link
           className="text-link"
+          prefetch={true}
           transitionTypes={["nav-back", `trip-${trip.slug}`]}
           href="/trips"
         >
@@ -79,14 +139,18 @@ export default async function TripPage(props: TripProps) {
             <p>{trip.summary}</p>
             <div className="detail-actions">
               <Link
-                className="cta"
+                className="cta cta-accent"
                 transitionTypes={["nav-forward"]}
                 href={planPath(trip)}
               >
-                Enquire about this trip <ArrowUpRight size={19} />
+                Plan this trip <ArrowUpRight size={19} />
               </Link>
-              <SaveTrip slug={trip.slug} name={trip.name} />
+              <SaveTrip slug={trip.slug} name={trip.name} showLabel />
             </div>
+            <p className="action-note">
+              Opens an editable email draft to our Kathmandu team—nothing is
+              sent until you choose.
+            </p>
           </div>
           <SharedLandscape name={`trip-${trip.slug}`}>
             <div className="detail-photo">
@@ -94,12 +158,9 @@ export default async function TripPage(props: TripProps) {
                 src={photoPath(trip.image)}
                 className={`scene-${trip.image}`}
                 fill
-                sizes={
-                  trip.image === "khumbu"
-                    ? "1200px"
-                    : "(max-width: 960px) 92vw, 50vw"
-                }
+                sizes="(max-width: 960px) 92vw, 50vw"
                 alt=""
+                fetchPriority="high"
                 preload
               />
               <LandscapeViewer title={trip.name} src={photoPath(trip.image)} />
@@ -115,6 +176,11 @@ export default async function TripPage(props: TripProps) {
         <div className="itinerary">
           <section>
             <h2 id="route">Along the route</h2>
+            <p className="section-note">
+              {trip.activity === "Helicopter tour"
+                ? `Key flight stages across ${trip.days} ${trip.days === 1 ? "day" : "days"}. Ask our team for current departure times, passenger weight limits and permitted landing stops.`
+                : `Key stages across ${trip.days} ${trip.days === 1 ? "day" : "days"}. Ask our team for a full day-by-day schedule with walking hours and overnight elevations.`}
+            </p>
             <ol>
               {trip.stages.map(([place, description]) => (
                 <li key={place}>
@@ -131,8 +197,10 @@ export default async function TripPage(props: TripProps) {
               )}
               <h2 id="costs">What to check in your quote</h2>
               <p>
-                These are examples from the published itinerary. Confirm the
-                full list and price for your departure.
+                These items come from our published itinerary overview. When you
+                write with your dates and group size, we send an itemised
+                written quote confirming permits, transport, staffing and what
+                to budget separately.
               </p>
               <div className="cost-pair">
                 {[
@@ -148,11 +216,7 @@ export default async function TripPage(props: TripProps) {
                         ))}
                       </ul>
                     ) : (
-                      <p>
-                        {trip.activity === "Helicopter tour"
-                          ? "Ask which stops and meals the fare covers."
-                          : "Ask for an itemised quote."}
-                      </p>
+                      <p>{emptyListFallback(trip)}</p>
                     )}
                   </div>
                 ))}
@@ -161,22 +225,24 @@ export default async function TripPage(props: TripProps) {
           </section>
           <aside>
             <div className="eyebrow">{trip.activity}</div>
-            <h2>Planning your trip</h2>
+            <h2>Plan this route with us</h2>
             <dl className="plan-facts">
               <div>
                 <dt>Region</dt>
                 <dd>{locationName(trip.region)}</dd>
               </div>
+              {trip.seasons !== undefined && (
+                <div>
+                  <dt>Typical seasons</dt>
+                  <dd>{trip.seasons}</dd>
+                </div>
+              )}
               <div>
-                <dt>Price</dt>
-                <dd>On request</dd>
+                <dt>Pricing</dt>
+                <dd>Tailored written quote</dd>
               </div>
             </dl>
-            <p>
-              {trip.activity === "Helicopter tour"
-                ? "Check the flight plan with the operator before booking."
-                : "Grades are broad comparisons. Ask for the longest day, sleeping heights and rest days for your group."}
-            </p>
+            <p>{pricingGuidance(trip)}</p>
             <Link
               className="route-question"
               transitionTypes={["nav-forward"]}
@@ -203,14 +269,32 @@ export default async function TripPage(props: TripProps) {
             <Link
               className="text-link"
               transitionTypes={["reading"]}
+              href="/policies"
+            >
+              Indicative pricing &amp; booking policies{" "}
+              <ArrowUpRight size={18} />
+            </Link>
+            <Link
+              className="text-link"
+              transitionTypes={["reading"]}
+              href="/credentials"
+            >
+              Credentials &amp; licences <ArrowUpRight size={18} />
+            </Link>
+            <Link
+              className="text-link"
+              transitionTypes={["reading"]}
               href="/pages/travel-guide"
             >
-              Travel guide <ArrowUpRight size={18} />
+              Nepal travel guide <ArrowUpRight size={18} />
             </Link>
+            <a className="text-link" href="/planning-brief.pdf" download>
+              <FileDown size={18} /> Group planning sheet (PDF)
+            </a>
           </aside>
         </div>
         <section>
-          <h2 id="related">More to explore</h2>
+          <h2 id="related">Similar routes to compare</h2>
           <RelatedTrips items={related.slice(0, 3)} />
         </section>
       </article>

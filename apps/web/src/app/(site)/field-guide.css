@@ -58,7 +58,7 @@ textarea {
 }
 .hero-controls .filmstrip button {
   position: relative;
-  width: clamp(3.45rem, 5vw, 5rem);
+  width: clamp(3rem, 4.4vw, 4.6rem);
   height: 3.1rem;
   border: 0;
   background: #12232c;
@@ -74,9 +74,13 @@ textarea {
 .hero-controls .filmstrip [aria-selected="true"] {
   box-shadow: 0 0 0 2px white;
 }
-.filmstrip button[aria-selected="true"] img,
-.filmstrip button:hover img {
+.filmstrip button[aria-selected="true"] img {
   opacity: 1;
+}
+@media (hover: hover) and (pointer: fine) {
+  .filmstrip button:hover img {
+    opacity: 1;
+  }
 }
 .hero-controls .filmstrip button:focus-visible {
   outline: 3px solid #ffb185;
@@ -97,7 +101,7 @@ textarea {
 }
 @media (max-width: 680px) {
   .hero-controls .filmstrip button {
-    width: clamp(2.3rem, 11.4vw, 3.35rem);
+    width: clamp(2.75rem, 11.4vw, 3.35rem);
     height: 2.75rem;
   }
   .hero-slide::before {
@@ -126,7 +130,7 @@ textarea {
     gap: 0.32rem;
   }
   .hero-controls .filmstrip button {
-    width: 2.32rem;
+    width: 2.75rem;
   }
 }
 .nav-panel {
@@ -244,7 +248,7 @@ textarea {
 .panel-spine {
   display: none;
 }
-@media (min-width: 961px) {
+@media (min-width: 961px) and (hover: hover) and (pointer: fine) {
   /* Five one-track windows leave two tracks for the open landscape. Keep
      every image three tracks wide, revealing one or three without reflow. */
   .region-shelf {
@@ -324,7 +328,7 @@ textarea {
     transition: opacity 150ms ease;
   }
 }
-@media (max-width: 960px) {
+@media (max-width: 960px), (hover: none) {
   .region-shelf {
     display: grid;
     grid-template-columns: repeat(6, minmax(0, 1fr));
@@ -375,9 +379,11 @@ textarea {
   text-decoration-color: #899c99;
   text-decoration-thickness: 1px;
 }
-.more-places a:hover,
-.article-links a:hover {
-  text-decoration-color: var(--sun);
+@media (hover: hover) and (pointer: fine) {
+  .more-places a:hover,
+  .article-links a:hover {
+    text-decoration-color: var(--sun);
+  }
 }
 .footer-invite {
   display: flex;
@@ -396,8 +402,10 @@ textarea {
   color: var(--primary);
   background: var(--paper);
 }
-.footer-invite .cta:hover {
-  background: #ffc79f;
+@media (hover: hover) and (pointer: fine) {
+  .footer-invite .cta:hover {
+    background: #ffc79f;
+  }
 }
 .guide-promo {
   background-color: var(--paper);
@@ -481,8 +489,10 @@ textarea {
   background: white;
   box-shadow: 0 1px 3px #0e333228;
 }
-.catalogue-views a:not([aria-current]):hover {
-  color: var(--rust);
+@media (hover: hover) and (pointer: fine) {
+  .catalogue-views a:not([aria-current]):hover {
+    color: var(--rust);
+  }
 }
 .directory-list article {
   position: relative;
@@ -490,9 +500,11 @@ textarea {
 .row-scene {
   display: none;
 }
-.directory-list a:hover h3 {
-  color: var(--rust);
-  text-decoration: none;
+@media (hover: hover) and (pointer: fine) {
+  .directory-list a:hover h3 {
+    color: var(--rust);
+    text-decoration: none;
+  }
 }
 @media (min-width: 1000px) {
   .directory-list a {
@@ -513,19 +525,24 @@ textarea {
     border-radius: 0.46rem;
     pointer-events: none;
   }
-  .directory-list a:is(:hover, :focus-visible) .row-scene {
+  .directory-list a:focus-visible .row-scene {
+    opacity: 1;
+  }
+}
+@media (min-width: 1000px) and (hover: hover) and (pointer: fine) {
+  .directory-list a:hover .row-scene {
     opacity: 1;
   }
 }
 @media (min-width: 1000px) and (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
   .row-scene {
     transform: translateY(4px) rotate(-2deg) scale(0.96);
-  }
-  .directory-list a:hover .row-scene {
-    transform: translateY(0) rotate(-3deg);
     transition:
       opacity 150ms ease,
       transform 200ms var(--quick-out);
+  }
+  .directory-list a:hover .row-scene {
+    transform: translateY(0) rotate(-3deg);
   }
 }
 .directory section {
@@ -578,9 +595,11 @@ textarea {
   text-decoration: underline;
   text-decoration-color: transparent;
 }
-.trail-index a:hover {
-  color: var(--rust);
-  text-decoration-color: currentColor;
+@media (hover: hover) and (pointer: fine) {
+  .trail-index a:hover {
+    color: var(--rust);
+    text-decoration-color: currentColor;
+  }
 }
 .trail-index + .itinerary {
   margin-top: 0;
@@ -619,9 +638,11 @@ textarea {
   content: "↗";
   color: var(--rust);
 }
-.story-columns nav > a:hover {
-  color: var(--rust);
-  text-decoration: none;
+@media (hover: hover) and (pointer: fine) {
+  .story-columns nav > a:hover {
+    color: var(--rust);
+    text-decoration: none;
+  }
 }
 .landscape-open {
   position: absolute;
@@ -635,8 +656,10 @@ textarea {
   width: 46px;
   height: 46px;
 }
-.landscape-open:hover {
-  background: var(--primary);
+@media (hover: hover) and (pointer: fine) {
+  .landscape-open:hover {
+    background: var(--primary);
+  }
 }
 .landscape-open:focus-visible {
   outline-color: white;
@@ -666,7 +689,7 @@ textarea {
   background: white;
 }
 .landscape-dialog > button:focus-visible {
-  outline-color: #ffc79f;
+  outline: 3px solid #ffc79f;
   outline-offset: 3px;
 }
 .landscape-full {

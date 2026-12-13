@@ -3,9 +3,9 @@
 import {
   Toast,
   ToastAction,
-  ToastTitle,
-  ToastRegion,
   ToastClose,
+  ToastRegion,
+  ToastTitle,
   createToaster,
 } from "@ui-sdk/react/toast";
 import { Heart, X } from "lucide-react";
@@ -14,7 +14,7 @@ import { useSyncExternalStore } from "react";
 
 import { Toggle } from "@/components/ui/toggle";
 
-const notifySaved = createToaster({ duration: 5500 });
+export const notifySaved = createToaster({ duration: 5500 });
 
 export const SavedFeedback = () => (
   <ToastRegion toaster={notifySaved} className="saved-feedback">
@@ -32,20 +32,13 @@ export const SavedFeedback = () => (
 );
 
 const storageKey = "frontier-treks.saved";
-const eventName = "frontier-shortlist-change";
+const listeners = new Set<() => void>();
+
 let fallback: string | undefined;
+let cachedRaw: string | null = null;
+let cachedSlugs = new Set<string>();
 
-const subscribe = (notify: () => void) => {
-  window.addEventListener("storage", notify);
-  window.addEventListener(eventName, notify);
-
-  return () => {
-    window.removeEventListener("storage", notify);
-    window.removeEventListener(eventName, notify);
-  };
-};
-
-const read = () => {
+const readFromStorage = () => {
   try {
     return fallback ?? localStorage.getItem(storageKey) ?? "";
   } catch {
@@ -53,22 +46,83 @@ const read = () => {
   }
 };
 
+const syncCache = (raw: string) => {
+  if (raw === cachedRaw) {
+    return;
+  }
+
+  cachedRaw = raw;
+  cachedSlugs = new Set(raw.split(",").filter(Boolean));
+};
+
+const read = () => {
+  if (cachedRaw === null) {
+    syncCache(readFromStorage());
+  }
+
+  return cachedRaw ?? "";
+};
+
+const readSet = () => {
+  if (cachedRaw === null) {
+    syncCache(readFromStorage());
+  }
+
+  return cachedSlugs;
+};
+
+const emitChange = () => {
+  for (const listener of listeners) {
+    listener();
+  }
+};
+
+const handleStorage = (event: StorageEvent) => {
+  if (event.key !== null && event.key !== storageKey) {
+    return;
+  }
+
+  fallback = undefined;
+  syncCache(readFromStorage());
+  emitChange();
+};
+
+const subscribe = (notify: () => void) => {
+  if (listeners.size === 0) {
+    window.addEventListener("storage", handleStorage);
+  }
+
+  listeners.add(notify);
+
+  return () => {
+    listeners.delete(notify);
+
+    if (listeners.size === 0) {
+      window.removeEventListener("storage", handleStorage);
+      cachedRaw = null;
+    }
+  };
+};
+
 export const useSavedSnapshot = () =>
   useSyncExternalStore(subscribe, read, () => null);
 
-export const useSavedTrips = () =>
-  (useSavedSnapshot() ?? "").split(",").filter(Boolean);
+export const useIsTripSaved = (slug: string) =>
+  useSyncExternalStore(
+    subscribe,
+    () => readSet().has(slug),
+    () => false
+  );
 
-const updateSaved = (slug: string, pressed: boolean) => {
-  const next = new Set(read().split(",").filter(Boolean));
+export const useSavedCount = () =>
+  useSyncExternalStore(
+    subscribe,
+    () => readSet().size,
+    () => 0
+  );
 
-  if (pressed) {
-    next.add(slug);
-  } else {
-    next.delete(slug);
-  }
-
-  const value = [...next].join(",");
+export const writeSavedSlugs = (slugs: string[]) => {
+  const value = [...new Set(slugs.filter(Boolean))].join(",");
 
   try {
     localStorage.setItem(storageKey, value);
@@ -77,7 +131,20 @@ const updateSaved = (slug: string, pressed: boolean) => {
     fallback = value;
   }
 
-  window.dispatchEvent(new Event(eventName));
+  syncCache(value);
+  emitChange();
+};
+
+const updateSaved = (slug: string, pressed: boolean) => {
+  const next = new Set(readSet());
+
+  if (pressed) {
+    next.add(slug);
+  } else {
+    next.delete(slug);
+  }
+
+  writeSavedSlugs([...next]);
 
   return next.size;
 };
@@ -86,13 +153,14 @@ export const SaveTrip = ({
   slug,
   name,
   onRemove,
+  showLabel = false,
 }: {
   slug: string;
   name: string;
   onRemove?: () => void;
+  showLabel?: boolean;
 }) => {
-  const saved = useSavedTrips();
-
+  const isSaved = useIsTripSaved(slug);
   const router = useRouter();
 
   const toggle = (pressed: boolean) => {
@@ -122,14 +190,17 @@ export const SaveTrip = ({
     });
   };
 
+  const label = isSaved ? `Saved ${name}` : `Save ${name}`;
+
   return (
     <Toggle
-      className="save-trip"
-      aria-label={`Save ${name}`}
-      pressed={saved.includes(slug)}
+      className={showLabel ? "save-trip save-trip-labeled" : "save-trip"}
+      aria-label={showLabel ? label : `Save ${name}`}
+      pressed={isSaved}
       onPressedChange={toggle}
     >
-      <Heart size={20} />
+      <Heart size={20} aria-hidden="true" />
+      {showLabel && <span>{isSaved ? "Saved" : "Save"}</span>}
     </Toggle>
   );
 };

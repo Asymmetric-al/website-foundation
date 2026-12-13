@@ -22,19 +22,27 @@ const about: Article = {
     "Prayer flags fan out from the golden spire of Boudha stupa above Kathmandu rooftops.",
   title: "About Frontier Treks",
   summary:
-    "We’re a team of trekking and climbing guides based in Boudha, Kathmandu. We plan journeys through Nepal, from the rhododendron forests above Pokhara to the ice of the high Himalaya.",
+    "We’re a Kathmandu-based trekking, peak-climbing and expedition team rooted in Boudha-6—planning honest, personally paced journeys across Nepal and the wider Himalaya directly with the people walking beside you.",
   sections: [
     [
-      "A route starts with a conversation",
-      "Tell us about a walk you loved, the people travelling with you and the time you have. A photographer who wants to wait for morning light and a climber heading for Imja Tse might start on the same trail. Their days will look very different.",
+      "A route starts with a real conversation",
+      "Tell us about a walk you loved, who is travelling with you and the days you have. A photographer hoping to linger for morning light in a village and a climber preparing for Island Peak (Imja Tse) might begin on the same valley trail, yet their days should look very different. Planning directly with our Boudha office means your schedule fits your group—not a copy-paste brochure.",
     ],
     [
-      "Time in the valley",
-      "For many of us, a trip is as much about the places between the peaks. If you want to spend longer in a village, visit a monastery or include a homestay, bring it up while we plan the route together.",
+      "Rooted in Kathmandu and Nepal’s high valleys",
+      "Our founder, Phurpu AB, traces his guiding career back to his first climb of Island Peak in 1989. Alongside our guiding team—including senior guides with roots in Sankhuwasabha and the Makalu region—we plan 54 published routes across Nepal, Pakistan, Tibet and Xinjiang, from 10-day foothill walks to 6,000 m peaks and high-altitude expedition enquiries.",
     ],
     [
-      "From Boudha to the trail",
-      "Contact our Kathmandu office to discuss a route, compare what different trips involve or request a plan for your own group. We can also talk through a climbing objective with you before you settle on dates.",
+      "Time in the valleys, not just the passes",
+      "For many travellers, a Himalayan trip is as much about the villages, monasteries and tea-shop conversations between the peaks as the high point itself. Whether you want an extra acclimatisation day, a quieter off-road trail, a cultural walk in the Kathmandu Valley or a homestay, bring it up while we shape your route together.",
+    ],
+    [
+      "Business As Mission and community ties",
+      "We describe our approach as “Business As Mission”. Travellers of every background and belief are warmly welcomed on our trails with zero religious expectation. At the same time, our faith and lifelong ties to Bhotkhola shape how we work and why we stay connected with Reaching Himalayas Center (RHC), a separate local organisation supporting schooling, livelihoods and practical care in high-valley communities.",
+    ],
+    [
+      "Clear plans and open records before you book",
+      "Every enquiry starts with an editable email draft you send directly from your own inbox—no forced checkout and no obligation. Before you commit, we put your day-by-day stages, sleeping elevations, inclusions, extras and change terms in writing, and we’re glad to share company registration records, guide details or references on request.",
     ],
   ],
 };
@@ -46,27 +54,39 @@ const guide: Article = {
     "A stone trail passes a white stupa beneath the snow peaks of Langtang Valley.",
   title: "Nepal travel guide",
   summary:
-    "Start with the time you have. Then choose the kind of day you’d like to wake up to, from a stone village in the foothills to a tent above the tree line.",
+    "Plain-spoken help for choosing the right Himalayan route, timing your flights and acclimatisation, reading beyond broad difficulty labels, and knowing what belongs in a written quote.",
   sections: [
     [
-      "How much time do you have?",
-      "With ten days, compare Poon Hill and Langtang Valley. Both take you through villages, but the lookout above Ghorepani faces a wide sweep of mountains, while Langtang takes you deep into one valley. With two or three weeks, compare the high passes on the Annapurna and Manaslu circuits.",
+      "Start with the days you actually have",
+      "Count your arrival day, departure day and weather buffer days before choosing a trail. With 8 to 10 days, compare Poon Hill (a foothill ridge walk above Ghorepani with sweeping views of Dhaulagiri and the Annapurnas, plus steep stone steps), Mardi Himal (a short high ridge beneath Machhapuchhre) and Langtang Valley (a single deep valley reached by road from Kathmandu with no domestic flight risk). With two to three weeks, compare classic Everest Base Camp, quieter Gokyo Lakes, Annapurna Base Camp, or the high-pass circuits of Annapurna and Manaslu.",
     ],
     [
-      "When to go",
-      "Spring brings rhododendrons to the forest trails around Ghorepani. In autumn, the end of the monsoon often leaves clear views across the Khumbu. Upper Mustang lies in the rain shadow of the Annapurnas. Ask which routes suit your travel window and how weather could affect the journey in and out.",
+      "Seasons, rain shadows and road vs. foot trails",
+      "Spring (March–May) brings blooming rhododendrons to the foothills and active climbing seasons on 6,000 m to 8,000 m peaks. Autumn (late September–November) follows the monsoon with crisp mountain visibility across Khumbu, Annapurna and Manaslu. Upper Mustang and Dolpo sit in the rain shadow of both the Annapurna and Dhaulagiri ranges, making them viable even during summer monsoon months. Because motorable roads now reach parts of the Annapurna Circuit and Upper Mustang, ask us how we keep your days on quieter foot trails.",
     ],
     [
-      "Read beyond the grade",
-      "The high point alone tells you little about the rhythm of the walk. Ask for daily walking times, sleeping elevations, rest days, the amount of climbing and the longest stretch between lodges. For peak climbs and expeditions, describe any glacier travel or climbing experience when you enquire.",
+      "Lukla flights, Manthali (Ramechhap) and weather buffer days",
+      "Mountain airstrips such as Lukla, Jomsom and Juphal depend heavily on morning visibility and wind. During peak spring and autumn seasons, many Lukla flights operate from Manthali Airport (Ramechhap)—roughly a four-to-five-hour early-morning drive from Kathmandu—rather than directly from Tribhuvan Airport. Always build at least two buffer days in Kathmandu at the end of a flight-dependent trek before your international flight home, and ask how extra nights or helicopter alternatives are handled if clouds hold flights back.",
     ],
     [
-      "What to ask for in a quote",
-      "Check the start and finish in Nepal and which days are spent travelling. Ask about accommodation, meals, permits, guide and porter arrangements, equipment and transfers. Get a written breakdown of inclusions and the terms for changes before you book.",
+      "Read beyond the grade: walking vs. climbing vs. expeditions",
+      "A single word like “Moderate” or “Difficult” never tells the full story. Compare activity tier first: Trekking stays on walking trails and high passes (with either teahouse lodges or tented camps); Peak climbing (5,600–6,600 m) adds glacier travel, crampons, fixed ropes and pre-dawn snow starts—even on routes called “trekking peaks”; Expeditions (6,800–8,849 m) require multi-week base-camp logistics and verified high-altitude experience. For example, on Everest choose EBC for the classic trail and Kala Patthar viewpoint, Gokyo for turquoise lakes and Cho La, or Three Passes for sustained 5,300 m+ crossings; among 6,000 m peaks, Mera Peak tests high-altitude glacier endurance, Island Peak adds a steeper fixed-line headwall, and Lobuche East brings sharper rock-and-snow ridge climbing (ask whether your plan finishes at the false ridge top or true summit).",
     ],
     [
-      "On the trail",
-      "Ask before making a portrait or entering a courtyard, and follow local instructions at shrines and monasteries. Leave time to stop at a tea shop or turn a short walk into a long conversation.",
+      "Acclimatisation, altitude decisions and insurance",
+      "Overnight sleeping elevation matters far more than a brief daytime high point. Well-paced itineraries follow a gradual “walk high, sleep low” rhythm with dedicated rest days (such as Namche Bazaar and Dingboche in the Khumbu). No honest guide guarantees a summit, pass crossing or helicopter landing—health, weather and trail conditions always come first, and turning back early is sound mountain judgment. Carry travel insurance that explicitly covers high-altitude trekking or climbing up to your route’s maximum elevation, emergency evacuation and your insurer’s pre-authorisation steps.",
+    ],
+    [
+      "Guides, porters and regional permit rules",
+      "A licensed trekking guide manages pacing, route choices, lodge coordination and altitude awareness; porters carry main duffel bags so you walk with a lighter daypack; climbing Sherpas lead technical rope and high-camp stages. Permit rules vary by region: Restricted Areas—including Manaslu, Tsum Valley, Nar Phu, Upper Mustang, Dolpo and Kanchenjunga—require agency-arranged Restricted Area Permits (RAPs) and a licensed guide, alongside national park or conservation permits.",
+    ],
+    [
+      "What to check in a quote—and what to budget in cash on the trail",
+      "Ask for an itemised written quote naming currency, start and finish points in Nepal, domestic flights or road transfers, accommodation, meals, permits, guide and porter arrangements, and written change or cancellation terms. Also budget trail-side cash in Nepali rupees for typical personal extras that lodges charge separately: hot showers, battery charging, Wi-Fi, boiled drinking water, lunches and dinners in Kathmandu or Pokhara, and customary staff tips (plus climbing Sherpa summit bonuses on peaks and expeditions).",
+    ],
+    [
+      "Respect on the trail",
+      "Ask before photographing people or entering monastery courtyards, walk clockwise around stupas and mani walls, and follow local customs in sacred areas such as Tsum Valley’s non-violence zone or Muktinath’s shrines. Leave unhurried room in your day to stop at a tea shop—that is often where the mountains feel closest.",
     ],
   ],
 };

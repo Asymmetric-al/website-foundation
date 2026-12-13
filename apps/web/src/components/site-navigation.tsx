@@ -20,9 +20,9 @@ import {
   NavigationMenuList,
   NavigationMenuTrigger,
 } from "@/components/ui/navigation-menu";
-import { regionPath, activities, regions } from "@/lib/regions";
+import { activities, regionPath, regions } from "@/lib/region-constants";
 
-import { useSavedTrips } from "./saved-trips";
+import { useSavedCount } from "./saved-trips";
 
 const menus = [
   {
@@ -31,8 +31,10 @@ const menus = [
       image: "canyon",
       title: "Upper Mustang",
       href: "/trips/upper-mustang",
+      transitionType: "nav-forward" as const,
     },
     filter: "region",
+    showAllTrips: true,
     options: [...regions, "Beyond Nepal"],
   },
   {
@@ -41,19 +43,30 @@ const menus = [
       image: "ridge",
       title: "Climb Mera Peak",
       href: "/trips/mera-peak",
+      transitionType: "nav-forward" as const,
     },
     filter: "activity",
+    showAllTrips: true,
     options: [...activities, "Homestays, tours & custom trips"],
   },
   {
     title: "About us",
     feature: {
-      image: "walking",
+      image: "trek-trail-group",
       title: "Meet your guides",
       href: "/discover/team",
+      transitionType: "reading" as const,
     },
     filter: "company",
-    options: ["Frontier Treks", "Our team", "Community work", "Partnerships"],
+    showAllTrips: false,
+    options: [
+      "Frontier Treks",
+      "Our team",
+      "Credentials & licences",
+      "Pricing & policies",
+      "Community work",
+      "Partnerships",
+    ],
   },
 ];
 
@@ -62,6 +75,8 @@ const links = [{ title: "Travel guide", href: "/pages/travel-guide" }];
 const destinations = new Map([
   ["Frontier Treks", "/pages/about"],
   ["Our team", "/discover/team"],
+  ["Credentials & licences", "/credentials"],
+  ["Pricing & policies", "/policies"],
   ["Community work", "/discover/community"],
   ["Partnerships", "/discover/partnerships"],
   ["Homestays, tours & custom trips", "/discover/planning-notes"],
@@ -113,18 +128,21 @@ const DesktopMenu = () => (
                   {option}
                 </NavigationMenuLink>
               ))}
-              <NavigationMenuLink
-                render={<Link href="/trips" transitionTypes={["reading"]} />}
-              >
-                All trips <ArrowUpRight size={16} />
-              </NavigationMenuLink>
+              {menu.showAllTrips && (
+                <NavigationMenuLink
+                  className="nav-all-trips"
+                  render={<Link href="/trips" transitionTypes={["reading"]} />}
+                >
+                  All trips <ArrowUpRight size={16} />
+                </NavigationMenuLink>
+              )}
             </div>
             <NavigationMenuLink
               className="nav-feature"
               render={
                 <Link
                   href={menu.feature.href}
-                  transitionTypes={["nav-forward"]}
+                  transitionTypes={[menu.feature.transitionType]}
                 />
               }
             >
@@ -170,10 +188,18 @@ const MobileMenu = () => {
         <Menu />
       </DialogTrigger>
       <DialogContent className="mobile-drawer">
-        <DialogTitle>Explore trips</DialogTitle>
+        <DialogTitle>Explore Frontier Treks</DialogTitle>
         <nav aria-label="Mobile">
+          <Link
+            className="cta cta-accent mobile-plan-cta"
+            transitionTypes={["nav-forward"]}
+            href="/plan"
+            onClick={close}
+          >
+            Plan a trip <ArrowUpRight />
+          </Link>
           <Link href="/trips" onClick={close}>
-            All trips <ArrowUpRight size={18} />
+            All 54 trips <ArrowUpRight size={18} />
           </Link>
           {menus.map((menu) => (
             <div key={menu.filter}>
@@ -194,51 +220,45 @@ const MobileMenu = () => {
               {link.title}
             </Link>
           ))}
-          <Link
-            className="cta"
-            transitionTypes={["nav-forward"]}
-            href="/plan"
-            onClick={close}
-          >
-            Plan a trip <ArrowUpRight />
-          </Link>
         </nav>
       </DialogContent>
     </Dialog>
   );
 };
 
-export const SiteNavigation = ({ search }: { search: ReactNode }) => {
-  const saved = useSavedTrips();
-
-  const countLabel =
-    saved.length === 1 ? "1 saved trip" : `${saved.length} saved trips`;
+const SavedTripsLink = () => {
+  const count = useSavedCount();
+  const countLabel = count === 1 ? "1 saved trip" : `${count} saved trips`;
 
   return (
-    <header className="site-header">
-      <div className="header-inner site-width">
-        <Wordmark />
-        <DesktopMenu />
-        <div className="header-actions">
-          {search}
-          <Link
-            href="/saved"
-            aria-label={saved.length > 0 ? countLabel : "Saved trips"}
-            className="icon-link"
-          >
-            <Heart size={22} strokeWidth={1.8} />
-            {saved.length > 0 && <span>{saved.length}</span>}
-          </Link>
-          <Link
-            className="cta header-cta"
-            transitionTypes={["nav-forward"]}
-            href="/plan"
-          >
-            Plan a trip <ArrowUpRight size={18} />
-          </Link>
-          <MobileMenu />
-        </div>
-      </div>
-    </header>
+    <Link
+      href="/saved"
+      aria-label={count > 0 ? countLabel : "Saved trips"}
+      className="icon-link"
+    >
+      <Heart size={22} strokeWidth={1.8} />
+      {count > 0 && <span>{count}</span>}
+    </Link>
   );
 };
+
+export const SiteNavigation = ({ search }: { search: ReactNode }) => (
+  <header className="site-header">
+    <div className="header-inner site-width">
+      <Wordmark />
+      <DesktopMenu />
+      <div className="header-actions">
+        {search}
+        <SavedTripsLink />
+        <Link
+          className="cta header-cta"
+          transitionTypes={["nav-forward"]}
+          href="/plan"
+        >
+          Plan a trip <ArrowUpRight size={18} />
+        </Link>
+        <MobileMenu />
+      </div>
+    </div>
+  </header>
+);
