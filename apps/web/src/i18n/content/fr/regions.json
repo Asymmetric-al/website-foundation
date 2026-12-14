@@ -1,0 +1,110 @@
+{
+  "everest": {
+    "name": "Everest",
+    "locationLabel": "Everest, Népal",
+    "planCta": "Préparer un voyage dans l’Everest",
+    "headline": "Deux vallées au-dessus de Namche",
+    "intro": "Au cœur du parc national de Sagarmatha, classé au patrimoine mondial de l’UNESCO, les sentiers se séparent au-dessus de Namche Bazaar, bourg marchand sherpa. La branche orientale monte vers le monastère de Tengboche le long de l’Imja Khola jusqu’au camp de base de l’Everest ; la branche occidentale suit la Dudh Koshi jusqu’aux lacs turquoise de Gokyo, protégés au titre de la convention de Ramsar.",
+    "choice": "Choisissez l’itinéraire classique du camp de base pour le monastère de Tengboche, le glacier du Khumbu et le vaste panorama sur l’Everest depuis le Kala Patthar. Prévoyez quelques jours supplémentaires pour les lacs glaciaires de Gokyo et le col du Cho La, ou reliez les trois vallées en franchissant le Kongma La, le Cho La et le Renjo La. Si vous visez un sommet de 6 000 m — y compris le Mera Peak ou le Baruntse dans le parc national voisin de Makalu Barun —, commencez par partager votre expérience sur neige et glacier, et prévoyez des jours tampons pour les vols de Lukla, très sensibles à la météo (souvent déroutés via Manthali/Ramechhap en haute saison).",
+    "question": "Combien de jours le détour par Gokyo ajoute-t-il, et où dormons-nous de part et d’autre du Cho La ?"
+  },
+  "annapurna": {
+    "name": "Annapurna",
+    "locationLabel": "Annapurna, Népal",
+    "planCta": "Préparer un voyage dans les Annapurna",
+    "headline": "Une crête, un sanctuaire ou un tour complet",
+    "intro": "S’étendant sur la plus vaste aire protégée du Népal, la zone de conservation de l’Annapurna passe des contreforts en terrasses gurung et magar aux grands bassins glaciaires et aux vallées arides transhimalayennes. Depuis la crête de Ghorepani, le regard embrasse le Dhaulagiri et les Annapurna ; dans le sanctuaire, vous marchez au cœur même de l’amphithéâtre ; sur le grand tour, vous franchissez le Thorong La vers le Mustang.",
+    "choice": "Poon Hill convient à un voyage plus court de 10 jours dans les contreforts, entre villages de pierre traditionnels et rhododendrons printaniers. Le camp de base de l’Annapurna remonte la Modi Khola directement dans le cirque glaciaire sous l’Annapurna I. Le tour complet franchit le Thorong La (5 416 m), tandis que les vallées annexes soumises à permis spécial de Nar et Phu explorent des villages de pierre reculés d’influence tibétaine avant de rejoindre Manang. Des routes atteignant désormais certains tronçons des vallées de la Marsyangdi et de la Kali Gandaki, demandez-nous quelles étapes suivent des sentiers hors piste carrossable.",
+    "question": "Pouvons-nous inclure une nuit à Ghandruk, et quelles journées comportent les plus longs escaliers de pierre ?"
+  },
+  "langtang": {
+    "name": "Langtang",
+    "locationLabel": "Langtang, Népal",
+    "planCta": "Préparer un voyage dans le Langtang",
+    "headline": "Remonter la rivière vers les alpages ouverts",
+    "intro": "Directement au nord de Katmandou, au sein du parc national du Langtang — le premier parc national himalayen du Népal —, le sentier remonte la Langtang Khola depuis des gorges boisées jusqu’aux villages tamang, aux pâturages à yaks bordés de murets de pierre et aux parois glaciaires du Langtang Lirung dominant Kyanjin Gompa.",
+    "choice": "Comme le départ du sentier à Syabrubesi est accessible par la route depuis Katmandou sans vol intérieur, le Langtang convient particulièrement aux calendriers plus serrés tout en évitant les aléas aériens en montagne. Sur le trek de 10 jours, vous remontez puis redescendez la vallée avec le temps de flâner à l’historique fromagerie de yak de Kyanjin et sur ses belvédères. Pour une boucle plus longue sans revenir sur vos pas, poursuivez vers le sud par les lacs alpins sacrés de Gosaikunda, classés Ramsar, puis franchissez le Lauribina La vers les villages hyolmo de l’Helambu.",
+    "question": "Pouvons-nous passer une matinée supplémentaire à Kyanjin, et quel serait l’impact sur notre retour à Katmandou ?"
+  },
+  "manaslu": {
+    "name": "Manaslu",
+    "locationLabel": "Manaslu, Népal",
+    "planCta": "Préparer un voyage au Manaslu",
+    "headline": "Des gorges fluviales au col d’altitude",
+    "intro": "En suivant la profonde gorge de la Budhi Gandaki dans la zone de conservation du Manaslu, le sentier grimpe depuis les contreforts gurung et les ponts suspendus jusqu’aux villages nubri d’influence tibétaine de Lho, Samagaon et Samdo, avant de bifurquer vers l’ouest par le Larkya La vers la vallée de la Marsyangdi.",
+    "choice": "Le Manaslu offre un circuit de col d’altitude plus calme et moins marqué par la route que la partie basse du tour des Annapurna, moyennant un permis de zone réglementée et un guide agréé organisés via une agence immatriculée à Katmandou. L’itinéraire plus long de 21 jours bifurque à l’est après Philim dans la vallée sacrée de Tsum — terre de monastères tsumba et d’une tradition vivante de non-violence — avant de rejoindre le circuit principal pour le Larkya La.",
+    "question": "Dans quels villages dormirions-nous avant le Larkya La, et où s’achève la marche à nos dates ?"
+  },
+  "mustang": {
+    "name": "Mustang",
+    "locationLabel": "Mustang, Népal",
+    "planCta": "Préparer un voyage au Mustang",
+    "headline": "Au-delà des vergers de Jomsom",
+    "intro": "Abritée dans l’ombre pluviométrique transhimalayenne des massifs de l’Annapurna et du Dhaulagiri, la haute Kali Gandaki passe des vergers de pommiers thakali de Marpha et Jomsom aux falaises ocre sculptées par le vent, aux anciennes grottes troglodytiques et aux villages-oasis irrigués.",
+    "choice": "Dans le Bas Mustang, tournez à l’est à Kagbeni pour remonter la Jhong Khola jusqu’aux sanctuaires hindous et bouddhistes de Muktinath, accessibles avec un simple permis de conservation. Le Haut Mustang poursuit vers le nord sous permis de zone réglementée en territoire loba de culture bouddhiste tibétaine, jusqu’à la cité médiévale fortifiée de Lo Manthang (inscrite sur la liste indicative du patrimoine mondial de l’UNESCO). Comme son climat sec rend le Mustang praticable même pendant la mousson d’été et qu’une piste carrossable remonte désormais la vallée, demandez-nous comment nous privilégions les sentiers pédestres plus calmes à l’écart de la route.",
+    "question": "Pouvons-nous prévoir davantage de marche hors de la piste principale, et comment organisez-vous les permis pour Lo Manthang ?"
+  },
+  "makalu": {
+    "name": "Makalu",
+    "locationLabel": "Makalu, Népal",
+    "planCta": "Préparer un voyage au Makalu",
+    "headline": "La longue approche de la vallée du Barun",
+    "intro": "Le parc national de Makalu Barun couvre un dénivelé vertigineux — plus de 8 000 mètres — des forêts subtropicales de la rivière Arun, en pays rai et limbu, jusqu’au village sherpa de Tashigaon, aux cols de crête brumeux et à la vallée glaciaire du Barun sous le Makalu.",
+    "choice": "Accessible par vol jusqu’à Tumlingtar puis par les pistes de montagne via Khandbari et Num, la vallée du Barun récompense les trekkeurs prêts pour des sentiers isolés et des lodges saisonniers rustiques ou des campements sous tente. Le trek de 22 jours jusqu’au camp de base revient par le Barun, tandis que la traversée de 26 jours par le Sherpani Col franchit des cols glaciaires de 6 000 m vers le Khumbu et exige une logistique technique complète sous tente. Pour une tentative au sommet du Makalu lui-même, choisissez l’expédition de 51 jours.",
+    "question": "En quoi le matériel, le campement et l’expérience requis diffèrent-ils entre le camp de base du Makalu et le Sherpani Col ?"
+  },
+  "dolpo": {
+    "name": "Dolpo",
+    "locationLabel": "Dolpo, Népal",
+    "planCta": "Préparer un voyage au Dolpo",
+    "headline": "Un lac parmi des collines minérales",
+    "intro": "Dans le parc national de Shey Phoksundo — le plus vaste et le seul parc national transhimalayen du Népal —, les eaux turquoise profondes du lac Phoksundo (le plus profond du Népal, classé Ramsar) s’étendent au pied de falaises calcaires pâles, ouvrant vers les villages dolpo-pa et l’un des derniers bastions vivants de la tradition prébouddhique bön.",
+    "choice": "Rejoindre le Dolpo implique deux vols intérieurs sensibles à la météo via Nepalgunj et Juphal, ainsi que les permis de zone réglementée du Bas et du Haut Dolpo organisés depuis Katmandou. Au-delà de Phoksundo, le circuit de 24 jours franchit le Kang La du Dolpo (Ngadra La) vers Shey Gompa et Saldang, puis le Jeng La vers Dho Tarap — nécessitant une logistique de campement de type expédition et de solides jours tampons.",
+    "question": "Quelles zones du Dolpo nos permis couvriraient-ils, où campons-nous et combien de jours tampons faut-il prévoir pour les vols ?"
+  },
+  "kanchenjunga": {
+    "name": "Kanchenjunga",
+    "locationLabel": "Kanchenjunga, Népal",
+    "planCta": "Préparer un voyage au Kanchenjunga",
+    "headline": "Les deux versants du massif oriental",
+    "intro": "Dans le district de Taplejung, à l’extrême est du Népal, la zone de conservation du Kanchenjunga, gérée par les communautés locales, grimpe depuis les vallées fluviales limbu et rai jusqu’aux villages bouddhistes tibétains sherpa et walungpa comme Ghunsa, sous l’impressionnante paroi nord du Jannu (Kumbhakarna).",
+    "choice": "Approché par vol vers Bhadrapur puis route panoramique à travers les collines de thé d’Ilam, le circuit de 23 jours explore les deux versants du troisième plus haut sommet du monde : au nord depuis Ghunsa par Kambachen et Lhonak vers Pangpema, puis par les cols du Sele Le jusqu’à Cheram et les points de vue méridionaux sur le glacier de Yalung. Le trek comme l’expédition de 48 jours requièrent des permis de zone réglementée et une logistique préparée bien en amont.",
+    "question": "Le circuit proposé visite-t-il les belvédères nord et sud du Kanchenjunga, et où se situent les journées de marche les plus longues ?"
+  },
+  "dhaulagiri": {
+    "name": "Dhaulagiri",
+    "locationLabel": "Dhaulagiri, Népal",
+    "planCta": "Préparer un voyage au Dhaulagiri",
+    "headline": "Un circuit à travers Hidden Valley",
+    "intro": "À l’ouest des gorges de la Kali Gandaki, les sentiers du Dhaulagiri quittent les villages agricoles magar de la vallée de la Myagdi Khola pour gagner le glacier sauvage de Chonbardan, sous le Dhaulagiri I — le plus haut sommet entièrement situé au Népal —, avant de franchir le French Pass vers l’aride Hidden Valley.",
+    "choice": "Contrairement aux corridors en lodges, le tour du Dhaulagiri est un véritable trek itinérant sous tente en haute altitude, franchissant deux cols de plus de 5 000 m — French Pass (environ 5 360 m) et Dhampus Pass (environ 5 244 m) — avant de descendre vers la bourgade thakali de Marpha et ses vergers de pommiers. Comparez le circuit de 19 jours avec l’expédition au sommet de 41 jours, qui entre par le versant de Marpha via les cols de Dhampus et French Pass.",
+    "question": "Quelles conditions de campement et quelle expérience préalable de glacier ou de haut col recommandez-vous pour le tour du Dhaulagiri ?"
+  },
+  "pakistan": {
+    "name": "Pakistan",
+    "locationLabel": "Pakistan",
+    "planCta": "Préparer un voyage au Pakistan",
+    "headline": "Du Baltoro au Nanga Parbat",
+    "intro": "Le Gilgit-Baltistan réunit deux univers alpins distincts : les immenses glaciers du Karakoram au cœur du parc national du Karakoram central — où les 63 kilomètres du glacier du Baltoro mènent à travers le pays balti jusqu’à Concordia sous le K2, le Broad Peak et les Gasherbrum —, et le Nanga Parbat qui ancre l’Himalaya occidental de l’autre côté des gorges de l’Indus.",
+    "choice": "Ces itinéraires de 8 000 m font l’objet de demandes d’expédition sur mesure en haute altitude, coordonnées avec des partenaires locaux pakistanais agréés DTS. Selon le barème actualisé des redevances individuelles par alpiniste du Gilgit-Baltistan, les expéditions requièrent également un visa pakistanais d’alpinisme et de trekking, un officier de liaison gouvernemental obligatoire, les frais de gestion des déchets du parc national du Karakoram central et des marges de calendrier face aux vols vers Skardu sensibles à la météo par rapport aux deux jours de route sur la Karakoram Highway. Commencez par indiquer votre sommet cible et votre parcours antérieur à 7 000–8 000 m afin que nous puissions confirmer les tarifs de la saison en cours, nos partenaires locaux et l’encadrement au-dessus du camp de base.",
+    "question": "Quel partenaire local et quelle équipe dirigeante encadrent l’expédition au Pakistan, et quel soutien est inclus au-dessus du camp de base ?"
+  },
+  "tibet": {
+    "name": "Tibet",
+    "locationLabel": "Tibet (Chine)",
+    "planCta": "Préparer un voyage au Tibet",
+    "headline": "Expéditions depuis le plateau tibétain",
+    "intro": "De l’autre côté de la crête himalayenne, dans la région autonome du Tibet en Chine, les approches nord du Cho Oyu et du Shishapangma traversent le haut plateau aride à plus de 4 000 mètres — soit après une acclimatation culturelle à Lhassa et Shigatse, soit par voie terrestre depuis le Népal via la frontière de Rasuwagadhi–Kerung (Gyirong).",
+    "choice": "Les permis d’ascension au Tibet (CTMA), permis de voyage au Tibet, permis de voyage pour étrangers et postes frontaliers terrestres (Gyirong/Kerung ou Zhangmu/Kodari) ouvrent, ferment et évoluent selon des décisions administratives et météorologiques — et les permis étrangers pour le Cho Oyu et le Shishapangma ont récemment connu de strictes fermetures saisonnières. L’entrée depuis le Népal exige par ailleurs un visa de groupe chinois délivré à Katmandou (nécessitant passeports originaux, biométrie en personne, plusieurs jours ouvrés et respect des règles de groupe, et annulant tout visa chinois préexistant). Considérez ces itinéraires comme des demandes saisonnières sur mesure : écrivez-nous tôt avec votre palmarès alpin afin que nous vérifiions l’accès en vigueur et la réception locale avant la réservation de vos vols.",
+    "question": "Quels sommets tibétains sont ouverts aux demandes de permis pour notre saison cible, et comment sont organisés le passage frontalier et l’accès au camp de base ?"
+  },
+  "china": {
+    "name": "Chine",
+    "locationLabel": "Xinjiang, Chine",
+    "planCta": "Préparer un voyage en Chine",
+    "headline": "Les sommets du Pamir au Xinjiang",
+    "intro": "À l’extrême ouest du Xinjiang, en Chine, le dôme glaciaire du Muztagh Ata s’élève au-dessus du lac Karakul et des pâturages kirghizes du Pamir oriental — un territoire distinct du plateau tibétain par sa géographie, sa culture et sa logistique.",
+    "choice": "Notre itinéraire au Muztagh Ata débute par voie terrestre à Bichkek, au Kirghizistan, franchit le col de Torugart vers Kashgar et suit la Karakoram Highway jusqu’à Subashi. Les ascensions étrangères exigent l’autorisation officielle de la Xinjiang Mountaineering Association (XMA/CMA) demandée au moins deux à trois mois à l’avance, un visa chinois individuel, un permis de zone frontalière de Kashgar pour les postes de contrôle de la route du Pamir, ainsi que des relais de véhicules agréés organisés de part et d’autre du col de Torugart. Contactez-nous suffisamment tôt afin que nous confirmions l’accès saisonnier en vigueur, les opérateurs locaux de chaque côté de la frontière et le soutien dans les camps d’altitude.",
+    "question": "Comment sont organisés le transfert frontalier entre le Kirghizistan et Kashgar, les opérateurs locaux et la logistique des camps d’altitude pour le Muztagh Ata ?"
+  }
+}

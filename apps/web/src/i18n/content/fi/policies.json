@@ -1,0 +1,499 @@
+{
+  "policyPageMeta": {
+    "title": "Hinnat, varausehdot ja turvallisuuskäytännöt",
+    "description": "Suuntaa-antavat USD-hintahaarukat, varaus- ja loppumaksujen eräpäivät, selkeä ilman kaksinkertaista veloitusta toimiva peruutuslaskenta, lentohäiriösäännöt, pakolliset vakuutusrajat ja Katmandun vastausajat.",
+    "eyebrow": "Selkeät ehdot Boudhasta, Katmandusta",
+    "intro": "Ennen kuin varaat lennot tai maksat varausmaksun, sinun kuuluu tietää, mitä Himalajan matka realistisesti maksaa, milloin maksut erääntyvät, miten peruutukset ja Luklan sääviivästykset toimivat ja mitä tapahtuu, jos joku sairastuu polulla."
+  },
+  "policyAnchors": {
+    "pricing": "Suuntaa-antavat hinnat",
+    "booking": "Varaus ja maksut",
+    "cancellations": "Peruutukset ja palautukset",
+    "disruptions": "Sää ja häiriöt",
+    "safety": "Vakuutus ja evakuointi",
+    "response": "Vastausajat ja yhteystiedot"
+  },
+  "atAGlance": [
+    {
+      "topic": "Suuntaa-antavat hinnat",
+      "summary": "USD 750 – 5 400 vaellukset · USD 1 900 – 4 400 huiput",
+      "detail": "Tarjotaan USD:nä henkilöltä (vähintään 2 jakaa huoneen/teltan), retkikunnat alkaen USD 7 500 aina USD 65 000 asti – tarkat loppusummat vahvistetaan eritellyssä kirjallisessa tarjouksessa."
+    },
+    {
+      "topic": "Varaus ja varausmaksut",
+      "summary": "20%–35% varausmaksu (jopa 50% rajat ylittävillä) · ei sitoumusta",
+      "detail": "Sähköpostiluonnoksen tekeminen matkasuunnittelijassa ei koskaan varaa matkaa. Varaus vahvistuu vasta hyväksytyllä kirjallisella ohjelmalla, yhtiön laskulla ja saapuneella varausmaksulla."
+    },
+    {
+      "topic": "Reilu peruutuslaskenta",
+      "summary": "Ei kaksinkertaista veloitusta luvista tai lennoista",
+      "detail": "Todelliset palautuskelvottomat kolmannen osapuolen luvat tai liput vähennetään kerran; liukuva peruutusprosentti koskee vain jäljellä olevaa maapalveluosuutta."
+    },
+    {
+      "topic": "Sää ja Luklan viivästykset",
+      "summary": "Varaa vähintään 2 puskuripäivää Katmanduun",
+      "detail": "Pääoppaalla on turvallisuuteen perustuva kääntymispäätösvalta. Lentoyhtiöt siirtävät viivästyneet Luklan/Manthalin matkustajat jonotuslistalle; koordinoimme vaihtoehdot ja vakuutustodistukset."
+    },
+    {
+      "topic": "Vakuutus ja evakuointi",
+      "summary": "Pakollinen korkeutta vastaava pelastusvakuutus",
+      "detail": "Laskeutuminen on ensisijainen hoito vuoristotautiin. Helikopterievakuointi edellyttää päivänvalon lentosäätä sekä vakuutusyhtiön maksusitoumusta tai suoraa maksua."
+    },
+    {
+      "topic": "Katmandun vastausajat",
+      "summary": "Tavoite: 2 Katmandun arkipäivän kuluessa",
+      "detail": "Toimistoajat sunnuntai–perjantai klo 09:00–17:30 NPT (UTC+5:45). Laajat retkikunta- tai rajat ylittävät tarjoukset sekä huippukaudet voivat viedä 3–5 arkipäivää."
+    }
+  ],
+  "pricingBasisPoints": [
+    {
+      "title": "Valuutta ja kahden hengen jakoperuste",
+      "body": "Kaikki alla olevat suuntaa-antavat hintahaarukat ilmoitetaan Yhdysvaltain dollareina (USD) henkilöltä sillä oletuksella, että vähintään kaksi matkustajaa jakaa kahden hengen hotelli- tai teehuonehuoneen tai retkikuntateltan (lukuun ottamatta yksityisiä helikopteritilauslentoja, jotka hinnoitellaan kopterikohtaisesti)."
+    },
+    {
+      "title": "Yksinmatkustajat ja ryhmäkoon vaikutus",
+      "body": "Yksityiset soololähdöt ovat tervetulleita kaikille reiteillemme. Henkilökohtainen hinta on yksin matkustavalle korkeampi, koska kiinteät kustannukset – lisensoidun oppaan palkka, yksityiset ajoneuvot, perusleirin pystytys tai alueellinen henkilöstö – eivät jakaudu ryhmän kesken. Suuremmat yksityisryhmät (4+ henkeä tai 8+ hengen seura- ja toimistolähdöt) laskevat henkilöhintaa; jokainen kirjallinen tarjous näyttää, miten hinta muuttuu ryhmäkoon vaihtuessa."
+    },
+    {
+      "title": "Suuntaa-antavat haarukat vs. sitova kirjallinen tarjous",
+      "body": "Julkaistut haarukat ovat realistisia budjetointioppaita, eivät kiinteitä listahintoja. Vahvistettu hintasi määritellään aina päivätyssä, eritellyssä kirjallisessa tarjouksessa tarkkojen matkapäiviesi, kauden, maan sisäisten lentojen, lupaluokan, majoitustason ja tukilaajuuden (esimerkiksi perusleirilogistiikka vs. täysi opastettu nousu) mukaan."
+    }
+  ],
+  "pricingBands": [
+    {
+      "category": "Tavalliset teehuonevaellukset",
+      "tier": "Lyhyet alarinteiden ja tieyhteyden vaellukset",
+      "examples": "Poon Hill, Langtangin laakso, Ala-Mustang",
+      "duration": "10–12 päivää",
+      "bandUsd": "USD 750 – 1 250",
+      "basis": "Henkilöltä (2+ jakaa)",
+      "assumptions": "Maakuljetukset Katmandusta tai Pokharasta (tai Jomsomin lento Ala-Mustangissa), tavalliset kahden hengen teehuonehuoneet, vaellusateriat, tavanomaiset puisto-/suojelualueluvat, lisensoitu opas ja kantajatuki."
+    },
+    {
+      "category": "Tavalliset teehuonevaellukset",
+      "tier": "Klassiset laakso- ja lentoyhteysvaellukset",
+      "examples": "Annapurnan perusleiri, Everestin perusleiri, Langtang–Gosaikunda–Helambu, Gokyo-järvet",
+      "duration": "12–17 päivää",
+      "bandUsd": "USD 1 200 – 2 100",
+      "basis": "Henkilöltä (2+ jakaa)",
+      "assumptions": "Alaraja kuvaa maateitse saavutettavia Annapurnan ja Langtangin reittejä; yläraja kuvaa meno–paluu-lentoja Luklaan (~USD 450–550 meno–paluu), Katmandun hotelliöitä, teehuoneita ja kaikkia polkuaterioita."
+    },
+    {
+      "category": "Tavalliset teehuonevaellukset",
+      "tier": "Pidemmät kierrokset, monisolareitit ja helikopteripaluut",
+      "examples": "Everestin kolme solaa (18 pv), Annapurnan kierros (20 pv), VIP Everestin perusleiri (11 pv, jaettu helikopteripaluu)",
+      "duration": "11–20 päivää",
+      "bandUsd": "USD 1 950 – 3 200",
+      "basis": "Henkilöltä (2+ jakaa)",
+      "assumptions": "Lisäpäivät korkeilla solilla tai täydellä kierroksella, meno–paluu Luklan lennot, Katmandun hotelliyöt, jaettu Pheriche–Lukla-helikopteripaluu (VIP EBC) tai tasokkaammat Khumbun majatalot saatavuuden mukaan."
+    },
+    {
+      "category": "Syrjäiset ja erityisaluelupavaellukset",
+      "tier": "Erityisalueiden teehuone- ja yhdistelmävaellukset",
+      "examples": "Manaslun kierros, Tsumin laakso, Nar Phu, Makalun perusleiri, Kanchenjunga",
+      "duration": "14–23 päivää",
+      "bandUsd": "USD 1 650 – 3 400",
+      "basis": "Henkilöltä (2+ jakaa)",
+      "assumptions": "Sisältää erityisalueluvat (missä vaaditaan), suojelumaksut, syrjäiset aluelennot tai 4WD-maasturikuljetukset, vaatimattomat majatalot tai yhdistelmäleirit, oppaan ja kantajat."
+    },
+    {
+      "category": "Syrjäiset ja erityisaluelupavaellukset",
+      "tier": "Korkean RAP-maksun ja retkikuntatason telttavaellukset",
+      "examples": "Ylä-Mustang, Dhaulagirin kierros, Ylä-Dolpo",
+      "duration": "14–26 päivää",
+      "bandUsd": "USD 2 400 – 5 400",
+      "basis": "Henkilöltä (2+ jakaa)",
+      "assumptions": "Heijastaa korkeita valtion erityisaluelupia (esim. USD 50/päivä Ylä-Mustangissa; USD 500 10 päivältä + USD 50/päivä Ylä-Dolpossa), Jomsomin tai Juphalin lentoja sekä täyttä telttakeittiö- ja kantajatiimiä Dhaulagirilla ja Dolpossa."
+    },
+    {
+      "category": "6 000 m huippukiipeilyt",
+      "tier": "Alle 5 800 m ja aloitustason alppihuiput",
+      "examples": "Yala Peak, Naya Kanga ja Tent Peak (Tharpu Chuli)",
+      "duration": "14–21 päivää",
+      "bandUsd": "USD 1 900 – 2 900",
+      "basis": "Henkilöltä (2+ jakaa)",
+      "assumptions": "Sisältää puistoluvat, NMA:n jätevakuuden käsittelyn, sertifioidun kiipeilyoppaan, perusleiriteltat, keittiötiimin ja yhteiset ryhmäköydet. (Yalalla ja Tharpu Chulilla kiipeilymaksu on tällä hetkellä USD 0 Nepalin alle 5 800 m huippujen vapautuksen nojalla.)"
+    },
+    {
+      "category": "6 000 m huippukiipeilyt",
+      "tier": "Jäätikköiset 6 000 m vaellushuiput",
+      "examples": "Island Peak (Imja Tse), Mera Peak, Lobuche East, Pisang, Chulu East/West ja Singu Chuli",
+      "duration": "16–22 päivää",
+      "bandUsd": "USD 2 400 – 4 400",
+      "basis": "Henkilöltä (2+ jakaa)",
+      "assumptions": "Sisältää meno–paluu Luklan tai alueelliset lennot, NMA-kiipeilymaksun (USD 350 keväällä / USD 175 syksyllä yli 5 800 m huipuille), jätevakuuden käsittelyn, perus- ja yläleirit, kiipeilysherpasuhteen sekä valinnaiset EBC/Gokyo-lähestymispäivät."
+    },
+    {
+      "category": "Suuret retkikunnat (6 800–8 849 m)",
+      "tier": "Tekniset 6 800–7 900 m Himalajan huiput",
+      "examples": "Ama Dablam, Baruntse, Pumori, Annapurna III ja Nuptse",
+      "duration": "28–44 päivää",
+      "bandUsd": "USD 7 500 – 14 500",
+      "basis": "Henkilöltä (laajuuden mukaan)",
+      "assumptions": "Alaraja kattaa pelkät perusleiripalvelut; yläraja kattaa täyden opastetun nousun korkean paikan kiipeilysherpatuen, yläleirien, Department of Tourism -kiipeilymaksun (esim. USD 1 000 kevät/syksy Ama Dablamilla) ja tiimin jätevakuuden kanssa."
+    },
+    {
+      "category": "Suuret retkikunnat (6 800–8 849 m)",
+      "tier": "Nepalin 8 000 m huiput (paitsi Everest)",
+      "examples": "Manaslu, Lhotse, Makalu, Dhaulagiri, Annapurna ja Kanchenjunga",
+      "duration": "40–55 päivää",
+      "bandUsd": "USD 12 000 – 26 000",
+      "basis": "Henkilöltä (laajuuden mukaan)",
+      "assumptions": "Alaraja kattaa perusleirilogistiikan omatoimisille kiipeilijöille; yläraja kattaa täyden opastetun tuen 1:1-kiipeilysherpalla, lisähappijärjestelmällä, yläleiriteltoilla ja DoT-kiipeilymaksulla (USD 3 000 pääkausi / USD 1 500 sivukausi)."
+    },
+    {
+      "category": "Suuret retkikunnat (6 800–8 849 m)",
+      "tier": "Mount Everestin South Col -reitti (Nepal)",
+      "examples": "Everestin kaakkoisharjanne",
+      "duration": "55–60 päivää",
+      "bandUsd": "USD 42 000 – 65 000",
+      "basis": "Henkilöltä (laajuuden mukaan)",
+      "assumptions": "Heijastaa Nepalin USD 15 000 kevään kaakkoisharjanteen kiipeilymaksua (USD 7 500 syksyllä), Khumbun jääputous- ja köysinkiinnitysmaksuja, yksityistä perusleiritelttaa, 1:1-kiipeilysherpaa ja lisähappiohjelmaa – hinnoitellaan rivi riviltä perusleiri- ja täysopastetun tason välillä."
+    },
+    {
+      "category": "Helikopterimatkat",
+      "tier": "Everestin maisemalento ja Khumbun tilauslennot",
+      "examples": "Everest helikopterilla -päivämatka, Katmandu–Lukla-tilauslento",
+      "duration": "1 päivä",
+      "bandUsd": "USD 1 250 – 1 650 (jaettu) · USD 4 800 – 7 500 (tilaus)",
+      "basis": "Jaettu paikkakohtaisesti (4–5 hlö) tai kopterikohtaisesti",
+      "assumptions": "Sisältää Katmandun lentokenttäkuljetukset, ilmailuverot ja valtion arvonlisäveron (VAT). Yksisuuntaiset Katmandu–Lukla-tilauslennot maksavat tyypillisesti USD 2 300–2 800 koneelta korkean paikan painorajojen ja voimassa olevien ilmailusääntöjen puitteissa."
+    },
+    {
+      "category": "Rajat ylittävät matkat",
+      "tier": "Bhutan, Tiibet, Intia, Pakistan ja Xinjiang",
+      "examples": "Bhutanin kulttuuri ja vaellukset; Tiibetin ja Ladakhin/Sikkimin vaellukset; Muztagh Ata, Cho Oyu, Shishapangma, K2, Broad Peak, Gasherbrumit",
+      "duration": "5–62 päivää",
+      "bandUsd": "USD 1 100 – 4 800 (alueelliset/Bhutan) · USD 8 500 – 55 000 (retkikunnat)",
+      "basis": "Henkilöltä (2+ jakaa tai retkikuntatiimi)",
+      "assumptions": "Bhutanin tarjoukset (USD 2 100–4 800, 5–12 päivää) sisältävät pakollisen USD 100/aikuinen/yö kestävän kehityksen maksun (SDF). Retkikuntatarjoukset ulottuvat Muztagh Atasta (USD 8 500–13 500) Karakorumin ja Tiibetin 8 000 m huippuihin (USD 18 000–55 000) luotettujen paikalliskumppaneiden ja ajantasaisten ulkomaalaismaksujen mukaisesti."
+    }
+  ],
+  "standardInclusions": [
+    "Katmandun (ja reitistä riippuen Pokharan) lentokenttäkuljetukset sekä nimetyt hotelliyöt aamiaisella kahden hengen huoneessa",
+    "Tarjouksessa nimetyt maan sisäiset lennot (kuten Lukla, Jomsom, Juphal, Tumlingtar tai Bhadrapur) tai maakuljetukset polun alkuun",
+    "Ohjelmassa nimetyt kansallispuisto-, suojelualue-, erityisalueluvat (RAP) sekä NMA- tai Department of Tourism -kiipeilyluvat",
+    "Lisensoitu nepalilainen vaellusopas, kantajatuki (tai muuli-/jakkikuljetus) sekä kiipeilyillä ja retkikunnilla sertifioidut kiipeilysherpat, kokkitiimi ja leirihenkilöstö",
+    "Teehuonehuoneet tai retkikuntateltat sekä kolme päivittäistä polkuateriaa (aamiainen, lounas ja illallinen) vaellus- ja leiriosuuksilla erittelyn mukaisesti",
+    "Henkilöstön palkat, polkuruoat, majoitus, varustekorvaukset ja Nepalin lakisääteinen henkilöstön tapaturma- ja pelastusvakuutus"
+  ],
+  "standardExclusions": [
+    "Kansainväliset lennot Katmanduun ja takaisin (tai rajat ylittävien matkojen lähtökaupunkeihin kuten Islamabadiin, Lhasaan, Paroon, Lehiin tai Biškekiin)",
+    "Nepalin viisumimaksut ja mahdolliset ulkomaan viisumit (Kiina/Tiibet, Pakistan, Bhutan tai Intia, ellei sisällytetty tarjoukseen)",
+    "Pakollinen matka-, sairaus- ja korkean paikan hätäevakuointivakuutus (vaaditaan ennen lähtöä)",
+    "Lounaat ja illalliset Katmandussa tai Pokharassa (lukuun ottamatta erikseen mainittua tervetulo- tai jäähyväisillallista)",
+    "Henkilökohtaiset vaellus- tai tekniset vuorikiipeilyvarusteet, kaksoiskengät, makuupussi ja henkilökohtaiset lääkkeet (vuokraus Katmandussa/Kharessa hinnoitellaan tarvittaessa erikseen)",
+    "Henkilökohtaiset lisäkulut polulla: kuumat suihkut, akkujen lataus, Wi-Fi, pullotettu tai keitetty juomavesi, baarijuomat, välipalat ja pesula",
+    "Ylimääräiset hotelliyöt, ateriat, henkilöstöpäivät tai vapaaehtoiset helikopterisiirrot, jotka johtuvat maan sisäisten lentojen sääviivästyksistä tai omasta ennenaikaisesta keskeyttämisestä",
+    "Tavanomaiset henkilöstön juomarahat sekä 6 000 m huipuilla ja 7 000–8 000 m retkikunnilla kiipeilysherpojen huiputusbonukset (ohjearvot ilmoitetaan aina etukäteen kirjallisesti)"
+  ],
+  "trailCashGuide": {
+    "title": "Todennäköiset päivittäiset käteiskulut polulla Nepalin rupioissa",
+    "summary": "Koska syrjäiset vuoristomajatalot veloittavat sähköstä, polttoaineesta ja kantajien tuomista tarvikkeista erikseen, varaa mukaan Nepalin rupioita käteisenä (nostettuna Katmandusta tai Pokharasta ennen lähtöä):",
+    "items": [
+      "Arkipäivän teehuonelisät: budjetoi karkeasti USD 15–35 henkilöltä päivässä (enemmän yli 4 000 m korkeudessa) kuumiin suihkuihin (USD 4–8), laitteiden lataukseen (USD 3–6), majatalojen Wi-Fi-kortteihin (USD 3–10), keitetyn veden täyttöihin sekä ylimääräisiin välipaloihin ja juomiin.",
+      "Kaupunkilounaat ja -illalliset: noin USD 15–30 päivässä Katmandussa tai Pokharassa ravintolavalinnoista riippuen.",
+      "Tavanomaiset vaellusjuomarahat: yleisenä Nepalin ohjearvona hyvästä palvelusta matkustajat varaavat tyypillisesti noin USD 10–15 ryhmältä päivässä päävaellusoppaalle ja USD 8–10 kantajalta päivässä (ryhmän kesken jaettuna).",
+      "Huippu- ja retkikuntabonukset: 6 000 m huippukiipeilyillä ja 7 000–8 000 m retkikunnilla kiipeilysherpojen kantokorvaukset ja huiputusbonukset ovat peruspalkan ulkopuolisia – ilmoitamme tarkat odotetut summat kirjallisessa tarjouksessasi ennen vahvistusta."
+    ]
+  },
+  "confirmationSteps": [
+    {
+      "title": "1. Tiedustelu ja kirjallinen tarjous (ei sitoumusta)",
+      "body": "Sähköpostiluonnoksen tekeminen Suunnittele matka -sivulla tai viestin lähettäminen Boudhan toimistollemme on täysin maksutonta eikä koskaan varaa matkaa. Vastaamme päiväkohtaisella reittiluonnoksella, yöpymiskorkeuksilla, sisällöillä, poissuljetuilla kuluilla ja eritellyllä kirjallisella tarjouksella."
+    },
+    {
+      "title": "2. Kirjallinen hyväksyntä ja ennakkotiedot",
+      "body": "Kun olet valmis jatkamaan, vahvista tarjottu ohjelma ja päivämäärät sähköpostitse ja lähetä passiskannaukset (lupia ja lentoja varten), ruokavalio- tai terveystiedot sekä – huippukiipeilyillä ja retkikunnilla – aiempi korkeus- sekä lumi- ja köysikiipeilytaustasi."
+    },
+    {
+      "title": "3. Saapunut varausmaksu ja varausvahvistus",
+      "body": "Varaus tulee sitovaksi vasta, kun suoritettu varausmaksu on saapunut yhtiön Frontier Treks & Expedition Pvt. Ltd. yritystilille ja lähetämme kirjallisen varausvahvistuksen ja kuitin, josta ilmenevät matkapäivät, vahvistettu hinta, vastaanotettu varausmaksu ja loppumaksun eräpäivä."
+    }
+  ],
+  "paymentTerms": [
+    {
+      "category": "Tavalliset teehuonevaellukset",
+      "deposit": "20% tarjotusta hinnasta",
+      "balanceDue": "14 päivää ennen saapumista (tai saapuessa Katmanduun, jos siitä on nimenomaisesti kirjallisesti sovittu laskulla)",
+      "rationale": "Varmistaa opas- ja kantajavaraukset, Katmandun hotellit sekä varhaiset Luklan/Jomsomin lentopaikat."
+    },
+    {
+      "category": "Syrjäiset ja erityisaluelupavaellukset",
+      "deposit": "25% tarjotusta hinnasta",
+      "balanceDue": "30 päivää ennen saapumista",
+      "rationale": "Rahoittaa maahanmuuttoviraston erityisalueluvat, syrjäiset lennot (Juphal/Jomsom/Bhadrapur) ja leirimuonat ennen lähtöä."
+    },
+    {
+      "category": "6 000 m huippukiipeilyt",
+      "deposit": "25% tarjotusta hinnasta",
+      "balanceDue": "30 päivää ennen saapumista",
+      "rationale": "Lukitsee NMA-kiipeilyluvat, palautettavat tiimin jätevakuudet, kiipeilysherpavuorot ja Khumbun/alueen lennot ennen huippukausien täyttymistä."
+    },
+    {
+      "category": "Suuret retkikunnat (6 800–8 849 m)",
+      "deposit": "30% tarjotusta hinnasta (sekä laskussa mainittu välitön DoT-kiipeilymaksu- tai jääputousennakko)",
+      "balanceDue": "60 päivää ennen saapumista",
+      "rationale": "Department of Tourism -kiipeilymaksut (jopa USD 15 000 kevään Everestillä), yhdysupseerimaksut, happitilaukset ja perusleirirahti on maksettava etukäteen."
+    },
+    {
+      "category": "Helikopterimatkat",
+      "deposit": "25% tarjotusta paikka- tai tilauslentohinnasta",
+      "balanceDue": "7 päivää ennen lentoa (tai 100% vahvistuksessa, jos varataan alle 7 päivää ennen)",
+      "rationale": "Nepalilaiset helikopterioperaattorit pitävät kopterivuorot varattuina vain ennen lentoa saapunutta maksua vastaan."
+    },
+    {
+      "category": "Rajat ylittävät matkat (Tiibet, Pakistan, Xinjiang, Bhutan, Intia)",
+      "deposit": "35% tarjotusta hinnasta (jopa 50%, kun Bhutanin SDF, Tiibetin CTMA tai ulkomainen kumppani vaatii ennakkomaksun)",
+      "balanceDue": "60 päivää ennen saapumista (45 päivää lyhyillä Bhutanin, Tiibetin tai Intian kulttuurimatkoilla)",
+      "rationale": "Ulkomaiset matkailuviranomaiset, Bhutanin SDF-portaali, Tiibetin TTB/CTMA-luvat ja paikalliset kumppanit vaativat saapuneen kansainvälisen tilisiirron ennen hakemusten jättämistä."
+    }
+  ],
+  "shortNoticePaymentNote": "Edellä mainitun loppumaksuikkunan sisällä vahvistetut varaukset edellyttävät 100% suoritettua maksua vahvistuksen yhteydessä, jotta luvat, lennot ja henkilöstö voidaan järjestää välittömästi.",
+  "paymentMethods": [
+    {
+      "name": "Kansainvälinen pankkisiirto (SWIFT) — Suositeltu",
+      "availability": "Kaikki matkaluokat (varaus- ja loppumaksut)",
+      "fees": "Lähettäjä maksaa kaikki lähtevän pankin ja välittäjäpankkien kulut (merkitse pankille ohje ”OUR”), jotta koko laskun nettosumma saapuu Katmandun yritystilillemme.",
+      "notes": "Siirrä varat ainoastaan allekirjoitetussa laskussasi näkyvälle yhtiön Frontier Treks & Expedition Pvt. Ltd. viralliselle valuuttayritystilille – älä koskaan yksityishenkilön tilille."
+    },
+    {
+      "name": "Korttimaksulinkki tai Katmandun maksupääte (kun sovittu laskulla)",
+      "availability": "Käytettävissä kun vahvistettu kirjallisella laskulla (Visa / Mastercard)",
+      "fees": "Nepalilaiset korttimaksupankit perivät 3,5%–4,0% kansainvälisen korttikäsittelymaksun. Ilmoitamme tarkan lisämaksun etukäteen laskullasi, jotta voit valita kortin ja pankkisiirron välillä.",
+      "notes": "Korttilisämaksut menevät suoraan maksupankin käsittelyyn eivätkä ole palautettavissa, jos matka myöhemmin peruutetaan."
+    },
+    {
+      "name": "Loppumaksu käteisellä Katmandussa (etukäteen kirjallisesti sovittuna)",
+      "availability": "Kelpoisten tavallisten teehuonevaellusten loppumaksut Boudhan toimistollamme ennen polulle lähtöä",
+      "fees": "Ei kortti- tai siirtokulua. Hyväksytään puhtaina, ehjinä vuoden 2013 jälkeisinä USD-seteleinä (tai Nepalin rupioina päivän Nepal Rastra Bankin myyntikurssilla) allekirjoitettua yrityskuittia vastaan.",
+      "notes": "Ei käytettävissä retkikuntien kiipeilymaksuihin, helikopteritilauslentoihin tai rajat ylittäviin ennakkomaksuihin, joiden on oltava maksettuina ennen saapumistasi."
+    }
+  ],
+  "cancellationFormula": {
+    "headline": "Yksi selkeä peruutuskaava ilman kaksinkertaista veloitusta",
+    "intro": "Peruutusilmoitukset on lähetettävä kirjallisesti sähköpostitse, ja ne astuvat voimaan sinä Katmandun arkipäivänä, jona vastaanotamme ne. Jotta laskenta pysyy läpinäkyvänä ja reiluna, emme koskaan peri prosenttipohjaista peruutusmaksua jo vähennettyjen lupien tai lentolippujen päältä:",
+    "steps": [
+      "Vaihe 1 — Sitoutuneet kolmannen osapuolen kulut todellisin kustannuksin (P): Huomioimme ensin kaikki todelliset, palautuskelvottomat kolmannen osapuolen maksut, jotka on peruutuspäivänä jo maksettu tai sopimuksin sidottu sinun nimelläsi – kuten myönnetyt DoT/NMA-kiipeilymaksut, tulostetut erityisalueluvat, lentoyhtiön tai helikopterin peruutuskulut, Bhutanin SDF tai rajat ylittävien kumppaneiden varausmaksut. Toimitamme toimittajakuitit tai tiliotteet pyynnöstä.",
+      "Vaihe 2 — Liukuva maksu ainoastaan jäljellä olevasta Frontier Treksin maapalveluosuudesta (L = Kokonaishinta − P): Alla oleva prosentti lasketaan yksinomaan jäljellä olevasta maapalveluosuudestamme (L), ei koskaan summasta P. Pidätettävä kokonaissumma on P + (prosentti × L) eikä voi koskaan ylittää 100% tarjotusta matkahinnasta."
+    ]
+  },
+  "cancellationTiers": [
+    {
+      "category": "Tavalliset teehuonevaellukset",
+      "subtitle": "Prosentti lasketaan vain jäljellä olevasta maapalveluosuudesta (L)",
+      "windows": [
+        {
+          "notice": "45+ päivää ennen saapumista",
+          "fee": "10% osuudesta L (tai siirrä 100% sitoutumattomista varoista kerran uuteen päivämäärään 24 kuukauden sisällä)"
+        },
+        {
+          "notice": "30–44 päivää ennen saapumista",
+          "fee": "25% osuudesta L"
+        },
+        {
+          "notice": "15–29 päivää ennen saapumista",
+          "fee": "50% osuudesta L"
+        },
+        {
+          "notice": "7–14 päivää ennen saapumista",
+          "fee": "75% osuudesta L"
+        },
+        {
+          "notice": "Alle 7 päivää tai saapumatta jättäminen",
+          "fee": "100% osuudesta L"
+        }
+      ]
+    },
+    {
+      "category": "Syrjäiset / erityisaluevaellukset ja 6 000 m huippukiipeilyt",
+      "subtitle": "Prosentti lasketaan vain jäljellä olevasta maapalveluosuudesta (L)",
+      "windows": [
+        {
+          "notice": "60+ päivää ennen saapumista",
+          "fee": "15% osuudesta L (tai siirrä 100% sitoutumattomista varoista kerran uuteen päivämäärään 24 kuukauden sisällä)"
+        },
+        {
+          "notice": "30–59 päivää ennen saapumista",
+          "fee": "35% osuudesta L"
+        },
+        {
+          "notice": "15–29 päivää ennen saapumista",
+          "fee": "65% osuudesta L"
+        },
+        {
+          "notice": "Alle 15 päivää tai saapumatta jättäminen",
+          "fee": "100% osuudesta L"
+        }
+      ]
+    },
+    {
+      "category": "Suuret retkikunnat (6 800–8 849 m) ja rajat ylittävät matkat",
+      "subtitle": "Prosentti lasketaan vain jäljellä olevasta maapalveluosuudesta (L)",
+      "windows": [
+        {
+          "notice": "90+ päivää ennen saapumista",
+          "fee": "20% osuudesta L (tai siirrä 100% sitoutumattomista Frontierin maapalvelumaksuista seuraavalle avoimelle kaudelle 24 kuukauden sisällä)"
+        },
+        {
+          "notice": "60–89 päivää ennen saapumista",
+          "fee": "40% osuudesta L"
+        },
+        {
+          "notice": "30–59 päivää ennen saapumista",
+          "fee": "60% osuudesta L"
+        },
+        {
+          "notice": "Alle 30 päivää tai saapumatta jättäminen",
+          "fee": "100% osuudesta L"
+        }
+      ]
+    },
+    {
+      "category": "Helikopterimatkat",
+      "subtitle": "Asiakkaan peruutukset (sääperuutukset palautetaan 100%)",
+      "windows": [
+        {
+          "notice": "7+ päivää ennen lentoa",
+          "fee": "10% osuudesta L"
+        },
+        {
+          "notice": "48 tuntia – 6 päivää ennen lentoa",
+          "fee": "50% osuudesta L"
+        },
+        {
+          "notice": "Alle 48 tuntia tai saapumatta jättäminen",
+          "fee": "100% osuudesta L"
+        }
+      ]
+    }
+  ],
+  "workedExamples": [
+    {
+      "title": "Esimerkki 1: Tavallinen teehuonevaellus peruutettu 25 päivää ennen saapumista",
+      "scenario": "Everestin perusleirivaellus, tarjottu hinta USD 1 650 (maksettu kokonaan). Kirjallinen peruutus vastaanotettu 25 päivää ennen saapumista (50% porras). Meno–paluu-lento Luklaan oli jo kirjoitettu USD 100 lentoyhtiön peruutuskululla; puistolupia ei ollut vielä ostettu.",
+      "steps": [
+        "Vaihe 1 — Palautuskelvoton kolmannen osapuolen kulu (P): USD 100 lentoyhtiön peruutusmaksu.",
+        "Vaihe 2 — Jäljellä oleva Frontier Treksin maapalveluosuus (L): USD 1 650 − USD 100 = USD 1 550.",
+        "Liukuva maksu (50% osuudesta L): 50% × USD 1 550 = USD 775.",
+        "Pidätettävä yhteensä: USD 100 + USD 775 = USD 875."
+      ],
+      "outcome": "Palautettava summa: USD 775 (USD 100 lentoyhtiön peruutusmaksua ei veloiteta koskaan kahdesti)."
+    },
+    {
+      "title": "Esimerkki 2: Suuri retkikunta peruutettu 40 päivää ennen saapumista",
+      "scenario": "Manaslu 8 163 m -retkikunta, tarjottu hinta USD 16 000 (maksettu kokonaan 60 päivää ennen). Kirjallinen peruutus vastaanotettu 40 päivää ennen saapumista (60% porras). Syksyn DoT-kiipeilymaksu (USD 3 000) ja lähetetty perusleirirahtisitoumus (USD 1 000) ovat jo palautuskelvottomia.",
+      "steps": [
+        "Vaihe 1 — Palautuskelvoton kolmannen osapuolen kulu (P): USD 3 000 kiipeilymaksu + USD 1 000 rahti = USD 4 000.",
+        "Vaihe 2 — Jäljellä oleva Frontier Treksin maapalveluosuus (L): USD 16 000 − USD 4 000 = USD 12 000.",
+        "Liukuva maksu (60% osuudesta L): 60% × USD 12 000 = USD 7 200.",
+        "Pidätettävä yhteensä: USD 4 000 + USD 7 200 = USD 11 200."
+      ],
+      "outcome": "Palautettava summa: USD 4 800 (USD 4 000 sitoutunut kiipeilymaksu ja rahti vähennetään kerran, ei kerrota 60%:lla)."
+    }
+  ],
+  "changeAndRefundClauses": [
+    {
+      "title": "Siirrot ja päivämäärämuutokset",
+      "body": "Jos kirjoitat siirtääksesi päivämääriä maksuttoman siirtoikkunan sisällä (45+ päivää ennen saapumista tavallisilla vaelluksilla; 60+ päivää erityisaluevaelluksilla ja 6 000 m huipuilla; 90+ päivää retkikunnilla ja rajat ylittävillä matkoilla; 7+ päivää helikopterimatkoilla), sallimme yhden päivämääränsiirron 24 kuukauden sisällä ilman Frontier Treksin toimistokulua. Maksat vain todelliset palautuskelvottomat kolmannen osapuolen lippu- tai lupamuutoskulut sekä mahdollisen julkaistun kausihintaeron uusille päiville."
+    },
+    {
+      "title": "Paikan luovuttaminen toiselle matkustajalle",
+      "body": "Ennen kuin viranomaisluvat tai maan sisäiset lentoliput on kirjoitettu passinimellesi (tyypillisesti 30+ päivää ennen vaelluksia/huippuja ja 60+ päivää ennen retkikuntia / rajat ylittäviä matkoja), voit luovuttaa varauksesi toiselle kelpoiselle matkustajalle, joka täyttää reitin kunto- tai kiipeilyvaatimukset ja hyväksyy kirjalliset ehtomme, maksamalla vain todelliset kolmannen osapuolen nimenmuutoskulut. Kun Nepalin maahanmuuttoviraston RAP-luvat, DoT/NMA-luvat, Bhutanin SDF tai Tiibetin viisumit on tulostettu passinimelle, viranomaiset kieltävät nimenmuutokset."
+    },
+    {
+      "title": "Saapumatta jättäminen ja vapaaehtoinen keskeyttäminen polulla",
+      "body": "Saapumatta jättäminen sovittuun lähtöpisteeseen ilman ennakkoon annettua kirjallista ilmoitusta käsitellään no-show-tapauksena ilman palautusta. Kun matka on alkanut ja keskeytät sen henkilökohtaisista syistä, väsymyksen, tahtitoiveen tai lääketieteellisen evakuoinnin vuoksi, käyttämättömät teehuonehuoneet, polkuateriat, opas- ja kantajapäivät, leirit ja luvat eivät ole palautettavissa, koska tiimi ja logistiikka pysyvät varattuina. Ylimääräiset Katmandun tai Pokharan hotelliyöt, uudelleenvaratut maan sisäiset tai kansainväliset lennot, lisäkuljetukset tai kanssasi palaava saattava apuopas ovat matkustajan kustannuksella; toimitamme eritellyt kuitit vakuutusyhtiöllesi."
+    },
+    {
+      "title": "Palautusvaluutta, maksutapa ja aikataulu",
+      "body": "Hyväksytyt palautukset maksetaan alkuperäisessä vastaanotetussa valuutassa (tyypillisesti USD) alkuperäistä maksureittiä pitkin 14 Katmandun arkipäivän kuluessa kirjallisen palautuslaskelman vahvistamisesta – tai 21 Katmandun arkipäivän kuluessa, jos odotamme lentoyhtiön tai ulkomaisen kumppanin kirjallista palautusselvitystä. Asiakkaan peruutuksissa todelliset lähtevän pankkisiirron kulut vähennetään omakustannushintaan ilman katetta; järjestäjän peruutuksissa Frontier Treks vastaa lähtevistä siirtokuluista."
+    }
+  ],
+  "statutoryRightsNote": "Kaupalliset ehdot vs. pakottava laki: Edellä esitetyt peruutus-, siirto- ja palautusehdot muodostavat vakiomuotoisen kaupallisen käytäntömme Nepalissa rekisteröitynä matkanjärjestäjänä. Mikään näissä ehdoissa ei rajoita tai poissulje pakottavia lakisääteisiä kuluttajanoikeuksia, joista ei voi pätevästi poiketa Nepalin tai kotimaasi sovellettavan lain mukaan.",
+  "disruptionClauses": [
+    {
+      "title": "Jos Frontier Treksin on peruutettava matka ennen lähtöä",
+      "body": "Jos joudumme peruuttamaan vahvistetun matkan meistä riippuvista operatiivisista syistä, voit valita joko 100% palautuksen kaikista Frontier Treksille maksetuista summista (Frontier Treksin vastatessa lähtevän siirron kuluista) tai vastaavan vaihtoehtoisen reitin tai hyvityksen tulevalle matkalle. Ellei pakottava sovellettava laki toisin edellytä, emme voi korvata laskumme ulkopuolella erikseen varattuja matkakuluja (kuten kansainvälisiä lentolippuja tai erillisiä viisumeja), minkä vuoksi kattava matkanperuutusvakuutus on välttämätön."
+    },
+    {
+      "title": "Pääoppaan päätösvalta ja realistinen vuoristoharkinta",
+      "body": "Korkean vuoriston säätä, lumipeitettä, maanvyörymiä, polkuturvallisuutta ja yksilöllistä sopeutumista ei voida taata etukäteen. Mitään huiputusta, solan ylitystä, näköalapaikkaa tai lentolaskeutumista ei koskaan luvata. Pääoppaallasi tai retkikunnan johtajalla on lopullinen päätösvalta päivittäisestä tahdista, lepopäivistä, reittimuutoksista ja kääntymisestä aina kun terveys tai turvallisuus sitä vaatii – ajoissa kääntyminen on vastuullista vuoristoharkintaa, ei palveluvirhe."
+    },
+    {
+      "title": "Lukla / Manthali (Ramechhap) ja vuoristolentojen häiriöt",
+      "body": "Vuoristokentät (Lukla, Jomsom, Juphal ja Tumlingtar) riippuvat täysin aamun näkyvyydestä ja laaksotuulista. Kevään (maaliskuu–toukokuu) ja syksyn (syyskuu–marraskuu) huippukausina ilmailusäännöt ohjaavat Luklan kiinteäsiipiset lennot säännöllisesti Manthalin lentokentälle (Ramechhap) – varhaisen aamun 4–5 tunnin ajomatkan päähän Katmandusta. Pilvien peruuttaessa lennot lentoyhtiöt siirtävät liput seuraavan aamun jonotuslistalle korvaamatta hotelleja tai aterioita. Varaa vähintään 2 puskuripäivää Katmanduun ennen kotimatkalentoasi. Viivästysten aikana toimistomme koordinoi uudelleenvaraukset, majoituksen ja valinnaiset helikopterivaihtoehdot (tyypillisesti noin USD 500–700 jaetulta paikalta tai USD 2 300–2 800 koneelta välillä Katmandu–Lukla sään ja pelastuslentojen etusijan puitteissa), kun taas lisäyöt, ateriat, lisähenkilöstöpäivät ja helikopterikorotukset jäävät matkustajan vastuulle. Annamme viralliset kirjalliset viivästystodistukset ja kuitit matkavakuutuskorvaushakemuksia varten."
+    },
+    {
+      "title": "Helikopterin sääperuutukset ja pelastuslentojen etusija",
+      "body": "Kaupalliset helikopterilennot toimivat tiukasti päivänvalon näkölentosääntöjen (VFR), korkean paikan hyötykuormarajojen ja siviili-ilmailulupien puitteissa – ja lääketieteelliset hätäevakuoinnit menevät aina maisematilauslentojen edelle. Jos sää, ilmatilarajoitukset tai lääketieteellinen pelastuslento estää lentosi ennen nousua, voit siirtää lennon seuraavaan vapaaseen aikaan maksutta tai saada 100% palautuksen Frontier Treksille maksetusta helikopterilennon hinnasta. Jos kopteri nousee ilmaan mutta joutuu kääntymään kesken lennon sään tai turvallisuuden vuoksi, vähennetään vain ilmailuoperaattorin laskuttama toteutunut lentoaika ja loppuosa palautetaan."
+    },
+    {
+      "title": "Teiden maanvyörymät, lupa- tai rajasulut ja ylivoimainen este",
+      "body": "Kummankin osapuolen kohtuullisen vaikutuspiirin ulkopuolella olevat poikkeukselliset tapahtumat – rankka sää, maanjäristykset, maanteiden maanvyörymät, ilmailukatkokset, levottomuudet, lakot (bandh), epidemiat tai äkilliset valtion, erityisalueiden tai rajanylityslupien sulut (mukaan lukien Tiibetin CTMA- tai rajapistesulut) – hoidetaan läpinäkyvällä kustannustenjaolla. Ennen lähtöä perimme takaisin jokaisen takaisin saatavan dollarin lentoyhtiöiltä, majataloilta ja paikalliskumppaneilta, emme peri Frontier Treksin peruutusvoittoa tai hallintomaksua ja palautamme tai hyvitämme 100% takaisin saaduista varoista (vähentäen vain dokumentoidut palautuskelvottomat viranomais- tai kumppanimaksut). Paikan päällä ohjaamme matkan aktiivisesti avoimelle polulle tai turvalliseen laaksoon; sopimuksen ylittävät lisäkuljetus-, majoitus- tai reitinmuutoskulut veloitetaan dokumentoitujen todellisten kustannusten mukaisesti kuitteineen vakuutusyhtiöllesi."
+    }
+  ],
+  "insuranceTiers": [
+    {
+      "tier": "Taso 1 — Alarinteiden ja laaksojen vaellukset",
+      "elevation": "Enintään 4 500 m",
+      "examples": "Poon Hill, Annapurnan perusleiri, Ala-Mustang, Langtangin laakso (Kyanjin Gompaan asti; Taso 2 vaaditaan Kyanjin Rille / Tserko Rille)",
+      "medicalMinimum": "Vähintään USD 100 000",
+      "evacuationMinimum": "Vähintään USD 50 000 (suositus USD 100 000+) maa- ja helikopterievakuointiin sekä kotiinkuljetukseen",
+      "policyWording": "Vakuutuksen on katettava nimenomaisesti opastettu vaellus 4 500 m korkeuteen asti, lääketieteellinen hätäevakuointi ja sairaalahoito Nepalissa sekä matkan keskeytyminen ja viivästyminen."
+    },
+    {
+      "tier": "Taso 2 — Korkeiden solien ja syrjäseudun vaellukset",
+      "elevation": "Enintään 6 000 m",
+      "examples": "Everestin perusleiri, Gokyo, Kolme solaa, Annapurnan kierros, Langtang (Kyanjin Ri / Tserko Ri), Manaslu, Ylä-Mustang, Dolpo, Makalun perusleiri, Kanchenjunga, Dhaulagiri",
+      "medicalMinimum": "Vähintään USD 100 000 (suositus USD 250 000+)",
+      "evacuationMinimum": "Vähintään USD 100 000 helikopterievakuointiin, etsintään ja pelastukseen sekä lääketieteelliseen kotiinkuljetukseen",
+      "policyWording": "Vakuutuksen on katettava nimenomaisesti vaellus yli 5 000 m aina 6 000 m korkeuteen asti (tavanomaiset 3 000–4 500 m rajat eivät riitä), suoralaskutus-/maksusitoumusvalmius on erittäin suositeltava, sekä sääviivästysturva."
+    },
+    {
+      "tier": "Taso 3 — Tekniset kiipeilyt ja yli 6 000 m retkikunnat",
+      "elevation": "Tekniset huiput ja 6 000 m+ reitit (jopa 8 849 m)",
+      "examples": "Kaikki NMA-vaellushuiput (Island, Mera, Lobuche, Yala, Tent, Naya Kanga, Chulu, Pisang, Singu Chuli), Makalu–Sherpani Col -ylitys, Ama Dablam, 7 000 m ja 8 000 m huiput Nepalissa, Pakistanissa, Tiibetissä ja Xinjiangissa",
+      "medicalMinimum": "Vähintään USD 250 000",
+      "evacuationMinimum": "Vähintään USD 150 000 – 250 000 teknisen vuorikiipeilyn etsintään, pelastukseen, korkean paikan helikopterievakuointiin ja kotiinkuljetukseen",
+      "policyWording": "Vakuutuksen on nimettävä selvästi köysistövuorikiipeily / alppikiipeily jääraudoin ja jäähakuin reittisi tarkkaan huippu- tai solakorkeuteen asti (esim. 6 200 m, 6 500 m, 7 500 m tai 8 850 m+) sekä sisällettävä nimenomaisesti Pakistan, Kiina/Tiibet tai Intia rajoja ylitettäessä."
+    }
+  ],
+  "insuranceVerificationNote": "Lähetä meille vakuutustodistuksesi, vakuutusnumerosi sekä vakuutusyhtiön 24/7-hätäpäivystyksen puhelinnumero ja sähköposti ennen kuin lähdet Katmandusta polulle (tai ennen rajat ylittävää lähtöä). Osta peruutusturva viipymättä varausmaksun jälkeen – monet vakuutusyhtiöt vaativat vakuutuksen ottamista 14–21 päivän kuluessa ensimmäisestä varausmaksusta täyttä peruutusturvaa varten.",
+  "rescueIntegrityNote": "Sitoutumisemme rehelliseen pelastustoimintaan: Frontier Treks ei koskaan rohkaise tarpeettomiin helikopterievakuointeihin eikä ota vastaan provisioita klinikoilta tai helikopteriyhtiöiltä lääketieteellisistä lähetteistä. Siellä missä reitin varrella on auki riippumattomia kausilääkintäasemia – kuten Himalayan Rescue Associationin (HRA) asemat Pherichessä tai Manangissa – suhtaudumme myönteisesti riippumattomaan kliiniseen arviointiin suoran vakuutusyhtiöyhteyden rinnalla.",
+  "evacuationStages": [
+    {
+      "step": "Vaihe 1",
+      "title": "Kerro oireista ajoissa polulla",
+      "body": "Kerro oppaallesi välittömästi jatkuvasta päänsärystä, pahoinvoinnista, ruokahaluttomuudesta, poikkeavasta uupumuksesta, huimauksesta, levossa ilmenevästä hengenahdistuksesta, pitkittyneestä yskästä, koordinaatiohäiriöistä tai vammasta. Varhainen ilmoittaminen antaa tiimille mahdollisuuden reagoida rauhallisesti ennen lievien korkeusoireiden pahenemista."
+    },
+    {
+      "step": "Vaihe 2",
+      "title": "Maastoarvio ja laskeutuminen ensin -periaate",
+      "body": "Oppaasi keskeyttää nousun, arvioi oireet ja päättää, onko lepo, nesteytys ja välitön laskeutuminen – kävellen oppaan kanssa, hevosella tai kantajan tukemana maaston salliessa tai alempaan kylään tai kausilääkintäasemalle siirtyminen – turvallisin ratkaisu. Laskeutuminen on aina ensisijainen hoito vuoristotautiin; helikopteria ei koskaan luvata ensilinjan hoitona."
+    },
+    {
+      "step": "Vaihe 3",
+      "title": "Katmandun toimiston, vakuutusyhtiön ja kuljetuksen koordinointi",
+      "body": "Jos kiireellinen evakuointi on lääketieteellisesti perusteltu tai laskeutuminen jalan ei ole turvallista, oppaasi ottaa yhteyttä Boudhan toimistoomme mobiiliverkon, majatalon Wi-Fin/lankapuhelimen tai mukana olevan retkikuntaradion/satelliittilaitteen kautta. Katmandun toimistomme välittää vakuutusnumerosi, GPS-/kyläsijaintisi, korkeutesi ja oirekuvauksen vakuutusyhtiösi 24/7-hätäpäivystykseen ja koordinoi lisensoitujen paikallisten lento- tai maakuljetustoimijoiden sekä vastaanottavien sairaaloiden kanssa Katmandussa (tai aluekeskuksissa kuten Pokharassa, Skardussa, Lhasassa tai Kashgarissa)."
+    },
+    {
+      "step": "Vaihe 4",
+      "title": "Maksusitoumukset (GoP) ja kustannusvastuu",
+      "body": "Kaupalliset helikopterioperaattorit Nepalissa ja naapurialueilla eivät lähetä kopteria pelkän vakuutuskortin perusteella – ne vaativat joko vakuutusyhtiön hätäpäivystyksen kirjallisen maksusitoumuksen (Guarantee of Payment, GoP) tai suoran maksun / korttikatevarauksen sinulta tai hätäyhteyshenkilöltäsi. (Kausiklinikat kuten HRA:n ensiapuasemat tarjoavat hoidon tarpeen arviointia ja radioyhteyden, eivät maksuttomia helikoptereita tai taloudellisia takuita.) Jos vakuutuksesi toimii jälkikäteiskorvausperiaatteella suoralaskutuksen sijaan tai vakuutusyhtiö viivyttää GoP:ta aikakriittisessä hätätilanteessa, matkustaja vastaa tilauslento- ja sairaalakuluista etukäteen ja hakee korvausta jälkikäteen eriteltyjen laskujemme ja tapahtumaraporttimme avulla."
+    }
+  ],
+  "operationalLimits": [
+    "Päivänvalon ja näkyvyyden rajat: Himalajan pelastushelikopterit lentävät ainoastaan päivänvalon näkölentosääntöjen (VFR) mukaisesti. Pimeys, laaksopilvet, lumisade, huono näkyvyys tai voimakas tuuli voivat pitää helikopterit maassa tunteja tai päiviä.",
+    "Maaston ja korkeuden rajat: Jyrkät rotkot, epävakaa moreeni, lumikentät ja ohut ilma noin 5 000–6 000 m yläpuolella rajoittavat, minne helikopteri voi turvallisesti laskeutua ja paljonko se voi nostaa, mikä saattaa vaatia laskeutumista jalan selkeälle laskupaikalle tai erikoistunutta korkean paikan pelastusta saatavuuden mukaan.",
+    "Kopterien saatavuus ja syrjäiset yhteydet: Kevään ja syksyn huippuaamuina pelastuskysyntä on suurta monissa laaksoissa samanaikaisesti, ja syvissä vuoristorotkoissa matkapuhelinverkko on katkonainen – koordinointi voi siis kestää tunteja kirkkaallakin säällä.",
+    "Rehelliset palvelurajat: Frontier Treks koordinoi lisensoitujen nepalilaisten lentotoimijoiden ja paikallisten aluekumppaneiden kanssa; meillä ei ole omaa pelastushelikopterilaivastoa, emme lupaa taattuja saapumisminuutteja emmekä sisällytä retkikuntalääkäriä, ellei siitä ole nimenomaisesti kirjallisesti sovittu räätälöidyssä retkikuntasopimuksessa."
+  ],
+  "responsePolicy": {
+    "target": "2 Katmandun arkipäivän kuluessa",
+    "hours": "Sunnuntai–perjantai klo 09:00 – 17:30 Nepalin aikaa (NPT, UTC+5:45)",
+    "closedNote": "Lauantai on Nepalin viikoittainen vapaapäivä, ja suuret nepalilaiset juhlat (kuten Dashain ja Tihar) voivat sulkea pankit ja viranomaisten lupatoimistot tilapäisesti.",
+    "complexNote": "Moniviikkoiset 7 000–8 000 m retkikunnat, räätälöidyt usean maan ohjelmat (Tiibet, Pakistan, Xinjiang, Bhutan tai Intia) sekä kevään (huhtikuu–toukokuu) tai syksyn (lokakuu–marraskuu) vilkkaimpina maastokausina saapuvat tiedustelut voivat viedä 3–5 Katmandun arkipäivää, kun vahvistamme lupaikkunat, oppaiden saatavuuden ja paikalliskumppaneiden hinnat. Jos yksityiskohtainen tarjous vaatii lisäaikaa, lähetämme lyhyen viestin siitä, milloin voit odottaa sitä.",
+    "urgentNote": "Vahvistetut matkustajat, joilla on kiireellisiä lähtöä edeltäviä lento-, saapumis- tai aikataulumuutoksia, voivat soittaa suoraan Boudhan toimistollemme sähköpostin odottamisen sijaan. Vahvistetut ohjelmat sisältävät lisäksi erillisen Katmandun operatiivisen yhteysnumeron ennakkotietopaketissasi."
+  }
+}

@@ -228,10 +228,10 @@ test("changing layouts rapidly keeps the selected region and focus", async ({
   await views.getByText("List", { exact: true }).click();
   await views.getByText("Highlights").click();
   await views.getByText("List", { exact: true }).click();
-  await expect(page).toHaveURL(/region=Annapurna&view=list$/u);
+  await expect(page).toHaveURL(/region=annapurna&view=list$/u);
   await expect(page.locator(".directory-list article")).toHaveCount(13);
   await views.getByText("Highlights").press("Enter");
-  await expect(page).toHaveURL(indexURL);
+  await expect(page).toHaveURL(/\/trips\?region=annapurna$/u);
   await expect(views.getByText("Highlights")).toBeFocused();
   await expect(
     page.getByRole("heading", { name: "Poon Hill", exact: true })
@@ -533,4 +533,74 @@ test("hero spotlight suppresses transitions under reduced motion and keyboard in
     .evaluate((el) => getComputedStyle(el).transitionDuration);
 
   expect(duration).toBe("0s");
+});
+
+for (const { label, regionUrl, homePattern } of [
+  {
+    label: "LTR",
+    regionUrl: "/regions/annapurna",
+    homePattern: /\/#region-annapurna$/u,
+  },
+  {
+    label: "RTL",
+    regionUrl: "/ar/regions/annapurna",
+    homePattern: /\/ar#region-annapurna$/u,
+  },
+] as const) {
+  test(`region back-morph suppresses competing shelf transitions in ${label}`, async ({
+    page,
+    isMobile,
+  }) => {
+    test.skip(isMobile, "Desktop region shelf morph check.");
+
+    await page.emulateMedia({ reducedMotion: "no-preference" });
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await page.goto(regionUrl);
+    await page.evaluate(() => {
+      performance.clearMarks("shelf-transition-during-vt");
+      document.addEventListener("transitionrun", (event) => {
+        if (
+          document.activeViewTransition !== null &&
+          document.activeViewTransition !== undefined &&
+          event.target instanceof Element &&
+          event.target.closest(".region-shelf") !== null
+        ) {
+          performance.mark("shelf-transition-during-vt");
+        }
+      });
+    });
+
+    await page.locator(".region-turn a").first().click();
+    await expect(page).toHaveURL(homePattern);
+    await page.evaluate(async () => {
+      await document.activeViewTransition?.finished;
+    });
+
+    const panel = page.locator("#region-annapurna");
+    await expect(panel).toBeFocused();
+    await expect.poll(async () => await panel.evaluate(fillsPanel)).toBe(true);
+
+    const transitionRunsDuringVt = await page.evaluate(
+      () => performance.getEntriesByName("shelf-transition-during-vt").length
+    );
+
+    expect(transitionRunsDuringVt, regionUrl).toBe(0);
+  });
+}
+
+test("All trips back link uses nav-back without detaching an orphaned trip morph", async ({
+  page,
+  isMobile,
+}) => {
+  test.skip(isMobile, "Desktop trip back-navigation check.");
+
+  await page.emulateMedia({ reducedMotion: "no-preference" });
+  await page.goto(tripURL);
+  await recordMotion(page);
+  await page.locator(".detail > a").click();
+  await expect(page).toHaveURL("/trips");
+  await page.evaluate(async () => {
+    await document.activeViewTransition?.finished;
+  });
+  expect(await movingImages(page)).toEqual([]);
 });

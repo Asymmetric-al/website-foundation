@@ -1,0 +1,1773 @@
+{
+  "everest-base-camp": {
+    "name": "Everestin perusleiri",
+    "landmark": "Everestin perusleiri, Khumbu",
+    "elevationFeature": "Kala Patthar",
+    "angle": "Klassinen teehuonevaellus · Tengboche ja Kala Patthar",
+    "summary": "Seuraa Dudh Koshin ja Imja Kholan laaksoja UNESCO:n maailmanperintökohteisiin kuuluvan Sagarmathan kansallispuiston halki Khumbun jäätikön reunalle. Perusleiri sijaitsee aivan jään vieressä, kun taas laaja panoraama Everestille avautuu nousulta Kala Pattharille.",
+    "stages": [
+      [
+        "Luklasta Namche Bazaariin",
+        "Ylitä korkeat riippusillat Dudh Koshin yläpuolella ennen nousua Namche Bazaariin, amfiteatterin muotoiseen sherpojen kauppakaupunkiin, joka toimii ensimmäisenä sopeutumispysähdyksenäsi."
+      ],
+      [
+        "Tengboche ja Dingboche",
+        "Nouse Tengbochen luostarille Ama Dablam -vuoren juurella ja jatka Imja Kholaa puurajan yläpuolelle Dingbochen kivimuurien reunustamille pelloille toista lepopäivää varten."
+      ],
+      [
+        "Khumbun jäätikkö ja Kala Patthar",
+        "Seuraa Lobuche Kholaa Khumbun jäätikön rikkoutuneen harmaan jään reunaa pitkin Everestin perusleirille; erillinen aamunousu Gorak Shepistä Kala Pattharille tarjoaa klassisen huippunäkymän."
+      ]
+    ],
+    "preparation": "Merkitsemme sopeutumisöiksi Namchen ja Dingbochen päiväohjelmaasi ja varaamme Katmanduun puskuriaikaa sääherkkien Luklan lentojen ympärille (huippukausina lennot kulkevat usein Manthalin/Ramechhapin kautta).",
+    "includes": [
+      "Meno–paluu-lennot Luklaan",
+      "Kaksi yötä Katmandussa aamiaisella",
+      "Majatalot ja ateriat vaelluksella"
+    ],
+    "excludes": [
+      "Kansainväliset lennot ja Nepalin viisumi",
+      "Henkilökohtainen vakuutus ja vaellusvarusteet",
+      "Lounaat ja illalliset Katmandussa",
+      "Henkilöstön juomarahat"
+    ],
+    "question": "Miten jaatte kävelyn Namchesta perusleirille, ja jääkö aikaa Kala Pattharille?",
+    "caveat": "Alustavat aikataulut vaihtelevat Katmanduun saapumisen ja lentopuskuripäivien mukaan – vahvistamme tarkat päiväkohtaiset päivämäärät sekä lupa- ja kantajatiedot kirjallisesti ennen kuin varaat kansainväliset lennot."
+  },
+  "annapurna-base-camp": {
+    "name": "Annapurnan perusleiri",
+    "landmark": "Annapurnan perusleiri",
+    "elevationFeature": "Annapurnan perusleiri",
+    "angle": "Teehuonevaellus jäätikköiseen vuoristokattilaan",
+    "summary": "Pokharan yläpuolisilta pengerviljelmiltä Annapurnan suojelualueella seuraat Modi Kholaa gurungien ja magarien kylien läpi 360 asteen jäätikkökattilaan Annapurna I:n valtavan eteläseinämän juurelle.",
+    "stages": [
+      [
+        "Ghorepani ja Tadapani",
+        "Kulje pengerrinteiden ja sammaleisten alppiruusuharjanteiden lomitse Pokharan puolelta aina Tadapanin näkymiin Annapurna Southille ja Hiunchulille."
+      ],
+      [
+        "Modi Kholan rotkon läpi",
+        "Kivitaloistaan tunnetusta Chhomrongista laskeudutaan ja noustaan kuuluisia kiviportaita jokirotkoon, missä bambumetsä vaihtuu avoimeksi alppilaaksoksi."
+      ],
+      [
+        "Annapurnan vuoristokattilassa",
+        "Kävele Machhapuchhren perusleirin ohi lumiseinämien ympäröimään amfiteatteriin Annapurna I:n alle. Paluumatkalla taaksepäin katsoessa avautuu vaikuttava kulma Machhapuchhren kaksoishuippuun."
+      ]
+    ],
+    "preparation": "Varaudu tasaisiin kiviportaisiin alarinteillä ja rotkossa. Tämä 12 päivän reitti kulkee Ghorepanin kautta; jos haluat erillisen auringonnousunousun Poon Hillille, vertaa 13 päivän versiotamme.",
+    "includes": [
+      "Teehuonemajoitus ja vaellusateriat",
+      "Oppaat ja kantajatuki",
+      "Vaellusluvat"
+    ],
+    "excludes": [
+      "Kansainväliset lennot ja Nepalin viisumi",
+      "Henkilökohtainen vakuutus ja vaellusvarusteet",
+      "Lounaat ja illalliset Katmandussa ja Pokharassa",
+      "Henkilöstön juomarahat"
+    ],
+    "question": "Montako yötä viettäisimme vuoristokattilan sisällä, ja mistä kävely alkaa?",
+    "caveat": "Katmandu–Pokhara-siirtymät voidaan järjestää maitse tai maan sisäisellä lennolla – vahvistamme kirjallisessa tarjouksessasi, kumman vaihtoehdon se kattaa."
+  },
+  "manaslu-circuit": {
+    "name": "Manaslun kierros",
+    "landmark": "Samagaon",
+    "elevationFeature": "Larkya La",
+    "angle": "Rauhallisempi erityisalueen solakierros · teehuoneet",
+    "summary": "Seuraa vaikuttavaa Budhi Gandakin rotkoa Manaslun suojelualueen läpi tiibetiläisvaikutteisiin Nubrin kyliin ja ylitä sitten Larkya La Manaslun varjosta leveään Marsyangdin laaksoon.",
+    "stages": [
+      [
+        "Budhi Gandakin vartta pitkin",
+        "Riippusillat ja kallioon hakatut polut seuraavat jokea vesiputousten, gurungien alarinteiden ja Jagatin kivettyjen katujen ohi."
+      ],
+      [
+        "Lhosta Samdoon",
+        "Kukkuloilla sijaitsevat luostarit merkitsevät saapumista Nubrin kulttuurialueelle. Samagaonissa Manaslun monumentaalinen koillisseinämä ja jäätikkö kohoavat kattojen ylle ennen avoimia laitumia Samdoon."
+      ],
+      [
+        "Larkya Lan yli",
+        "Ylitä jäätikkömoreeni Larkya Lan kautta Bimthangin avaraan kattilaan ja laskeudu alppiruusumetsän läpi kohti Marsyangdin laaksoa ja Annapurnan suojelualuetta."
+      ]
+    ],
+    "preparation": "Manaslu edellyttää erityisaluelupaa ja lisensoitua opasta Katmandun toimistomme kautta. Varaudu pitkään solanylityspäivään Dharmashalan ja Bimthangin välillä – kerromme kävelytunnit ja tienpään noutopaikat etukäteen.",
+    "includes": [
+      "Erityis- ja suojelualueluvat",
+      "Oppaat ja kantajatuki",
+      "Ateriat vaelluksella"
+    ],
+    "excludes": [
+      "Kansainväliset lennot ja Nepalin viisumi",
+      "Henkilökohtainen vakuutus ja vaellusvarusteet",
+      "Lounaat ja illalliset Katmandussa"
+    ],
+    "question": "Missä yöpyisimme ennen Larkya Laa, ja kuinka pitkä ylityspäivä on?",
+    "caveat": "Vahvistamme tarkat yöpymiskylät Larkya Lan kummallakin puolella sekä sen, noutaako paluuajoneuvo teidät Dharapanista vai Besisaharista."
+  },
+  "gokyo-lakes": {
+    "name": "Gokyo-järvet ja Everest",
+    "landmark": "Gokyo-järvet",
+    "elevationFeature": "Kala Patthar",
+    "angle": "Turkoosit Ramsar-järvet, Cho La -sola ja EBC",
+    "summary": "Kulje rauhallisempaa läntistä haaraa Namche Bazaarin yläpuolelta Gokyon Ramsar-suojelluille jäätikköjärville ja ylitä sitten jäätikköinen Cho La ylempään Khumbuun Everestin perusleirille ja Kala Pattharille.",
+    "stages": [
+      [
+        "Läntinen haara Namchessa",
+        "Seuraa Dudh Koshia pohjoiseen Dolen ja Machhermon kautta samalla kun Cho Oyun valtava seinämä kohoaa laakson perällä."
+      ],
+      [
+        "Gokyon jäätikköjärvet",
+        "Kuusi turkoosia järveä lepää Nepalin pisimmän jäätikön, Ngozumpan jäätikön, moreenin vieressä rantateehuoneineen Gokyo Rin panoraamaharjanteen alla."
+      ],
+      [
+        "Cho Lan yli Khumbuun",
+        "Ylitä kivikkoinen ja jäätikköinen Cho La ylempään Khumbuun, palaten pääpolulle Lobuchen kautta Gorak Shepiin Everestin perusleiriä ja Kala Pattharia varten."
+      ]
+    ],
+    "preparation": "Cho La sisältää jyrkkää kalliota sekä kausittaista lunta ja jäätä, joilla liukuesteet ovat usein hyödylliset. Vahvistamme yöpymiset solan kummallakin puolella, majoitutaanko Gokyossa majataloissa vai teltoissa sekä ajan sekä Gokyo Rille että Kala Pattharille.",
+    "includes": [
+      "Meno–paluu-lennot Luklaan",
+      "Oppaat, kantajat ja vaellusateriat",
+      "Vaellus- ja puistomaksut"
+    ],
+    "excludes": [
+      "Kansainväliset lennot ja Nepalin viisumi",
+      "Henkilökohtainen vakuutus ja vaellusvarusteet",
+      "Lounaat ja illalliset Katmandussa",
+      "Henkilöstön juomarahat"
+    ],
+    "question": "Montako lisäpäivää reitti Gokyon ja Cho Lan kautta lisää perusleirivaellukseen?",
+    "caveat": "Vahvistamme kirjallisesti, sisältyvätkö ohjelmaan sekä Gokyo Rin että Kala Pattharin nousut, sekä Luklan lentojen puskuripäivät."
+  },
+  "upper-mustang": {
+    "name": "Ylä-Mustang",
+    "landmark": "Lo Manthang",
+    "elevationFeature": "Chogo La (Marang La)",
+    "angle": "Sadevarjon muurikaupunki Lo Manthang · RAP",
+    "summary": "Vaella Kali Gandakin omenatarhojen pohjoispuolelle sekä Annapurnan että Dhaulagirin sadevarjoon – ohi loba-kylien, tuulen muovaamien okrakallioiden ja ikivanhojen kallioluolien Lo Manthangin muurikaupunkiin.",
+    "stages": [
+      [
+        "Kali Gandakin jokiuoma",
+        "Seuraa leveää soralaaksoa pohjoiseen Jomsomista Kagbeniin, jossa savitiilikujat ja punainen luostari merkitsevät erityisalueen porttia."
+      ],
+      [
+        "Punaiset kalliot ja korkeat harjanteet",
+        "Astu kuivaan trans-himalajalaiseen maisemaan, jossa kivikummuin merkityt solat yhdistävät vihreät kastellut keitaat Ghamin, Tsarangin ja Drakmarin rautapunaisten kallioiden ympärillä."
+      ],
+      [
+        "Lo Manthang",
+        "Tutustu keskiaikaiseen savimuurikaupunkiin – Nepalin UNESCO:n maailmanperintökohteiden aielistalla – ja sen vuosisatoja vanhoihin sakya-luostareihin noudattaen paikallisia ohjeita sisätiloihin astumisessa ja kuvaamisessa."
+      ]
+    ],
+    "preparation": "Ylä-Mustang vaatii erityisalueluvan ja lisensoidun oppaan Katmandusta, ja sen sadevarjoilmasto tekee siitä kulkukelpoisen myös kesämonsuunin aikana. Koska ajotiet ulottuvat nykyään Lo Manthangiin, reititämme rauhallisempia jalkapolkuja Ghamin, Tsarangin ja Drakmarin ympärillä.",
+    "includes": [
+      "Lento Jomsomista Pokharaan",
+      "Teehuonemajoitus ja vaellusateriat",
+      "Erityisluvat, oppaat ja kantajatuki"
+    ],
+    "excludes": [
+      "Kansainväliset lennot ja Nepalin viisumi",
+      "Henkilökohtainen vakuutus ja vaellusvarusteet",
+      "Lounaat ja illalliset Katmandussa ja Pokharassa",
+      "Henkilöstön juomarahat"
+    ],
+    "question": "Mitkä osuudet Lo Manthangiin kuljetaan jalan, ja miten luvat järjestetään?",
+    "caveat": "Chogo La / Marang La (~4 230–4 280 m) on korkein sola Lo Manthang–Ghar Gompa–Drakmar-kävelykierroksella, kun taas menomatkan Nyi La on noin 4 010 m ja itse Lo Manthang noin 3 806–3 840 m. Tarkat solanylitykset riippuvat kävely- ja maasturireitityksestäsi; lähetämme päivätyn ohjelman, jossa vahvistetaan yöt Lo Manthangissa ja se, sisältyvätkö molemmat Jomsomin lennot."
+  },
+  "annapurna-circuit": {
+    "name": "Annapurnan kierros",
+    "landmark": "Thorong La",
+    "elevationFeature": "Thorong La",
+    "angle": "Klassinen Marsyangdista Kali Gandakiin -solakierros",
+    "summary": "Kierrä Annapurnan vuoriryhmä subtrooppisilta Marsyangdin vesiputouksilta mäntymetsien ja manangilaisten kivikylien läpi Thorong Lan (5 416 m) yli kuivaan Mustangiin ja syvään Kali Gandakin rotkoon.",
+    "stages": [
+      [
+        "Marsyangdin laaksoa ylös",
+        "Nouse pengerviljelmien ja vesiputousten ohi Chamen tuolle puolen sinimäntymetsiin ja Pisangin yläreitin poluille."
+      ],
+      [
+        "Manang ja sopeutuminen",
+        "Pysähdy Manangin kivikylissä Gangapurnan jäätikköjärven alla ennen nousua avoimille alppiniityille kohti Yak Kharkaa."
+      ],
+      [
+        "Thorong Lan yli Muktinathiin",
+        "Ylitä Thorong La kirpeässä varhaisaamussa ja laskeudu kuiville rinteille Muktinathin pyhien hindulaisten ja buddhalaisten pyhäkköjen sekä Kali Gandakin laakson ylle."
+      ],
+      [
+        "Marphasta alarinteille",
+        "Täysi 20 päivän kävelylopetus jatkuu Marphan thakalilaisten omenatarhojen, Tatopanin kuumien lähteiden, Ghorepanin ja Poon Hillin kautta kohti Pokharaa."
+      ]
+    ],
+    "preparation": "Koska ajotiet kulkevat nykyään osissa kumpaakin laaksoa, käytämme rauhallisempia ylempiä jalkapolkuja mahdollisuuksien mukaan ja vertaamme tätä täyttä 20 päivän lopetusta lyhyempiin Jomsomista päättyviin vaihtoehtoihin aikasi mukaan.",
+    "includes": [
+      "Suojelualuelupa",
+      "Oppaat, kantajat ja vaellusateriat",
+      "Aamiainen hotelliöinä Katmandussa ja Pokharassa"
+    ],
+    "excludes": [
+      "Kansainväliset lennot ja Nepalin viisumi",
+      "Henkilökohtainen vakuutus ja vaellusvarusteet",
+      "Lounaat ja illalliset Katmandussa",
+      "Henkilöstön juomarahat"
+    ],
+    "question": "Missä liitymme polulle, ja kuinka paljon aikaa on varattu ennen Thorong Laa?",
+    "caveat": "Vahvistamme kirjallisesti, päättyykö matkasi kävellen Tatopanin ja Poon Hillin kautta vai aiemmin maakuljetuksella tai lennolla Jomsomista."
+  },
+  "langtang-valley": {
+    "name": "Langtangin laakso",
+    "landmark": "Kyanjin Gompa",
+    "elevationFeature": "Tserko Ri",
+    "angle": "Ei maan sisäisiä lentoja · Tamang-laakso ja Kyanjin",
+    "summary": "Suoraan tietä pitkin Katmandun pohjoispuolelta Langtangin kansallispuistoon saavutettava 10 päivän teehuonevaellus nousee metsäisiä jokirotkoja uudelleenrakennettuihin tamang-kyliin, kivimuurein rajatuille jakkilaitumille ja Langtang Lirungin riippuvien jäätiköiden alle.",
+    "stages": [
+      [
+        "Syabrubesi ja jokirotko",
+        "Aja maitse Katmandusta Syabrubesiin ja astu laaksoon jalan Langtang Kholaa seuraten tammi-, vaahtera- ja alppiruusumetsän suojassa."
+      ],
+      [
+        "Langtangin kylä",
+        "Metsä harvenee joen yläpuolella laakson avautuessa kaiverrettujen manimuurien ja uudelleenrakennettujen tamangien kivikylien ohi."
+      ],
+      [
+        "Kyanjin Gompa",
+        "Saavu Kyanjinin luostarille, perinteiseen jakkijuustolaan ja alppilaitumille Langtang Lirungin (7 227 m) alla päiväretkiä varten ennen paluuta samaa laaksoa."
+      ]
+    ],
+    "preparation": "Ilman vuoristolentoja Langtang on erinomainen 10 päivän Nepalin matka. Varaamme Kyanjiniin tutkimuspäivän harjannekävelylle Kyanjin Rille tai Tserko Rille – kerro, jos haluaisit tänne ylimääräisen aamun.",
+    "includes": [
+      "Kolme yötä Katmandussa aamiaisella",
+      "Oppaat, kantajat ja vaellusateriat",
+      "Vaellus- ja puistomaksut"
+    ],
+    "excludes": [
+      "Kansainväliset lennot ja Nepalin viisumi",
+      "Henkilökohtainen vakuutus ja vaellusvarusteet",
+      "Lounaat ja illalliset Katmandussa",
+      "Henkilöstön juomarahat"
+    ],
+    "question": "Voisimmeko viettää ylimääräisen kävelypäivän Kyanjinista, ja paljonko se lisäisi kustannuksia?",
+    "caveat": "Tserko Rin pääkivikummun näköalapaikka on noin 4 985 m korkeudessa (korkeammissa harjannemittauksissa jopa 5 033 m), kun taas lyhyempi Kyanjin Rin harjanne Kyanjin Gompan (~3 870 m) yläpuolella yltää ~4 773 m korkeuteen. Tarkka kuudennen päivän kääntymispiste riippuu tahdista ja säästä; vahvistamme majatalot ja Katmandun hotelliyöt kirjallisesti."
+  },
+  "poon-hill": {
+    "name": "Poon Hill",
+    "landmark": "Poon Hill",
+    "elevationFeature": "Poon Hill",
+    "angle": "Saavutettavat alarinteiden teehuoneet ja auringonnousuharjanne",
+    "summary": "Palkitseva matalamman korkeuden teehuonevaellus magarien ja gurungien kivikylien sekä vanhojen alppiruusumetsien halki – huipentuen aamun ensi valoon Dhaulagiri I:llä, Annapurna Southilla ja Machhapuchhrella Poon Hilliltä.",
+    "stages": [
+      [
+        "Pokharasta alarinteille",
+        "Jätä Phewa-järvi taakse pengerrinteiden ja magarien Ullerin kylään nousevien kuuluisien kiviportaiden vuoksi."
+      ],
+      [
+        "Ghorepani",
+        "Kulje sammaleisten alppiruusumetsiköiden – keväällä karmiininpunaisina ja vaaleanpunaisina kukkivien – läpi aivan harjanteen alla sijaitseviin teehuoneisiin."
+      ],
+      [
+        "Poon Hill ja Ghandruk",
+        "Nouse varhain 3 210 m näköalapaikalle laajoja Dhaulagirin ja Annapurnan näkymiä varten ja kävele sitten metsän läpi Ghandrukin liuskekivikattoisille gurung-pihoille."
+      ]
+    ],
+    "preparation": "Kymmenen päivää jättää kiireettömästi aikaa Katmandulle ja Pokharalle polun ohella. Vaikka korkeudet jäävät kauas vuoristosolavaelluksista, kiviportaat ylös Ulleriin ja alas Ghandrukiin tekevät vaellussauvoista ja rauhallisesta tahdista hyödyllisiä.",
+    "includes": [
+      "Teehuonemajoitus ja vaellusateriat",
+      "Oppaat ja kantajatuki",
+      "Vaellusluvat"
+    ],
+    "excludes": [
+      "Kansainväliset lennot ja Nepalin viisumi",
+      "Henkilökohtainen vakuutus ja vaellusvarusteet",
+      "Lounaat ja illalliset Katmandussa ja Pokharassa",
+      "Henkilöstön juomarahat"
+    ],
+    "question": "Missä yövymme ennen auringonnousukävelyä, ja kuinka aikaisin lähdemme Ghorepanista?",
+    "caveat": "Vahvistamme Katmandu–Pokhara-maakuljetukset tai -lennot, polun alkupään kuljetuksen sekä yöpymismajatalot Ghorepanissa ja Ghandrukissa."
+  },
+  "three-passes": {
+    "name": "Everestin kolme solaa",
+    "landmark": "Kongma La",
+    "elevationFeature": "Kala Patthar",
+    "angle": "Täysi Khumbun kierros · Kongma La, Cho La ja Renjo La",
+    "summary": "Täysimittainen korkean vuoriston kierros kaikkien neljän ylemmän Khumbun laakson halki Sagarmathan kansallispuistossa – yhdistäen Chhukungin, Everestin perusleirin, Kala Pattharin, Gokyon Ramsar-järvet ja Thamen kolmen yli 5 300 metrin solan yli.",
+    "stages": [
+      [
+        "Kongma La",
+        "Dingbochen jälkeen käänny itään Chhukungin kivimuurilaitumille ennen jyrkän moreenin nousua Kongma Lan (~5 535 m) yli Lobucheen ja Khumbun jäätikölle."
+      ],
+      [
+        "Perusleiri ja Cho La",
+        "Gorak Shepistä vierailet Everestin perusleirissä ja Kala Pattharilla ja suuntaat sitten länteen jäätikköisen Cho Lan (~5 420 m) yli alas Gokyon turkooseille järville."
+      ],
+      [
+        "Gokyo Ri ja Renjo La",
+        "Nouse Gokyo Rille laajoja Everestin ja Cho Oyun näkymiä varten ja ylitä sitten Renjo La (~5 360 m) hiljaiseen sherpalaaksoon Thameen ja takaisin Namcheen."
+      ]
+    ],
+    "preparation": "Kolme peräkkäistä yli 5 300 m solanylitystä vaativat vahvaa monipäiväistä vuoristokestävyyttä ja varmuutta pitkille päiville korkealla. Kerro aiemmasta korkeuskokemuksestasi, jotta voimme rakentaa fiksut lepopäivät ja laaksokiertotiet.",
+    "includes": [
+      "Meno–paluu-lennot Luklaan",
+      "Oppaat, kantajat ja vaellusateriat",
+      "Vaellus- ja puistomaksut"
+    ],
+    "excludes": [
+      "Kansainväliset lennot ja Nepalin viisumi",
+      "Henkilökohtainen vakuutus ja vaellusvarusteet",
+      "Lounaat ja illalliset Katmandussa",
+      "Henkilöstön juomarahat"
+    ],
+    "question": "Kumpaan suuntaan kiertäisimme kolme solaa, ja mitä tapahtuu jos jokin ylitys jää väliin?",
+    "caveat": "Sää tai lumi voi sulkea minkä tahansa korkean solan – vahvistamme kiertosuunnan, lepopäivät, laaksokiertotiet ja Luklan puskuripäivät kirjallisessa suunnitelmassasi."
+  },
+  "vip-everest-base-camp": {
+    "name": "VIP Everestin perusleiri",
+    "landmark": "Gorak Shep",
+    "elevationFeature": "Kala Patthar",
+    "angle": "Vaellus EBC:lle · jaettu helikopteripaluu",
+    "summary": "Vaella ylös klassista Khumbun polkua Namche Bazaarin, Tengbochen ja Dingbochen kautta Everestin perusleirille ja Kala Pattharille ja säästä sitten useita kävelypäiviä suunnitellulla jaetulla helikopterilennolla takaisin Luklaan.",
+    "stages": [
+      [
+        "Nousu Khumbun laaksossa",
+        "Seuraa Dudh Koshia ja Imja Kholaa Phakdingin, Namche Bazaarin ja Tengbochen kautta pysähtyen Dingbocheen ennen nousua kohti Lobuchea."
+      ],
+      [
+        "Perusleiri ja Kala Patthar",
+        "Saavu Gorak Shepiin kävelylle Khumbun jäätikön vieritse Everestin perusleirille, jota seuraa varhainen aamunousu Kala Pattharille."
+      ],
+      [
+        "Helikopteripaluu Luklaan",
+        "Laskeudu kohti Phericheä – suunniteltua noutopistettä jaetulle helikopterille takaisin Luklaan – ennen jatkoyhteyttä Katmanduun."
+      ]
+    ],
+    "preparation": "Vertaa tiiviimpää sopeutumisaikataulua 15 päivän klassiseen Everest-vaellukseemme. Vahvistamme huonetasot, mitä jaettu helikopteri kattaa sekä kävelyvarasuunnitelmamme, jos vuoristosää estää lennot.",
+    "includes": [
+      "Jaettu helikopterilento Pherichestä Luklaan",
+      "Jaettu hotellihuone Katmandussa aamiaisella",
+      "Vaellusateriat ja luvat"
+    ],
+    "excludes": [
+      "Kansainväliset lennot ja Nepalin viisumi",
+      "Henkilökohtainen vakuutus ja vaellusvarusteet",
+      "Lounaat ja illalliset Katmandussa",
+      "Henkilöstön juomarahat"
+    ],
+    "question": "Mistä jaettu helikopteri noutaa meidät, ja mikä on vaihtoehto jos se ei voi lentää?",
+    "caveat": "Helikopterilennot Khumbussa riippuvat säästä, hyötykuormarajoista ja siviili-ilmailusäännöistä – vahvistamme Kala Pattharin ajoituksen, noutopisteen ja jatkolennon Lukla–Katmandu kirjallisesti."
+  },
+  "annapurna-base-camp-via-poon-hill": {
+    "name": "Annapurnan perusleiri Poon Hillin kautta",
+    "landmark": "Ghorepani",
+    "elevationFeature": "Annapurnan perusleiri",
+    "angle": "Yhdistää Poon Hillin auringonnousun ja vuoristokattilan",
+    "summary": "Koe Annapurnan vuoriryhmä kahdesta kulmasta: ensin Poon Hillin (3 210 m) harjanteelta auringonnousussa ja sitten syvällä Annapurnan perusleirin jäätikkökattilassa päättäen Jhinu Dandan kuumien lähteiden kautta.",
+    "stages": [
+      [
+        "Ghorepani ja Poon Hill",
+        "Nouse kiviportaita Tikhedhungasta Ghorepaniin, herää varhain Poon Hillin auringonnousuun ja jatka metsäharjanteiden yli Tadapaniin."
+      ],
+      [
+        "Vuoristokattilaan",
+        "Ylitä Chhomrong ja seuraa Modi Kholaa Dovanin ohi Machhapuchhren perusleirille ennen nousua Annapurnan perusleiriin."
+      ],
+      [
+        "Bamboo ja Jhinu Danda",
+        "Palaa vehreää jokilaaksoa Bamboon kautta joenvarren luonnonkuumille lähteille Jhinu Dandaan ja ajomatkalle takaisin Pokharaan."
+      ]
+    ],
+    "preparation": "Varhainen auringonnousunousu ja sitä seuraava kumpuileva metsätaival Tadapaniin tekevät neljännestä päivästä täyden kävelypäivän. Kerro saapumispäiväsi Katmanduun, jotta voimme vahvistaa ennakkoyöt ja Pokharan siirtymät.",
+    "includes": [
+      "Teehuonemajoitus ja vaellusateriat",
+      "Oppaat ja kantajatuki",
+      "Vaellusluvat"
+    ],
+    "excludes": [
+      "Kansainväliset lennot ja Nepalin viisumi",
+      "Henkilökohtainen vakuutus ja vaellusvarusteet",
+      "Lounaat ja illalliset Katmandussa ja Pokharassa",
+      "Henkilöstön juomarahat"
+    ],
+    "question": "Missä yövymme Poon Hillin auringonnousukävelyn jälkeen, ja nukummeko molemmissa perusleireissä?",
+    "caveat": "Vahvistamme saapumisyösi Katmandussa sekä sen, hoidetaanko Katmandu–Pokhara-osuudet maitse vai maan sisäisellä lennolla kirjallisessa tarjouksessasi."
+  },
+  "nar-phu-valley": {
+    "name": "Nar Phun laakso",
+    "landmark": "Kang La",
+    "elevationFeature": "Thorong La",
+    "angle": "Erityisalueen keskiaikaiset laaksot · Kang La ja Thorong La",
+    "summary": "Haaraudu Annapurnan kierrokselta Kotossa Phun ja Narin rajoitettuihin trans-himalajalaisiin kanjoneihin – ikivanhoihin tiibetiläisvaikutteisiin kivikyliin – ennen sekä Kang Lan että Thorong Lan ylitystä Mustangiin.",
+    "stages": [
+      [
+        "Kotosta Phuun",
+        "Jätä Marsyangdin pääpolku jyrkkien kanjonipolkujen kautta Metan ohi Phuun (~4 080 m), jossa sopeutumispäivänä vieraillaan historiallisessa Tashi Lhakhangin luostarissa."
+      ],
+      [
+        "Nar ja Kang La",
+        "Pysähdy tiiviissä Narin kivikylässä ennen korkean ja avaran Kang Lan (~5 320 m) ylitystä alas Ngawaliin ja Manangin pääpolulle."
+      ],
+      [
+        "Thorong Lalta Jomsomiin",
+        "Jatka Yak Kharkan ja Thorong Phedin ohi Thorong Lan (5 416 m) yli Muktinathiin ja alas Kali Gandakia Jomsomiin."
+      ]
+    ],
+    "preparation": "Vaatii sekä ACAP-luvan että erityisalueluvan (RAP) lisensoidun oppaan kanssa. Varaudu vaatimattomiin majataloihin tai yhdistelmätelttailuun Narissa ja Phussa sekä kahteen vaativaan yli 5 300 m solapäivään.",
+    "includes": [
+      "Telttavarusteet",
+      "Teehuonemajoitus ja vaellusateriat",
+      "Oppaat, kantajat ja luvat"
+    ],
+    "excludes": [
+      "Kansainväliset lennot ja Nepalin viisumi",
+      "Henkilökohtainen vakuutus ja vaellusvarusteet",
+      "Lounaat ja illalliset Katmandussa ja Pokharassa",
+      "Henkilöstön juomarahat"
+    ],
+    "question": "Kuinka paljon aikaa vietämme Phussa ja Narissa ennen Kang Laa, ja ylittääkö tämä reitti myös Thorong Lan?",
+    "caveat": "Vahvistamme tarkat majatalo- vs. telttayöt Narissa ja Phussa, tienpään siirtymät sekä mitkä Pokhara–Jomsom-lentosuunnat tarjouksesi kattaa."
+  },
+  "abc-via-nar-phu-valley": {
+    "name": "Nar Phun laakso Chamen kautta",
+    "landmark": "Nar Phedi",
+    "elevationFeature": "Kang La",
+    "angle": "Narin ja Phun erityisaluekierros palaten Chamen kautta",
+    "summary": "Rauhallisempi erityisaluekierros keskittyen Phun ja Narin keskiaikaisiin kyliin – nousten Kotosta Khyangin kautta, pysähtyen Nar Phedin luostarissa, ylittäen Kang Lan kohti Ngawalia ja palaten Marsyangdia pitkin Chamen kautta.",
+    "stages": [
+      [
+        "Marsyangdia pitkin",
+        "Aloita Besisaharin läheltä ja nouse metsäistä rotkoa Chamjen ja Bagarchhapin kautta Koton erityisalueen tarkastuspisteelle."
+      ],
+      [
+        "Phu ja Nar Phedi",
+        "Seuraa kapeaa kanjonia Khyangin kautta Phuun ja vieraile jyrkänteen luostaripysähdyksessä Nar Phedissä Phun ja Narin välillä."
+      ],
+      [
+        "Kang La ja paluu Chamen kautta",
+        "Ylitä Kang La kohti Ngawalia ja laskeudu takaisin Chamen ja Talin kautta Besisaharin tienpäähän jatkamatta Thorong Lan yli."
+      ]
+    ],
+    "preparation": "Edellyttää Nar Phun erityisaluelupaa ja lisensoitua opasta. Jos päämääränäsi on kävellä Annapurnan perusleiriin (vuoristokattilaan), vertaa varsinaisia Annapurnan perusleirireittejämme – tai kysy niiden yhdistämisestä.",
+    "includes": [
+      "Teehuonemajoitus ja vaellusateriat",
+      "Oppaat ja kantajatuki",
+      "Vaellusluvat"
+    ],
+    "excludes": [
+      "Kansainväliset lennot ja Nepalin viisumi",
+      "Henkilökohtainen vakuutus ja vaellusvarusteet",
+      "Lounaat ja illalliset Katmandussa ja Pokharassa",
+      "Henkilöstön juomarahat"
+    ],
+    "question": "Palaako tämä Nar Phun kierros suoraan Chamen kautta, vai voidaanko siihen yhdistää Annapurnan vuoristokattilan lisäosa?",
+    "caveat": "Tämä kävelykierros ylittää Manangin Kang Lan (~5 306–5 320 m, eri sola kuin Dolpon Kang La) ja palaa Chamen kautta käymättä Annapurnan perusleirissä. Lähetämme tarkistetun etappikartan solakorkeuksineen ja tienpääkuljetuksineen ennen varausta."
+  },
+  "lower-mustang": {
+    "name": "Ala-Mustang",
+    "landmark": "Muktinath",
+    "elevationFeature": "Muktinath",
+    "angle": "Thakalien omenatarhat, Kagbeni ja Muktinath · ei RAP-lupaa",
+    "summary": "Koe alemman Kali Gandakin vaikuttavat trans-himalajalaiset maisemat ilman Ylä-Mustangin erityisaluelupaa – yhdistäen valkoiseksi kalkitun thakalilaisen Marphan, keskiaikaisen Kagbenin sekä Muktinathin pyhät pyhäköt Nilgirin ja Dhaulagirin alla.",
+    "stages": [
+      [
+        "Marpha ja Kagbeni",
+        "Aloita Jomsomista käynnillä Marphan omenatarhoissa ja kivikujilla ja seuraa sitten soralaaksoa pohjoiseen Kagbenin punaiselle sakya-luostarille Kali Gandakin ja Jhong Kholan yhtymäkohdassa."
+      ],
+      [
+        "Jharkot ja Muktinath",
+        "Nouse itään Jharkotin ohi Muktinathin poppelilehtoihin, temppeleille ja 108 vesilähteelle – sekä hindujen että buddhalaisten kunnioittamalle paikalle – viettäen kiireettömän tutkimuspäivän ennen paluuta Jomsomiin."
+      ]
+    ],
+    "preparation": "Ala-Mustang sijaitsee Annapurnan suojelualueella ja on saavutettavissa myös välikaudella ja kuivemmissa kesäikkunoissa. Koska laakson pohjalla kulkee ajoteitä, kysy miten pujotamme rauhallisemmat kyläpolut päiviisi.",
+    "includes": [
+      "Lento Jomsomista Pokharaan",
+      "Teehuonemajoitus ja vaellusateriat",
+      "Suojelualuelupa, oppaat ja kantajatuki"
+    ],
+    "excludes": [
+      "Kansainväliset lennot ja Nepalin viisumi",
+      "Henkilökohtainen vakuutus ja vaellusvarusteet",
+      "Lounaat ja illalliset Katmandussa ja Pokharassa",
+      "Henkilöstön juomarahat"
+    ],
+    "question": "Kuinka paljon aikaa on varattu Muktinathiin, ja mitkä lennot Pokharan kautta sisältyvät tarjoukseen?",
+    "caveat": "Muktinathin temppelialue sijaitsee noin 3 760–3 800 m korkeudessa (Ranipauwan kylä juuri sen alapuolella ~3 710 m). Vahvistamme tarkan aloituspisteesi (lento Jomsomiin vs. maateitse Nayapulista), ajotiestä erilliset kyläpolut sekä tarjoukseen sisältyvät Pokharan lennot kirjallisesti."
+  },
+  "manaslu-tsum-valley": {
+    "name": "Manaslu ja Tsumin laakso",
+    "landmark": "Mu Gompa",
+    "elevationFeature": "Larkya La",
+    "angle": "Pyhät Tsumin luostarit + koko Manaslun kierros",
+    "summary": "Haaraudu Philimin jälkeen itään kätkettyyn tiibetiläisbuddhalaiseen Tsumin laaksoon – missä tsumba-yhteisöt vaalivat vuosisataista väkivallattomuuslupausta – ennen palaamista koko Manaslun kierrokselle Larkya Lan yli.",
+    "stages": [
+      [
+        "Tsumin laaksoon",
+        "Jätä alemman Budhi Gandakin riisipenkereet taakse ja nouse ohra-, tattari- ja hirssipenkereiden ohi kohti Chumlingia jatkaen Nilen kautta korkean laakson Mu Gompalle."
+      ],
+      [
+        "Rachen Gompa ja Ganesh Himal",
+        "Vieraile Rachen Gompassa ja kukkulalla sijaitsevassa Gumba Lungdangissa; valinnainen päiväretki kohti Ganesh Himalin perusleiriä ennen paluuta Lokpan kautta."
+      ],
+      [
+        "Paluu Manaslulle ja Larkya La",
+        "Seuraa Nubrin pääpolkua Lhon ja Samagaonin kautta Manaslun koillisseinämän alla ja ylitä sitten Larkya La alas kohti Bimthangia."
+      ]
+    ],
+    "preparation": "Tämä laajennettu reitti vaatii sekä Manaslun että Tsumin laakson erityisalueluvat sekä MCAP- ja ACAP-luvat. Vertaa aterioiden sisältymistä sekä opas- ja kantajarakennetta 17 päivän Manaslun kierrokseen, jotta tiedät kokonaiskustannuksen etukäteen.",
+    "includes": [
+      "Teehuonemajoitus",
+      "Yhdistetty opas- ja kantajapalvelu",
+      "Vaellusluvat"
+    ],
+    "excludes": [
+      "Ateriat vaelluksella",
+      "Lisäyöt Katmandussa",
+      "Henkilökohtainen vakuutus ja ylipainoiset matkatavarat"
+    ],
+    "question": "Sisältyykö pidempään Manaslu-reittiin sekä Tsumin laakso että kävely Ganesh Himalin perusleirille, ja paljonko aterioihin tulisi budjetoida?",
+    "caveat": "Varaudu mahdolliseen 22. päivään tienpäistä ja sivuretkistä riippuen – vahvistamme tarkan paluupäiväsi, oman Katmandun opastiimin sekä sen, haluatko vaellusateriat sisällytettyinä tarjoukseesi."
+  },
+  "makalu-base-camp": {
+    "name": "Makalun perusleiri",
+    "landmark": "Barunin jäätikkö",
+    "elevationFeature": "Makalun perusleiri",
+    "angle": "Syrjäinen Barunin laakso · majatalot tai telttailu",
+    "summary": "Matkaa Makalu Barunin kansallispuiston – maailman ainoan yli 8 000 pystymetriä kohoavan suojelualueen – halki rain ja limbun alarinteiltä sekä sherpojen Tashigaonista usvaisten harjanteiden yli villiin Barunin laaksoon Makalun etelä- ja länsiseinämien juurelle.",
+    "stages": [
+      [
+        "Num, Tashigaon ja Khongma",
+        "Nouse Arunin rinteiltä Seduwan kautta Tashigaoniin – viimeiseen pysyvään kylään – ja pysähdy Khongmassa ennen Shipton Lan ja Keke Lan harjanteiden ylitystä kohti Dobatoa."
+      ],
+      [
+        "Ylempi Barunin laakso",
+        "Seuraa jäätikköistä Barunin laaksoa vesiputousten sekä Yangri Kharkan ja Langmale Kharkan kausilaitumien ohi Makalun perusleirin moreenille."
+      ],
+      [
+        "Paluu Barunin kautta",
+        "Vietä tutkimuspäivä Makalun juurella ennen paluuta harjannesolien ja metsien halki Numiin ja siirtymää Tumlingtariin."
+      ]
+    ],
+    "preparation": "Syrjäiset polut ja vaatimattomat kausimajatalot tarkoittavat, että telttayöt ja täysi keittiötiimi kuuluvat yhä moniin lähtöihin. Jos haluat jatkaa länteen jäätikköisten solien yli Khumbuun, vertaa 26 päivän Sherpani Colin ylitystämme.",
+    "includes": [
+      "Lento Katmandusta Tumlingtariin",
+      "Jaetut teltat ja makuualustat",
+      "Ateriat, kokki ja vaellustiimi"
+    ],
+    "excludes": [
+      "Kansainväliset lennot ja Nepalin viisumi",
+      "Henkilökohtainen vakuutus ja vaellusvarusteet",
+      "Lounaat ja illalliset Katmandussa",
+      "Henkilöstön juomarahat"
+    ],
+    "question": "Missä yöpyisimme teltoissa Barunin laaksossa, ja kattaako tarjous molemmat lennot Tumlingtarin kautta?",
+    "caveat": "Vahvistamme kirjallisesti molemmat meno- ja paluulennot Tumlingtariin, teltta- ja vaatimattomien teehuoneöiden suhteen sekä tarkan yläosan tutkimusretken kääntymispisteen perusleirin yläpuolella."
+  },
+  "makalu-sherpani-col": {
+    "name": "Makalu ja Sherpani Col",
+    "landmark": "Sherpani Col",
+    "elevationFeature": "West Col",
+    "angle": "Tekninen jäätikköylitys · Makalusta Khumbuun",
+    "summary": "Yksi Nepalin suurista retkikuntatasoisista ylityksistä – yhdistäen Makalu Barunin kansallispuiston kolmen jäätikköisen korkean solan (Sherpani Col, West Col ja Amphu Laptsa) yli asumattoman Hongun laakson kautta Sagarmathan kansallispuistoon.",
+    "stages": [
+      [
+        "Tumlingtarista Makalun perusleiriin",
+        "Matkaa Khandbarin, Numin ja Tashigaonin kautta Khongman harjannesolien yli ylempään Barunin laaksoon Makalun juurelle."
+      ],
+      [
+        "Sherpani Col, West Col ja Amphu Laptsa",
+        "Siirry korkealle jäätikkömaastoon, joka vaatii kiinteät köydet, jääraudat ja retkikuntaleirit Sherpani Colin ja West Colin yli Hongun altaaseen, ja sitten Amphu Laptsan yli alas Chhukungiin."
+      ],
+      [
+        "Ulos Khumbun kautta",
+        "Palaa sherpakyliin Tengbocheen ja Namche Bazaariin ja päätä matka vuoristolennolla Luklasta."
+      ]
+    ],
+    "preparation": "Vaikka reitti kuuluu Vaellus-luokkaan, se on vakava korkean vuoriston alppiylitys, joka vaatii jääraudat, valjaat, kiinteäköysiosaamisen ja kylmäleirikestävyyttä. Lähetä aiempi solanylitys- ja lumikokemuksesi oppaidemme valmiusarviota varten.",
+    "includes": [
+      "Lennot sisään Tumlingtariin ja ulos Luklasta",
+      "Leiripaikkavaraukset ja ateriat",
+      "Oppaat, kokki ja kantajat"
+    ],
+    "excludes": [
+      "Kansainväliset lennot ja Nepalin viisumi",
+      "Henkilökohtainen vakuutus ja vaellusvarusteet",
+      "Lounaat ja illalliset Katmandussa ja Pokharassa",
+      "Henkilöstön juomarahat"
+    ],
+    "question": "Millaista kokemusta ja varustusta haluaisitte arvioida ennen ylitystä Makalusta Khumbuun?",
+    "caveat": "West Col (~6 135–6 143 m) ja viereinen Sherpani Col (~6 110–6 146 m; historiallinen East Col ~6 180 m) ovat kaksoisjäätikköylityksiä Barun–Hongu-ylängön yllä, joita seuraa jyrkempi Amphu Laptsa (~5 845 m). Tarkat ylityspisteet, kiinteäköysituki ja täydet vuorikiipeilyvarustelistat vahvistetaan kirjallisesti."
+  },
+  "dhaulagiri-circuit": {
+    "name": "Dhaulagirin kierros",
+    "landmark": "Hidden Valley",
+    "elevationFeature": "French Pass",
+    "angle": "Täysi telttajäätikkökierros · French ja Dhampus Pass",
+    "summary": "Aito retkikuntatason telttakierros Dhaulagiri I:n (8 167 m) ympäri – nousten magarien kylistä Myagdi Kholan vartta Chonbardanin jäätikölle, ylittäen French Passin autioon Hidden Valleyhin ja laskeutuen Dhampus Passin yli Marphaan.",
+    "stages": [
+      [
+        "Darbangista Muriin",
+        "Aloita Pokharan länsipuolelta Myagdin piirikunnasta yhdistäen magarien kylät Dharapanin (Myagdi) ja Murin kautta ennen nousua metsäisille jokijyrkänteille kohti Dobangia."
+      ],
+      [
+        "Chonbardanin jäätikkö ja perusleiri",
+        "Sopeudu Italian Base Campissa Dhaulagirin kohoavan länsiseinämän alla ja siirry sitten jäätikkömoreenille Japanese Base Campin ohi Dhaulagirin perusleiriin."
+      ],
+      [
+        "French Pass, Hidden Valley ja Dhampus Pass",
+        "Ylitä French Pass (~5 360 m) karuun, korkeaan Hidden Valleyn kattilaan ja ylitä sitten Dhampus Pass (Thapa Pass, ~5 244 m) laskeutuen Yak Kharkan ohi Marphan yläpuolelta Kali Gandakiin."
+      ]
+    ],
+    "preparation": "Dobangin ja Marphaan laskeutumisen välillä ei ole pysyviä majataloja, vaan useita peräkkäisiä telttayöpymisiä yli 4 700 m korkeudessa. Kerro aiemmasta korkeus- ja lumikulkutaustastasi, jotta erittelemme ryhmävarusteet, henkilökohtaisen kaluston ja solatuen.",
+    "includes": [
+      "Jaetut teltat ja makuualustat",
+      "Kokki ja leirituki",
+      "Luvat, oppaat ja kantajat"
+    ],
+    "excludes": [
+      "Kansainväliset lennot ja Nepalin viisumi",
+      "Henkilökohtainen vakuutus ja vaellusvarusteet",
+      "Lounaat ja illalliset Katmandussa",
+      "Henkilöstön juomarahat"
+    ],
+    "question": "Montako yötä nukutaan teltoissa Italian Base Campin ja Marphan välillä, ja millaista kokemusta ylityksiltä odotatte?",
+    "caveat": "Toimitamme leirikohtaisen korkeusprofiilin sekä French Passille että Dhampus Passille sekä vahvistetut maa- tai lentokuljetukset Mustangista takaisin Pokharaan."
+  },
+  "langtang-gosaikunda-helambu": {
+    "name": "Langtang, Gosaikunda ja Helambu",
+    "landmark": "Gosaikunda",
+    "elevationFeature": "Lauribina La",
+    "angle": "Ei lentoja · Langtang, pyhät järvet ja Helambu",
+    "summary": "Yhdistä kolme erilaista Himalajan maisemaa suoraan Katmandun pohjoispuolella ilman maan sisäisiä lentoja: jäätikköinen tamang-laakso Langtang, Gosaikundan pyhät Ramsar-suojellut alppijärvet sekä Helambun harjanteiden hyolmo-buddhalaiset kylät.",
+    "stages": [
+      [
+        "Langtangin laakso ja Kyanjin",
+        "Nouse Syabrubesista Mundun kautta Kyanjin Gompaan päiväretkivaihtoehtoineen Langtang Lirungin alla ennen laskeutumista Lama Hotelliin."
+      ],
+      [
+        "Thulo Syabrusta Gosaikundaan",
+        "Jätä jokirotko kohti Thulo Syabrua ja Sing Gompaa, nousten avoimia harjanteita Gosaikundan pyhille hindulaisille ja buddhalaisille järville (~4 380 m)."
+      ],
+      [
+        "Lauribina Lan yli Helambuun",
+        "Ylitä Lauribina La (4 610 m) alas Ghopteen ja kulje hyolmo-luostarikylien Tarkeghyangin ja Shermathangin kautta kohti Melamchi Bazaaria paluumatkalle Katmanduun."
+      ]
+    ],
+    "preparation": "Vertaa näitä kuutta lisäkävelypäivää 10 päivän Langtangin laakson vaellukseen. Koska valinnaiset näköalapaikat Kyanjinin yläpuolella (Kyanjin Ri tai Tserko Ri) nousevat Lauribina Laa korkeammalle, vahvistamme tahtiisi sopivat sivuretket.",
+    "includes": [
+      "Kolme yötä Katmandussa aamiaisella",
+      "Oppaat, kantajat ja vaellusateriat",
+      "Vaellus- ja puistomaksut"
+    ],
+    "excludes": [
+      "Kansainväliset lennot ja Nepalin viisumi",
+      "Henkilökohtainen vakuutus ja vaellusvarusteet",
+      "Lounaat ja illalliset Katmandussa",
+      "Henkilöstön juomarahat"
+    ],
+    "question": "Mitkä korkeat päiväretket on suunniteltu Kyanjinista ennen kääntymistä järville ja ylitystä Helambuun?",
+    "caveat": "Lauribina La (4 610 m) on pakollinen solanylitys Gosaikundan ja Helambun välillä; valinnaiset sopeutumiskävelyt Kyanjin Gompan yläpuolella yltävät korkeammalle – Kyanjin Ri (~4 773 m) tai Tserko Ri (~4 985 m) – jos ne sisällytetään. Vahvistamme valitut sivuretket, majatalot ja Melamchin paluukuljetuksen kirjallisesti."
+  },
+  "dolpo": {
+    "name": "Dolpo",
+    "landmark": "Phoksundojärvi",
+    "elevationFeature": "Kang La (Ngadra La)",
+    "angle": "Trans-himalajalainen telttavaellus · Phoksundo ja Shey Gompa",
+    "summary": "Kulje Shey Phoksundon kansallispuiston – Nepalin suurimman ja ainoan trans-himalajalaisen kansallispuiston – halki Phoksundojärven kirkkaista Ramsar-vesistä Dolpon Kang Lan (Ngadra La) yli Shey Gompalle, bön-kyliin ja korkeaan Tarapin laaksoon.",
+    "stages": [
+      [
+        "Juphalista Phoksundojärvelle",
+        "Lennä Nepalgunjin kautta Juphaliin ja vaella Dunaista Ankhen ja Renjen (Renja) ohi turkoosille Phoksundojärvelle – Nepalin syvimmälle järvelle – pysähtyen Ringmon kylässä ennen Phoksundo Kholan seuraamista."
+      ],
+      [
+        "Kang La (Ngadra La), Shey Gompa ja Saldang",
+        "Ylitä Dolpon Kang La (tunnetaan myös nimellä Ngadra La, 5 350 m – eri sola kuin Nar Phun sola) Shey Gompalle Kristallivuoren alle ja jatka karujen harjanteiden yli dolpo-pa-kyliin Saldangin ympärille."
+      ],
+      [
+        "Jeng Lalta Dho Tarapiin",
+        "Ylitä Jeng La (~5 110 m) kaukaisine näkymineen Dhaulagirin vuoriryhmälle ja laskeudu Tokyun ja Dho Tarapin läpi jokirotkoa takaisin kohti Dunaita."
+      ]
+    ],
+    "preparation": "Ylä-Dolpo edellyttää Ala- ja Ylä-Dolpon erityisaluelupia, kansallispuistolupaa sekä retkikuntatason telttatukea useimmilla yläosuuksilla. Varaa puskuripäiviä sääherkkien Nepalgunj–Juphal-lentojen ympärille.",
+    "includes": [
+      "Maan sisäiset lennot Nepalgunjin kautta",
+      "Erityisluvat ja puistomaksut",
+      "Vaellusateriat, teehuoneet ja leirivarusteet"
+    ],
+    "excludes": [
+      "Kansainväliset lennot ja Nepalin viisumi",
+      "Henkilökohtainen vakuutus ja vaellusvarusteet",
+      "Lounaat ja illalliset Katmandussa",
+      "Henkilöstön juomarahat"
+    ],
+    "question": "Missä telttayöt sijaitsevat Phoksundon ja Dho Tarapin välillä, ja mitkä luvat sisältyvät hintaan?",
+    "caveat": "Vahvistamme tarkan sopeutumisrytmisi ennen Kang Laa (Ngadra La), leiripaikat Jeng Lan ympärillä sekä sen, miten lentoviivästysten puskuriöistä huolehditaan."
+  },
+  "kanchenjunga-circuit": {
+    "name": "Kanchenjungan kierros",
+    "landmark": "Ghunsa",
+    "elevationFeature": "Pangpeman pohjoinen perusleiri",
+    "angle": "Kaukaisen idän RAP-kierros · pohjois- ja eteläpuoli",
+    "summary": "Tutki maailman kolmanneksi korkeimman vuoren molemmat puolet yhteisöpohjaisesti hallinnoidulla Kanchenjungan suojelualueella – kävellen limbujen ja raiden laaksoista sherpojen Ghunsaan, pohjoiselle Kanchenjungan jäätikölle sekä Sele Len yli eteläiselle Yalungin seinämälle.",
+    "stages": [
+      [
+        "Ilam, Taplejung ja Ghunsa",
+        "Lennä Bhadrapuriin ja aja Ilamin teekukkuloiden halki Taplejungiin; vaella sitten Chirwan, Lelepin ja Gyablan kautta tiibetiläisbuddhalaiseen Ghunsan kylään."
+      ],
+      [
+        "Kambachen, Lhonak ja pohjoinen jäätikkö",
+        "Sopeudu Kambachenissa Jannun (Kumbhakarna) jyrkän pohjoisseinämän alla ja seuraa sitten jäätikköä Lhonakin kautta kohti Pangpeman pohjoista perusleiriä ennen paluuta Ghunsaan."
+      ],
+      [
+        "Sele Le ja eteläinen Yalungin puoli",
+        "Ylitä Sele Len solayhdistelmä kohti Cheramia ja Ramchea Kanchenjungan eteläseinämän (Oktang) näköalapaikoille ja laskeudu sitten Torongdingin kautta."
+      ]
+    ],
+    "preparation": "Vaatii sekä Kanchenjungan suojelualueluvan että erityisalueluvan lisensoidun oppaan kanssa. Varaudu pitkiin maakuljetuksiin Ilamin kautta sekä vaatimattomiin kausiteehuoneisiin, joita täydennetään tarvittaessa teltoilla.",
+    "includes": [
+      "Meno–paluu-lennot Bhadrapuriin",
+      "Erityisluvat ja puistomaksut",
+      "Oppaat, kantajat ja vaellusateriat"
+    ],
+    "excludes": [
+      "Kansainväliset lennot ja Nepalin viisumi",
+      "Henkilökohtainen vakuutus ja vaellusvarusteet",
+      "Lounaat ja illalliset Katmandussa",
+      "Henkilöstön juomarahat"
+    ],
+    "question": "Miten käynnit pohjoisessa ja eteläisessä perusleirissä jaetaan, ja missä yövymme niiden välillä?",
+    "caveat": "Pangpeman pohjoinen perusleiri (~5 143 m, jonne kävellään Lhonakista ~4 780 m) on kierroksen korkein piste ennen Sele Le / Sinelapche -solayhdistelmää (~4 480–4 660 m) ja eteläistä Oktangin näköalapaikkaa (~4 730 m Ramchen ~4 580 m yläpuolella). Vahvistamme tarkat kääntymispisteet, majatalo- vs. telttayöt sekä Katmandun hotelliyöt kirjallisesti."
+  },
+  "lobuche-east": {
+    "name": "Lobuche East",
+    "landmark": "Lobuche East",
+    "elevationFeature": "Lobuche East",
+    "angle": "Suora Khumbun harjannekiipeily · tekninen askel ylöspäin",
+    "summary": "Palkitseva, jyrkempi 6 000 m huippu Khumbun jäätikön yläpuolella Sagarmathan kansallispuistossa – lähestytään suoraan Tengbochen kautta kiipeilijöille, jotka ovat valmiita kalliokiipeilyosuuksiin, jäärautoihin ja kiinteiden köysien harjanne-etenemiseen.",
+    "stages": [
+      [
+        "Namchesta Lobucheen",
+        "Seuraa klassista Khumbun polkua Namche Bazaarin ja Tengbochen luostarin kautta sopeutuen rauhallisesti kohti Lobuchen kylää jäätikkömoreenin yläpuolella."
+      ],
+      [
+        "Perusleiri, yläleiri ja huippuharjanne",
+        "Siirry kylämajataloista telttaperusleiriin ja yläleiriin köysiharjoittelua sekä aamuyön huiputusnousua varten näkymillä Everestille, Lhotselle, Nuptselle ja Ama Dablamille; paluu Pangbochen kautta."
+      ]
+    ],
+    "preparation": "Lobuche East edellyttää jäärautoja, jäähakkua, nousukahvoja kiinteillä köysillä sekä jyrkempää lumi- ja kallioharjannemaastoa. Kerro viimeaikaisista lumi- tai alppinousuistasi – käymme läpi harjoituspäivän, kiipeilysherpasuhteen sekä varusteet, jotka voit tuoda tai vuokrata.",
+    "includes": [
+      "Lentokenttäkuljetukset ja kolme yötä Katmandussa aamiaisella",
+      "Meno–paluu-lennot Luklaan ja kiipeilylupa"
+    ],
+    "excludes": [
+      "Lounaat ja illalliset Katmandussa",
+      "Viisumi, henkilökohtaiset kiipeilyvarusteet ja matkavakuutus"
+    ],
+    "question": "Kuinka paljon aikaa meillä on Lobuchessa ennen siirtymistä yläleiriin?",
+    "caveat": "Useimmat opastetut nousut päättyvät Lobuche Eastin harjanteen selkeälle ylätasanteelle (6 090 m) sen sijaan, että ylitettäisiin ilmava aukko varsinaiselle 6 119 m päähuipulle – vahvistamme tarkan harjannetavoitteesi kirjallisesti."
+  },
+  "lobuche-east-gokyo": {
+    "name": "Lobuche East Gokyon ja Cho Lan kautta",
+    "landmark": "Lobuche East",
+    "elevationFeature": "Lobuche East",
+    "angle": "Lisää Gokyo-järvet, Cho Lan ja EBC-sopeutumisen",
+    "summary": "Anna itsellesi viisi lisäpäivää suoraan reittiin verrattuna syvempää sopeutumista varten – kävele Ramsar-suojeltujen Gokyo-järvien äärellä, ylitä Cho La ja vieraile Everestin perusleirissä ennen Lobuche Eastin kiipeämistä.",
+    "stages": [
+      [
+        "Läntinen haara Gokyoon ja Cho Lalle",
+        "Seuraa Dudh Koshia pohjoiseen Namchesta Dolen ja Machhermon kautta Gokyon jäätikköjärville ja ylitä sitten Cho La (~5 420 m) Dzonglaan."
+      ],
+      [
+        "Everestin perusleiristä Lobuchen nousuun",
+        "Vieraile Everestin perusleirissä hyvin sopeutuneena ja siirry sitten Lobuchen kiipeilyleireihin kiinteäköysiharjoittelua ja huiputusyritystä varten."
+      ]
+    ],
+    "preparation": "Kerro aiemmista korkeista solistasi ja lumi-/jäärautataidoistasi. Suunnittelemme lepopäivät Cho Lan, perusleirin ja yläleirin väliin sekä laaksokiertotien, jos solan lumi hidastaa olosuhteita.",
+    "includes": [
+      "Lentokenttäkuljetukset ja kolme yötä Katmandussa aamiaisella",
+      "Meno–paluu-lennot Luklaan ja kiipeilylupa"
+    ],
+    "excludes": [
+      "Lounaat ja illalliset Katmandussa",
+      "Viisumi, henkilökohtaiset kiipeilyvarusteet ja matkavakuutus"
+    ],
+    "question": "Voimmeko nähdä suunnitelman Cho Lalle ja päiville Everestin perusleirin ja kiipeilyn välillä?",
+    "caveat": "Vahvistamme kirjallisesti, onko tavoitteena tavanomainen Lobuche Eastin harjannehuippu (6 090 m) vai ilmava varsinainen päähuippu, sekä Luklan lentojen puskuripäivät."
+  },
+  "island-peak": {
+    "name": "Island Peak",
+    "landmark": "Island Peak",
+    "elevationFeature": "Imja Tse",
+    "angle": "Suora Imjan laakson lähestyminen · jäätikkö ja kiinteäköysiseinämä",
+    "summary": "Jätä vilkas Everestin polku Dingbochessa ja suuntaa Imjan laaksoa ylös kiipeämään Imja Tse (Island Peak) – joka kohoaa kuin saari jäämerestä suoraan Lhotsen valtavan eteläseinämän alla.",
+    "stages": [
+      [
+        "Dingboche ja Chhukung",
+        "Sopeudu Namche Bazaarin ja Tengbochen luostarin kautta ennen kääntymistä itään Dingbochen ohi Chhukungin kivimajataloille."
+      ],
+      [
+        "Imjan allas, perusleiri ja huippu",
+        "Siirry teltoin varustettuun Island Peakin perusleiriin jäärauta-, tikas- ja kiinteäköysiharjoittelua varten ennen jäätikkölähestymistä ja jyrkkää lumi- ja jääseinämää; paluu Pangbochen kautta."
+      ]
+    ],
+    "preparation": "Vaikka NMA luokittelee Island Peakin vaellushuipuksi, huiputuspäivä edellyttää kaksoiskenkiä, 12-piikkisiä jäärautoja, kausittaisia railotikkaita ja nousukahvatyöskentelyä kiinteällä köydellä. Kerro, mitä varusteita olet käyttänyt ja mitä haluat vuokrata Katmandussa tai Chhukungissa.",
+    "includes": [
+      "Lentokenttäkuljetukset ja kolme yötä Katmandussa aamiaisella",
+      "Meno–paluu-lennot Luklaan ja kiipeilylupa"
+    ],
+    "excludes": [
+      "Lounaat ja illalliset Katmandussa",
+      "Viisumi, henkilökohtaiset kiipeilyvarusteet ja matkavakuutus"
+    ],
+    "question": "Millaista kokemusta tarvitsen ennen Island Peakin harjoituspäivää?",
+    "caveat": "Vahvistamme harjoituspäivän koulutuksen, kiipeilysherpasuhteen, säävarapäivät ja Luklan lentojen puskuripäivät kirjallisesti."
+  },
+  "mera-peak": {
+    "name": "Mera Peak",
+    "landmark": "Mera Peak",
+    "elevationFeature": "Mera Peak",
+    "angle": "Klassinen 6 470 m jäätikköhuippu · Hinkun laakson kestävyys",
+    "summary": "Luklasta lähestyttävä mutta rauhallisemman Makalu Barunin kansallispuiston suojissa sijaitseva Hinkun laakso johtaa yhdelle Nepalin korkeimmista klassisista jäätikkövaellushuipuista – tasainen nousu palkitsee näkymällä viidelle 8 000 metrin vuorelle.",
+    "stages": [
+      [
+        "Lukla, Zatrwa La ja Hinkun laakso",
+        "Käänny pois Khumbun pääpoluilta Chutangan kautta Zatrwa Lan (~4 610 m) yli metsäiseen Hinkun laaksoon Kothen (Gothey) ja Thangnakin (Thagnag) ohi."
+      ],
+      [
+        "Khare, Mera La ja yläleiri",
+        "Pysähdy sopeutumaan ja harjoittelemaan jäätikkötaitoja Kharessa (~5 000 m), nouse Mera Lan ohi leveälle Meran jäätikölle yläleiriin ja palaa Kothen kautta Luklaan."
+      ]
+    ],
+    "preparation": "Mera Peak on teknisesti loivempi kuin Island Peak tai Lobuche East, mutta vaatii vahvaa kestävyyttä yli 6 000 m korkeudessa kylmissä aamuyön jäätikköoloissa. Kerro korkeustaustastasi ja kysy kaksoiskenkien vuokrauksesta Katmandussa tai Kharessa.",
+    "includes": [
+      "Lentokenttäkuljetukset ja kolme yötä Katmandussa aamiaisella",
+      "Meno–paluu-lennot Luklaan ja kiipeilylupa"
+    ],
+    "excludes": [
+      "Lounaat ja illalliset Katmandussa",
+      "Viisumi, henkilökohtaiset kiipeilyvarusteet ja matkavakuutus"
+    ],
+    "question": "Kuinka paljon aikaa on varattu Khareen, ja mitä kiipeilyvarusteita voin vuokrata?",
+    "caveat": "Meralla on kolme erillistä huippua – Mera Central (6 461 m, tavanomainen kaupallinen huippu), Mera North (6 476 m) ja Mera South (6 065 m) – kun taas NMA:n rekisteri ilmoittaa 6 470 m. Vahvistamme kirjallisesti, mikä huippu ja mitkä säävarapäivät kuuluvat suunnitelmaasi."
+  },
+  "island-peak-kongma-la": {
+    "name": "Island Peak Everestin perusleirin ja Kongma Lan kautta",
+    "landmark": "Island Peak",
+    "elevationFeature": "Imja Tse",
+    "angle": "Lisää EBC:n, Kala Pattharin ja Kongma Lan ylityksen",
+    "summary": "Yhdistä ikoninen Khumbun lähestyminen – vierailut Everestin perusleirissä ja Kala Pattharilla – korkean Kongma Lan (~5 535 m) ylitykseen suoraan Chhukungiin ja Imjan laaksoon Imja Tsen (Island Peak) kiipeämistä varten.",
+    "stages": [
+      [
+        "Everestin perusleiri ja Kala Patthar",
+        "Sopeudu Namchen, Pherichen ja Lobuchen kautta Gorak Shepiin kävelyille Khumbun jäätikölle ja Kala Pattharin näköalapaikalle."
+      ],
+      [
+        "Kongma Lan yli Imjan laaksoon",
+        "Ylitä karu Kongma La suoraan Chhukungiin – viimeiseen majatalopysähdykseen ennen jäätikköharjoittelua Island Peakin perusleirissä ja kiinteäköysinousua."
+      ]
+    ],
+    "preparation": "Peräkkäisten 5 500 m vaelluspäivien yhdistäminen jäätikköiseen 6 000 m huippuun vaatii vahvaa aerobista kuntoa ja kiinteäköysivalmiutta. Suunnittelemme aina alemman laaksokiertotien Dingbochen kautta, jos Kongma La on lumen peitossa.",
+    "includes": [
+      "Lentokenttäkuljetukset ja kolme yötä Katmandussa aamiaisella",
+      "Meno–paluu-lennot Luklaan ja kiipeilylupa"
+    ],
+    "excludes": [
+      "Lounaat ja illalliset Katmandussa",
+      "Viisumi, henkilökohtaiset kiipeilyvarusteet ja matkavakuutus"
+    ],
+    "question": "Miten suunnitelman muutos Kongma Lalla vaikuttaisi Island Peakille jääviin päiviin?",
+    "caveat": "Vahvistamme varapäivät Kongma Lalle, huiputussäälle ja Luklan lennoille kirjallisessa aikataulussasi."
+  },
+  "tent-peak": {
+    "name": "Tent Peak",
+    "landmark": "Tharpu Chuli (Tent Peak)",
+    "elevationFeature": "Tharpu Chuli",
+    "angle": "Annapurnan kattilan lumihuippu · Tharpu Chuli",
+    "summary": "Laajenna klassinen Annapurnan vuoristokattilan polku Tharpu Chulin (Tent Peak) nousuksi – huippu kohoaa aivan jäätikköamfiteatterin keskeltä Annapurna I:n, Machhapuchhren ja Hiunchulin ympäröimänä.",
+    "stages": [
+      [
+        "Modi Kholaa vuoristokattilaan",
+        "Seuraa teehuonepolkuja Chhomrongin yläpuolelta Annapurnan perusleiriin Annapurna I:n valtavan eteläseinämän juurelle."
+      ],
+      [
+        "Tharpu Chulin perus- ja yläleiri",
+        "Jätä vaellusmajatalot ja siirry telttaperusleiriin sekä yläleiriin vuoren kyljellä lumiharjanteen nousua varten; laskeudu takaisin alas Modi Kholaa Dovanin kautta."
+      ]
+    ],
+    "preparation": "Kerro aiemmasta lumi- ja jäärautakokemuksestasi. Erittelemme siirtymisen teehuoneista telttoihin ABC:n yläpuolella, kantajakiintiöt, ajantasaiset NMA-lupavaatimukset alle 5 800 m huipuille sekä teknisten varusteiden vuokrauksen.",
+    "includes": [
+      "Lentokenttäkuljetukset ja kolme yötä Katmandussa aamiaisella",
+      "Kaksi yötä Pokharassa ja lento takaisin Katmanduun"
+    ],
+    "excludes": [
+      "Lounaat ja illalliset Katmandussa",
+      "Viisumi, henkilökohtaiset varusteet ja matkavakuutus"
+    ],
+    "question": "Missä majatalovaellus päättyy ja telttailuosuus alkaa?"
+  },
+  "chulu-east": {
+    "name": "Chulu East",
+    "landmark": "Chulu East",
+    "elevationFeature": "Chulu East",
+    "angle": "Syrjäinen Damodarin nousu · Nar Phu ja Tilicho-paluu",
+    "summary": "Syrjäinen trans-himalajalainen kiipeilykierros Narin ja Phun erityisaluelaaksojen halki Chulun vuoriryhmälle, palaten korkean Tilichojärven ja karun Mesokanto Lan kautta kohti Jomsomia.",
+    "stages": [
+      [
+        "Nar, Phu ja Kang La",
+        "Jätä Annapurnan kierros Kotossa ja kulje Narin ja Phun läpi erityisalueluvalla ylittäen Kang Lan kohti Chulun kiipeilyleirejä."
+      ],
+      [
+        "Nousu ja paluu Tilichojärven kautta",
+        "Chulun huiputusyrityksen jälkeen ehdotettu paluureitti kiertää Tilichojärven (~4 919 m) ja ylittää teknisen Mesokanto Lan alas Jomsomiin."
+      ]
+    ],
+    "preparation": "Vaatii vahvoja lumi- ja jääkiipeilytaitoja, Nar Phun erityisalueluvat sekä joustavuutta Mesokanto Lan suhteen, joka on usein syvän lumen sulkema (Thorong La toimii vakiintuneena varapaluureittinä).",
+    "includes": [
+      "Lentokenttäkuljetukset ja kolme yötä Katmandussa aamiaisella",
+      "Lennot Jomsomista Pokharaan ja edelleen Katmanduun"
+    ],
+    "excludes": [
+      "Lounaat ja illalliset Katmandussa",
+      "Pesula, suihkut ja akkujen lataus"
+    ],
+    "question": "Mitkä luvat kattavat Nar Phun, ja mikä on vaihtoehto jos Mesokanto La on suljettu?",
+    "caveat": "NMA:n ja Nepalin Department of Tourism -rekisterit ilmoittavat Chulu Eastin korkeudeksi 6 584 m (The Himalayan Databasessa nimellä Chulu Central), kun taas osa kartoista merkitsee 6 429 m kaakkoishuipun Chulu Eastiksi ja Chulu Far East sijaitsee erikseen 6 038–6 059 m korkeudessa. Vahvistamme tarkat huippukoordinaatit, NMA-lupahuipun sekä Thorong Lan varareitin kirjallisesti."
+  },
+  "chulu-west": {
+    "name": "Chulu West",
+    "landmark": "Chulu West",
+    "elevationFeature": "Chulu West",
+    "angle": "Manangin jäätikköhuippu + Thorong Lan kierroslopetus",
+    "summary": "Lähesty Damodar Himalin läntisiä lumirinteitä kuivan sadevarjolaakson Manangin kautta, kiipeä Chulu West (6 419 m) ja palaa sitten Annapurnan kierrokselle Thorong Lan yli Mustangiin.",
+    "stages": [
+      [
+        "Manangin laakso ja Chulun leirit",
+        "Sopeudu Marsyangdia ylös Manangiin ja käänny sitten pääkierrokselta pohjoiseen telttaperus- ja yläleireihin Chulu Westin jäätikkörinteelle."
+      ],
+      [
+        "Thorong Lalta Jomsomiin",
+        "Nousulta laskeutumisen jälkeen ylitä Thorong La (5 416 m) alas Muktinathiin ja palaa Jomsomin ja Pokharan kautta."
+      ]
+    ],
+    "preparation": "Chulu West on pitkäkestoinen, fyysisesti vaativa 6 400 m lumikiipeily, jota seuraa 5 400 m solanylitys. Erittelemme palautumispäivät huipun ja solan väliin sekä tuuliherkkien Jomsomin lentojen puskurit.",
+    "includes": [
+      "Lentokenttäkuljetukset ja kolme yötä Katmandussa aamiaisella",
+      "Lennot Jomsomista Pokharaan ja edelleen Katmanduun"
+    ],
+    "excludes": [
+      "Lounaat ja illalliset Katmandussa",
+      "Pesula, suihkut ja akkujen lataus"
+    ],
+    "question": "Kuinka paljon aikaa meillä on Chulu Westin nousun ja Thorong Lan välillä?"
+  },
+  "naya-kanga": {
+    "name": "Naya Kanga",
+    "landmark": "Naya Kanga",
+    "elevationFeature": "Naya Kanga",
+    "angle": "Tieyhteydellä saavutettava Langtangin lumihuippu · ei lentoja",
+    "summary": "Kiipeä terävä, näyttävä lumi- ja jäähuippu, joka kohoaa suoraan Langtangin kansallispuiston eteläseinämällä Ganja Lan yläpuolella – saavutettavissa maitse Katmandusta näkymillä aina Tiibetin Shishapangmalle asti.",
+    "stages": [
+      [
+        "Langtang Kholaa pitkin",
+        "Vaella metsän läpi Lama Hotelin kautta Kyanjin Gompaan käyttäen sopeutumiskävelyn kohti Tserko Rita ennen siirtymistä etelään."
+      ],
+      [
+        "Nyengang Kharka ja huippunousu",
+        "Ylitä joki kohti telttaleirejä Nyengang Kharkan yläpuolella Naya Kangan (Ganja La Chuli) teknistä nousua varten; laskeudu ulos kohti Thulo Syabrua."
+      ]
+    ],
+    "preparation": "Naya Kanga sisältää jyrkkiä lumi- ja jäärinteitä, jotka vaativat jäärautoja, jäähakkua ja köysiosaamista. Kerro viimeaikaisista nousuistasi, jotta voimme vahvistaa leirikorkeudet Kyanjinin yläpuolella ja paluukuljetukset.",
+    "includes": [
+      "Lentokenttäkuljetukset ja kolme yötä Katmandussa aamiaisella",
+      "Lähestymiskuljetukset ja kiipeilylupa"
+    ],
+    "excludes": [
+      "Lounaat ja illalliset Katmandussa",
+      "Pesula, suihkut ja akkujen lataus"
+    ],
+    "question": "Mitä leiriä käyttäisimme Naya Kangalla, ja mihin paluuvaellus päättyy?",
+    "caveat": "Vahvistamme tarkat leirikorkeudet Kyanjinin, Nyengang Kharkan ja yläleirin välillä kirjallisessa päiväohjelmassasi."
+  },
+  "pisang-peak": {
+    "name": "Pisang Peak",
+    "landmark": "Pisang Peak",
+    "elevationFeature": "Pisang Peak",
+    "angle": "Annapurnan kierroksen pyramidi + Thorong Lan ylitys",
+    "summary": "Kiipeä näyttävä lumipyramidi, joka kohoaa suoraan Ylä-Pisangin kylän yläpuolella vastapäätä Annapurna II:ta, III:ta ja IV:tä, ja jatka sitten länteen Manangin kautta Thorong Lan yli Mustangiin.",
+    "stages": [
+      [
+        "Ylä-Pisangin yläpuolella",
+        "Seuraa Marsyangdia Dharapanista Pisangiin ja jätä pääpolku mäntymetsän reunustamalle perusleirille ja yläleirille Pisang Peakin länsiolkapäälle."
+      ],
+      [
+        "Paluu kierrokselle Thorong Lan yli",
+        "Palaa kierroksen polulle Manangin ohi ylittämään Thorong La (5 416 m) Muktinathiin ja lennä ulos Jomsomista Pokharan kautta."
+      ]
+    ],
+    "preparation": "Pisang Peakilla on ilmava, tasainen lumi- ja jäähuippuharjanne, joka edellyttää varmaa jäärauta- ja kiinteäköysiosaamista. Rakennamme sääpuskuripäivät kiipeilyn, Thorong Lan ja Jomsomin lennon väliin.",
+    "includes": [
+      "Lentokenttäkuljetukset ja kolme yötä Katmandussa aamiaisella",
+      "Lennot Jomsomista Pokharaan ja edelleen Katmanduun"
+    ],
+    "excludes": [
+      "Lounaat ja illalliset Katmandussa",
+      "Pesula, suihkut ja akkujen lataus"
+    ],
+    "question": "Miten päivät Pisangin yläpuolella sopivat muuhun Annapurnan kierrokseen?"
+  },
+  "yala-peak": {
+    "name": "Yala Peak",
+    "landmark": "Yala Peak",
+    "elevationFeature": "Yala Peak",
+    "angle": "Aloitustason Langtangin lumihuippu · ei lentoja",
+    "summary": "Kahden viikon maateitse saavutettava matka Langtangin kansallispuistoon – laajalti suosittu ensimmäiseksi Himalajan lumikiipeilyksi Kyanjin Gompan yläpuolella panoraamanäkymillä Langtang Lirungille ja Shishapangmalle.",
+    "stages": [
+      [
+        "Langtangin laaksoa Kyanjiniin",
+        "Aja Syabrubesiin ja kulje metsäisten rotkojen halki Lama Hotelin kautta Kyanjin Gompaan sopeutumispäivän kera ylälaaksossa."
+      ],
+      [
+        "Yalan perusleiri ja nousu",
+        "Nouse teltoin varustettuun Yalan perusleiriin erillistä huiputuspäivää varten jäätikön yläpuolella ja palaa laaksoa pitkin takaisin jättäen aikaa Katmandulle."
+      ]
+    ],
+    "preparation": "Yala Peak on saavutettava askel Himalajan lumelle hyväkuntoisille vaeltajille, mutta jyrkät lopun kallio- ja lumiosuudet vaativat silti jäärautoja, valjaita ja oppaan ohjausta. Vahvistamme ajantasaiset kausilupasäännöt alle 5 800 m huipuille.",
+    "includes": [
+      "Lentokenttäkuljetukset ja kolme yötä Katmandussa aamiaisella",
+      "Lähestymiskuljetukset ja kiipeilylupa"
+    ],
+    "excludes": [
+      "Lounaat ja illalliset Katmandussa",
+      "Pesula, suihkut ja akkujen lataus"
+    ],
+    "question": "Millaista kokemusta Yalalle odotetaan, ja mitä kannamme itse leiriin?",
+    "caveat": "Nepalin virallinen Department of Tourism -rekisteri ilmoittaa Yala Peakin korkeudeksi 5 732 m (28°14′24″N, 85°37′33″E), kun taas monet kaupalliset nousut kääntyvät alemmalla eteläisellä vaellushuipulla noin 5 500–5 520 m korkeudessa. Vahvistamme tarkan tavoitehuippusi, teknisen varustelistan sekä ajantasaiset alle 5 800 m lupa- ja jätevakuussäännöt kirjallisesti."
+  },
+  "singu-chuli": {
+    "name": "Singu Chuli",
+    "landmark": "Singu Chuli",
+    "elevationFeature": "Singu Chuli",
+    "angle": "Jyrkkä uurteinen 6 500 m huippu syvällä Annapurnan kattilassa",
+    "summary": "Nimellä Fluted Peak tunnettu Singu Chuli on jyrkkä, sitoutumista vaativa 6 500 m alppikohde syvällä Annapurnan vuoristokattilan sisällä – lähestytään Poon Hillin ja Modi Kholan kautta.",
+    "stages": [
+      [
+        "Poon Hilliltä Annapurnan perusleiriin",
+        "Verryttele Ghorepanin harjanteen ja Poon Hillin näköalapaikan yli, kulje Chhomrongin kautta ja seuraa Modi Kholaa vuoristokattilan majataloille."
+      ],
+      [
+        "Yläleirit Fluted Peakilla",
+        "Siirry vaellusmajatalojen tuolle puolen retkikuntatyyppiseen perus- ja yläleiriin jäätikön yläpuolelle teknistä nousua varten ja laskeudu takaisin Tent Peakin leirialueen ohi."
+      ]
+    ],
+    "preparation": "Singu Chuli on huomattavasti jyrkempi ja teknisempi kuin viereinen Tharpu Chuli (Tent Peak). Kerro aiemmasta jyrkän lumen, jään ja monileirisen kiipeilyn kokemuksestasi, jotta voimme vahvistaa leirirakenteen ja kiipeilyopassuhteet.",
+    "includes": [
+      "Lentokenttäkuljetukset ja kolme yötä Katmandussa aamiaisella",
+      "Kaksi yötä Pokharassa ja lento takaisin Katmanduun"
+    ],
+    "excludes": [
+      "Lounaat ja illalliset Katmandussa",
+      "Pesula, suihkut ja akkujen lataus"
+    ],
+    "question": "Miten Singu Chulin kiipeily eroaa Tent Peak -vaihtoehdosta?",
+    "caveat": "Vahvistamme kirjallisesti, missä kiipeilylähestyminen haarautuu Tharpu Chulin leirialueelta, yläleirilogistiikan ja sääpuskuripäivät."
+  },
+  "everest-helicopter": {
+    "name": "Everest helikopterilla",
+    "landmark": "Lukla",
+    "elevationFeature": "EBC ja Kala Patthar",
+    "angle": "Yhden päivän maisemalento Khumbuun Katmandusta",
+    "summary": "Lennä Katmandusta Luklan kautta Khumbun laaksoon lähietäisyyden ilmakuvakulmiin Everestin vuoristosta yhden päivän aikana – ilman moniviikkoista vaellusta.",
+    "stages": [
+      [
+        "Katmandusta ylempään Khumbuun",
+        "Lähde Katmandusta Luklan (~2 860 m) kautta ja seuraa Dudh Koshin ja Imjan laaksoja Pherichen ohi (~4 371 m, käytetään matkustajavaihtoihin painorajojen vuoksi) maisemaylilennolle (~5 300–5 500 m) Khumbun jäätikön, Everestin perusleirin ja Kala Pattharin ylle."
+      ],
+      [
+        "Syangbochen pysähdys ja paluu",
+        "Laskeudu suunnitellulle näköala- tai aamiaistauolle Syangbochen / Hotel Everest View’n (~3 880 m) luo ennen paluutankkausta Luklassa ja lentoa takaisin Katmanduun VFR-sään ja CAAN-sääntöjen puitteissa."
+      ]
+    ],
+    "preparation": "Kerro matkustajamäärä, joustava päiväikkuna sekä mahdolliset esteettömyystarpeet. Vahvistamme matkustajien paino- ja matkatavararajat, yksityis- vs. jaetun lennon ehdot, sallitut pysähdykset ja kirjalliset sääperuutusehdot ennen varausta.",
+    "includes": [
+      "Katmandun lentokenttäkuljetukset",
+      "Ilmailuverot ja valtion arvonlisävero (VAT)"
+    ],
+    "excludes": [
+      "Kansainväliset lennot, viisumit ja henkilökohtainen vakuutus",
+      "Lounaat ja illalliset Katmandussa"
+    ],
+    "question": "Mikä lentoreitti ja mitkä pysähdykset ovat tällä hetkellä sallittuja, ja mitä tapahtuu jos lentoa ei voida toteuttaa?",
+    "caveat": "Maisemalaskeutumiset suoraan Everestin perusleiriin ovat kiellettyjä; maisemalennot lentävät EBC:n ja Kala Pattharin yli (~5 300–5 500 m), kun taas laskeutumiset Syangbocheen (~3 880 m), Phericheen (~4 371 m) tai säännellyt Kala Pattharin vaihtolennot riippuvat VFR-säästä, hyötykuormarajoista ja voimassa olevista CAAN-määräyksistä. Mitään tiettyä laskeutumista tai enimmäislentokorkeutta ei taata."
+  },
+  "everest-expedition": {
+    "name": "Everest-retkikunta",
+    "landmark": "Mount Everest",
+    "elevationFeature": "Everest",
+    "angle": "Nepalin South Col -reitti · räätälöity 8 000 m tiedustelu",
+    "summary": "Seuraa klassista Khumbun polkua Tengbochen luostarin ohi Everestin perusleiriin Khumbun jäätikölle – lähtöpisteeseen kuuden viikon sopeutumisrotaatioille ja South Colin nousulle.",
+    "stages": [
+      [
+        "Luklasta Namche Bazaariin",
+        "Ylitä Dudh Koshin riippusillat ja nouse Namche Bazaariin pitäen sopeutumispäivän sherpojen pääkaupungissa."
+      ],
+      [
+        "Tengbochesta Gorak Shepiin",
+        "Jatka Tengbochen luostarin, Pherichen ja Lobuchen ohi Khumbun jäätikön kivikkoista moreenia pitkin."
+      ],
+      [
+        "Everestin perusleiri ja South Colin kiipeilyikkuna",
+        "Asetu telttaperusleiriin Sagarmathan kansallispuistossa. Päivät 11–52 on varattu Khumbun jääputousrotaatioille, yläleireille ja sääikkunoille ennen paluuvaellusta Luklaan."
+      ]
+    ],
+    "preparation": "Ennen Everest-nousun suunnittelua yhdessä käymme läpi laajan kiipeilykokemuksen yli 7 000 m korkeudesta. Mainitse aiempien nousujen ajankohdat, reitit ja roolit sekä kerro, haluatko täyden opastetun tuen vai pelkän perusleirilogistiikan.",
+    "includes": [
+      "Meno–paluu-lennot Katmandun ja Luklan välillä",
+      "Kiipeilylupa ja reittimaksut",
+      "Oma perusleiriteltta ja oma kiipeilysherpa jäsentä kohden"
+    ],
+    "excludes": [
+      "Kansainväliset lennot",
+      "Henkilökohtaiset kiipeilyvarusteet ja vakuutus",
+      "Henkilöstön juomarahat ja huiputusbonus"
+    ],
+    "question": "Mitä aiempia retkikuntia haluaisitte tarkastella, ja millaista tukea on saatavilla perusleirin yläpuolelle?",
+    "caveat": "Palvelut kuten lisähappiohjelmat, lisäpullot, perusleirin Wi-Fi, korkean paikan pelastusturva ja huiputusbonukset eritellään kirjallisesti ennen vahvistusta."
+  },
+  "cho-oyu": {
+    "name": "Cho Oyu",
+    "landmark": "Cho Oyu",
+    "elevationFeature": "Cho Oyu",
+    "angle": "Tiibetin ylängön lähestyminen Lhasan kautta · CTMA-lupa",
+    "summary": "Lähesty maailman kuudenneksi korkeinta vuorta Tiibetistä (Kiina) – sopeutuen kulttuurikohteissa Lhasassa ennen ajoa länteen Shigatsen ohi ylängön poikki Xegariin ja Cho Oyun tieyhteyden päässä olevaan kiinalaiseen perusleiriin.",
+    "stages": [
+      [
+        "Sopeutuminen Lhasassa",
+        "Vietä kaksi päivää ~3 650 m korkeudessa tutustuen kulttuurikohteisiin, kuten Potalan palatsiin ja Jokhangin temppeliin, ennen ylängölle nousua."
+      ],
+      [
+        "Xegarista kiinalaiseen ja ylempään perusleiriin",
+        "Aja länteen Yarlung Tsangpon käytävää Xegariin erottaen alemman kiinalaisen perusleirin ylemmästä perusleiristä vaiheittaisilla jakkien tukemilla siirtymillä."
+      ],
+      [
+        "Cho Oyun kiipeilyjakso ja paluu",
+        "25 päivää on varattu rotaatioille ja huiputusikkunoille luoteisrinteellä ennen paluuta maitse kohti Katmandua."
+      ]
+    ],
+    "preparation": "Tarkistamme yli 7 000 m kiipeilykokemuksen sekä ajantasaiset China Tibet Mountaineering Associationin (CTMA) kausiaukiolot, Tiibetin luvat ja paikalliskumppanin logistiikan ennen lentojen varaamista.",
+    "includes": [
+      "Kiipeilylupa ja Tiibetin maahantulomaksu",
+      "Jakki- ja kantajakuljetus leirien välillä lähestymisellä",
+      "Oma teltta perusleirissä"
+    ],
+    "excludes": [
+      "Kansainväliset lentoliput",
+      "Nepalin viisumimaksut",
+      "Henkilökohtaiset kiipeilyvarusteet ja vakuutus"
+    ],
+    "question": "Sisältyykö tarjoukseen lento Katmandusta Lhasaan ja maamatka takaisin Nepaliin?",
+    "caveat": "Tiibetin kiipeilyluvat avautuvat kausittaisin hallinnollisin päätöksin – vahvistamme ajantasaisen pääsyn, kuka varaa Katmandu–Lhasa-lennon, maapaluureitin sekä palautus- tai vaihtoehtoehdot kirjallisesti."
+  },
+  "gasherbrum-i": {
+    "name": "Gasherbrum I",
+    "landmark": "Gasherbrum I",
+    "elevationFeature": "Gasherbrum I",
+    "angle": "Karakorumin Baltoro-lähestyminen · Hidden Peak (K5)",
+    "summary": "Kulje valtavan 63 kilometrin Baltoron jäätikön halki Central Karakoram National Parkissa Gasherbrum-ryhmälle Abruzzin jäätikön perälle, varaten lähes kuukauden Hidden Peakille (K5).",
+    "stages": [
+      [
+        "Islamabad, Skardu ja Braldun laakso",
+        "Matkaa Islamabadista baltien keskukseen Skarduun ja maasturilla Askoleen aloittaen telttavaelluksen jäätikölle Jholan ja Paijun kautta."
+      ],
+      [
+        "Goro II:sta Gasherbrumin perusleiriin",
+        "Jatka Urdukasin, Goro II:n ja Shagharingin ohi Gasherbrumin perusleiriin varaten päivät 13–41 kiipeilyrotaatioille ja sääikkunoille."
+      ],
+      [
+        "Paluu Askolen ja Skardun kautta",
+        "Pura perusleiri ja palaa Baltoroa pitkin Goro II:n ja Khuburtzen kautta Askoleen, Skarduun ja Islamabadiin."
+      ]
+    ],
+    "preparation": "Gasherbrum I ja II jakavat 50 päivän Baltoro-lähestymisen. Kerro aiempi 7 000–8 000 m kokemuksesi ja vahvista, haluatko pelkän perusleirilogistiikan vai täyden opastetun tuen pakistanilaisen kumppanimme kanssa.",
+    "includes": [
+      "Kiipeilylupa ja puistomaksut",
+      "Kantajatuki perusleiriin ja takaisin",
+      "Oma kiipeilysherpa jäsentä kohden"
+    ],
+    "excludes": [
+      "Pakistanin viisumimaksut",
+      "Lounaat ja illalliset hotelleissa Pakistanissa",
+      "Henkilökohtainen vakuutus ja evakuointikulut"
+    ],
+    "question": "Mikä lupa ja kiipeilytuki koskevat nimenomaan Gasherbrum I:tä, ja mitä tarjous kattaa Skardussa?",
+    "caveat": "Pakistanin virallinen Gilgit-Baltistanin esite ilmoittaa korkeudeksi 8 068 m, kun kansainväliset mittaukset antavat 8 080 m. Vahvistamme Gasherbrum I -kohtaisen luvan, paikallisen pakistanilaisen käsittelytoimiston sekä Skardun hotelli- ja lentovarajärjestelyt kirjallisesti."
+  },
+  "broad-peak": {
+    "name": "Broad Peak",
+    "landmark": "Broad Peak",
+    "elevationFeature": "Broad Peak",
+    "angle": "Baltoron jäätikön 8 000 m huippu K2:n ja Concordian vieressä",
+    "summary": "Suoraan Godwin-Austenin jäätikön toisella puolella K2:sta ja Gasherbrum IV:stä kohoava Broad Peak (Falchan Kangri) jakaa ikonisen Baltoron jäätikkövaelluksen Concordiaan ennen kääntymistä omaan perusleiriinsä.",
+    "stages": [
+      [
+        "Askolesta Paijuun",
+        "Matkaa Skardun kautta Askoleen ja vaella Jholan kautta Paijuun pitäen lepopäivän ennen Baltoron moreenia."
+      ],
+      [
+        "Urdukas, Concordia ja Broad Peakin perusleiri",
+        "Ylitä jäätikkö Urdukasin ja Goro II:n kautta Broad Peakin alla olevaan perusleiriin, josta 29 päivää on varattu yläleirirotaatioille."
+      ],
+      [
+        "Paluu Askoleen ja Skarduun",
+        "Pura leiri ja kävele ulos Khuburtzen ja Mundungin kautta Askoleen jatkaen tietä pitkin Skarduun ja edelleen Islamabadiin."
+      ]
+    ],
+    "preparation": "Kerro aiempi 7 000–8 000 m taustasi ja varaa joustavuutta sääherkkien Skardun lentojen ja Karakoram Highwayn maakuljetusten välillä.",
+    "includes": [
+      "Broad Peakin lupa ja puistomaksut",
+      "Kantajat perusleiriin ja takaisin",
+      "Hotellimajoitus aamiaisella Islamabadissa ja Skardussa"
+    ],
+    "excludes": [
+      "Lounaat ja illalliset hotelleissa Pakistanissa",
+      "Pakistanin viisumimaksut",
+      "Henkilökohtainen vakuutus ja evakuointikulut"
+    ],
+    "question": "Miten matkustamme Askolesta takaisin Skarduun, ja mitkä hotelliyöt tarjous kattaa?",
+    "caveat": "Broad Peakin päähuippu on 8 051 m nykyaikaisten kansainvälisten mittausten mukaan (vanhemmat Pakistanin esitteet mainitsevat 8 047 m [PTDC] tai 8 057 m [Gilgit-Baltistan]). Nousuissa on myös erotettava ilmava harjannesiirtymä esihuipulta / Rocky Summitilta (~8 028–8 030 m) varsinaiselle päähuipulle – vahvistamme tavoitehuipun, DTS-lisensoidun pakistanilaisen paikalliskumppanin, ajantasaiset Gilgit-Baltistanin henkilökohtaiset lupamaksut sekä Askole–Skardu-ajoneuvokuljetukset kirjallisesti."
+  },
+  "shisha-pangma": {
+    "name": "Shishapangma",
+    "landmark": "Shishapangma",
+    "elevationFeature": "Shishapangma",
+    "angle": "Maitse Tiibetin 8 000 m huipulle Rasuwagadhi–Kerungin kautta",
+    "summary": "Ainoa kokonaan Kiinassa (Tiibetissä) sijaitseva 8 000 metrin vuori, jota lähestytään maitse Katmandun pohjoispuolelta Rasuwagadhi–Kerungin ja Old Tingrin kautta ajotien päässä olevaan kiinalaiseen perusleiriin ja jakkien tukemaan ylempään perusleiriin.",
+    "stages": [
+      [
+        "Katmandusta Old Tingriin",
+        "Hoida Tiibetin asiakirjat Katmandussa ennen ajoa pohjoiseen Timuren ja Kerungin (Gyirong) kautta ylängölle sopeutuen Old Tingrissä."
+      ],
+      [
+        "Kiinalainen ja ylempi perusleiri",
+        "Aja alempaan kiinalaiseen perusleiriin (~5 000 m) ja kävele sitten jakkien kanssa ylempään perusleiriin 20 päivän kiipeilyikkunaa varten."
+      ],
+      [
+        "Maapaluu Katmanduun",
+        "Palaa ylänkövaltatietä Tingrin ja Kerungin kautta takaisin Nepaliin päättäen palautepäivään Katmandussa."
+      ]
+    ],
+    "preparation": "Shishapangman luoteisreitti nousee keskushuipulle (~8 008 m) ennen ilmavaa harjanneylitystä varsinaiselle päähuipulle (8 027 m). Kerro aiempi yli 7 000 m kokemuksesi ja pyydä ajantasainen CTMA-pääsyvahvistus.",
+    "includes": [
+      "Kiipeilylupa ja Tiibetin maahantulomaksu",
+      "Jakki- ja kantajakuljetus perusleirien välillä",
+      "Ateriat vaelluksella ja retkikunnalla"
+    ],
+    "excludes": [
+      "Kansainväliset lennot",
+      "Nepalin maahantulo- ja paluuviisumimaksut",
+      "Henkilökohtaiset kiipeilyvarusteet ja vakuutus"
+    ],
+    "question": "Mikä rajanylityspaikka ja mitkä maahantulojärjestelyt ovat nykyisessä suunnitelmassa, ja minkä huipun lupa kattaa?",
+    "caveat": "Vahvistamme avoimet rajanylityspaikat (Rasuwagadhi–Kerung), kausittaisen CTMA-luvan aukiolon, keskus- vs. päähuipputavoitteen sekä Kiinan/Tiibetin kumppaniehdot kirjallisesti ennen varausta."
+  },
+  "annapurna-i": {
+    "name": "Annapurna I",
+    "landmark": "Annapurna I",
+    "elevationFeature": "Annapurna I",
+    "angle": "Pohjoinen perusleiri (Miristi Khola) · helikopterilähestyminen",
+    "summary": "Kiipeä ensimmäisen koskaan huiputetun 8 000 metrin vuoren historiallinen pohjoispuoli – lähestyen Annapurna I:n pohjoista perusleiriä Miristi Kholassa (erillään eteläisestä vaelluskattilasta) Pokharan, Myagdin Tatopanin ja helikopterin kautta.",
+    "stages": [
+      [
+        "Pokharasta Tatopaniin (Myagdi)",
+        "Lennä Katmandusta Pokharaan ja aja Kali Gandakin käytävää Tatopaniin Myagdin piirikuntaan ennen vuoristolentoa."
+      ],
+      [
+        "Annapurna I:n pohjoinen perusleiri",
+        "Siirry helikopterilla Annapurna I:n pohjoiseen perusleiriin (~4 050–4 190 m, Miristi Khola), varaten päivät 6–37 sopeutumiselle ja pohjoisseinämän rotaatioille."
+      ],
+      [
+        "Paluu Pokharan kautta",
+        "Lennä helikopterilla pois Tatopaniin, aja Pokharaan ja palaa Katmanduun päättäen puskuripäivään."
+      ]
+    ],
+    "preparation": "Annapurna I:n pohjoisseinämällä on vakava objektiivinen lumivyöryriski, ja se edellyttää todennettua 7 000–8 000 m kiipeilyhistoriaa. Koska helikopterisiirtymä nopeuttaa nousua korkealle, suunnittelemme huolellisen sopeutumisjakson pohjoisessa perusleirissä.",
+    "includes": [
+      "Meno–paluu-lennot Katmandun ja Pokharan välillä",
+      "Retkikuntalupa ja puistomaksut",
+      "Oma perusleiriteltta ja oma kiipeilysherpa jäsentä kohden"
+    ],
+    "excludes": [
+      "Kansainväliset lennot ja Nepalin viisumimaksut",
+      "Henkilökohtaiset kiipeilyvarusteet ja vakuutus",
+      "Huiputusbonus"
+    ],
+    "question": "Kattaako tarjous molemmat helikopterisiirtymät Tatopanin ja perusleirin välillä, mukaan lukien päivämäärämuutokset?",
+    "caveat": "Vahvistamme tarkan Myagdin Tatopanin noutopisteen, sen sisältyvätkö molemmat helikopteriosuudet tarjoukseesi sekä yläleirien tukisuhteet kirjallisesti."
+  },
+  "k2": {
+    "name": "K2",
+    "landmark": "K2",
+    "elevationFeature": "K2",
+    "angle": "Baltoro ja Concordia K2:lle · kesäinen Karakorum",
+    "summary": "Seuraa Central Karakoram National Parkin 63 kilometrin Baltoron jäätikköä Concordiaan ja ylös Godwin-Austenin jäätikköä Broad Peakin perusleirin ohi kuudeksi viikoksi maailman toiseksi korkeimman vuoren juurelle.",
+    "stages": [
+      [
+        "Islamabad, Skardu ja Askole",
+        "Matkaa Skardun kautta Askoleen ja aloita Baltoron lähestyminen Jholan ja Paijun kautta."
+      ],
+      [
+        "Urdukas, Concordia ja Godwin-Austenin jäätikkö",
+        "Pysähdy Urdukasissa ennen Goro II:n ylitystä Concordiaan (~4 600 m) ja käänny pohjoiseen Godwin-Austenin jäätikölle Broad Peakin perusleirin ohi."
+      ],
+      [
+        "K2:n perusleiri ja kiipeilyikkuna",
+        "Päivät 15–55 on varattu sopeutumiselle, rotaatioille ja sääikkunoille vuorella ennen paluuta jäätikköä pitkin Skarduun."
+      ]
+    ],
+    "preparation": "K2 edellyttää osoitettua aiempaa teknistä 8 000 m vuorikiipeilykokemusta. Lähetä kiipeilyansioluettelosi ja pyydä meitä erittelemään pakistanilainen paikalliskumppanimme, sherpa-/HAP-suhde, happijärjestelmät sekä hotellikiintiöt Skardussa ja Islamabadissa.",
+    "includes": [
+      "K2-lupa ja puistomaksu",
+      "Kantajat kävelylle perusleiriin ja takaisin",
+      "Hotelliyöt aamiaisella Islamabadissa ja Skardussa"
+    ],
+    "excludes": [
+      "Lounaat ja illalliset Islamabadissa ja Skardussa",
+      "Pakistanin viisumimaksut ja henkilökohtainen vakuutus",
+      "Huiputusbonus"
+    ],
+    "question": "Kuinka paljon joustavuutta on paluumatkalle Skardusta ja kansainväliselle paluulennolle?",
+    "caveat": "Skardu–Islamabad-lennot peruuntuvat usein vuoristosäässä – vahvistamme tarkat hotelliyökiintiöt ja Karakoram Highwayn maakuljetusvarasuunnitelmat ennen kuin varaat kansainväliset lennot."
+  },
+  "kanchenjunga": {
+    "name": "Kanchenjunga",
+    "landmark": "Kanchenjunga",
+    "elevationFeature": "Kanchenjunga",
+    "angle": "Kaukaisen idän 8 000 m huippu · vahvista pohjoinen vs. eteläinen perusleiri",
+    "summary": "Suuri kaukaisen itäisen Himalajan retkikunta maailman kolmanneksi korkeimmalle vuorelle Kanchenjungan suojelualueella – nousten ylemmille jäätiköille Ghunsan ja Kambachenin tuolle puolen Jannun pohjoisseinämän alla.",
+    "stages": [
+      [
+        "Itä-Nepalin portti",
+        "Lennä Bhadrapuriin ja jatka maitse Ilamin ja Taplejungin/Suketarin kautta Tapethokiin, mistä kävelyetapit alkavat."
+      ],
+      [
+        "Ghunsa ja Kambachen",
+        "Pysähdy sopeutumaan sherpojen Ghunsan kylässä ja nouse sitten Kambacheniin Jannun (Kumbhakarna, 7 710 m) kohoavan pohjoisseinämän alle."
+      ],
+      [
+        "Lhonak ja perusleirilähestyminen",
+        "Seuraa Kanchenjungan jäätikköä Lhonakin kautta Pangpemaan palaten Kambachenin ja Ghunsan kautta kiipeilyikkunan jälkeen."
+      ]
+    ],
+    "preparation": "Kanchenjunga on pitkä, syrjäinen ja vaativa 8 000 m nousu, joka edellyttää laajaa aiempaa korkean vuoriston kokemusta. Kirjoita retkikunta-ansioluettelosi kanssa saadaksesi vahvistetun reittikartan, kokemusvaatimuksen ja perusleirisuunnitelman.",
+    "includes": [
+      "Retkikuntalupa ja puistomaksut",
+      "Perusleirin keittiö- ja kantajatiimi",
+      "Oma teltta perusleirissä"
+    ],
+    "excludes": [
+      "Kansainväliset lennot ja Nepalin viisumimaksut",
+      "Henkilökohtaiset kiipeilyvarusteet ja vakuutus",
+      "Huiputusbonus"
+    ],
+    "question": "Kummalta puolelta Kanchenjungaa kiipeäisimme, ja miten lähestyminen Pangpemaan sopii siihen suunnitelmaan?",
+    "caveat": "Useimmat nykyaikaiset Nepalin nousut kiipeävät lounaisseinämää Yalungin (eteläisestä) perusleiristä, kun taas tämä päiväohjelma lähestyy Pangpemaa (pohjoinen) – vahvistamme tarkan kiipeilyseinämän, perusleirin ja vaativuusbriiffin kirjallisesti."
+  },
+  "lhotse": {
+    "name": "Lhotse",
+    "landmark": "Lhotse",
+    "elevationFeature": "Lhotse",
+    "angle": "Yhteinen Khumbun jääputous ja Lhotsen kuru · 8 516 m",
+    "summary": "Sisällytä sopeutumispisto Bhote Koshia ylös Thameen ennen nousua Khumbua pitkin yhteiseen Everestin perusleiriin – kiiveten Khumbun jääputouksen, Western Cwmin ja sinijäisen Lhotsen seinämän kautta jyrkkään Lhotsen kuruun.",
+    "stages": [
+      [
+        "Namchen ja Thamen sopeutuminen",
+        "Sopeudu edestakaisella kävelyllä Namche Bazaarista historialliseen Thamen luostariin ja jatka sitten Debochen kautta Dingbocheen."
+      ],
+      [
+        "Lobuchesta yhteiseen perusleiriin",
+        "Dingbochen lepopäivän jälkeen seuraa Khumbun jäätikköä Lobuchen ja Gorak Shepin ohi yhteiseen Everest–Lhotse-perusleiriin."
+      ],
+      [
+        "Lhotsen kiipeilyjakso",
+        "Päivät 13–44 on varattu jääputousrotaatioille, Lhotsen seinämälle ja kapealle huippukurulle ennen paluuta Pangbochen ja Namchen kautta Luklaan."
+      ]
+    ],
+    "preparation": "Kerro aiemmista 7 000–8 000 m nousuistasi. Erittelemme Lhotse-kohtaisen yläleirituen, happikiintiön, jääputousmaksut ja yhteisen perusleirin palvelut kirjallisessa ehdotuksessasi.",
+    "includes": [
+      "Meno–paluu-lennot Katmandun ja Luklan välillä",
+      "Kiipeilylupa ja kantajat perusleiriin ja takaisin",
+      "Oma kiipeilysherpa jäsentä kohden"
+    ],
+    "excludes": [
+      "Kansainväliset lennot",
+      "Henkilökohtaiset kiipeilyvarusteet ja vakuutus",
+      "Henkilöstön juomarahat ja huiputusbonus"
+    ],
+    "question": "Missä Lhotsen suunnitelma erkanee Everest-retkikunnasta, ja mikä tuki on erityisesti Lhotselle?"
+  },
+  "makalu": {
+    "name": "Makalu",
+    "landmark": "Makalu",
+    "elevationFeature": "Makalu",
+    "angle": "Barunin laakso ja syrjäinen pyramidi · 8 485 m",
+    "summary": "Matkaa syrjäiseen Makalu Barunin kansallispuistoon Tumlingtarista usvaisten vuoristosolien yli ylempään Barunin laaksoon ja omista kuukausi maailman viidenneksi korkeimmalle vuorelle ja sen näyttävälle pyramidille.",
+    "stages": [
+      [
+        "Tumlingtarista Tashigaoniin",
+        "Lennä itään Katmandusta Tumlingtariin ja kulje Khandbarin, Chichilan, Numin ja Seduwan kautta sherpojen Tashigaonin kylään."
+      ],
+      [
+        "Solat Mumbukiin",
+        "Ylitä Kauma La, Tutu La ja Keke La kohti Mumbukia, missä korkeilta harjanteilta avautuvat vaikuttavat näkymät Baruntselle ja Makalulle."
+      ],
+      [
+        "Ylempi Barun ja perusleiri",
+        "Jatka Shersongin kautta Makalun perusleiriin (~4 870 m) ja ylempään perusleiriin kiipeilyikkunaa varten palaten Mumbukin ja Tashigaonin kautta Tumlingtariin."
+      ]
+    ],
+    "preparation": "Tarkistamme teknisen kiipeilykokemuksen ja aiemmat huiputukset 6 000 – 7 000 m+ korkeudesta. Kerro kiipeilyhistoriasi, jotta voimme lähettää ajantasaisen Makalun solaprofiilin, ylemmän perusleirin logistiikan sekä happi- ja sherpasuunnitelman.",
+    "includes": [
+      "Meno–paluu-lennot Katmandun ja Tumlingtarin välillä",
+      "Kiipeilylupa ja reittimaksut",
+      "Kantajat ja oma teltta perusleirissä"
+    ],
+    "excludes": [
+      "Kansainväliset lennot ja Nepalin viisumimaksut",
+      "Henkilökohtainen vakuutus",
+      "Huiputusbonus"
+    ],
+    "question": "Voisitteko lähettää ajantasaisen Makalun reitin solanylityksineen, leirikorkeuksineen ja kokemusvaatimuksineen?",
+    "caveat": "Lähetämme tarkistetun Makalun reittikartan, jossa perusleirin, ylemmän perusleirin ja yläleirien korkeudet on vahvistettu kirjallisesti ennen varausta."
+  },
+  "dhaulagiri": {
+    "name": "Dhaulagiri",
+    "landmark": "Dhaulagiri I",
+    "elevationFeature": "Dhaulagiri I",
+    "angle": "Marphan ja Hidden Valleyn lähestyminen · 8 167 m",
+    "summary": "Lähesty Dhaulagiri I:tä – korkeinta kokonaan Nepalissa sijaitsevaa vuorta – Marphan thakalilaisesta omenatarhakaupungista nousten Dhampus Passin yli karuun, autioon Hidden Valleyhin ja French Passin yli perusleiriin.",
+    "stages": [
+      [
+        "Benistä Marphaan",
+        "Matkaa Pokharasta Kali Gandakia ylös Benin ja Tatopanin (Myagdi) kautta pitäen sopeutumispäivän valkoiseksi kalkitussa Marphassa ennen kävelyä."
+      ],
+      [
+        "Yak Kharka, Dhampus Pass ja Hidden Valley",
+        "Nouse metsän läpi Yak Kharkan kesälaitumille (~3 680 m), ylitä Dhampus Pass (Thapa Pass, ~5 244 m) karuun kivi- ja lumikattilaan Hidden Valleyhin ja ylitä sitten French Pass (~5 360 m) jäätikölle perusleirin alle."
+      ],
+      [
+        "Kiipeilyikkuna ja paluu Marphaan",
+        "Vuoren kiipeilyjakson ja leirin purkamisen jälkeen palaa French Passin, Hidden Valleyn ja Dhampus Passin kautta takaisin alas Marphaan."
+      ]
+    ],
+    "preparation": "Dhaulagirin koillisharjanne vaatii vakavaa aiempaa korkean vuoriston kiipeilykokemusta ja kylmän tuulen sietokykyä. Vahvistamme tarkat päivittäiset leirikorkeudet, solatuen ja Pokharan kuljetukset kirjallisesti.",
+    "includes": [
+      "Kiipeilylupa ja reittimaksut",
+      "Kantajat perusleiriin ja takaisin",
+      "Oma teltta perusleirissä"
+    ],
+    "excludes": [
+      "Kansainväliset lennot ja Nepalin viisumimaksut",
+      "Henkilökohtainen vakuutus",
+      "Huiputusbonus"
+    ],
+    "question": "Matkustaisimmeko Pokharaan maitse vai lentäen, ja voisitteko vahvistaa leirikorkeudet Hidden Valleyn tuolla puolen?",
+    "caveat": "Toimitamme tarkistetun leirikorkeustaulukon (perusleiristä yläleireihin) ja vahvistamme ennen päätöstäsi, hoidetaanko Katmandu–Pokhara-osuudet maitse vai lennolla."
+  },
+  "manaslu": {
+    "name": "Manaslu-retkikunta",
+    "landmark": "Manaslu",
+    "elevationFeature": "Manaslu",
+    "angle": "Syksyn 8 000 m huippu + Larkya Lan kierroslopetus",
+    "summary": "Jätä Budhi Gandakin polku Samagaonissa 25 päiväksi Manaslun klassiselle koillisseinämälle – usein valittu ensimmäiseksi syksyn 8 000 metrin retkikunnaksi – ja palaa sitten kierrokselle ylittämään Larkya La alas Marsyangdiin.",
+    "stages": [
+      [
+        "Budhi Gandakia ylös",
+        "Lähde maitse Katmandusta Budhi Gandakin polun alkuun ja kulje Jagatin, Dengin ja Namrungin ohi Nubrin alueelle."
+      ],
+      [
+        "Samagaon ja Manaslun perusleiri",
+        "Pysähdy Samagaonissa ennen moreenipolkujen nousua Manaslun perusleiriin (~4 800 m) varaten 25 päivää rotaatioille ja huiputusikkunoille."
+      ],
+      [
+        "Larkya Lan yli paluuseen",
+        "Palaa Samagaoniin, jatka Samdon ohi Larkya Lan (5 160 m) yli ja laskeudu Bimthangin ja Dharapanin kautta Marsyangdin tienpäähän."
+      ]
+    ],
+    "preparation": "Kerro aiemmista 6 000–7 000 m nousuistasi. Vahvistamme varsinaisen päähuipun harjannesuunnitelman, happi- ja sherpasuhteet, palautumisajan ennen Larkya Lan ylitystä sekä maakuljetukset takaisin Katmanduun.",
+    "includes": [
+      "Kiipeilylupa ja reittimaksut",
+      "Perusleirin kokki ja kantajat",
+      "Oma teltta perusleirissä"
+    ],
+    "excludes": [
+      "Kansainväliset lennot ja Nepalin viisumimaksut",
+      "Henkilökohtainen vakuutus",
+      "Huiputusbonus"
+    ],
+    "question": "Päättyykö Manaslu-suunnitelmamme Larkya Lan yli vai palaammeko Budhi Gandakia alas, ja millaista korkean paikan sherpa- ja happitukea tarjous sisältää?",
+    "caveat": "Vahvistamme tarkat Budhi Gandakin ja Marsyangdin tienpäät sekä maakuljetuslogistiikan kirjallisessa tarjouksessasi."
+  },
+  "gasherbrum-ii": {
+    "name": "Gasherbrum II",
+    "landmark": "Gasherbrum II",
+    "elevationFeature": "Gasherbrum II",
+    "angle": "Karakorumin Baltoron 8 000 m huippu · K4 (8 035 m)",
+    "summary": "Vaella Baltoron jäätikköä Baltoro Kangrin ja Mitre Peakin näkymien ohi Gasherbrumin perusleiriin kesäistä Karakorumin nousua varten Gasherbrum II:lle (K4) – jakaen ensimmäiset yksitoista lähestymispäivää Gasherbrum I:n kanssa.",
+    "stages": [
+      [
+        "Islamabad, Skardu ja Askole",
+        "Lennä tai aja Skarduun, pysähdy briiffausta ja tarvikkeita varten ja aja sitten Askoleen aloittaen kävelyn Jholaan."
+      ],
+      [
+        "Baltoron yli",
+        "Lepää Paijussa ennen jäätikön ylitystä Urdukasin, Goro II:n ja Shagharingin ohi Gasherbrumin perusleiriin."
+      ],
+      [
+        "Kiipeilyikkuna ja paluuvaellus",
+        "Lähes kuukausi on varattu vuorelle (klassinen Lounais-/Banana Ridge -linja) ennen leirin purkamista ja paluuta jäätikköä pitkin Askoleen ja Skarduun."
+      ]
+    ],
+    "preparation": "Tarkistamme alppi- ja korkean vuoriston kiipeilyhistorian ennen Gasherbrum II -suunnitelman vahvistamista – eritellen pakistanilaisen paikallishoidon, Gasherbrum II -kohtaiset luvat, leirisuhteet ja huiputusbonusohjeet.",
+    "includes": [
+      "Kiipeilylupa ja puistomaksut",
+      "Kantajatuki ja oma teltta perusleirissä jäsentä kohden",
+      "Oma kiipeilysherpa jäsentä kohden"
+    ],
+    "excludes": [
+      "Pakistanin viisumimaksut",
+      "Lounaat ja illalliset hotelleissa Pakistanissa",
+      "Henkilökohtainen vakuutus ja evakuointikulut"
+    ],
+    "question": "Mitkä kiipeilypalvelut sisältyvät nimenomaan Gasherbrum II:lle, ja mikä katsotaan erilliseksi huiputusbonukseksi?",
+    "caveat": "Kirjallinen ehdotuksesi määrittelee Gasherbrum II -luvan, pakistanilaisen paikallistoimijan sekä Skardun hotelli- ja kuljetusvarajärjestelyt."
+  },
+  "nanga-parbat": {
+    "name": "Nanga Parbat",
+    "landmark": "Nanga Parbat",
+    "elevationFeature": "Nanga Parbat",
+    "angle": "Läntinen Himalaja · Diamirin seinämä Kutgalin kautta",
+    "summary": "Matkaa Karakoram Highwaytä pitkin Chilasiin ja shinaa puhuviin laaksoihin Nanga Parbatin – koko Himalajan vuorijonon läntisen ankkurin – valtavan Diamirin (länsi-) seinämän alle; lyhyt lähestyminen jättää täyden kuukauden vuorelle.",
+    "stages": [
+      [
+        "Islamabadista Chilasiin ja Halalan sillalle",
+        "Aja pohjoiseen Karakoram Highwaytä Chilasiin jatkaen maasturilla Bunar Dasin kautta polun alkuun Halalan sillalle."
+      ],
+      [
+        "Zangot ja Kutgali Diamirin perusleiriin",
+        "Vaella vain kaksi–kolme päivää Zangotin ja Kutgalin kautta vehreään Diamirin perusleiriin (~4 200 m) Kinshoferin reitin juurelle."
+      ],
+      [
+        "Kiipeilyjakso ja paluu",
+        "Päivät 7–38 on varattu rotaatioille ja huiputusikkunoille Diamirin rinteellä ennen paluuta Kutgalin, Halalan sillan ja Chilasin kautta Islamabadiin."
+      ]
+    ],
+    "preparation": "Nanga Parbat on vakava, teknisesti vaativa 8 000 m vuori, joka edellyttää osoitettua korkean paikan kokemusta. Vahvistamme Diamirin polunpääaikataulun, pakistanilaisen kumppanin logistiikan ja Islamabadin palautepäivät kirjallisesti.",
+    "includes": [
+      "Kiipeilylupa ja puistomaksut",
+      "Retkikunnan kuljetukset Pakistanissa",
+      "Kantajat ja perusleirin keittiöhenkilöstö"
+    ],
+    "excludes": [
+      "Pakistanin viisumimaksut",
+      "Lounaat ja illalliset hotelleissa Pakistanissa",
+      "Henkilökohtainen vakuutus ja evakuointikulut"
+    ],
+    "question": "Mistä kävely Diamirin perusleiriin alkaa, ja mitkä kuljetus- ja kantajakulut sisältyvät Islamabadista lähtien?"
+  },
+  "ama-dablam": {
+    "name": "Ama Dablam",
+    "landmark": "Ama Dablam",
+    "elevationFeature": "Ama Dablam",
+    "angle": "Tekninen Khumbun kallio- ja jääpyramidi · 6 814 m",
+    "summary": "Sherpan kielellä ”Äidin kaulakoruna” ojennettujen harjanteidensa ja riippuvan jäätikkönsä vuoksi tunnettu Ama Dablam erkanee Everestin polulta Pangbochen lähellä yhdelle Himalajan arvostetuimmista teknisistä alppinousuista.",
+    "stages": [
+      [
+        "Lukla, Namche ja Tengboche",
+        "Seuraa Dudh Koshia Phakdingin kautta ja sopeudu Namche Bazaarissa ennen nousua Tengbochen luostarille Ama Dablamin hallitessa horisonttia."
+      ],
+      [
+        "Pangbochesta Ama Dablamin perusleiriin",
+        "Käänny pois Khumbun pääpolulta Imja Kholan yli avoimille ruohorinteille Ama Dablamin perusleiriin (~4 600 m) pysähtyen valmistelemaan varusteet ja leirit."
+      ],
+      [
+        "Tekninen kallio ja jää perusleirin yläpuolella",
+        "Päivät 9–25 on varattu jyrkälle graniitille, ilmaville harjanteille ja sekalaisen kallion ja jään rotaatioille ennen paluuta Namchen ja Luklan kautta."
+      ]
+    ],
+    "preparation": "Ama Dablam on huomattavasti teknisempi kuin 6 000 m vaellushuippu – se edellyttää varmaa etenemistä kiinteillä köysillä jyrkällä ilmavalla graniitilla ja jäällä. Kerro viimeaikaisista kallio-, jää- ja 6 000 m nousuistasi, jotta voimme vahvistaa ehdotetun harjannelinjan ja sherpasuhteen.",
+    "includes": [
+      "Meno–paluu-lennot Katmandun ja Luklan välillä",
+      "Kiipeilylupa ja puistomaksut",
+      "Teltta perusleirissä ja oma kiipeilysherpa jäsentä kohden"
+    ],
+    "excludes": [
+      "Kansainväliset lennot ja Nepalin viisumimaksut",
+      "Henkilökohtaiset varusteet ja vakuutus",
+      "Sherpabonus"
+    ],
+    "question": "Mistä viimeaikaisista nousuista haluaisitte keskustella ennen lounaisharjanteen yritystä?"
+  },
+  "pumori": {
+    "name": "Pumori",
+    "landmark": "Pumori",
+    "elevationFeature": "Pumori",
+    "angle": "7 161 m Khumbun pyramidi Kala Pattharin takana",
+    "summary": "Suoraan Kala Pattharin takana Gorak Shepin yläpuolella kohoava Pumori (”Vuoren tytär”) yhdistää klassisen Khumbun sopeutumisen Everestin perusleirissä ja Kala Pattharilla symmetriseen 7 000 metrin alppikohteeseen.",
+    "stages": [
+      [
+        "Namchesta Lobucheen",
+        "Seuraa Khumbun polkua Luklasta sopeutumispysähdyksillä Namche Bazaarissa ja Dingbochessa Tengbochen luostarin ohi."
+      ],
+      [
+        "Perusleirin ja Kala Pattharin sopeutuminen",
+        "Käytä Gorak Shepiä käynteihin Everestin perusleirissä ja varhaiseen nousuun Kala Pattharille ennen siirtymistä Pumorin perusleiriin (~5 300 m)."
+      ],
+      [
+        "Pumorin kiipeilyikkuna",
+        "Päivät 11–25 on varattu lumi-, jää- ja serakkiriskit huomioiville rotaatioille Pumorilla ennen paluuvaellusta Dingbochen ja Namchen kautta Luklaan."
+      ]
+    ],
+    "preparation": "Pumori edellyttää vahvoja yli 6 000 m lumi- ja jäätaitoja sekä huolellista kausittaista lumivyöryarviointia. Kerro viimeaikaisista nousuistasi, jotta voimme vahvistaa lähestymiskorkeudet ja opastuen.",
+    "includes": [
+      "Meno–paluu-lennot Katmandun ja Luklan välillä",
+      "Kiipeilylupa ja puistomaksut",
+      "Kantajat ja oma kiipeilysherpa jäsentä kohden"
+    ],
+    "excludes": [
+      "Kansainväliset lennot ja Nepalin viisumimaksut",
+      "Henkilökohtaiset varusteet ja vakuutus",
+      "Sherpabonus"
+    ],
+    "question": "Miten käynnit Everestin perusleirissä ja Kala Pattharilla rytmitetään ennen siirtymistä Pumorille?",
+    "caveat": "Vahvistamme tarkat lähestymisen yöpymiskorkeudet Lobuchen, Kala Pattharin ja Pumorin perusleirin ympärillä kirjallisessa päiväsuunnitelmassasi."
+  },
+  "nuptse": {
+    "name": "Nuptse",
+    "landmark": "Nuptse",
+    "elevationFeature": "Nuptse I",
+    "angle": "Tekninen Khumbun seinämä · Nuptse I ja harjannehuiput",
+    "summary": "Nuptse muodostaa valtavan seitsemän kilometrin sahalaitaisen seinämän, joka vartioi Western Cwmiä Khumbun jäätikön yllä – jyrkkä, erittäin tekninen alppinousu, jossa ensimmäinen askel on vahvistaa, mikä sen erillisistä huipuista on tiimin tavoite.",
+    "stages": [
+      [
+        "Imjan laaksoa ylös",
+        "Vaella Luklasta Namche Bazaarin, Tengbochen ja Pangbochen kautta lepopäivään Dingbochessa."
+      ],
+      [
+        "Khumbun jäätikön perusleiri",
+        "Nouse Lobuchen kautta Everest-tiimien kanssa jaettuun Khumbun jäätikön perusleiriin pitäen valmistautumispäivän ennen vuorelle siirtymistä."
+      ],
+      [
+        "Nuptsen kiipeilyikkuna ja paluu",
+        "Kaksikymmentäviisi päivää on varattu korkean paikan tekniselle kiipeilylle ennen paluuta Lobuchen, Pangbochen ja Namchen kautta Luklaan."
+      ]
+    ],
+    "preparation": "Nuptse on vaativa tekninen nousu – ei tavanomainen vaellushuippu. Lähetä alppi- ja 6 000–7 000 m ansioluettelosi, jotta voimme vahvistaa tavoitehuipun harjanteelta, perusleirin paikan ja yhteiset jääputousjärjestelyt.",
+    "includes": [
+      "Meno–paluu-lennot Katmandun ja Luklan välillä",
+      "Kiipeilylupa ja puistomaksut",
+      "Oma teltta perusleirissä"
+    ],
+    "excludes": [
+      "Kansainväliset lennot ja Nepalin viisumimaksut",
+      "Henkilökohtaiset varusteet ja vakuutus",
+      "Sherpabonus"
+    ],
+    "question": "Mikä Nuptsen harjanteen huipuista on tavoitteena, ja minne perustaisimme perusleirin?",
+    "caveat": "Nuptse I (päähuippu) ilmoitetaan yleisesti korkeuteen 7 861 m (Nepalin Department of Tourism -rekisterissä 7 855 m ja The Himalayan Databasessa 7 864 m). Koska seitsemän kilometrin harjanteella on myös alempia alahuippuja – mukaan lukien Nuptse II (7 827 m), Nuptse East I (7 795–7 804 m) ja Nuptse West II (7 732 m) – vahvistamme tarkat huippukoordinaatit, lupahuipun ja kiipeilylinjan kirjallisesti."
+  },
+  "baruntse": {
+    "name": "Baruntse",
+    "landmark": "Baruntse",
+    "elevationFeature": "Baruntse",
+    "angle": "7 129 m ponnahduslautahuippu · Hinkun ja Hongun laaksot",
+    "summary": "Luklasta hiljaisen Hinkun laakson ja Mera Lan yli villiin Hongun altaaseen Makalu Barunin kansallispuistossa lähestyttävä Baruntse (7 129 m) on klassinen neliharjanteinen ponnahduslauta 8 000 metrin vuorikiipeilyyn.",
+    "stages": [
+      [
+        "Hinkun laakson läpi",
+        "Lennä Luklaan ja vaella pois Khumbun pääkylistä Hinkun laaksoa ylös Makalu Barunin kansallispuistossa kohti Mera Laa (~5 415 m)."
+      ],
+      [
+        "Hongun allas ja Baruntsen perusleiri",
+        "Ylitä Mera La Seto Pokharin ohi teltoin varustettuun Baruntsen perusleiriin (~5 300 m) laajoilla näkymillä Mera Peakille, Chamlangille ja Makalulle, varaten päivät 11–28 kiipeilylle."
+      ],
+      [
+        "Paluu Luklaan",
+        "Palaa laaksoa pitkin neljässä päivässä takaisin Luklaan ennen paluulentoa ja Katmandun puskuripäivää."
+      ]
+    ],
+    "preparation": "Baruntsen klassinen kaakkoisharjanne sisältää jyrkkiä lumi- ja jääosuuksia sekä kylmää retkikuntatelttailua koko Hongun laaksossa. Kerro aiemmista 6 000 m nousuistasi, jotta lähetämme päivittäiset leirikorkeudet Mera Lan kummallakin puolella.",
+    "includes": [
+      "Meno–paluu-lennot Katmandun ja Luklan välillä",
+      "Kiipeilylupa ja puistomaksut",
+      "Kantajat ja oma teltta perusleirissä"
+    ],
+    "excludes": [
+      "Kansainväliset lennot ja Nepalin viisumimaksut",
+      "Henkilökohtainen vakuutus",
+      "Sherpabonus"
+    ],
+    "question": "Voisitteko purkaa kävelyn Mera Lan yli ja paluun Luklaan päiväetapeiksi yöpymispaikkoineen?",
+    "caveat": "Lähetämme täydellisen päiväkohtaisen leiri- ja korkeusaikataulun, joka kattaa viikon lähestymisen, Mera Lan ylityksen ja paluun Luklaan ennen varausta."
+  },
+  "annapurna-iii": {
+    "name": "Annapurna III",
+    "landmark": "Annapurna III",
+    "elevationFeature": "Annapurna III",
+    "angle": "Manangin pohjoislähestyminen Sabche Kholan kautta · 7 555 m",
+    "summary": "Haaraudu Annapurnan kierrokselta Pisangin läheltä dramaattiseen Sabche Kholan kattilaan – seuraten vuoden 1961 historiallista pohjoislähestymistä Annapurna III:lle (7 555 m) ennen läntistä poistumista Manangin ja Muktinathin kautta Kali Gandakiin.",
+    "stages": [
+      [
+        "Besisaharista Pisangiin ja Sabche Kholaan",
+        "Seuraa Marsyangdia Jagatin, Talin, Chamen ja Pisangin kautta ja käänny sitten etelään Sabche Kholan jäätikkökattilaan Annapurna III:n perusleiriin."
+      ],
+      [
+        "Kiipeilyikkuna",
+        "Päivät 11–29 on varattu yläleirirotaatioille Annapurna III:lla ennen paluuta Manangin polulle."
+      ],
+      [
+        "Läntinen paluu Thorong Lan kautta",
+        "Jatka Thorong Phedistä Thorong Lan yli Muktinathiin laskeutuen Jomsomin, Kalopanin ja Tatopanin kautta maantielle Beniin."
+      ]
+    ],
+    "preparation": "Annapurna III on vakava 7 500 m Himalajan retkikunta, joka edellyttää laajaa lumi- ja jääkokemusta. Kerro kiipeilyhistoriasi, jotta voimme kartoittaa pohjoisen kiipeilysuunnitelman ja pitkän nousun jälkeisen paluun.",
+    "includes": [
+      "Retkikuntalupa ja puistomaksut",
+      "Oma teltta perusleirissä",
+      "Oma kiipeilysherpa jäsentä kohden"
+    ],
+    "excludes": [
+      "Kansainväliset lennot ja Nepalin viisumimaksut",
+      "Henkilökohtaiset kiipeilyvarusteet ja vakuutus",
+      "Huiputusbonus"
+    ],
+    "question": "Miten reitti Manangista Beniin mahtuu aikatauluun, ja mitkä osuudet kulkisimme jalan?",
+    "caveat": "Vahvistamme Annapurna III:n lupatavoitteen, tarkat päivittäiset kävely- vs. ajoneuvo-osuudet Manangin jälkeen sekä sen, sisältyvätkö Pokharan lennot kirjalliseen tarjoukseesi."
+  },
+  "muztagh-ata": {
+    "name": "Muztagh Ata",
+    "landmark": "Muztagh Ata",
+    "elevationFeature": "Muztagh Ata",
+    "angle": "Itäisen Pamirin 7 546 m kupoli · Biškek ja Kashgar",
+    "summary": "Matkaa maitse Biškekistä Kirgisiasta Torugartin solan yli Silkkitien Kashgariin Xinjiangiin Kiinaan, sitten Karakoram Highwaytä Karakuljärven ohi Subashiin – kamelien tukemalle lähestymiselle Muztagh Atan (7 546 m) laajalle jäätikkökupolille.",
+    "stages": [
+      [
+        "Biškekistä Torugartin solan yli Kashgariin",
+        "Aja Balykchyn ja Narynin ohi 3 752 m Torugartin solan rajan yli Xinjiangiin pysähtyen historiallisessa uiguurien Silkkitien kaupungissa Kashgarissa."
+      ],
+      [
+        "Subashi ja perusleiri",
+        "Seuraa Karakoram Highwaytä kirgiisien laitumille Subashiin ja kävele kamelikuljetuksen tukemana perusleiriin (~4 450 m) pitäen kaksi valmistautumispäivää ennen kahden viikon jaksoa vuorella."
+      ],
+      [
+        "Paluu Kashgarin ja Biškekin kautta",
+        "Vietä aikaa Kashgarissa ennen uutta ylitystä Torugartin solan ja Narynin kautta takaisin Biškekiin."
+      ]
+    ],
+    "preparation": "Vaikka loivat lumirinteet tekevät siitä tunnetun 7 500 m hiihtovaellus- tai lumikenkäilykohteen, ankara Pamirin kylmyys ja yli 7 000 m korkeus vaativat osoitettua korkean paikan kokemusta.",
+    "includes": [
+      "Kiipeilyluvat",
+      "Kamelikuljetus tarvikkeille Subashin ja perusleirin välillä",
+      "Oma perusleiriteltta ja jaetut teltat ylempänä"
+    ],
+    "excludes": [
+      "Lennot ja maahantuloviisumimaksut",
+      "Henkilökohtaiset kiipeily- tai hiihtovarusteet",
+      "Kantajat henkilökohtaisille varusteille perusleirin ja 1. leirin välillä"
+    ],
+    "question": "Kuka hoitaa retkikunnan Torugartin kummallakin puolella, ja mitkä kuljetus- ja matkatavarapalvelut tarjous kattaa?",
+    "caveat": "Koska tämä reitti ylittää Kirgisian ja Xinjiangin (Kiina) rajan, vahvistamme tarkan paikalliskumppanin Torugartin solan kummallakin puolella, viisumit, Xinjiangin luvat sekä henkilökohtaisen yläleirikannon kirjallisesti."
+  }
+}

@@ -1,0 +1,203 @@
+{
+  "groupTitles": {
+    "trips": "Ture",
+    "regions": "Regioner",
+    "editorial": "Rejseguide og hold"
+  },
+  "editorialItems": [
+    {
+      "href": "/pages/travel-guide",
+      "name": "Rejseguide",
+      "note": "Sæsoner, Lukla-fly, sværhedsgrader og tilbud",
+      "aliases": [
+        "Planlægning og forberedelse",
+        "Lukla",
+        "Ramechhap",
+        "Manthali",
+        "akklimatisering",
+        "højdesyge",
+        "sværhedsgrader",
+        "sæsoner",
+        "tilladelser",
+        "bærere",
+        "guider",
+        "basecamp",
+        "vandring",
+        "trekking",
+        "Katmandu",
+        "EBC",
+        "ABC"
+      ]
+    },
+    {
+      "href": "/pages/about",
+      "name": "Om Frontier Treks",
+      "note": "Vores kontor i Kathmandu og vores tilgang",
+      "aliases": [
+        "Vores historie i Kathmandu",
+        "Boudha",
+        "Business As Mission",
+        "Katmandu",
+        "om os",
+        "lokalt bureau"
+      ]
+    },
+    {
+      "href": "/discover/team",
+      "name": "Vores hold",
+      "note": "Mød guiderne i Kathmandu",
+      "aliases": [
+        "Mød guiderne",
+        "Phurpu",
+        "Phurpu AB",
+        "Jenjen",
+        "Jenjen Lama",
+        "Dawa",
+        "Dawa Phinjo Bhote",
+        "guider",
+        "bjergguider",
+        "bærere",
+        "sherpa",
+        "Katmandu"
+      ]
+    },
+    {
+      "href": "/credentials",
+      "name": "Godkendelser & licenser",
+      "note": "Selskabsregistrering, licenser, tilknytninger og guidedata",
+      "aliases": [
+        "registrering",
+        "licens",
+        "licenser",
+        "OCR",
+        "DoT",
+        "TAAN",
+        "NMA",
+        "KEEP",
+        "HRA",
+        "IFMGA",
+        "NNMGA",
+        "PAN",
+        "VAT",
+        "juridiske dokumenter",
+        "verificering",
+        "tilladelser",
+        "godkendelser",
+        "guider"
+      ]
+    },
+    {
+      "href": "/policies",
+      "name": "Priser, booking & sikkerhedspolitik",
+      "note": "USD-prisrammer, depositum, afbestilling, forsikring og evakuering",
+      "aliases": [
+        "priser",
+        "pris",
+        "USD",
+        "depositum",
+        "betaling",
+        "afbestilling",
+        "refusion",
+        "udsættelse",
+        "overdragelse",
+        "forsikring",
+        "evakuering",
+        "helikopterredning",
+        "Lukla-forsinkelse",
+        "force majeure",
+        "svartid",
+        "vilkår",
+        "rejseforsikring",
+        "tilbud",
+        "sikkerhed"
+      ]
+    },
+    {
+      "href": "/discover/community",
+      "name": "Lokalsamfund",
+      "note": "»Business As Mission« og Reaching Himalayas Center",
+      "aliases": [
+        "Tro og lokale projekter",
+        "RHC",
+        "Reaching Himalayas Center",
+        "Business As Mission",
+        "Bhotkhola",
+        "Linggam",
+        "fællesskab",
+        "kirke",
+        "lokalsamfund",
+        "skolegang"
+      ]
+    },
+    {
+      "href": "/discover/partnerships",
+      "name": "Samarbejder",
+      "note": "For rejsebureauer, vandreforeninger og grupper",
+      "aliases": [
+        "For rejsebureauer og grupper",
+        "vandreforening",
+        "DMC",
+        "fællesskab",
+        "kirke",
+        "rejsebureau",
+        "skole",
+        "grupperejse"
+      ]
+    },
+    {
+      "href": "/discover/beyond-nepal",
+      "name": "Uden for Nepal",
+      "note": "Forespørgsler til Indien, Tibet, Bhutan, Pakistan og Xinjiang",
+      "aliases": [
+        "Indien",
+        "Tibet",
+        "Bhutan",
+        "Pakistan",
+        "Xinjiang",
+        "uden for Nepal",
+        "Kina",
+        "Karakoram",
+        "grænseoverskridende"
+      ]
+    },
+    {
+      "href": "/discover/planning-notes",
+      "name": "Homestays og rundrejser",
+      "note": "Skræddersyede ture, Mardi Himal, Bhotkhola & safari",
+      "aliases": [
+        "Skræddersyet rejse",
+        "Mardi Himal",
+        "Bhotkhola",
+        "safari",
+        "dyreliv",
+        "homestay",
+        "Kathmandu-dalen",
+        "dagsvandring",
+        "Katmandu",
+        "basecamp",
+        "EBC",
+        "ABC"
+      ]
+    }
+  ],
+  "regionExtraAliases": {
+    "china": ["Xinjiang", "Pamir", "Kashgar", "Kina", "Muztagh Ata"],
+    "tibet": [
+      "Lhasa",
+      "CTMA",
+      "Kerung",
+      "Gyirong",
+      "Tibet",
+      "Cho Oyu",
+      "Shishapangma"
+    ],
+    "pakistan": [
+      "Karakoram",
+      "Baltoro",
+      "Skardu",
+      "K2",
+      "Concordia",
+      "Nanga Parbat"
+    ]
+  }
+}

@@ -1,0 +1,192 @@
+{
+  "groupTitles": {
+    "trips": "Voyages",
+    "regions": "Régions",
+    "editorial": "Voyage et équipe"
+  },
+  "editorialItems": [
+    {
+      "href": "/pages/travel-guide",
+      "name": "Guide de voyage",
+      "note": "Saisons, vols vers Lukla, niveaux et devis",
+      "aliases": [
+        "Préparation et organisation",
+        "Lukla",
+        "Ramechhap",
+        "Manthali",
+        "acclimatation",
+        "altitude",
+        "niveaux",
+        "saisons",
+        "permis",
+        "porteurs",
+        "guides",
+        "camp de base",
+        "EBC",
+        "ABC",
+        "Katmandou",
+        "lodges",
+        "col d’altitude",
+        "devis détaillé"
+      ]
+    },
+    {
+      "href": "/pages/about",
+      "name": "À propos de Frontier Treks",
+      "note": "Notre bureau de Katmandou et notre approche",
+      "aliases": [
+        "Notre histoire à Katmandou",
+        "Boudha",
+        "Business As Mission",
+        "Katmandou",
+        "agence locale",
+        "Népal"
+      ]
+    },
+    {
+      "href": "/discover/team",
+      "name": "Notre équipe",
+      "note": "Rencontrer les guides à Katmandou",
+      "aliases": [
+        "Rencontrer les guides",
+        "Phurpu",
+        "Phurpu AB",
+        "Jenjen",
+        "Jenjen Lama",
+        "Dawa",
+        "Dawa Phinjo Bhote",
+        "guides",
+        "porteurs",
+        "Sherpa",
+        "Katmandou"
+      ]
+    },
+    {
+      "href": "/credentials",
+      "name": "Accréditations et licences",
+      "note": "Immatriculation, licences, affiliations et dossiers des guides",
+      "aliases": [
+        "immatriculation",
+        "licence",
+        "licences",
+        "OCR",
+        "DoT",
+        "TAAN",
+        "NMA",
+        "KEEP",
+        "HRA",
+        "IFMGA",
+        "NNMGA",
+        "PAN",
+        "VAT",
+        "documents légaux",
+        "vérification",
+        "UIAGM",
+        "NATHM",
+        "TVA",
+        "permis",
+        "guides"
+      ]
+    },
+    {
+      "href": "/policies",
+      "name": "Tarifs, réservation et politiques de sécurité",
+      "note": "Fourchettes en USD, acomptes, annulations, assurance et évacuation",
+      "aliases": [
+        "tarifs",
+        "prix",
+        "USD",
+        "acompte",
+        "paiement",
+        "annulation",
+        "remboursement",
+        "report",
+        "cession",
+        "assurance",
+        "évacuation",
+        "secours hélicoptère",
+        "retard Lukla",
+        "force majeure",
+        "délai de réponse",
+        "conditions",
+        "devis détaillé",
+        "budget"
+      ]
+    },
+    {
+      "href": "/discover/community",
+      "name": "Action communautaire",
+      "note": "Business As Mission et Reaching Himalayas Center",
+      "aliases": [
+        "Foi et projets locaux",
+        "RHC",
+        "Reaching Himalayas Center",
+        "Business As Mission",
+        "Bhotkhola",
+        "Linggam",
+        "fraternité",
+        "église",
+        "école",
+        "communauté"
+      ]
+    },
+    {
+      "href": "/discover/partnerships",
+      "name": "Partenariats",
+      "note": "Pour agences, clubs de randonnée et groupes",
+      "aliases": [
+        "Pour agences et groupes",
+        "club",
+        "DMC",
+        "fraternité",
+        "église",
+        "agence",
+        "école",
+        "groupe"
+      ]
+    },
+    {
+      "href": "/discover/beyond-nepal",
+      "name": "Au-delà du Népal",
+      "note": "Demandes pour l’Inde, le Tibet, le Bhoutan, le Pakistan et le Xinjiang",
+      "aliases": [
+        "Inde",
+        "Tibet",
+        "Bhoutan",
+        "Pakistan",
+        "Xinjiang",
+        "transfrontalier",
+        "Chine"
+      ]
+    },
+    {
+      "href": "/discover/planning-notes",
+      "name": "Séjours chez l’habitant et circuits",
+      "note": "Voyages sur mesure, Mardi Himal, Bhotkhola et safaris",
+      "aliases": [
+        "Concevoir un voyage sur mesure",
+        "Mardi Himal",
+        "Bhotkhola",
+        "safari",
+        "faune",
+        "chez l’habitant",
+        "vallée de Katmandou",
+        "randonnée à la journée",
+        "sur mesure",
+        "Katmandou"
+      ]
+    }
+  ],
+  "regionExtraAliases": {
+    "china": ["Xinjiang", "Pamir", "Kashgar", "Kachgar", "Muztagh Ata"],
+    "tibet": [
+      "Lhassa",
+      "CTMA",
+      "Kerung",
+      "Lhasa",
+      "Gyirong",
+      "plateau tibétain"
+    ],
+    "pakistan": ["Karakoram", "Baltoro", "Skardu", "Concordia", "K2"]
+  }
+}

@@ -1,0 +1,214 @@
+/* ==========================================================================
+   Script-Specific Typography & Multilingual Expansion Resilience
+   Loaded after site.css, field-guide.css, and journeys.css so script rules
+   always win over Latin display tracking and tight line-heights.
+   ========================================================================== */
+
+:lang(ar),
+[dir="rtl"] {
+  font-synthesis-style: none;
+}
+:lang(ar) *:not(.wordmark):not(.wordmark *),
+[dir="rtl"] *:not(.wordmark):not(.wordmark *) {
+  letter-spacing: 0 !important;
+}
+:lang(ar) body {
+  line-height: 1.75;
+}
+:lang(ar)
+  :is(
+    h1,
+    h2,
+    h3,
+    .hero-spotlight h2,
+    .region-cover h1,
+    .region-letter h2,
+    .directory-heading h2,
+    .route-search h2,
+    .value-pillar h3,
+    .process-steps h3,
+    .cred-card-head h3,
+    .policy-glance-card h3,
+    .policy-card h3,
+    .policy-band-card h3,
+    .panel-label
+  ) {
+  line-height: 1.32;
+}
+:lang(ar) .hero-copy :is(h1, h2, .hero-display) {
+  margin-inline-start: 0;
+  line-height: 1.24;
+}
+:lang(ar)
+  :is(
+    em,
+    i,
+    .field-voice,
+    .step-num,
+    .print-panel figcaption,
+    .directory-heading h2,
+    .regional-routes > h2,
+    .guide-question p,
+    .article-page .lede,
+    .story-lead p,
+    .itinerary aside .route-question
+  ) {
+  font-style: normal;
+  font-synthesis-style: none;
+}
+:lang(ar)
+  :is(
+    .place,
+    .eyebrow,
+    .card-region,
+    .cred-kicker,
+    .cred-vault-cat,
+    .policy-tag,
+    .policy-dl dt,
+    .policy-table thead th,
+    .mobile-drawer nav > div > span
+  ) {
+  text-transform: none;
+}
+
+:lang(zh) {
+  line-break: strict;
+  word-break: normal;
+  font-synthesis-style: none;
+}
+:lang(zh) body {
+  line-height: 1.78;
+}
+:lang(zh)
+  :is(
+    h1,
+    h2,
+    h3,
+    .hero-copy .hero-display,
+    .hero-spotlight h2,
+    .region-cover h1,
+    .region-letter h2,
+    .directory-heading h2,
+    .route-search h2,
+    .value-pillar h3,
+    .process-steps h3,
+    .cred-card-head h3,
+    .policy-glance-card h3,
+    .policy-card h3,
+    .policy-band-card h3,
+    .panel-label
+  ) {
+  line-height: 1.26;
+  letter-spacing: 0;
+  overflow-wrap: break-word;
+}
+:lang(zh)
+  :is(
+    .cta,
+    .primary-link,
+    .text-link,
+    .nav-list,
+    .finder-text > span:first-child,
+    .query label,
+    .print-tabs button,
+    .policy-price,
+    .policy-card h4,
+    [data-slot="dialog-title"]
+  ) {
+  letter-spacing: 0;
+}
+:lang(zh)
+  :is(
+    em,
+    i,
+    .field-voice,
+    .step-num,
+    .print-panel figcaption,
+    .directory-heading h2,
+    .regional-routes > h2,
+    .guide-question p,
+    .article-page .lede,
+    .story-lead p,
+    .itinerary aside .route-question
+  ) {
+  font-style: normal;
+  font-synthesis-style: none;
+  letter-spacing: 0;
+}
+:lang(zh)
+  :is(
+    .place,
+    .eyebrow,
+    .card-region,
+    .cred-kicker,
+    .cred-vault-cat,
+    .policy-tag,
+    .policy-dl dt,
+    .policy-table thead th,
+    .mobile-drawer nav > div > span
+  ) {
+  text-transform: none;
+  letter-spacing: 0.06em;
+}
+:lang(zh) .hero-copy .hero-display {
+  max-width: 11em;
+  line-height: 1.2;
+  letter-spacing: 0;
+}
+:lang(zh) .footer-invite h2 em {
+  white-space: nowrap;
+}
+:lang(zh) :is(.hero-promise, .value-intro > p, .base-story p) {
+  max-width: 32em;
+  text-wrap: pretty;
+}
+:lang(zh) :is(.field-voice, h2 em, .hero-copy .hero-display em) {
+  font-weight: 500;
+}
+:lang(zh)
+  :is(
+    .base-story h2,
+    .featured .section-heading h2,
+    .value-intro h2,
+    .process-head h2,
+    .cred-hero h1
+  ) {
+  max-width: 14em;
+}
+
+:lang(ru)
+  :is(
+    h1,
+    h2,
+    h3,
+    .hero-spotlight h2,
+    .region-letter h2,
+    .directory-heading h2,
+    .route-search h2
+  ) {
+  line-height: 1.18;
+}
+:lang(ru) .hero-copy .hero-display {
+  max-width: 17ch;
+}
+:is(:lang(de), :lang(fi), :lang(da), :lang(sv), :lang(ru)) :is(h1, h2) {
+  hyphens: manual;
+  overflow-wrap: break-word;
+}
+:is(:lang(de), :lang(fi), :lang(da), :lang(sv), :lang(ru))
+  :is(
+    h3,
+    .trip-card h3,
+    .policy-card h3,
+    .cred-card h3,
+    .policy-band-card h3,
+    .policy-glance-card h3
+  ) {
+  hyphens: auto;
+  overflow-wrap: break-word;
+}
+@media (max-width: 380px) {
+  :is(:lang(de), :lang(fi), :lang(da), :lang(sv), :lang(ru)) :is(h1, h2) {
+    hyphens: auto;
+  }
+}

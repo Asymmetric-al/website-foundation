@@ -1,4 +1,4 @@
-import type { Trip } from "./trip-model.ts";
+import type { RawTrip } from "./trip-model.ts";
 
 // Only share examples where each operator listing names the same costs.
 const basicExtras = [
@@ -46,7 +46,7 @@ const langtangCosts = [
   "Trekking and park fees",
 ];
 
-export const treks: Trip[] = [
+export const treks: RawTrip[] = [
   {
     slug: "everest-base-camp",
     name: "Everest Base Camp",

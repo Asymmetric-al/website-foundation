@@ -1,0 +1,1773 @@
+{
+  "everest-base-camp": {
+    "name": "Acampamento-Base do Everest",
+    "landmark": "Acampamento-Base do Everest, Khumbu",
+    "elevationFeature": "Kala Patthar",
+    "angle": "Trilha clássica em lodges · Tengboche e Kala Patthar",
+    "summary": "Siga os vales do Dudh Koshi e do Imja Khola pelo Parque Nacional de Sagarmatha, reconhecido pela UNESCO, até a margem da Geleira do Khumbu. O acampamento-base fica logo ao lado do gelo, enquanto o amplo panorama do Everest se revela na subida a Kala Patthar.",
+    "stages": [
+      [
+        "De Lukla a Namche Bazaar",
+        "Cruze pontes suspensas altas sobre o Dudh Koshi antes de subir até Namche Bazaar, a cidade comercial sherpa em formato de anfiteatro onde acontece sua primeira pausa de aclimatação."
+      ],
+      [
+        "Tengboche e Dingboche",
+        "Suba até o mosteiro de Tengboche sob o Ama Dablam e siga o Imja Khola acima da linha das árvores até os campos cercados de pedra de Dingboche para um segundo dia de descanso."
+      ],
+      [
+        "Geleira do Khumbu e Kala Patthar",
+        "Acompanhe o Lobuche Khola ao longo do gelo cinzento e fraturado da Geleira do Khumbu até o Acampamento-Base do Everest, com uma subida matinal separada saindo de Gorak Shep até Kala Patthar para a vista clássica do cume."
+      ]
+    ],
+    "preparation": "Marcamos noites de aclimatação em Namche e Dingboche no seu cronograma diário e planejamos margem em Katmandu em torno dos voos a Lukla, sensíveis ao clima (frequentemente operados via Manthali/Ramechhap nas altas temporadas).",
+    "includes": [
+      "Voos de ida e volta a Lukla",
+      "Duas noites em Katmandu com café da manhã",
+      "Lodges e refeições durante o trekking"
+    ],
+    "excludes": [
+      "Voos internacionais e visto do Nepal",
+      "Seguro pessoal e equipamento de caminhada",
+      "Almoço e jantar em Katmandu",
+      "Gorjetas da equipe"
+    ],
+    "question": "Como vocês dividem a caminhada de Namche até o acampamento-base, e há tempo para subir Kala Patthar?",
+    "caveat": "Os cronogramas de referência variam conforme a chegada em Katmandu e os dias de margem de voo — confirmamos as datas exatas dia a dia e os detalhes de permissões e carregadores por escrito antes de você comprar voos internacionais."
+  },
+  "annapurna-base-camp": {
+    "name": "Acampamento-Base do Annapurna",
+    "landmark": "Acampamento-Base do Annapurna",
+    "elevationFeature": "Acampamento-Base do Annapurna",
+    "angle": "Trilha em lodges até a bacia glacial do Santuário",
+    "summary": "Das encostas em terraços acima de Pokhara, dentro da Área de Conservação do Annapurna, siga o Modi Khola pelo território Gurung e Magar até uma bacia glacial de 360 graus sob a imensa face sul do Annapurna I.",
+    "stages": [
+      [
+        "Ghorepani e Tadapani",
+        "Percorra encostas em terraços e cristas cobertas de musgo e rododendros a partir do lado de Pokhara, abrindo vistas do Annapurna Sul e do Hiunchuli em Tadapani."
+      ],
+      [
+        "Pelo desfiladeiro do Modi Khola",
+        "Do vilarejo de pedra de Chhomrong, desça e suba as famosas escadarias de pedra pelo desfiladeiro do rio, onde a floresta de bambu dá lugar a um vale alpino aberto."
+      ],
+      [
+        "Dentro do Santuário do Annapurna",
+        "Caminhe além do Acampamento-Base do Machhapuchhre até o anfiteatro cercado de neve sob o Annapurna I. Olhar para trás na volta oferece um ângulo marcante dos picos gêmeos em rabo de peixe do Machhapuchhre."
+      ]
+    ],
+    "preparation": "Espere escadarias constantes de pedra nas cristas baixas e no desfiladeiro. Esta rota de 12 dias passa por Ghorepani; se você quiser uma subida dedicada ao nascer do sol em Poon Hill, compare com nossa versão de 13 dias.",
+    "includes": [
+      "Hospedagem em lodges e refeições na trilha",
+      "Guias e apoio de carregadores",
+      "Permissões de trekking"
+    ],
+    "excludes": [
+      "Voos internacionais e visto do Nepal",
+      "Seguro pessoal e equipamento de caminhada",
+      "Almoço e jantar em Katmandu e Pokhara",
+      "Gorjetas da equipe"
+    ],
+    "question": "Quantas noites passaríamos dentro do santuário, e onde começa a caminhada?",
+    "caveat": "Os traslados Katmandu–Pokhara podem ser organizados por estrada ou voo doméstico — confirmamos qual opção o seu orçamento por escrito cobre."
+  },
+  "manaslu-circuit": {
+    "name": "Circuito do Manaslu",
+    "landmark": "Samagaon",
+    "elevationFeature": "Larkya La",
+    "angle": "Circuito de passo em área restrita mais tranquilo · lodges",
+    "summary": "Percorra o impressionante desfiladeiro do Budhi Gandaki pela Área de Conservação do Manaslu até os vilarejos Nubri de influência tibetana e cruze o Larkya La sob a sombra do Manaslu rumo ao amplo vale do Marsyangdi.",
+    "stages": [
+      [
+        "Ao longo do Budhi Gandaki",
+        "Pontes suspensas e trilhas talhadas no paredão acompanham o rio passando por cachoeiras, contrafortes Gurung e as ruas calçadas de pedra de Jagat."
+      ],
+      [
+        "De Lho a Samdo",
+        "Mosteiros no alto das colinas marcam a entrada na cultura Nubri. Em Samagaon, a monumental face nordeste e a geleira do Manaslu erguem-se sobre os telhados antes de pastagens abertas levarem a Samdo."
+      ],
+      [
+        "Pelo Larkya La",
+        "Atravesse morena glacial pelo Larkya La até o amplo anfiteatro de Bimthang e desça por florestas de rododendros rumo ao vale do Marsyangdi e à Área de Conservação do Annapurna."
+      ]
+    ],
+    "preparation": "Manaslu exige Permissão de Área Restrita e guia licenciado providenciados pelo nosso escritório em Katmandu. Prepare-se para um longo dia de travessia entre Dharmashala e Bimthang — informamos desde o início as horas de caminhada e os pontos de embarque rodoviário.",
+    "includes": [
+      "Permissões especiais e de área de conservação",
+      "Guias e apoio de carregadores",
+      "Refeições durante o trekking"
+    ],
+    "excludes": [
+      "Voos internacionais e visto do Nepal",
+      "Seguro pessoal e equipamento de caminhada",
+      "Almoço e jantar em Katmandu"
+    ],
+    "question": "Onde ficaríamos antes do Larkya La, e quanto tempo dura o dia da travessia?",
+    "caveat": "Confirmamos exatamente os vilarejos de pernoite de ambos os lados do Larkya La e se o veículo de saída encontra o grupo em Dharapani ou Besisahar."
+  },
+  "gokyo-lakes": {
+    "name": "Lagos de Gokyo e Everest",
+    "landmark": "Lagos de Gokyo",
+    "elevationFeature": "Kala Patthar",
+    "angle": "Lagos turquesa Ramsar, passo Cho La e EBC",
+    "summary": "Siga a bifurcação oeste, mais tranquila, acima de Namche Bazaar até os lagos glaciais de Gokyo, protegidos pela Convenção de Ramsar, e cruze o passo glacial Cho La para alcançar o alto Khumbu rumo ao Acampamento-Base do Everest e a Kala Patthar.",
+    "stages": [
+      [
+        "A bifurcação oeste em Namche",
+        "Siga o Dudh Koshi para o norte por Dole e Machhermo enquanto a imponente parede do Cho Oyu desponta na cabeceira do vale."
+      ],
+      [
+        "Os lagos glaciais de Gokyo",
+        "Seis lagos turquesa repousam ao lado dos detritos da Geleira Ngozumpa — a maior geleira do Nepal — com lodges à beira d’água sob a crista panorâmica de Gokyo Ri."
+      ],
+      [
+        "Pelo Cho La até o Khumbu",
+        "Cruze o rochoso e glacial passo Cho La rumo ao alto Khumbu, reencontrando a trilha por Lobuche até Gorak Shep para o Acampamento-Base do Everest e o mirante de Kala Patthar."
+      ]
+    ],
+    "preparation": "O Cho La envolve trechos íngremes de rocha e neve ou gelo sazonais, onde microcrampons costumam ser muito úteis. Confirmamos as paradas de pernoite de cada lado do passo, se haverá lodges ou barracas em Gokyo e o tempo previsto tanto para Gokyo Ri quanto para Kala Patthar.",
+    "includes": [
+      "Voos de ida e volta a Lukla",
+      "Guias, carregadores e refeições na trilha",
+      "Taxas de trekking e de parque"
+    ],
+    "excludes": [
+      "Voos internacionais e visto do Nepal",
+      "Seguro pessoal e equipamento de caminhada",
+      "Almoço e jantar em Katmandu",
+      "Gorjetas da equipe"
+    ],
+    "question": "Quantos dias extras a rota por Gokyo e Cho La acrescenta à caminhada ao acampamento-base?",
+    "caveat": "Confirmamos por escrito se as subidas a Gokyo Ri e a Kala Patthar estão ambas programadas, além dos dias de margem para voos a Lukla."
+  },
+  "upper-mustang": {
+    "name": "Upper Mustang",
+    "landmark": "Lo Manthang",
+    "elevationFeature": "Chogo La (Marang La)",
+    "angle": "Cidade murada de Lo Manthang na sombra de chuva · RAP",
+    "summary": "Caminhe ao norte dos pomares de maçã do Kali Gandaki rumo à sombra de chuva do Annapurna e do Dhaulagiri — passando por vilarejos Loba, falésias ocre esculpidas pelo vento e antigas cavernas suspensas até a cidade murada de Lo Manthang.",
+    "stages": [
+      [
+        "O leito do rio Kali Gandaki",
+        "Siga o amplo vale de cascalho ao norte de Jomsom até Kagbeni, onde vielas de tijolo cru e um mosteiro vermelho marcam a entrada da área restrita."
+      ],
+      [
+        "Falésias vermelhas e cristas altas",
+        "Entre em território árido trans-himalaio onde passos marcados por totens de pedra ligam oásis verdes irrigados em Ghami, Tsarang e nas falésias ferruginosas de Drakmar."
+      ],
+      [
+        "Lo Manthang",
+        "Explore a cidade medieval de muralhas de terra — na Lista Indicativa do Patrimônio Mundial da UNESCO no Nepal — e seus mosteiros Sakya centenários, seguindo as orientações locais antes de entrar ou fotografar os interiores."
+      ]
+    ],
+    "preparation": "Upper Mustang exige Permissão de Área Restrita e guia licenciado organizados em Katmandu, e seu clima em sombra de chuva o torna viável mesmo durante a monção de verão. Como estradas já chegam a Lo Manthang, traçamos trilhas a pé mais silenciosas em torno de Ghami, Tsarang e Drakmar.",
+    "includes": [
+      "Voo de Jomsom para Pokhara",
+      "Hospedagem em lodges e refeições na trilha",
+      "Permissões especiais, guias e apoio de carregadores"
+    ],
+    "excludes": [
+      "Voos internacionais e visto do Nepal",
+      "Seguro pessoal e equipamento de caminhada",
+      "Almoço e jantar em Katmandu e Pokhara",
+      "Gorjetas da equipe"
+    ],
+    "question": "Quais trechos até Lo Manthang são feitos a pé, e como são providenciadas as permissões?",
+    "caveat": "Chogo La / Marang La (~4.230–4.280 m) é o passo mais alto no circuito a pé Lo Manthang–Ghar Gompa–Drakmar, enquanto o Nyi La na ida fica em torno de 4.010 m e Lo Manthang situa-se perto de 3.806–3.840 m. As travessias exatas dependem da combinação de caminhada e jipe; enviamos um plano datado dia a dia confirmando as noites em Lo Manthang e se ambos os voos de Jomsom estão incluídos."
+  },
+  "annapurna-circuit": {
+    "name": "Circuito do Annapurna",
+    "landmark": "Thorong La",
+    "elevationFeature": "Thorong La",
+    "angle": "Clássico completo de passo do Marsyangdi ao Kali Gandaki",
+    "summary": "Contorne o maciço do Annapurna, das cachoeiras subtropicais do Marsyangdi por pinheirais e vilarejos de pedra Manangi até cruzar o Thorong La (5.416 m) rumo ao árido Mustang e ao profundo Desfiladeiro do Kali Gandaki.",
+    "stages": [
+      [
+        "Subindo o Vale do Marsyangdi",
+        "Suba passando por lavouras em terraços e cachoeiras além de Chame até os bosques de pinheiro-azul e as trilhas da rota alta em torno de Pisang."
+      ],
+      [
+        "Manang e aclimatação",
+        "Faça pausa nos vilarejos de pedra de Manang sob o lago glacial de Gangapurna antes de subir por prados alpinos abertos em direção a Yak Kharka."
+      ],
+      [
+        "Pelo Thorong La até Muktinath",
+        "Atravesse o Thorong La em uma saída matinal bem cedo, descendo pelas colinas áridas acima dos santuários hindus e budistas de Muktinath e do vale do Kali Gandaki."
+      ],
+      [
+        "De Marpha aos contrafortes",
+        "O desfecho completo a pé de 20 dias prossegue por Marpha e seus pomares Thakali, fontes termais de Tatopani, Ghorepani e Poon Hill rumo a Pokhara."
+      ]
+    ],
+    "preparation": "Como estradas hoje acompanham trechos de ambos os vales, priorizamos trilhas altas mais calmas onde disponíveis e comparamos este desfecho completo de 20 dias com opções mais curtas saindo de Jomsom conforme seu tempo.",
+    "includes": [
+      "Permissão da área de conservação",
+      "Guias, carregadores e refeições na trilha",
+      "Café da manhã nas estadias de hotel em Katmandu e Pokhara"
+    ],
+    "excludes": [
+      "Voos internacionais e visto do Nepal",
+      "Seguro pessoal e equipamento de caminhada",
+      "Almoço e jantar em Katmandu",
+      "Gorjetas da equipe"
+    ],
+    "question": "Onde entramos na trilha, e quanto tempo fica reservado antes do Thorong La?",
+    "caveat": "Confirmamos por escrito se sua viagem termina a pé por Tatopani e Poon Hill ou se encerra antes com traslado terrestre ou voo a partir de Jomsom."
+  },
+  "langtang-valley": {
+    "name": "Vale de Langtang",
+    "landmark": "Kyanjin Gompa",
+    "elevationFeature": "Tserko Ri",
+    "angle": "Sem voos domésticos · vale Tamang e Kyanjin",
+    "summary": "Alcançada diretamente por estrada ao norte de Katmandu dentro do Parque Nacional de Langtang, esta caminhada em lodges de 10 dias sobe desfiladeiros florestados até vilarejos Tamang reconstruídos, pastagens de iaques e as geleiras suspensas do Langtang Lirung.",
+    "stages": [
+      [
+        "Syabrubesi e o desfiladeiro do rio",
+        "Siga por estrada de Katmandu até Syabrubesi e entre no vale a pé acompanhando o Langtang Khola sob florestas de carvalhos, bordos e rododendros."
+      ],
+      [
+        "Vilarejo de Langtang",
+        "As árvores rareiam acima do rio enquanto o vale se abre entre muros mani esculpidos e povoados Tamang de pedra reconstruídos."
+      ],
+      [
+        "Kyanjin Gompa",
+        "Chegue ao mosteiro de Kyanjin, à histórica queijaria de iaque e às pastagens alpinas sob o Langtang Lirung (7.227 m) para caminhadas de um dia antes de refazer o vale."
+      ]
+    ],
+    "preparation": "Sem exigir voos de montanha, Langtang é uma jornada ideal de 10 dias no Nepal. Incluímos um dia de exploração em Kyanjin para subir em direção a Kyanjin Ri ou Tserko Ri — avise se desejar uma manhã extra por lá.",
+    "includes": [
+      "Três noites em Katmandu com café da manhã",
+      "Guias, carregadores e refeições na trilha",
+      "Taxas de trekking e de parque"
+    ],
+    "excludes": [
+      "Voos internacionais e visto do Nepal",
+      "Seguro pessoal e equipamento de caminhada",
+      "Almoço e jantar em Katmandu",
+      "Gorjetas da equipe"
+    ],
+    "question": "Poderíamos passar um dia extra caminhando a partir de Kyanjin, e quanto isso acrescentaria ao custo?",
+    "caveat": "O mirante principal de pedra do Tserko Ri fica perto de 4.985 m (com levantamentos da crista superior citando até 5.033 m), enquanto a crista mais curta de Kyanjin Ri acima de Kyanjin Gompa (~3.870 m) chega a ~4.773 m. O ponto exato de retorno no Dia 6 depende do ritmo e do clima; confirmamos lodges na trilha e noites de hotel em Katmandu por escrito."
+  },
+  "poon-hill": {
+    "name": "Poon Hill",
+    "landmark": "Poon Hill",
+    "elevationFeature": "Poon Hill",
+    "angle": "Lodges acessíveis nos contrafortes e crista ao nascer do sol",
+    "summary": "Uma gratificante caminhada em lodges em menor altitude por vilarejos de pedra Magar e Gurung e antigas florestas de rododendros — culminando com a primeira luz do dia iluminando o Dhaulagiri I, o Annapurna Sul e o Machhapuchhre a partir de Poon Hill.",
+    "stages": [
+      [
+        "De Pokhara aos contrafortes",
+        "Deixe o Lago Phewa para trás rumo a encostas em terraços e às famosas escadarias de pedra que sobem pelo vilarejo Magar de Ulleri."
+      ],
+      [
+        "Ghorepani",
+        "Percorra bosques musgosos de rododendros — tomados por flores vermelhas e rosadas na primavera — até os lodges abrigados logo abaixo da crista."
+      ],
+      [
+        "Poon Hill e Ghandruk",
+        "Suba cedo até o mirante de 3.210 m para vistas amplas do Dhaulagiri e dos Annapurnas e depois caminhe pela floresta até os pátios Gurung com telhados de ardósia de Ghandruk."
+      ]
+    ],
+    "preparation": "Dez dias deixam espaço tranquilo para Katmandu e Pokhara junto com a trilha. Embora as altitudes sejam bem menores do que nos trekkings de passos altos, as escadarias de pedra até Ulleri e na descida para Ghandruk tornam bastões de caminhada e ritmo constante muito bem-vindos.",
+    "includes": [
+      "Hospedagem em lodges e refeições na trilha",
+      "Guias e apoio de carregadores",
+      "Permissões de trekking"
+    ],
+    "excludes": [
+      "Voos internacionais e visto do Nepal",
+      "Seguro pessoal e equipamento de caminhada",
+      "Almoço e jantar em Katmandu e Pokhara",
+      "Gorjetas da equipe"
+    ],
+    "question": "Onde pernoitamos antes da caminhada ao nascer do sol, e a que horas saímos de Ghorepani?",
+    "caveat": "Confirmamos seus traslados rodoviários ou aéreos entre Katmandu e Pokhara, o acesso ao início da trilha e os lodges de pernoite em Ghorepani e Ghandruk."
+  },
+  "three-passes": {
+    "name": "Três Passos do Everest",
+    "landmark": "Kongma La",
+    "elevationFeature": "Kala Patthar",
+    "angle": "Circuito completo do Khumbu · Kongma La, Cho La e Renjo La",
+    "summary": "O circuito completo em alta altitude pelos quatro vales superiores do Khumbu, dentro do Parque Nacional de Sagarmatha — ligando Chhukung, o Acampamento-Base do Everest, Kala Patthar, os lagos Ramsar de Gokyo e Thame por três passos acima de 5.300 metros.",
+    "stages": [
+      [
+        "Kongma La",
+        "Além de Dingboche, siga para leste até as pastagens cercadas de Chhukung antes de subir por morena íngreme pelo Kongma La (~5.535 m) até Lobuche e a Geleira do Khumbu."
+      ],
+      [
+        "Acampamento-base e Cho La",
+        "A partir de Gorak Shep, visite o Acampamento-Base do Everest e Kala Patthar e siga para oeste pelo passo glacial Cho La (~5.420 m) descendo até os lagos turquesa de Gokyo."
+      ],
+      [
+        "Gokyo Ri e Renjo La",
+        "Suba Gokyo Ri para amplas vistas do Everest e do Cho Oyu e cruze o Renjo La (~5.360 m) rumo ao tranquilo vale sherpa de Thame e de volta a Namche."
+      ]
+    ],
+    "preparation": "Três travessias consecutivas acima de 5.300 m exigem forte resistência de vários dias em montanha e conforto em jornadas longas em altitude. Compartilhe sua experiência prévia em altitude para montarmos dias de descanso bem posicionados e alternativas pelos vales.",
+    "includes": [
+      "Voos de ida e volta a Lukla",
+      "Guias, carregadores e refeições na trilha",
+      "Taxas de trekking e de parque"
+    ],
+    "excludes": [
+      "Voos internacionais e visto do Nepal",
+      "Seguro pessoal e equipamento de caminhada",
+      "Almoço e jantar em Katmandu",
+      "Gorjetas da equipe"
+    ],
+    "question": "Em que sentido percorreríamos os três passos, e o que acontece se não for possível cruzar um deles?",
+    "caveat": "Clima ou neve podem fechar qualquer passo alto — confirmamos o sentido do circuito, os dias de descanso, desvios pelos vales e dias de margem para Lukla no seu plano por escrito."
+  },
+  "vip-everest-base-camp": {
+    "name": "Acampamento-Base VIP do Everest",
+    "landmark": "Gorak Shep",
+    "elevationFeature": "Kala Patthar",
+    "angle": "Subida a pé até EBC · retorno compartilhado de helicóptero",
+    "summary": "Percorra a trilha clássica do Khumbu por Namche Bazaar, Tengboche e Dingboche até o Acampamento-Base do Everest e Kala Patthar, economizando vários dias de descida com um voo compartilhado de helicóptero previsto de volta a Lukla.",
+    "stages": [
+      [
+        "A subida pelo Khumbu",
+        "Siga o Dudh Koshi e o Imja Khola por Phakding, Namche Bazaar e Tengboche, fazendo pausa em Dingboche antes de subir rumo a Lobuche."
+      ],
+      [
+        "Acampamento-base e Kala Patthar",
+        "Chegue a Gorak Shep para caminhar junto à Geleira do Khumbu até o Acampamento-Base do Everest, seguido de subida ao amanhecer até Kala Patthar."
+      ],
+      [
+        "Retorno de helicóptero a Lukla",
+        "Desça em direção a Pheriche — ponto previsto de embarque do helicóptero compartilhado de volta a Lukla — antes de seguir para Katmandu."
+      ]
+    ],
+    "preparation": "Compare o cronograma de aclimatação mais compacto com nosso trekking clássico do Everest de 15 dias. Confirmamos o padrão dos quartos, o que o helicóptero compartilhado cobre e o plano alternativo de retorno a pé caso o clima de montanha impeça os voos.",
+    "includes": [
+      "Helicóptero compartilhado de Pheriche a Lukla",
+      "Quarto compartilhado em hotel em Katmandu com café da manhã",
+      "Refeições na trilha e permissões"
+    ],
+    "excludes": [
+      "Voos internacionais e visto do Nepal",
+      "Seguro pessoal e equipamento de caminhada",
+      "Almoço e jantar em Katmandu",
+      "Gorjetas da equipe"
+    ],
+    "question": "Onde o helicóptero compartilhado nos busca, e qual é a alternativa caso ele não possa voar?",
+    "caveat": "Operações de helicóptero no Khumbu dependem de clima, limites de carga útil e normas da aviação civil — confirmamos o horário de Kala Patthar, o ponto de embarque e os detalhes do voo Lukla–Katmandu por escrito."
+  },
+  "annapurna-base-camp-via-poon-hill": {
+    "name": "Acampamento-Base do Annapurna via Poon Hill",
+    "landmark": "Ghorepani",
+    "elevationFeature": "Acampamento-Base do Annapurna",
+    "angle": "Combina nascer do sol em Poon Hill e a bacia do Santuário",
+    "summary": "Conheça o maciço do Annapurna por dois ângulos: primeiro da crista de Poon Hill (3.210 m) ao nascer do sol e depois no interior do anfiteatro glacial do Acampamento-Base do Annapurna, encerrando pelas fontes termais de Jhinu Danda.",
+    "stages": [
+      [
+        "Ghorepani e Poon Hill",
+        "Suba as escadarias de pedra de Tikhedhunga a Ghorepani, acorde cedo para o nascer do sol em Poon Hill e siga por cristas florestadas até Tadapani."
+      ],
+      [
+        "Rumo ao Santuário",
+        "Passe por Chhomrong e acompanhe o Modi Khola por Dovan até o Acampamento-Base do Machhapuchhre antes de subir ao Acampamento-Base do Annapurna."
+      ],
+      [
+        "Bamboo e Jhinu Danda",
+        "Refaça o vale fluvial verdejante por Bamboo até as fontes termais naturais à beira do rio em Jhinu Danda e o traslado rodoviário de volta a Pokhara."
+      ]
+    ],
+    "preparation": "A subida ao amanhecer seguida pela caminhada ondulada em floresta até Tadapani torna o quarto dia uma jornada cheia. Informe sua data de chegada a Katmandu para confirmarmos as noites de hotel antes da trilha e os traslados a Pokhara.",
+    "includes": [
+      "Hospedagem em lodges e refeições na trilha",
+      "Guias e apoio de carregadores",
+      "Permissões de trekking"
+    ],
+    "excludes": [
+      "Voos internacionais e visto do Nepal",
+      "Seguro pessoal e equipamento de caminhada",
+      "Almoço e jantar em Katmandu e Pokhara",
+      "Gorjetas da equipe"
+    ],
+    "question": "Onde pernoitamos após a caminhada ao nascer do sol em Poon Hill, e dormimos nos dois acampamentos-base?",
+    "caveat": "Confirmamos sua noite de chegada em Katmandu e se os trechos Katmandu–Pokhara serão por estrada ou voo doméstico no orçamento por escrito."
+  },
+  "nar-phu-valley": {
+    "name": "Vale de Nar Phu",
+    "landmark": "Kang La",
+    "elevationFeature": "Thorong La",
+    "angle": "Vales medievais em área restrita · Kang La e Thorong La",
+    "summary": "Desvie do Circuito do Annapurna em Koto rumo aos cânions trans-himalaios restritos de Phu e Nar — antigos vilarejos de pedra com influência tibetana — antes de cruzar o Kang La e o Thorong La rumo a Mustang.",
+    "stages": [
+      [
+        "De Koto a Phu",
+        "Deixe a trilha principal do Marsyangdi por trilhas íngremes de cânion passando por Meta até Phu (~4.080 m), com um dia de aclimatação para visitar o histórico mosteiro de Tashi Lhakhang."
+      ],
+      [
+        "Nar e Kang La",
+        "Faça pausa no compacto vilarejo de pedra de Nar antes de atravessar o alto e panorâmico Kang La (~5.320 m) descendo até Ngawal e a trilha principal para Manang."
+      ],
+      [
+        "Do Thorong La a Jomsom",
+        "Siga além de Yak Kharka e Thorong Phedi pelo Thorong La (5.416 m) até Muktinath e desça o Kali Gandaki rumo a Jomsom."
+      ]
+    ],
+    "preparation": "Exige tanto a permissão ACAP quanto a Permissão de Área Restrita (RAP) com guia licenciado. Espere lodges básicos ou pernoite misto em acampamento em Nar e Phu e dois dias exigentes de passos acima de 5.300 m+.",
+    "includes": [
+      "Equipamento de acampamento",
+      "Hospedagem em lodges e refeições na trilha",
+      "Guias, carregadores e permissões"
+    ],
+    "excludes": [
+      "Voos internacionais e visto do Nepal",
+      "Seguro pessoal e equipamento de caminhada",
+      "Almoço e jantar em Katmandu e Pokhara",
+      "Gorjetas da equipe"
+    ],
+    "question": "Quanto tempo passamos em Phu e Nar antes do Kang La, e esta rota também cruza o Thorong La?",
+    "caveat": "Confirmamos exatamente quais noites são em lodges e quais são em acampamento em Nar e Phu, os traslados até a estrada e quais trechos aéreos Pokhara–Jomsom estão cobertos no seu orçamento."
+  },
+  "abc-via-nar-phu-valley": {
+    "name": "Vale de Nar Phu via Chame",
+    "landmark": "Nar Phedi",
+    "elevationFeature": "Kang La",
+    "angle": "Circuito restrito de Nar e Phu com retorno via Chame",
+    "summary": "Um circuito mais tranquilo em área restrita focado nos vilarejos medievais de Phu e Nar — subindo de Koto via Khyang, parando no mosteiro de Nar Phedi, cruzando o Kang La em direção a Ngawal e descendo o Marsyangdi de volta por Chame.",
+    "stages": [
+      [
+        "Ao longo do Marsyangdi",
+        "Comece perto de Besisahar e suba o desfiladeiro florestado por Chamje e Bagarchhap até o posto de controle da área restrita em Koto."
+      ],
+      [
+        "Phu e Nar Phedi",
+        "Siga o cânion estreito via Khyang até Phu e visite a parada no mosteiro encravado no paredão em Nar Phedi, entre Phu e Nar."
+      ],
+      [
+        "Kang La e retorno via Chame",
+        "Atravesse o Kang La rumo a Ngawal e desça de volta por Chame e Tal até a estrada em Besisahar, em vez de prosseguir pelo Thorong La."
+      ]
+    ],
+    "preparation": "Exige Permissão de Área Restrita de Nar Phu e guia licenciado. Se o seu objetivo principal for caminhar até o Acampamento-Base do Annapurna (Santuário), compare nossas rotas dedicadas ao Acampamento-Base do Annapurna — ou pergunte como combinar os dois.",
+    "includes": [
+      "Hospedagem em lodges e refeições na trilha",
+      "Guias e apoio de carregadores",
+      "Permissões de trekking"
+    ],
+    "excludes": [
+      "Voos internacionais e visto do Nepal",
+      "Seguro pessoal e equipamento de caminhada",
+      "Almoço e jantar em Katmandu e Pokhara",
+      "Gorjetas da equipe"
+    ],
+    "question": "Este circuito de Nar Phu retorna diretamente por Chame, ou pode ser combinado com uma extensão ao Santuário do Annapurna?",
+    "caveat": "Este circuito a pé cruza o Kang La de Manang (~5.306–5.320 m, distinto do Kang La de Dolpo) e retorna via Chame sem visitar o Acampamento-Base do Annapurna. Enviamos um mapa verificado de etapas com altitudes de passos e traslados rodoviários antes da reserva."
+  },
+  "lower-mustang": {
+    "name": "Lower Mustang",
+    "landmark": "Muktinath",
+    "elevationFeature": "Muktinath",
+    "angle": "Pomares Thakali, Kagbeni e Muktinath · sem RAP",
+    "summary": "Vivencie as marcantes paisagens trans-himalaias do baixo Kali Gandaki sem precisar da permissão restrita de Upper Mustang — ligando a vila caiada Thakali de Marpha, a medieval Kagbeni e os santuários sagrados de Muktinath sob o Nilgiri e o Dhaulagiri.",
+    "stages": [
+      [
+        "Marpha e Kagbeni",
+        "Parta de Jomsom visitando os pomares de maçã e ruelas de pedra de Marpha e siga o vale de cascalho ao norte até o mosteiro Sakya vermelho de Kagbeni, no encontro do Kali Gandaki com o Jhong Khola."
+      ],
+      [
+        "Jharkot e Muktinath",
+        "Suba para leste passando por Jharkot até os bosques de álamos, templos e 108 bicas de água de Muktinath — venerado por hindus e budistas — com um dia sem pressa para explorar antes de voltar a Jomsom."
+      ]
+    ],
+    "preparation": "Lower Mustang fica dentro da Área de Conservação do Annapurna e é acessível até em meias-estações ou janelas mais secas de verão. Como há estradas no fundo do vale, pergunte como encaixamos trilhas mais calmas entre vilarejos nos seus dias.",
+    "includes": [
+      "Voo de Jomsom para Pokhara",
+      "Hospedagem em lodges e refeições na trilha",
+      "Permissão de área de conservação, guias e apoio de carregadores"
+    ],
+    "excludes": [
+      "Voos internacionais e visto do Nepal",
+      "Seguro pessoal e equipamento de caminhada",
+      "Almoço e jantar em Katmandu e Pokhara",
+      "Gorjetas da equipe"
+    ],
+    "question": "Quanto tempo fica reservado para Muktinath, e quais voos via Pokhara entram no orçamento?",
+    "caveat": "O complexo do templo de Muktinath fica perto de 3.760–3.800 m (com o vilarejo de Ranipauwa logo abaixo, a ~3.710 m). Confirmamos por escrito o ponto exato de início (chegada aérea em Jomsom vs. terrestre via Nayapul), trilhas de vilarejo fora da estrada e quais voos de Pokhara estão incluídos."
+  },
+  "manaslu-tsum-valley": {
+    "name": "Manaslu e Vale de Tsum",
+    "landmark": "Mu Gompa",
+    "elevationFeature": "Larkya La",
+    "angle": "Mosteiros sagrados de Tsum + Circuito completo do Manaslu",
+    "summary": "Desvie para leste após Philim rumo ao oculto Vale de Tsum, de cultura budista tibetana — onde comunidades Tsumba mantêm um voto centenário de não violência — antes de retomar o Circuito completo do Manaslu pelo Larkya La.",
+    "stages": [
+      [
+        "Entrando no Vale de Tsum",
+        "Deixe os terraços de arroz do baixo Budhi Gandaki e suba por campos de cevada, trigo-sarraceno e painço até Chumling, prosseguindo por Nile até o alto mosteiro de Mu Gompa."
+      ],
+      [
+        "Rachen Gompa e Ganesh Himal",
+        "Visite Rachen Gompa e o mosteiro elevado de Gumba Lungdang, com caminhada opcional de um dia em direção ao Acampamento-Base do Ganesh Himal antes de sair novamente por Lokpa."
+      ],
+      [
+        "Retomando Manaslu e Larkya La",
+        "Siga a trilha principal de Nubri por Lho e Samagaon sob a face nordeste do Manaslu e cruze o Larkya La descendo em direção a Bimthang."
+      ]
+    ],
+    "preparation": "Esta rota estendida exige as Permissões de Área Restrita do Manaslu e do Vale de Tsum, além das permissões MCAP e ACAP. Compare a inclusão de refeições e o esquema de guia/carregador com nosso Circuito do Manaslu de 17 dias para conhecer o custo total desde o início.",
+    "includes": [
+      "Hospedagem em lodges",
+      "Serviço combinado de guia e carregador",
+      "Permissões de trekking"
+    ],
+    "excludes": [
+      "Refeições na trilha",
+      "Noites extras em Katmandu",
+      "Seguro pessoal e excesso de bagagem"
+    ],
+    "question": "A rota mais longa do Manaslu inclui tanto o Vale de Tsum quanto a caminhada ao Acampamento-Base do Ganesh Himal, e quanto devemos prever para refeições?",
+    "caveat": "Considere a possibilidade de um 22º dia dependendo dos pontos de estrada e caminhadas laterais — confirmamos sua data exata de retorno, a equipe dedicada de guias em Katmandu e se você deseja incluir as refeições na trilha no orçamento."
+  },
+  "makalu-base-camp": {
+    "name": "Acampamento-Base do Makalu",
+    "landmark": "Geleira de Barun",
+    "elevationFeature": "Acampamento-Base do Makalu",
+    "angle": "Remoto Vale de Barun · lodges ou acampamento",
+    "summary": "Percorra o Parque Nacional de Makalu Barun — a única área protegida do mundo que sobe mais de 8.000 metros verticais — dos contrafortes Rai e Limbu e da vila sherpa de Tashigaon, por cristas enevoadas, até o selvagem Vale de Barun logo abaixo das faces sul e oeste do Makalu.",
+    "stages": [
+      [
+        "Num, Tashigaon e Khongma",
+        "Suba das encostas do Arun por Seduwa até Tashigaon — último vilarejo permanente — e pause em Khongma antes de cruzar as cristas de Shipton La e Keke La rumo a Dobato."
+      ],
+      [
+        "O alto Vale de Barun",
+        "Siga o glacial Vale de Barun passando por cachoeiras e pastagens sazonais em Yangri Kharka e Langmale Kharka até a morena do Acampamento-Base do Makalu."
+      ],
+      [
+        "Retorno pelo Barun",
+        "Dedique um dia de exploração abaixo do Makalu antes de refazer os passos de crista e florestas de volta a Num e ao traslado até Tumlingtar."
+      ]
+    ],
+    "preparation": "Trilhas remotas e lodges sazonais simples fazem com que noites em barraca e equipe completa de cozinha integrem muitas saídas. Se você quiser continuar para oeste por colos glaciais até o Khumbu, compare nossa travessia de 26 dias pelo Sherpani Col.",
+    "includes": [
+      "Voo de Katmandu para Tumlingtar",
+      "Barracas compartilhadas e isolantes térmicos",
+      "Refeições, cozinheiro e equipe de trekking"
+    ],
+    "excludes": [
+      "Voos internacionais e visto do Nepal",
+      "Seguro pessoal e equipamento de caminhada",
+      "Almoço e jantar em Katmandu",
+      "Gorjetas da equipe"
+    ],
+    "question": "Onde acamparíamos no Vale de Barun, e o orçamento cobre os dois voos via Tumlingtar?",
+    "caveat": "Confirmamos por escrito os voos de ida e volta para Tumlingtar, a combinação entre barracas e lodges simples e o ponto exato de exploração acima do acampamento-base."
+  },
+  "makalu-sherpani-col": {
+    "name": "Makalu e Sherpani Col",
+    "landmark": "Sherpani Col",
+    "elevationFeature": "West Col",
+    "angle": "Travessia glacial técnica · do Makalu ao Khumbu",
+    "summary": "Uma das grandes travessias em nível de expedição do Nepal — ligando o Parque Nacional de Makalu Barun por três colos glaciais elevados (Sherpani Col, West Col e Amphu Laptsa) através do desabitado Vale de Hongu até o Parque Nacional de Sagarmatha.",
+    "stages": [
+      [
+        "De Tumlingtar ao Acampamento-Base do Makalu",
+        "Viaje por Khandbari, Num e Tashigaon cruzando os passos de crista de Khongma rumo ao alto Vale de Barun sob o Makalu."
+      ],
+      [
+        "Sherpani Col, West Col e Amphu Laptsa",
+        "Avance para terreno glacial elevado que exige cordas fixas, crampons e acampamentos de expedição atravessando Sherpani Col e West Col até a bacia de Hongu e depois o Amphu Laptsa descendo a Chhukung."
+      ],
+      [
+        "Saída pelo Khumbu",
+        "Reencontre vilarejos sherpas em Tengboche e Namche Bazaar, encerrando com o voo de montanha a partir de Lukla."
+      ]
+    ],
+    "preparation": "Embora esteja na categoria Trekking, trata-se de uma travessia séria de montanhismo em alta altitude que exige crampons, arnês, domínio de cordas fixas e resistência em acampamentos frios. Envie sua experiência prévia em passos altos e neve para avaliação dos nossos guias.",
+    "includes": [
+      "Voos de ida para Tumlingtar e volta de Lukla",
+      "Reservas de acampamento e refeições",
+      "Guias, cozinheiro e carregadores"
+    ],
+    "excludes": [
+      "Voos internacionais e visto do Nepal",
+      "Seguro pessoal e equipamento de caminhada",
+      "Almoço e jantar em Katmandu e Pokhara",
+      "Gorjetas da equipe"
+    ],
+    "question": "Qual experiência e equipamento vocês gostariam de avaliar antes da travessia do Makalu ao Khumbu?",
+    "caveat": "West Col (~6.135–6.143 m) e o vizinho Sherpani Col (~6.110–6.146 m; o histórico East Col tem ~6.180 m) são travessias glaciais gêmeas acima do platô Barun–Hongu, seguidas pelo mais íngreme Amphu Laptsa (~5.845 m). Pontos exatos de travessia, apoio de cordas fixas e lista completa de equipamentos de montanhismo são confirmados por escrito."
+  },
+  "dhaulagiri-circuit": {
+    "name": "Circuito do Dhaulagiri",
+    "landmark": "Hidden Valley",
+    "elevationFeature": "French Pass",
+    "angle": "Circuito glacial completo em barracas · French e Dhampus Pass",
+    "summary": "Um autêntico circuito de acampamento em estilo expedição ao redor do Dhaulagiri I (8.167 m) — subindo de vilarejos Magar ao longo do Myagdi Khola até a Geleira Chonbardan, cruzando o French Pass para o árido Hidden Valley e saindo pelo Dhampus Pass até Marpha.",
+    "stages": [
+      [
+        "De Darbang a Muri",
+        "Comece a oeste de Pokhara, no distrito de Myagdi, conectando vilarejos Magar por Dharapani (Myagdi) e Muri antes de subir paredões fluviais florestados rumo a Dobang."
+      ],
+      [
+        "Geleira Chonbardan e Acampamento-Base",
+        "Aclimate-se no Acampamento-Base Italiano sob a imponente parede oeste do Dhaulagiri e avance pela morena glacial passando pelo Acampamento-Base Japonês até o Acampamento-Base do Dhaulagiri."
+      ],
+      [
+        "French Pass, Hidden Valley e Dhampus Pass",
+        "Cruze o French Pass (~5.360 m) rumo à bacia alpina árida de Hidden Valley e depois o Dhampus Pass (Thapa Pass, ~5.244 m) para descer por Yak Kharka acima de Marpha até o Kali Gandaki."
+      ]
+    ],
+    "preparation": "Não há lodges permanentes entre Dobang e a descida para Marpha, com várias noites consecutivas em barraca acima de 4.700 m. Compartilhe seu histórico em alta altitude e neve para detalharmos equipamento coletivo, kit pessoal e apoio nos passos.",
+    "includes": [
+      "Barracas compartilhadas e isolantes térmicos",
+      "Cozinheiro e apoio de acampamento",
+      "Permissões, guias e carregadores"
+    ],
+    "excludes": [
+      "Voos internacionais e visto do Nepal",
+      "Seguro pessoal e equipamento de caminhada",
+      "Almoço e jantar em Katmandu",
+      "Gorjetas da equipe"
+    ],
+    "question": "Quantas noites são passadas em barracas entre o Acampamento-Base Italiano e Marpha, e qual experiência vocês esperam para as travessias?",
+    "caveat": "Fornecemos perfil completo de altitude acampamento por acampamento para French Pass e Dhampus Pass, além dos traslados rodoviários ou aéreos confirmados de Mustang de volta a Pokhara."
+  },
+  "langtang-gosaikunda-helambu": {
+    "name": "Langtang, Gosaikunda e Helambu",
+    "landmark": "Gosaikunda",
+    "elevationFeature": "Lauribina La",
+    "angle": "Sem voos · Langtang, lagos sagrados e Helambu",
+    "summary": "Conecte três paisagens distintas do Himalaia logo ao norte de Katmandu sem voo doméstico: o vale glacial Tamang de Langtang, os lagos alpinos sagrados de Gosaikunda (área Ramsar) e os vilarejos budistas Hyolmo nas cristas de Helambu.",
+    "stages": [
+      [
+        "Vale de Langtang e Kyanjin",
+        "Suba de Syabrubesi por Mundu até Kyanjin Gompa com opções de caminhadas laterais sob o Langtang Lirung antes de descer até Lama Hotel."
+      ],
+      [
+        "De Thulo Syabru a Gosaikunda",
+        "Deixe o desfiladeiro rumo a Thulo Syabru e Sing Gompa, subindo cristas abertas até os lagos sagrados hindus e budistas de Gosaikunda (~4.380 m)."
+      ],
+      [
+        "Pelo Lauribina La até Helambu",
+        "Atravesse o Lauribina La (4.610 m) descendo para Ghopte e percorra os vilarejos com mosteiros Hyolmo de Tarkeghyang e Shermathang em direção a Melamchi Bazaar para o retorno por estrada a Katmandu."
+      ]
+    ],
+    "preparation": "Compare estes seis dias extras de caminhada com o trekking de 10 dias do Vale de Langtang. Como mirantes opcionais acima de Kyanjin (Kyanjin Ri ou Tserko Ri) alcançam altitudes maiores que o Lauribina La, confirmamos quais caminhadas laterais combinam com o seu ritmo.",
+    "includes": [
+      "Três noites em Katmandu com café da manhã",
+      "Guias, carregadores e refeições na trilha",
+      "Taxas de trekking e de parque"
+    ],
+    "excludes": [
+      "Voos internacionais e visto do Nepal",
+      "Seguro pessoal e equipamento de caminhada",
+      "Almoço e jantar em Katmandu",
+      "Gorjetas da equipe"
+    ],
+    "question": "Quais caminhadas altas estão previstas a partir de Kyanjin antes de seguir para os lagos e cruzar para Helambu?",
+    "caveat": "O Lauribina La (4.610 m) é o passo obrigatório entre Gosaikunda e Helambu; caminhadas opcionais de aclimatação acima de Kyanjin Gompa chegam mais alto — Kyanjin Ri (~4.773 m) ou Tserko Ri (~4.985 m) — se incluídas. Confirmamos por escrito as caminhadas laterais escolhidas, lodges e traslado de saída por Melamchi."
+  },
+  "dolpo": {
+    "name": "Dolpo",
+    "landmark": "Lago Phoksundo",
+    "elevationFeature": "Kang La (Ngadra La)",
+    "angle": "Acampamento trans-himalaio · Phoksundo e Shey Gompa",
+    "summary": "Atravesse o Parque Nacional de Shey Phoksundo — o maior e único parque trans-himalaio do Nepal — das vívidas águas Ramsar do Lago Phoksundo, cruzando o Kang La de Dolpo (Ngadra La), até Shey Gompa, vilarejos Bon e o alto Vale de Tarap.",
+    "stages": [
+      [
+        "De Juphal ao Lago Phoksundo",
+        "Voe via Nepalgunj até Juphal e caminhe de Dunai por Ankhe e Renje (Renja) até o turquesa Lago Phoksundo — o lago mais profundo do Nepal — parando junto ao vilarejo de Ringmo antes de seguir o Phoksundo Khola."
+      ],
+      [
+        "Kang La (Ngadra La), Shey Gompa e Saldang",
+        "Cruze o Kang La de Dolpo (também chamado Ngadra La, 5.350 m — distinto do passo de Nar Phu) até Shey Gompa sob a Montanha de Cristal e siga por cristas áridas até os vilarejos Dolpo-pa em torno de Saldang."
+      ],
+      [
+        "Do Jeng La a Dho Tarap",
+        "Atravesse o Jeng La (~5.110 m) com vistas distantes do maciço do Dhaulagiri, descendo por Tokyu e Dho Tarap ao longo do desfiladeiro de volta a Dunai."
+      ]
+    ],
+    "preparation": "Upper Dolpo exige Permissões de Área Restrita de Lower e Upper Dolpo, permissão de parque nacional e apoio completo de acampamento em estilo expedição na maior parte das etapas altas. Reserve dias de margem para os voos Nepalgunj–Juphal, sensíveis ao clima.",
+    "includes": [
+      "Voos domésticos via Nepalgunj",
+      "Permissões especiais e taxas de parque",
+      "Refeições na trilha, lodges e equipamento de acampamento"
+    ],
+    "excludes": [
+      "Voos internacionais e visto do Nepal",
+      "Seguro pessoal e equipamento de caminhada",
+      "Almoço e jantar em Katmandu",
+      "Gorjetas da equipe"
+    ],
+    "question": "Onde ficam as noites de acampamento entre Phoksundo e Dho Tarap, e quais permissões estão incluídas?",
+    "caveat": "Confirmamos o ritmo exato de aclimatação antes do Kang La (Ngadra La), os acampamentos ao redor do Jeng La e como funcionam as noites de margem em caso de atraso de voos."
+  },
+  "kanchenjunga-circuit": {
+    "name": "Circuito do Kanchenjunga",
+    "landmark": "Ghunsa",
+    "elevationFeature": "Acampamento-Base Norte de Pangpema",
+    "angle": "Circuito RAP no extremo leste · faces Norte e Sul",
+    "summary": "Explore os dois lados da terceira montanha mais alta do mundo dentro da Área de Conservação do Kanchenjunga, de gestão comunitária — caminhando dos vales Limbu e Rai à vila sherpa de Ghunsa, à Geleira Norte do Kanchenjunga e por Sele Le até a face sul de Yalung.",
+    "stages": [
+      [
+        "Ilam, Taplejung e Ghunsa",
+        "Voe para Bhadrapur e viaje por estrada pelas colinas de chá de Ilam até Taplejung; depois caminhe por Chirwa, Lelep e Gyabla até o vilarejo budista tibetano de Ghunsa."
+      ],
+      [
+        "Kambachen, Lhonak e a geleira norte",
+        "Aclimate-se em Kambachen sob a imponente parede norte do Jannu (Kumbhakarna) e siga a geleira por Lhonak rumo ao Acampamento-Base Norte de Pangpema antes de retornar a Ghunsa."
+      ],
+      [
+        "Sele Le e o lado sul de Yalung",
+        "Cruze o conjunto de passos de Sele Le rumo a Cheram e Ramche para mirantes da parede sul do Kanchenjunga (Oktang) e desça por Torongding."
+      ]
+    ],
+    "preparation": "Exige tanto a Permissão da Área de Conservação do Kanchenjunga quanto a Permissão de Área Restrita com guia licenciado. Espere longos deslocamentos rodoviários via Ilam e lodges sazonais rústicos complementados por acampamentos onde necessário.",
+    "includes": [
+      "Voos de ida e volta a Bhadrapur",
+      "Permissões especiais e taxas de parque",
+      "Guias, carregadores e refeições na trilha"
+    ],
+    "excludes": [
+      "Voos internacionais e visto do Nepal",
+      "Seguro pessoal e equipamento de caminhada",
+      "Almoço e jantar em Katmandu",
+      "Gorjetas da equipe"
+    ],
+    "question": "Como são divididas as visitas aos acampamentos-base norte e sul, e onde dormimos entre eles?",
+    "caveat": "O Acampamento-Base Norte de Pangpema (~5.143 m, visitado a partir de Lhonak ~4.780 m) é o ponto mais alto do circuito, acima do complexo de passos Sele Le / Sinelapche (~4.480–4.660 m) e do mirante sul de Oktang (~4.730 m acima de Ramche ~4.580 m). Confirmamos por escrito os pontos exatos de retorno, noites em lodges vs. barracas e estadias de hotel em Katmandu."
+  },
+  "lobuche-east": {
+    "name": "Lobuche East",
+    "landmark": "Lobuche East",
+    "elevationFeature": "Lobuche East",
+    "angle": "Escalada direta em crista no Khumbu · avanço técnico",
+    "summary": "Um gratificante e mais íngreme pico de 6.000 m acima da Geleira do Khumbu, no Parque Nacional de Sagarmatha — com aproximação direta via Tengboche para escaladores prontos para trechos de rocha, crampons e progressão em crista com cordas fixas.",
+    "stages": [
+      [
+        "De Namche a Lobuche",
+        "Siga a trilha clássica do Khumbu por Namche Bazaar e pelo mosteiro de Tengboche para aclimatar-se gradualmente rumo ao vilarejo de Lobuche acima da morena glacial."
+      ],
+      [
+        "Acampamento-base, acampamento alto e crista de cume",
+        "Passe dos lodges do vilarejo para acampamento-base e acampamento alto em barracas para treino de cordas e ataque ao cume antes do amanhecer com vista para Everest, Lhotse, Nuptse e Ama Dablam, retornando via Pangboche."
+      ]
+    ],
+    "preparation": "O Lobuche East envolve crampons, piolet, ascensores em cordas fixas e terreno mais íngreme de crista em neve e rocha. Compartilhe suas escaladas recentes em neve ou alpinas — detalharemos o dia de treinamento, a proporção de sherpas de escalada e o equipamento pessoal que você pode trazer ou alugar.",
+    "includes": [
+      "Traslados de aeroporto e três noites em Katmandu com café da manhã",
+      "Voos de ida e volta a Lukla e permissão de escalada"
+    ],
+    "excludes": [
+      "Almoço e jantar em Katmandu",
+      "Visto, equipamento pessoal de escalada e seguro viagem"
+    ],
+    "question": "Quanto tempo temos em Lobuche antes de subir para o acampamento alto?",
+    "caveat": "A maioria das escaladas guiadas termina no ponto alto proeminente da crista do Lobuche East (6.090 m) em vez de atravessar a fenda exposta até o cume verdadeiro de 6.119 m — confirmamos seu objetivo exato de crista por escrito."
+  },
+  "lobuche-east-gokyo": {
+    "name": "Lobuche East via Gokyo e Cho La",
+    "landmark": "Lobuche East",
+    "elevationFeature": "Lobuche East",
+    "angle": "Inclui aclimatação pelos Lagos de Gokyo, Cho La e EBC",
+    "summary": "Garanta cinco dias extras em relação à rota direta para uma aclimatação mais sólida — caminhando junto aos Lagos de Gokyo (área Ramsar), cruzando o Cho La e visitando o Acampamento-Base do Everest antes de seguir para escalar o Lobuche East.",
+    "stages": [
+      [
+        "A bifurcação oeste para Gokyo e Cho La",
+        "Siga o Dudh Koshi ao norte de Namche por Dole e Machhermo até os lagos glaciais de Gokyo e cruze o Cho La (~5.420 m) rumo a Dzongla."
+      ],
+      [
+        "Do Acampamento-Base do Everest à escalada do Lobuche",
+        "Visite o Acampamento-Base do Everest já bem aclimatado e siga para os acampamentos de escalada do Lobuche para treino de cordas fixas e tentativa de cume."
+      ]
+    ],
+    "preparation": "Conte sua experiência anterior em passos altos e habilidade com neve e crampons. Definimos dias de descanso entre o Cho La, o acampamento-base e o acampamento alto, além de um desvio pelo vale caso a neve dificulte o passo.",
+    "includes": [
+      "Traslados de aeroporto e três noites em Katmandu com café da manhã",
+      "Voos de ida e volta a Lukla e permissão de escalada"
+    ],
+    "excludes": [
+      "Almoço e jantar em Katmandu",
+      "Visto, equipamento pessoal de escalada e seguro viagem"
+    ],
+    "question": "Podemos ver o plano para o Cho La e os dias entre o Acampamento-Base do Everest e a escalada?",
+    "caveat": "Confirmamos por escrito se o objetivo é o ponto alto padrão da crista do Lobuche East (6.090 m) ou o cume verdadeiro exposto, além dos dias de margem para voos a Lukla."
+  },
+  "island-peak": {
+    "name": "Island Peak",
+    "landmark": "Island Peak",
+    "elevationFeature": "Imja Tse",
+    "angle": "Aproximação direta pelo Vale do Imja · geleira e paredão com cordas fixas",
+    "summary": "Deixe a movimentada trilha do Everest em Dingboche e suba o Vale do Imja para escalar o Imja Tse (Island Peak) — erguendo-se como uma ilha em um mar de gelo diretamente sob a colossal face sul do Lhotse.",
+    "stages": [
+      [
+        "Dingboche e Chhukung",
+        "Aclimate-se por Namche Bazaar e pelo mosteiro de Tengboche antes de virar a leste após Dingboche até os lodges de pedra de Chhukung."
+      ],
+      [
+        "Bacia do Imja, acampamento-base e cume",
+        "Siga para o Acampamento-Base do Island Peak em barracas para treino de crampons, escadas e cordas fixas antes da travessia glacial e do íngreme paredão de neve e gelo, retornando por Pangboche."
+      ]
+    ],
+    "preparation": "Mesmo que a NMA classifique o Island Peak como pico de trekking, o dia de cume exige botas duplas, crampons de 12 pontas, escadas sazonais sobre gretas e progressão com ascensor em cordas fixas. Informe qual equipamento você já utilizou e o que gostaria de alugar em Katmandu ou Chhukung.",
+    "includes": [
+      "Traslados de aeroporto e três noites em Katmandu com café da manhã",
+      "Voos de ida e volta a Lukla e permissão de escalada"
+    ],
+    "excludes": [
+      "Almoço e jantar em Katmandu",
+      "Visto, equipamento pessoal de escalada e seguro viagem"
+    ],
+    "question": "Qual experiência preciso ter antes do dia de prática no Island Peak?",
+    "caveat": "Confirmamos por escrito o treinamento do dia de prática, a proporção de sherpas de escalada, a contingência climática e os dias de margem para voos a Lukla."
+  },
+  "mera-peak": {
+    "name": "Mera Peak",
+    "landmark": "Mera Peak",
+    "elevationFeature": "Mera Peak",
+    "angle": "Clássica escalada glacial de 6.470 m · resistência no Vale de Hinku",
+    "summary": "Acessado a partir de Lukla, mas inserido no mais tranquilo Parque Nacional de Makalu Barun, o Vale de Hinku conduz a um dos picos de trekking glaciais clássicos mais altos do Nepal — uma escalada constante recompensada com vista para cinco picos de 8.000 metros.",
+    "stages": [
+      [
+        "Lukla, Zatrwa La e o Vale de Hinku",
+        "Afaste-se das trilhas principais do Khumbu por Chutanga e pelo Zatrwa La (~4.610 m) rumo ao arborizado Vale de Hinku, passando por Kothe (Gothey) e Thangnak (Thagnag)."
+      ],
+      [
+        "Khare, Mera La e acampamento alto",
+        "Faça pausa para aclimatação e prática em geleira em Khare (~5.000 m), suba além do Mera La pela ampla Geleira do Mera até o acampamento alto e retorne via Kothe até Lukla."
+      ]
+    ],
+    "preparation": "O Mera Peak é tecnicamente menos íngreme que o Island Peak ou o Lobuche East, mas exige forte resistência acima de 6.000 m em frio intenso na geleira antes do amanhecer. Compartilhe seu histórico em alta altitude e pergunte sobre opções de aluguel de botas duplas em Katmandu ou Khare.",
+    "includes": [
+      "Traslados de aeroporto e três noites em Katmandu com café da manhã",
+      "Voos de ida e volta a Lukla e permissão de escalada"
+    ],
+    "excludes": [
+      "Almoço e jantar em Katmandu",
+      "Visto, equipamento pessoal de escalada e seguro viagem"
+    ],
+    "question": "Quanto tempo fica reservado em Khare e quais equipamentos de escalada posso alugar?",
+    "caveat": "O Mera possui três cumes distintos — Mera Central (6.461 m, o cume comercial padrão), Mera Norte (6.476 m) e Mera Sul (6.065 m) — enquanto o registro da NMA indica 6.470 m. Confirmamos qual cume e quais dias de contingência climática o seu plano contempla."
+  },
+  "island-peak-kongma-la": {
+    "name": "Island Peak via Acampamento-Base do Everest e Kongma La",
+    "landmark": "Island Peak",
+    "elevationFeature": "Imja Tse",
+    "angle": "Inclui EBC, Kala Patthar e travessia do Kongma La",
+    "summary": "Combine a icônica aproximação do Khumbu — visitando o Acampamento-Base do Everest e Kala Patthar — com a travessia do alto passo Kongma La (~5.535 m) diretamente para Chhukung e o Vale do Imja para escalar o Imja Tse (Island Peak).",
+    "stages": [
+      [
+        "Acampamento-Base do Everest e Kala Patthar",
+        "Aclimate-se por Namche, Pheriche e Lobuche até Gorak Shep para caminhadas até a Geleira do Khumbu e o mirante de Kala Patthar."
+      ],
+      [
+        "Pelo Kongma La até o Vale do Imja",
+        "Cruze o acidentado Kongma La diretamente até Chhukung — última parada em lodge antes da prática em geleira no Acampamento-Base do Island Peak e da escalada em cordas fixas."
+      ]
+    ],
+    "preparation": "Combinar dias consecutivos de trekking a 5.500 m com um pico glacial de 6.000 m exige ótimo condicionamento aeróbico e preparo em cordas fixas. Sempre prevemos um desvio pelo vale mais baixo via Dingboche caso o Kongma La esteja fechado por neve.",
+    "includes": [
+      "Traslados de aeroporto e três noites em Katmandu com café da manhã",
+      "Voos de ida e volta a Lukla e permissão de escalada"
+    ],
+    "excludes": [
+      "Almoço e jantar em Katmandu",
+      "Visto, equipamento pessoal de escalada e seguro viagem"
+    ],
+    "question": "Como uma mudança de plano no Kongma La afetaria os dias disponíveis para o Island Peak?",
+    "caveat": "Confirmamos no cronograma por escrito dias de contingência para o Kongma La, clima de cume e voos a Lukla."
+  },
+  "tent-peak": {
+    "name": "Tent Peak",
+    "landmark": "Tharpu Chuli (Tent Peak)",
+    "elevationFeature": "Tharpu Chuli",
+    "angle": "Pico de neve no Santuário do Annapurna · Tharpu Chuli",
+    "summary": "Estenda a clássica trilha do Santuário do Annapurna para escalar o Tharpu Chuli (Tent Peak) — erguendo-se bem no centro do anfiteatro glacial cercado pelo Annapurna I, Machhapuchhre e Hiunchuli.",
+    "stages": [
+      [
+        "Subindo o Modi Khola até o Santuário",
+        "Siga trilhas de lodges acima de Chhomrong até o Acampamento-Base do Annapurna sob a colossal face sul do Annapurna I."
+      ],
+      [
+        "Acampamento-base e acampamento alto do Tharpu Chuli",
+        "Deixe os lodges de trekking rumo a acampamento-base e acampamento alto em barracas nas encostas da montanha para a escalada em crista de neve, descendo de volta pelo Modi Khola via Dovan."
+      ]
+    ],
+    "preparation": "Compartilhe sua experiência prévia em neve e crampons. Detalhamos a transição de lodges para barracas acima do ABC, franquias de carregadores, regras atuais de permissão da NMA para picos abaixo de 5.800 m e aluguel de equipamento técnico.",
+    "includes": [
+      "Traslados de aeroporto e três noites em Katmandu com café da manhã",
+      "Duas noites em Pokhara e voo de volta a Katmandu"
+    ],
+    "excludes": [
+      "Almoço e jantar em Katmandu",
+      "Visto, equipamento pessoal e seguro viagem"
+    ],
+    "question": "Onde termina a caminhada em lodges e onde começa o trecho de acampamento?"
+  },
+  "chulu-east": {
+    "name": "Chulu East",
+    "landmark": "Chulu East",
+    "elevationFeature": "Chulu East",
+    "angle": "Escalada remota no Damodar · Nar Phu e saída por Tilicho",
+    "summary": "Um circuito remoto de escalada trans-himalaio pelos vales restritos de Nar e Phu rumo ao maciço do Chulu, retornando pelo elevado Lago Tilicho e pelo acidentado Mesokanto La em direção a Jomsom.",
+    "stages": [
+      [
+        "Nar, Phu e Kang La",
+        "Deixe o Circuito do Annapurna em Koto para caminhar por Nar e Phu sob Permissão de Área Restrita, cruzando o Kang La em direção aos acampamentos de escalada do Chulu."
+      ],
+      [
+        "Escalada e saída pelo Lago Tilicho",
+        "Após a tentativa de cume no maciço do Chulu, o retorno proposto contorna o Lago Tilicho (~4.919 m) e cruza o técnico Mesokanto La descendo até Jomsom."
+      ]
+    ],
+    "preparation": "Exige sólido domínio em escalada em neve e gelo, permissões restritas de Nar Phu e flexibilidade para o Mesokanto La, que frequentemente fecha por neve profunda (com o Thorong La servindo como saída alternativa consolidada).",
+    "includes": [
+      "Traslados de aeroporto e três noites em Katmandu com café da manhã",
+      "Voos de Jomsom para Pokhara e de lá para Katmandu"
+    ],
+    "excludes": [
+      "Almoço e jantar em Katmandu",
+      "Lavanderia, banhos quentes e recarga de baterias"
+    ],
+    "question": "Quais permissões cobrem Nar Phu e qual é a alternativa se o Mesokanto La estiver fechado?",
+    "caveat": "Os registros de permissão da NMA e do Department of Tourism do Nepal listam o Chulu East a 6.584 m (chamado Chulu Central no The Himalayan Database), enquanto alguns mapas rotulam o ponto sudeste de 6.429 m como Chulu East e o Chulu Far East fica à parte a 6.038–6.059 m. Confirmamos por escrito as coordenadas exatas do cume, o pico da permissão NMA e a alternativa pelo Thorong La caso o Mesokanto La esteja bloqueado por neve."
+  },
+  "chulu-west": {
+    "name": "Chulu West",
+    "landmark": "Chulu West",
+    "elevationFeature": "Chulu West",
+    "angle": "Pico glacial em Manang + conclusão pelo circuito do Thorong La",
+    "summary": "Aproxime-se das encostas nevadas ocidentais do Damodar Himal pelo vale seco em sombra de chuva de Manang, escale o Chulu West (6.419 m) e retome o Circuito do Annapurna pelo Thorong La até Mustang.",
+    "stages": [
+      [
+        "Vale de Manang e acampamentos do Chulu",
+        "Aclimate-se subindo o Marsyangdi até Manang e depois desvie para o norte fora do circuito principal rumo a acampamentos base e alto em barracas no flanco glacial do Chulu West."
+      ],
+      [
+        "Do Thorong La a Jomsom",
+        "Após descer da escalada, atravesse o Thorong La (5.416 m) até Muktinath e retorne via Jomsom e Pokhara."
+      ]
+    ],
+    "preparation": "O Chulu West é uma escalada em neve sustentada e fisicamente exigente de 6.400 m seguida por uma travessia de passo de 5.400 m. Prevemos dias de recuperação entre o pico e o passo, além de dias de margem para os voos de Jomsom, sensíveis ao vento.",
+    "includes": [
+      "Traslados de aeroporto e três noites em Katmandu com café da manhã",
+      "Voos de Jomsom para Pokhara e de lá para Katmandu"
+    ],
+    "excludes": [
+      "Almoço e jantar em Katmandu",
+      "Lavanderia, banhos quentes e recarga de baterias"
+    ],
+    "question": "Quanto tempo temos entre a escalada do Chulu West e o Thorong La?"
+  },
+  "naya-kanga": {
+    "name": "Naya Kanga",
+    "landmark": "Naya Kanga",
+    "elevationFeature": "Naya Kanga",
+    "angle": "Pico de neve em Langtang com acesso por estrada · sem voos",
+    "summary": "Escale um cume afilado e cênico de neve e gelo erguendo-se diretamente na parede sul do Parque Nacional de Langtang acima do Ganja La — com acesso por estrada a partir de Katmandu e vistas que alcançam o Shishapangma no Tibete.",
+    "stages": [
+      [
+        "Ao longo do Langtang Khola",
+        "Caminhe pela floresta via Lama Hotel até Kyanjin Gompa, fazendo uma caminhada de aclimatação rumo ao Tserko Ri antes de seguir para o sul."
+      ],
+      [
+        "Nyengang Kharka e escalada ao cume",
+        "Cruze o rio em direção aos acampamentos em barracas acima de Nyengang Kharka para a ascensão técnica do Naya Kanga (Ganja La Chuli), descendo rumo a Thulo Syabru."
+      ]
+    ],
+    "preparation": "O Naya Kanga envolve encostas íngremes de neve e gelo que exigem crampons, piolet e segurança em corda. Compartilhe suas escaladas recentes para confirmarmos as altitudes dos acampamentos acima de Kyanjin e os traslados rodoviários de saída.",
+    "includes": [
+      "Traslados de aeroporto e três noites em Katmandu com café da manhã",
+      "Transporte de aproximação e permissão de escalada"
+    ],
+    "excludes": [
+      "Almoço e jantar em Katmandu",
+      "Lavanderia, banhos quentes e recarga de baterias"
+    ],
+    "question": "Qual acampamento usaríamos para o Naya Kanga e onde termina a caminhada de retorno?",
+    "caveat": "Confirmamos no itinerário diário por escrito as altitudes exatas de acampamento entre Kyanjin, Nyengang Kharka e o acampamento alto."
+  },
+  "pisang-peak": {
+    "name": "Pisang Peak",
+    "landmark": "Pisang Peak",
+    "elevationFeature": "Pisang Peak",
+    "angle": "Pirâmide no Circuito do Annapurna + travessia do Thorong La",
+    "summary": "Escale a marcante pirâmide de neve que se ergue logo acima do vilarejo de Upper Pisang diante dos Annapurnas II, III e IV, prosseguindo depois para oeste por Manang e pelo Thorong La até Mustang.",
+    "stages": [
+      [
+        "Acima de Upper Pisang",
+        "Siga o Marsyangdi de Dharapani até Pisang, deixando a trilha principal rumo ao acampamento-base cercado de pinheiros e ao acampamento alto no ombro oeste do Pisang Peak."
+      ],
+      [
+        "Retomando o circuito pelo Thorong La",
+        "Volte à trilha do circuito passando por Manang para atravessar o Thorong La (5.416 m) até Muktinath, voando de volta a partir de Jomsom via Pokhara."
+      ]
+    ],
+    "preparation": "O Pisang Peak apresenta uma crista de cume em neve e gelo exposta e contínua que exige confiança com crampons e cordas fixas. Incluímos dias de margem climática entre a escalada, o Thorong La e o voo a partir de Jomsom.",
+    "includes": [
+      "Traslados de aeroporto e três noites em Katmandu com café da manhã",
+      "Voos de Jomsom para Pokhara e de lá para Katmandu"
+    ],
+    "excludes": [
+      "Almoço e jantar em Katmandu",
+      "Lavanderia, banhos quentes e recarga de baterias"
+    ],
+    "question": "Como os dias acima de Pisang se encaixam no restante do Circuito do Annapurna?"
+  },
+  "yala-peak": {
+    "name": "Yala Peak",
+    "landmark": "Yala Peak",
+    "elevationFeature": "Yala Peak",
+    "angle": "Pico introdutório de neve em Langtang · sem voos",
+    "summary": "Uma jornada terrestre de duas semanas no Parque Nacional de Langtang — muito escolhida como primeira escalada em neve no Himalaia acima de Kyanjin Gompa, com vistas panorâmicas do Langtang Lirung e do Shishapangma.",
+    "stages": [
+      [
+        "Subindo o Vale de Langtang até Kyanjin",
+        "Siga por estrada até Syabrubesi e caminhe por desfiladeiros florestados via Lama Hotel até Kyanjin Gompa, com um dia de aclimatação no alto do vale."
+      ],
+      [
+        "Acampamento-Base do Yala e escalada",
+        "Suba até o Acampamento-Base do Yala em barracas para um dia dedicado de cume acima da geleira, retornando pelo vale com tempo em Katmandu."
+      ]
+    ],
+    "preparation": "O Yala Peak é um passo acessível rumo à neve himalaia para praticantes de trekking bem preparados, mas os trechos finais íngremes de rocha e neve ainda exigem crampons, arnês e instrução do guia. Confirmamos as regras sazonais vigentes de permissão para picos abaixo de 5.800 m.",
+    "includes": [
+      "Traslados de aeroporto e três noites em Katmandu com café da manhã",
+      "Transporte de aproximação e permissão de escalada"
+    ],
+    "excludes": [
+      "Almoço e jantar em Katmandu",
+      "Lavanderia, banhos quentes e recarga de baterias"
+    ],
+    "question": "Qual experiência é esperada para o Yala e o que carregamos até o acampamento?",
+    "caveat": "O registro oficial do Department of Tourism do Nepal lista o Yala Peak a 5.732 m (28°14′24″N, 85°37′33″E), enquanto muitas escaladas comerciais retornam de um cume sul mais baixo de trekking por volta de 5.500–5.520 m. Confirmamos por escrito seu cume-alvo exato, a lista de equipamento técnico e as regras atuais de permissão e depósito de lixo para picos abaixo de 5.800 m."
+  },
+  "singu-chuli": {
+    "name": "Singu Chuli",
+    "landmark": "Singu Chuli",
+    "elevationFeature": "Singu Chuli",
+    "angle": "Íngreme pico canelado de 6.500 m no interior do Santuário do Annapurna",
+    "summary": "Conhecido como Fluted Peak, o Singu Chuli é um objetivo alpino íngreme e comprometedor de 6.500 m no coração do Santuário do Annapurna — alcançado via Poon Hill e Modi Khola.",
+    "stages": [
+      [
+        "De Poon Hill ao Acampamento-Base do Annapurna",
+        "Faça o aquecimento pela crista de Ghorepani e pelo mirante de Poon Hill, passe por Chhomrong e siga o Modi Khola até os lodges do Santuário."
+      ],
+      [
+        "Acampamentos altos no Fluted Peak",
+        "Avance além dos lodges de trekking para acampamento-base e acampamentos altos em estilo expedição acima da geleira para a ascensão técnica, descendo de volta pela área de acampamento do Tent Peak."
+      ]
+    ],
+    "preparation": "O Singu Chuli é substancialmente mais íngreme e técnico do que o vizinho Tharpu Chuli (Tent Peak). Compartilhe sua experiência prévia em neve íngreme, gelo e escaladas com múltiplos acampamentos para confirmarmos a estrutura de acampamentos e a proporção de guias de escalada.",
+    "includes": [
+      "Traslados de aeroporto e três noites em Katmandu com café da manhã",
+      "Duas noites em Pokhara e voo de volta a Katmandu"
+    ],
+    "excludes": [
+      "Almoço e jantar em Katmandu",
+      "Lavanderia, banhos quentes e recarga de baterias"
+    ],
+    "question": "Como a escalada do Singu Chuli difere da opção do Tent Peak?",
+    "caveat": "Confirmamos por escrito onde a aproximação se separa da área de acampamento do Tharpu Chuli, a logística dos acampamentos altos e os dias de margem climática."
+  },
+  "everest-helicopter": {
+    "name": "Everest de helicóptero",
+    "landmark": "Lukla",
+    "elevationFeature": "EBC e Kala Patthar",
+    "angle": "Voo panorâmico de um dia pelo Khumbu saindo de Katmandu",
+    "summary": "Voe de Katmandu via Lukla para o Vale do Khumbu e aprecie de perto vistas aéreas da cordilheira do Everest em um único dia — sem semanas de trekking.",
+    "stages": [
+      [
+        "De Katmandu ao alto Khumbu",
+        "Decole de Katmandu via Lukla (~2.860 m) e acompanhe os vales do Dudh Koshi e do Imja passando por Pheriche (~4.371 m, usada para translados em revezamento de passageiros quando se aplicam limites de peso) para um sobrevoo panorâmico (~5.300–5.500 m) acima da Geleira do Khumbu, do Acampamento-Base do Everest e de Kala Patthar."
+      ],
+      [
+        "Parada em Syangboche e retorno",
+        "Desça para uma parada prevista de observação ou café da manhã perto de Syangboche / Hotel Everest View (~3.880 m) antes do reabastecimento de volta em Lukla e retorno a Katmandu, sujeito ao clima VFR e às normas da CAAN."
+      ]
+    ],
+    "preparation": "Informe o número de passageiros, uma janela flexível de datas e eventuais necessidades de mobilidade ou acesso. Confirmamos limites de peso e bagagem, termos de fretamento privativo vs. compartilhado, pousos permitidos e política escrita de cancelamento por clima antes da reserva.",
+    "includes": [
+      "Traslados ao aeroporto em Katmandu",
+      "Taxas de aviação e imposto governamental VAT"
+    ],
+    "excludes": [
+      "Voos internacionais, vistos e seguro pessoal",
+      "Almoço e jantar em Katmandu"
+    ],
+    "question": "Qual trajeto e quais paradas são permitidos atualmente, e o que acontece se o voo não puder ocorrer?",
+    "caveat": "Pousos panorâmicos diretamente no Acampamento-Base do Everest são proibidos; voos turísticos sobrevoam EBC e Kala Patthar (~5.300–5.500 m), enquanto pousos em Syangboche (~3.880 m), Pheriche (~4.371 m) ou shuttles regulamentados em Kala Patthar dependem do clima VFR, limites de carga útil e normas vigentes da CAAN. Nenhum pouso específico ou teto máximo de voo é garantido."
+  },
+  "everest-expedition": {
+    "name": "Expedição ao Everest",
+    "landmark": "Monte Everest",
+    "elevationFeature": "Everest",
+    "angle": "Rota nepalesa do Colo Sul · consulta sob medida de 8.000 m",
+    "summary": "Siga a clássica trilha do Khumbu passando pelo mosteiro de Tengboche até o Acampamento-Base do Everest na Geleira do Khumbu — ponto de partida para seis semanas de rotações de aclimatação e ascensão pelo Colo Sul.",
+    "stages": [
+      [
+        "De Lukla a Namche Bazaar",
+        "Cruze as pontes suspensas do Dudh Koshi e suba a Namche Bazaar, com um dia de aclimatação na capital sherpa."
+      ],
+      [
+        "De Tengboche a Gorak Shep",
+        "Continue passando pelo mosteiro de Tengboche, Pheriche e Lobuche ao longo da morena rochosa da Geleira do Khumbu."
+      ],
+      [
+        "Acampamento-Base do Everest e janela de escalada do Colo Sul",
+        "Instale-se no acampamento-base em barracas dentro do Parque Nacional de Sagarmatha. Os dias 11 a 52 ficam reservados para rotações na Cascata de Gelo do Khumbu, acampamentos altos e janelas climáticas antes de retornar a pé até Lukla."
+      ]
+    ],
+    "preparation": "Antes de planejar uma escalada ao Everest juntos, avaliamos ampla experiência prévia em montanhas acima de 7.000 m. Inclua datas, rotas e funções em escaladas anteriores e diga se procura apoio totalmente guiado ou apenas logística de acampamento-base.",
+    "includes": [
+      "Voos de ida e volta entre Katmandu e Lukla",
+      "Permissão de escalada e taxas de rota",
+      "Barraca individual no acampamento-base e um sherpa de escalada por membro"
+    ],
+    "excludes": [
+      "Voos internacionais",
+      "Equipamento pessoal de escalada e seguro",
+      "Gorjetas da equipe e bônus de cume"
+    ],
+    "question": "Quais expedições anteriores vocês gostariam de avaliar, e qual apoio está disponível além do acampamento-base?",
+    "caveat": "Serviços como cronogramas de oxigênio suplementar, cilindros extras, Wi-Fi no acampamento-base, cobertura de resgate em alta altitude e bônus de cume são detalhados por escrito antes da confirmação."
+  },
+  "cho-oyu": {
+    "name": "Cho Oyu",
+    "landmark": "Cho Oyu",
+    "elevationFeature": "Cho Oyu",
+    "angle": "Aproximação pelo planalto tibetano via Lhasa · permissão CTMA",
+    "summary": "Aproxime-se da sexta montanha mais alta do mundo pelo Tibete (China) — aclimatando-se culturalmente em Lhasa antes de seguir por estrada para oeste por Shigatse pelo planalto até Xegar e o Acampamento-Base Chinês do Cho Oyu, acessível por veículo.",
+    "stages": [
+      [
+        "Aclimatação em Lhasa",
+        "Passe dois dias a ~3.650 m visitando marcos culturais como o Palácio de Potala e o Templo Jokhang antes de ganhar altitude no planalto."
+      ],
+      [
+        "De Xegar aos Acampamentos-Base Chinês e Avançado",
+        "Siga de veículo para oeste pelo corredor do Yarlung Tsangpo até Xegar, separando o Acampamento-Base Chinês inferior do Acampamento-Base Avançado em deslocamentos graduais com apoio de iaques."
+      ],
+      [
+        "Período de escalada no Cho Oyu e retorno",
+        "Vinte e cinco dias ficam reservados para rotações e janelas de cume no flanco noroeste antes do retorno terrestre em direção a Katmandu."
+      ]
+    ],
+    "preparation": "Avaliamos experiência em escaladas acima de 7.000 m e verificamos aberturas sazonais vigentes da China Tibet Mountaineering Association (CTMA), permissões do Tibete e logística de parceiros locais antes da compra de passagens.",
+    "includes": [
+      "Permissão de escalada e taxa de entrada no Tibete",
+      "Transporte por iaques e carregadores entre acampamentos na aproximação",
+      "Barraca individual no acampamento-base"
+    ],
+    "excludes": [
+      "Passagens aéreas internacionais",
+      "Taxas de visto do Nepal",
+      "Equipamento pessoal de escalada e seguro"
+    ],
+    "question": "O orçamento inclui o voo de Katmandu para Lhasa e o retorno terrestre até o Nepal?",
+    "caveat": "Permissões de escalada no Tibete abrem por decisão administrativa sazonal — confirmamos por escrito o acesso vigente, quem emite o voo Katmandu–Lhasa, a rota terrestre de retorno e as regras de reembolso ou remanejamento."
+  },
+  "gasherbrum-i": {
+    "name": "Gasherbrum I",
+    "landmark": "Gasherbrum I",
+    "elevationFeature": "Gasherbrum I",
+    "angle": "Aproximação pelo Baltoro no Karakoram · Hidden Peak (K5)",
+    "summary": "Percorra os 63 quilômetros da Geleira Baltoro pelo Parque Nacional do Karakoram Central até o grupo dos Gasherbrums na cabeceira da Geleira Abruzzi, com quase um mês reservado para o Hidden Peak (K5).",
+    "stages": [
+      [
+        "Islamabad, Skardu e Vale de Braldu",
+        "Viaje de Islamabad ao centro Balti de Skardu e de jipe até Askole, iniciando a caminhada glacial em barracas por Jhola e Paiju."
+      ],
+      [
+        "De Goro II ao Acampamento-Base do Gasherbrum",
+        "Siga passando por Urdukas, Goro II e Shagharing até o Acampamento-Base do Gasherbrum, reservando os dias 13 a 41 para rotações de escalada e janelas climáticas."
+      ],
+      [
+        "Retorno via Askole e Skardu",
+        "Desmonte o acampamento-base e refaça o Baltoro por Goro II e Khuburtze até Askole, Skardu e Islamabad."
+      ]
+    ],
+    "preparation": "Gasherbrum I e II compartilham a aproximação de 50 dias pelo Baltoro. Compartilhe seu histórico em 7.000–8.000 m e informe se busca apenas logística de acampamento-base ou apoio totalmente guiado com nosso parceiro local paquistanês.",
+    "includes": [
+      "Permissão de escalada e taxas de parque",
+      "Apoio de carregadores de ida e volta ao acampamento-base",
+      "Um sherpa de escalada por membro"
+    ],
+    "excludes": [
+      "Taxas de visto do Paquistão",
+      "Almoço e jantar em hotéis no Paquistão",
+      "Seguro pessoal e custos de evacuação"
+    ],
+    "question": "Qual permissão e qual apoio de escalada são específicos do Gasherbrum I, e o que o orçamento cobre em Skardu?",
+    "caveat": "O folheto oficial de Gilgit-Baltistão no Paquistão lista 8.068 m, enquanto levantamentos internacionais citam 8.080 m. Confirmamos por escrito sua permissão específica para o Gasherbrum I, a agência local paquistanesa e as contingências de hotel e voo em Skardu."
+  },
+  "broad-peak": {
+    "name": "Broad Peak",
+    "landmark": "Broad Peak",
+    "elevationFeature": "Broad Peak",
+    "angle": "Pico de 8.000 m na Geleira Baltoro ao lado do K2 e Concórdia",
+    "summary": "Erguendo-se diretamente do outro lado da Geleira Godwin-Austen diante do K2 e do Gasherbrum IV, o Broad Peak (Falchan Kangri) compartilha o icônico trekking da Geleira Baltoro até Concórdia antes de seguir ao seu próprio acampamento-base.",
+    "stages": [
+      [
+        "De Askole a Paiju",
+        "Viaje via Skardu até Askole e caminhe por Jhola até Paiju, fazendo um dia de descanso antes da morena do Baltoro."
+      ],
+      [
+        "Urdukas, Concórdia e Acampamento-Base do Broad Peak",
+        "Atravesse a geleira por Urdukas e Goro II até o acampamento-base sob o Broad Peak, com 29 dias reservados para rotações em acampamentos altos."
+      ],
+      [
+        "Retorno a Askole e Skardu",
+        "Desmonte o acampamento e caminhe de volta por Khuburtze e Mundung até Askole, prosseguindo por estrada até Skardu e depois para Islamabad."
+      ]
+    ],
+    "preparation": "Compartilhe seu histórico em 7.000–8.000 m e mantenha flexibilidade entre os voos para Skardu, sensíveis ao clima, e o trajeto rodoviário pela Rodovia do Karakoram.",
+    "includes": [
+      "Permissão do Broad Peak e taxas de parque",
+      "Carregadores de ida e volta ao acampamento-base",
+      "Hospedagem em hotel com café da manhã em Islamabad e Skardu"
+    ],
+    "excludes": [
+      "Almoço e jantar em hotéis no Paquistão",
+      "Taxas de visto do Paquistão",
+      "Seguro pessoal e custos de evacuação"
+    ],
+    "question": "Como viajamos de Askole de volta a Skardu, e quais noites de hotel o orçamento cobre?",
+    "caveat": "O Cume Principal do Broad Peak tem 8.051 m em levantamentos internacionais modernos (materiais antigos do Paquistão imprimem 8.047 m [PTDC] ou 8.057 m [Gilgit-Baltistão]). As escaladas também devem distinguir a travessia de crista exposta do Antecume / Rocky Summit (~8.028–8.030 m) até o verdadeiro Cume Principal — confirmamos por escrito o objetivo-alvo, o parceiro local paquistanês licenciado pelo DTS, as taxas individuais vigentes de Gilgit-Baltistão e os traslados rodoviários Askole–Skardu."
+  },
+  "shisha-pangma": {
+    "name": "Shishapangma",
+    "landmark": "Shishapangma",
+    "elevationFeature": "Shishapangma",
+    "angle": "Pico de 8.000 m no Tibete por terra via Rasuwagadhi–Kerung",
+    "summary": "O único pico de 8.000 metros inteiramente situado dentro da China (Tibete), acessado por terra ao norte de Katmandu via Rasuwagadhi–Kerung e Old Tingri até o Acampamento-Base Chinês rodoviário e o Acampamento-Base Avançado com apoio de iaques.",
+    "stages": [
+      [
+        "De Katmandu a Old Tingri",
+        "Conclua a documentação do Tibete em Katmandu antes de seguir por estrada via Timure e Kerung (Gyirong) até o planalto, pausando para aclimatação em Old Tingri."
+      ],
+      [
+        "Acampamentos-Base Chinês e Avançado",
+        "Siga de veículo ao Acampamento-Base Chinês inferior (~5.000 m) e caminhe com iaques até o Acampamento-Base Avançado para uma janela de escalada de 20 dias."
+      ],
+      [
+        "Retorno terrestre a Katmandu",
+        "Refaça a rodovia do planalto por Tingri e Kerung de volta ao Nepal, com um dia de encerramento em Katmandu."
+      ]
+    ],
+    "preparation": "A rota noroeste do Shishapangma alcança o Cume Central (~8.008 m) antes de uma travessia de crista exposta até o verdadeiro Cume Principal (8.027 m). Compartilhe sua experiência prévia acima de 7.000 m+ e solicite confirmação do acesso vigente da CTMA.",
+    "includes": [
+      "Permissão de escalada e taxa de entrada no Tibete",
+      "Transporte por iaques e carregadores entre os acampamentos-base",
+      "Refeições durante o trekking e a expedição"
+    ],
+    "excludes": [
+      "Voos internacionais",
+      "Taxas de entrada e reentrada no Nepal",
+      "Equipamento pessoal de escalada e seguro"
+    ],
+    "question": "Qual posto de fronteira e quais trâmites de entrada constam no plano atual, e qual cume a permissão cobre?",
+    "caveat": "Confirmamos por escrito os postos fronteiriços ativos (Rasuwagadhi–Kerung), a abertura sazonal de permissões da CTMA, o objetivo Cume Central vs. Cume Principal e os termos do parceiro na China/Tibete antes da reserva."
+  },
+  "annapurna-i": {
+    "name": "Annapurna I",
+    "landmark": "Annapurna I",
+    "elevationFeature": "Annapurna I",
+    "angle": "Acampamento-Base Norte (Miristi Khola) · aproximação de helicóptero",
+    "summary": "Escale a histórica face norte da primeira montanha de 8.000 metros jamais conquistada — aproximando-se do Acampamento-Base Norte do Annapurna I no Miristi Khola (distinto do Santuário sul de trekking) via Pokhara, Tatopani em Myagdi e helicóptero.",
+    "stages": [
+      [
+        "De Pokhara a Tatopani (Myagdi)",
+        "Voe de Katmandu a Pokhara e siga por estrada pelo corredor do Kali Gandaki até Tatopani, no distrito de Myagdi, antes do voo de montanha."
+      ],
+      [
+        "Acampamento-Base Norte do Annapurna I",
+        "Faça o traslado de helicóptero para o Acampamento-Base Norte do Annapurna I (~4.050–4.190 m, Miristi Khola), reservando os dias 6 a 37 para aclimatação e rotações na face norte."
+      ],
+      [
+        "Retorno via Pokhara",
+        "Retorne de helicóptero a Tatopani, siga de veículo a Pokhara e volte a Katmandu com um dia final de margem."
+      ]
+    ],
+    "preparation": "A face norte do Annapurna I apresenta séria exposição objetiva a avalanches e exige histórico comprovado em montanhas de 7.000–8.000 m. Como a entrada de helicóptero acelera o ganho de altitude, planejamos aclimatação criteriosa no Acampamento-Base Norte.",
+    "includes": [
+      "Voos de ida e volta entre Katmandu e Pokhara",
+      "Permissão de expedição e taxas de parque",
+      "Barraca individual no acampamento-base e um sherpa de escalada por membro"
+    ],
+    "excludes": [
+      "Voos internacionais e taxas de visto do Nepal",
+      "Equipamento pessoal de escalada e seguro",
+      "Bônus de cume"
+    ],
+    "question": "O orçamento cobre os dois traslados de helicóptero entre Tatopani e o acampamento-base, incluindo eventual mudança de datas?",
+    "caveat": "Confirmamos por escrito o ponto exato de embarque em Tatopani (Myagdi), se ambos os trechos de helicóptero estão incluídos no orçamento e as proporções de apoio nos acampamentos altos."
+  },
+  "k2": {
+    "name": "K2",
+    "landmark": "K2",
+    "elevationFeature": "K2",
+    "angle": "Baltoro e Concórdia rumo ao K2 · verão no Karakoram",
+    "summary": "Siga os 63 quilômetros da Geleira Baltoro no Parque Nacional do Karakoram Central até Concórdia e suba a Geleira Godwin-Austen passando pelo Acampamento-Base do Broad Peak para seis semanas sob a segunda montanha mais alta do mundo.",
+    "stages": [
+      [
+        "Islamabad, Skardu e Askole",
+        "Viaje via Skardu até Askole e inicie a aproximação do Baltoro por Jhola e Paiju."
+      ],
+      [
+        "Urdukas, Concórdia e Geleira Godwin-Austen",
+        "Faça pausa em Urdukas antes de cruzar Goro II até Concórdia (~4.600 m), virando ao norte pela Geleira Godwin-Austen após o Acampamento-Base do Broad Peak."
+      ],
+      [
+        "Acampamento-Base do K2 e janela de escalada",
+        "Os dias 15 a 55 ficam reservados para aclimatação, rotações e janelas climáticas na montanha antes de refazer a geleira de volta a Skardu."
+      ]
+    ],
+    "preparation": "O K2 exige experiência comprovada em montanhismo técnico de 8.000 m. Compartilhe seu currículo de escalada e peça para detalharmos nosso parceiro local paquistanês, proporção de sherpas/HAP, sistemas de oxigênio e diárias de hotel em Skardu e Islamabad.",
+    "includes": [
+      "Permissão do K2 e entrada no parque",
+      "Carregadores para a caminhada de ida e volta ao acampamento-base",
+      "Estadias em hotel com café da manhã em Islamabad e Skardu"
+    ],
+    "excludes": [
+      "Almoço e jantar em Islamabad e Skardu",
+      "Taxas de visto do Paquistão e seguro pessoal",
+      "Bônus de cume"
+    ],
+    "question": "Qual é a margem de flexibilidade para o retorno desde Skardu e o voo internacional de volta?",
+    "caveat": "Voos Skardu–Islamabad cancelam com frequência devido ao clima de montanha — confirmamos o número exato de noites de hotel incluídas e as contingências terrestres pela Rodovia do Karakoram antes de você emitir a passagem internacional."
+  },
+  "kanchenjunga": {
+    "name": "Kanchenjunga",
+    "landmark": "Kanchenjunga",
+    "elevationFeature": "Kanchenjunga",
+    "angle": "Pico de 8.000 m no extremo leste · confirmar base Norte vs. Sul",
+    "summary": "Uma grande expedição no extremo leste do Himalaia rumo à terceira montanha mais alta do mundo, dentro da Área de Conservação do Kanchenjunga — alcançando as geleiras superiores além de Ghunsa e Kambachen sob a parede norte do Jannu.",
+    "stages": [
+      [
+        "Portal do leste do Nepal",
+        "Voe a Bhadrapur e prossiga por estrada por Ilam e Taplejung/Suketar até Tapethok, onde começam as etapas a pé."
+      ],
+      [
+        "Ghunsa e Kambachen",
+        "Faça pausa de aclimatação no vilarejo sherpa de Ghunsa e suba até Kambachen sob a imponente face norte do Jannu (Kumbhakarna, 7.710 m)."
+      ],
+      [
+        "Lhonak e aproximação ao acampamento-base",
+        "Acompanhe a Geleira do Kanchenjunga por Lhonak até Pangpema, retornando via Kambachen e Ghunsa após a janela de escalada."
+      ]
+    ],
+    "preparation": "O Kanchenjunga é uma escalada longa, remota e de alto comprometimento de 8.000 m que exige ampla experiência prévia em alta altitude. Escreva com seu currículo de expedições para receber o mapa confirmado da rota, os pré-requisitos de experiência e o plano de acampamento-base.",
+    "includes": [
+      "Permissão de expedição e taxas de parque",
+      "Equipe de cozinha e carregadores do acampamento-base",
+      "Barraca individual no acampamento-base"
+    ],
+    "excludes": [
+      "Voos internacionais e taxas de visto do Nepal",
+      "Equipamento pessoal de escalada e seguro",
+      "Bônus de cume"
+    ],
+    "question": "Por qual face do Kanchenjunga escalaríamos, e como a aproximação a Pangpema se encaixa nesse plano?",
+    "caveat": "A maioria das ascensões modernas no Nepal escala a Face Sudoeste a partir do Acampamento-Base de Yalung (Sul), enquanto este plano diário segue até Pangpema (Norte) — confirmamos por escrito a face exata de escalada, o acampamento-base e o briefing de dificuldade."
+  },
+  "lhotse": {
+    "name": "Lhotse",
+    "landmark": "Lhotse",
+    "elevationFeature": "Lhotse",
+    "angle": "Cascata de Gelo do Khumbu compartilhada e Couloir do Lhotse · 8.516 m",
+    "summary": "Inclua um desvio de aclimatação subindo o Bhote Koshi até Thame antes de ascender o Khumbu ao Acampamento-Base compartilhado do Everest — escalando a Cascata de Gelo do Khumbu, o Circo Ocidental e a face de gelo azul do Lhotse até o íngreme Couloir do Lhotse.",
+    "stages": [
+      [
+        "Aclimatação em Namche e Thame",
+        "Aclimate-se com uma caminhada de ida e volta de Namche Bazaar ao histórico mosteiro de Thame e siga por Deboche até Dingboche."
+      ],
+      [
+        "De Lobuche ao Acampamento-Base compartilhado",
+        "Após descansar em Dingboche, siga a Geleira do Khumbu passando por Lobuche e Gorak Shep até o acampamento-base compartilhado de Everest e Lhotse."
+      ],
+      [
+        "O período de escalada do Lhotse",
+        "Os dias 13 a 44 ficam reservados para rotações na Cascata de Gelo, a Face do Lhotse e o estreito couloir de cume antes do retorno por Pangboche e Namche até Lukla."
+      ]
+    ],
+    "preparation": "Compartilhe suas escaladas anteriores em 7.000–8.000 m. Esclarecemos na proposta por escrito o apoio específico nos acampamentos altos do Lhotse, a cota de oxigênio, as taxas da Cascata de Gelo e a estrutura compartilhada do acampamento-base.",
+    "includes": [
+      "Voos de ida e volta entre Katmandu e Lukla",
+      "Permissão de escalada e carregadores de ida e volta ao acampamento-base",
+      "Um sherpa de escalada por membro"
+    ],
+    "excludes": [
+      "Voos internacionais",
+      "Equipamento pessoal de escalada e seguro",
+      "Gorjetas da equipe e bônus de cume"
+    ],
+    "question": "Onde o plano do Lhotse se separa da expedição ao Everest, e qual apoio é específico para o Lhotse?"
+  },
+  "makalu": {
+    "name": "Makalu",
+    "landmark": "Makalu",
+    "elevationFeature": "Makalu",
+    "angle": "Vale de Barun e pirâmide remota · 8.485 m",
+    "summary": "Adentre o remoto Parque Nacional de Makalu Barun saindo de Tumlingtar por passos enevoados até o alto Vale de Barun, dedicando um mês à quinta montanha mais alta do mundo e sua impressionante pirâmide.",
+    "stages": [
+      [
+        "De Tumlingtar a Tashigaon",
+        "Voe para leste de Katmandu a Tumlingtar e siga por Khandbari, Chichila, Num e Seduwa até a vila sherpa de Tashigaon."
+      ],
+      [
+        "Os passos até Mumbuk",
+        "Cruze Kauma La, Tutu La e Keke La em direção a Mumbuk, onde cristas altas revelam vistas marcantes do Baruntse e do Makalu."
+      ],
+      [
+        "Alto Barun e Acampamento-Base",
+        "Continue por Shersong até o Acampamento-Base do Makalu (~4.870 m) e o Acampamento-Base Avançado para a janela de escalada, retornando via Mumbuk e Tashigaon até Tumlingtar."
+      ]
+    ],
+    "preparation": "Avaliamos experiência técnica de escalada e cumes anteriores na faixa de 6.000 a 7.000 m+. Compartilhe seu histórico para enviarmos o perfil atual de passos do Makalu, a logística do Acampamento-Base Avançado e o plano de oxigênio e sherpas.",
+    "includes": [
+      "Voos de ida e volta entre Katmandu e Tumlingtar",
+      "Permissão de escalada e taxas de rota",
+      "Carregadores e barraca individual no acampamento-base"
+    ],
+    "excludes": [
+      "Voos internacionais e taxas de visto do Nepal",
+      "Seguro pessoal",
+      "Bônus de cume"
+    ],
+    "question": "Vocês poderiam enviar a rota atual do Makalu com as travessias de passos, altitudes de acampamento e requisitos de experiência?",
+    "caveat": "Enviamos um mapa verificado da rota do Makalu com altitudes confirmadas por escrito para acampamento-base, Acampamento-Base Avançado e acampamentos altos antes da reserva."
+  },
+  "dhaulagiri": {
+    "name": "Dhaulagiri",
+    "landmark": "Dhaulagiri I",
+    "elevationFeature": "Dhaulagiri I",
+    "angle": "Aproximação por Marpha e Hidden Valley · 8.167 m",
+    "summary": "Aproxime-se do Dhaulagiri I — a montanha mais alta inteiramente dentro do Nepal — a partir da cidade Thakali de Marpha e seus pomares de maçã, subindo pelo Dhampus Pass até o árido Hidden Valley e cruzando o French Pass ao Acampamento-Base.",
+    "stages": [
+      [
+        "De Beni a Marpha",
+        "Viaje de Pokhara subindo o Kali Gandaki por Beni e Tatopani (Myagdi) com um dia de aclimatação na vila caiada de Marpha antes de começar a caminhar."
+      ],
+      [
+        "Yak Kharka, Dhampus Pass e Hidden Valley",
+        "Suba pela floresta até as pastagens de verão de Yak Kharka (~3.680 m), cruze o Dhampus Pass (Thapa Pass, ~5.244 m) rumo à bacia árida de rocha e neve de Hidden Valley e depois o French Pass (~5.360 m) até a geleira abaixo do Acampamento-Base."
+      ],
+      [
+        "Janela de escalada e retorno a Marpha",
+        "Após o período de escalada na montanha e a desmontagem do acampamento, refaça French Pass, Hidden Valley e Dhampus Pass de volta a Marpha."
+      ]
+    ],
+    "preparation": "A Aresta Nordeste do Dhaulagiri exige séria experiência prévia em montanhismo de alta altitude e resistência a ventos gelados. Confirmamos por escrito as altitudes diárias de acampamento, o apoio nos passos e o transporte a Pokhara.",
+    "includes": [
+      "Permissão de escalada e taxas de rota",
+      "Carregadores de ida e volta ao acampamento-base",
+      "Barraca individual no acampamento-base"
+    ],
+    "excludes": [
+      "Voos internacionais e taxas de visto do Nepal",
+      "Seguro pessoal",
+      "Bônus de cume"
+    ],
+    "question": "Iríamos a Pokhara por estrada ou de avião, e vocês poderiam confirmar as altitudes dos acampamentos além de Hidden Valley?",
+    "caveat": "Fornecemos tabela verificada de altitudes dos acampamentos (do acampamento-base aos acampamentos altos) e confirmamos se os trechos Katmandu–Pokhara serão rodoviários ou aéreos antes da sua confirmação."
+  },
+  "manaslu": {
+    "name": "Expedição ao Manaslu",
+    "landmark": "Manaslu",
+    "elevationFeature": "Manaslu",
+    "angle": "Pico de 8.000 m de outono + saída pelo circuito do Larkya La",
+    "summary": "Deixe a trilha do Budhi Gandaki em Samagaon para 25 dias na clássica face nordeste do Manaslu — frequentemente escolhido como primeira expedição de outono de 8.000 metros — e retome o circuito para cruzar o Larkya La até o Marsyangdi.",
+    "stages": [
+      [
+        "Subindo o Budhi Gandaki",
+        "Parta por terra de Katmandu até o início da trilha do Budhi Gandaki e caminhe por Jagat, Deng e Namrung rumo ao território Nubri."
+      ],
+      [
+        "Samagaon e Acampamento-Base do Manaslu",
+        "Faça pausa em Samagaon antes de subir trilhas de morena até o Acampamento-Base do Manaslu (~4.800 m), reservando 25 dias para rotações e janelas de cume."
+      ],
+      [
+        "Saída pelo Larkya La",
+        "Retorne a Samagaon, prossiga após Samdo cruzando o Larkya La (5.160 m) e desça por Bimthang e Dharapani até a estrada do Marsyangdi."
+      ]
+    ],
+    "preparation": "Compartilhe suas escaladas anteriores em 6.000–7.000 m. Confirmamos o planejamento até a crista do cume verdadeiro, proporções de oxigênio e sherpas, tempo de recuperação antes de cruzar o Larkya La e traslados terrestres de saída até Katmandu.",
+    "includes": [
+      "Permissão de escalada e taxas de rota",
+      "Cozinheiro e carregadores do acampamento-base",
+      "Barraca individual no acampamento-base"
+    ],
+    "excludes": [
+      "Voos internacionais e taxas de visto do Nepal",
+      "Seguro pessoal",
+      "Bônus de cume"
+    ],
+    "question": "Nosso plano no Manaslu termina cruzando o Larkya La ou descendo o Budhi Gandaki, e qual apoio de sherpas de alta altitude e oxigênio está orçado?",
+    "caveat": "Confirmamos no seu orçamento por escrito os pontos rodoviários exatos no Budhi Gandaki e no Marsyangdi e a logística dos traslados terrestres."
+  },
+  "gasherbrum-ii": {
+    "name": "Gasherbrum II",
+    "landmark": "Gasherbrum II",
+    "elevationFeature": "Gasherbrum II",
+    "angle": "Pico de 8.000 m no Baltoro, Karakoram · K4 (8.035 m)",
+    "summary": "Caminhe pela Geleira Baltoro com vistas do Baltoro Kangri e do Mitre Peak até o Acampamento-Base do Gasherbrum para uma ascensão de verão no Karakoram ao Gasherbrum II (K4) — compartilhando os onze primeiros dias de aproximação com o Gasherbrum I.",
+    "stages": [
+      [
+        "Islamabad, Skardu e Askole",
+        "Voe ou siga por estrada a Skardu, pause para briefing e suprimentos e siga de veículo a Askole para iniciar a caminhada até Jhola."
+      ],
+      [
+        "Atravessando o Baltoro",
+        "Descanse em Paiju antes de atravessar a geleira passando por Urdukas, Goro II e Shagharing até o Acampamento-Base do Gasherbrum."
+      ],
+      [
+        "Janela de escalada e retorno a pé",
+        "Quase um mês fica reservado na montanha (corredor clássico da Aresta Sudoeste / Banana Ridge) antes de desmontar o acampamento e refazer a geleira até Askole e Skardu."
+      ]
+    ],
+    "preparation": "Avaliamos histórico alpino e em alta altitude antes de confirmar um plano para o Gasherbrum II — detalhando o operador local paquistanês, permissões específicas do Gasherbrum II, proporções de acampamento e diretrizes de bônus de cume.",
+    "includes": [
+      "Permissão de escalada e taxas de parque",
+      "Apoio de carregadores e uma barraca por membro no acampamento-base",
+      "Um sherpa de escalada por membro"
+    ],
+    "excludes": [
+      "Taxas de visto do Paquistão",
+      "Almoço e jantar em hotéis no Paquistão",
+      "Seguro pessoal e custos de evacuação"
+    ],
+    "question": "Quais serviços de escalada estão incluídos especificamente para o Gasherbrum II, e o que contaria como bônus de cume à parte?",
+    "caveat": "Sua proposta por escrito especifica a permissão do Gasherbrum II, a operadora local paquistanesa e as contingências de hotel e transporte em Skardu."
+  },
+  "nanga-parbat": {
+    "name": "Nanga Parbat",
+    "landmark": "Nanga Parbat",
+    "elevationFeature": "Nanga Parbat",
+    "angle": "Himalaia ocidental · Face Diamir via Kutgali",
+    "summary": "Suba a Rodovia do Karakoram até Chilas e adentre os vales de língua shina sob a imensa face Diamir (oeste) do Nanga Parbat — o pilar ocidental de toda a cadeia do Himalaia — com aproximação curta a pé que deixa um mês inteiro na montanha.",
+    "stages": [
+      [
+        "De Islamabad a Chilas e Halala Bridge",
+        "Siga para o norte pela Rodovia do Karakoram até Chilas, prosseguindo de jipe por Bunar Das até o início da trilha em Halala Bridge."
+      ],
+      [
+        "De Zangot e Kutgali ao Acampamento-Base Diamir",
+        "Caminhe apenas dois a três dias por Zangot e Kutgali até alcançar o gramado Acampamento-Base Diamir (~4.200 m) sob a Rota Kinshofer."
+      ],
+      [
+        "Período de escalada e retorno",
+        "Os dias 7 a 38 ficam reservados para rotações e janelas de cume no flanco Diamir antes do retorno via Kutgali, Halala Bridge e Chilas até Islamabad."
+      ]
+    ],
+    "preparation": "O Nanga Parbat é um pico de 8.000 m sério e tecnicamente exigente que requer experiência comprovada em alta altitude. Confirmamos por escrito o cronograma do acesso Diamir, a logística do parceiro paquistanês e os dias de encerramento em Islamabad.",
+    "includes": [
+      "Permissão de escalada e taxas de parque",
+      "Transporte no Paquistão para a expedição",
+      "Carregadores e equipe de cozinha no acampamento-base"
+    ],
+    "excludes": [
+      "Taxas de visto do Paquistão",
+      "Almoço e jantar em hotéis no Paquistão",
+      "Seguro pessoal e custos de evacuação"
+    ],
+    "question": "Onde começa a caminhada até o Acampamento-Base Diamir, e quais custos de transporte e carregadores estão cobertos desde Islamabad?"
+  },
+  "ama-dablam": {
+    "name": "Ama Dablam",
+    "landmark": "Ama Dablam",
+    "elevationFeature": "Ama Dablam",
+    "angle": "Pirâmide técnica de rocha e gelo no Khumbu · 6.814 m",
+    "summary": "Conhecido em sherpa como “Colar da Mãe” por suas cristas abertas e geleira suspensa, o Ama Dablam sai da trilha do Everest perto de Pangboche para uma das escaladas alpinas técnicas mais célebres do Himalaia.",
+    "stages": [
+      [
+        "Lukla, Namche e Tengboche",
+        "Siga o Dudh Koshi por Phakding e aclimate-se em Namche Bazaar antes de subir ao mosteiro de Tengboche com o Ama Dablam dominando o horizonte."
+      ],
+      [
+        "De Pangboche ao Acampamento-Base do Ama Dablam",
+        "Deixe a trilha principal do Khumbu atravessando o Imja Khola rumo às encostas gramadas abertas do Acampamento-Base do Ama Dablam (~4.600 m), parando para preparar equipamento e acampamentos."
+      ],
+      [
+        "Rocha e gelo técnicos acima do acampamento-base",
+        "Os dias 9 a 25 ficam reservados para granito íngreme, cristas expostas e rotações em terreno misto de gelo antes do retorno por Namche e Lukla."
+      ]
+    ],
+    "preparation": "O Ama Dablam é muito mais técnico do que um pico de trekking de 6.000 m — exigindo movimentação segura em cordas fixas sobre granito íngreme exposto e gelo. Compartilhe escaladas recentes em rocha, gelo e picos de 6.000 m para confirmarmos a linha de crista proposta e a proporção de sherpas.",
+    "includes": [
+      "Voos de ida e volta entre Katmandu e Lukla",
+      "Permissão de escalada e taxas de parque",
+      "Barraca no acampamento-base e um sherpa de escalada por membro"
+    ],
+    "excludes": [
+      "Voos internacionais e taxas de visto do Nepal",
+      "Equipamento pessoal e seguro",
+      "Bônus de sherpa"
+    ],
+    "question": "Quais escaladas recentes vocês gostariam de avaliar antes de uma tentativa pela aresta sudoeste?"
+  },
+  "pumori": {
+    "name": "Pumori",
+    "landmark": "Pumori",
+    "elevationFeature": "Pumori",
+    "angle": "Pirâmide de 7.161 m no Khumbu atrás de Kala Patthar",
+    "summary": "Erguendo-se logo atrás de Kala Patthar acima de Gorak Shep, o Pumori (“Filha da Montanha”) combina a clássica aclimatação do Khumbu no Acampamento-Base do Everest e em Kala Patthar com um simétrico objetivo alpino de 7.000 metros.",
+    "stages": [
+      [
+        "De Namche a Lobuche",
+        "Siga a trilha do Khumbu saindo de Lukla com pausas de aclimatação em Namche Bazaar e Dingboche passando pelo mosteiro de Tengboche."
+      ],
+      [
+        "Aclimatação no acampamento-base e em Kala Patthar",
+        "Use Gorak Shep para visitas ao Acampamento-Base do Everest e uma subida matinal a Kala Patthar antes de avançar para o Acampamento-Base do Pumori (~5.300 m)."
+      ],
+      [
+        "Janela de escalada do Pumori",
+        "Os dias 11 a 25 ficam reservados para rotações em neve, gelo e atenção a seracs no Pumori antes de caminhar de volta por Dingboche e Namche até Lukla."
+      ]
+    ],
+    "preparation": "O Pumori exige sólidas habilidades em neve e gelo acima de 6.000 m+ e cuidadosa avaliação sazonal de avalanches. Compartilhe suas escaladas recentes para confirmarmos altitudes de aproximação e apoio de guias.",
+    "includes": [
+      "Voos de ida e volta entre Katmandu e Lukla",
+      "Permissão de escalada e taxas de parque",
+      "Carregadores e um sherpa de escalada por membro"
+    ],
+    "excludes": [
+      "Voos internacionais e taxas de visto do Nepal",
+      "Equipamento pessoal e seguro",
+      "Bônus de sherpa"
+    ],
+    "question": "Como são distribuídas as visitas ao Acampamento-Base do Everest e a Kala Patthar antes da mudança para o Pumori?",
+    "caveat": "Confirmamos no seu plano diário por escrito as altitudes exatas de pernoite na aproximação em torno de Lobuche, Kala Patthar e Acampamento-Base do Pumori."
+  },
+  "nuptse": {
+    "name": "Nuptse",
+    "landmark": "Nuptse",
+    "elevationFeature": "Nuptse I",
+    "angle": "Muralha técnica do Khumbu · Nuptse I e picos da crista",
+    "summary": "O Nuptse forma a imensa muralha serrilhada de sete quilômetros que guarda o Circo Ocidental acima da Geleira do Khumbu — uma escalada alpina íngreme e altamente técnica cujo primeiro passo é confirmar qual de seus cumes distintos sua equipe pretende tentar.",
+    "stages": [
+      [
+        "Subindo o Vale do Imja",
+        "Caminhe de Lukla por Namche Bazaar, Tengboche e Pangboche até um dia de descanso em Dingboche."
+      ],
+      [
+        "Acampamento-base na Geleira do Khumbu",
+        "Suba via Lobuche até o acampamento-base na Geleira do Khumbu compartilhado com equipes do Everest, fazendo um dia de preparação antes de entrar na montanha."
+      ],
+      [
+        "Janela de escalada do Nuptse e retorno",
+        "Vinte e cinco dias ficam reservados para escalada técnica em alta altitude antes do retorno por Lobuche, Pangboche e Namche até Lukla."
+      ]
+    ],
+    "preparation": "O Nuptse é uma escalada técnica avançada — não um pico de trekking padrão. Compartilhe seu currículo alpino em 6.000–7.000 m para confirmarmos o cume-alvo na crista, o local do acampamento-base e o esquema compartilhado da Cascata de Gelo.",
+    "includes": [
+      "Voos de ida e volta entre Katmandu e Lukla",
+      "Permissão de escalada e taxas de parque",
+      "Barraca individual no acampamento-base"
+    ],
+    "excludes": [
+      "Voos internacionais e taxas de visto do Nepal",
+      "Equipamento pessoal e seguro",
+      "Bônus de sherpa"
+    ],
+    "question": "Qual cume ao longo da crista do Nuptse é o objetivo, e onde montaríamos o acampamento-base?",
+    "caveat": "O Nuptse I (Cume Principal) é amplamente listado com 7.861 m (o registro do Department of Tourism do Nepal registra 7.855 m e o The Himalayan Database registra 7.864 m). Como a crista de sete quilômetros abriga também subcumes mais baixos — incluindo Nuptse II (7.827 m), Nuptse Leste I (7.795–7.804 m) e Nuptse Oeste II (7.732 m) —, confirmamos por escrito as coordenadas exatas do cume, o pico da permissão e a linha de escalada."
+  },
+  "baruntse": {
+    "name": "Baruntse",
+    "landmark": "Baruntse",
+    "elevationFeature": "Baruntse",
+    "angle": "Pico de transição de 7.129 m · vales de Hinku e Hongu",
+    "summary": "Acessado a partir de Lukla pelo tranquilo Vale de Hinku e pelo Mera La rumo à selvagem bacia de Hongu no Parque Nacional de Makalu Barun, o Baruntse (7.129 m) é um clássico pico de quatro arestas como degrau para o montanhismo de 8.000 metros.",
+    "stages": [
+      [
+        "Pelo Vale de Hinku",
+        "Voe para Lukla e afaste-se dos vilarejos principais do Khumbu subindo o Vale de Hinku dentro do Parque Nacional de Makalu Barun rumo ao Mera La (~5.415 m)."
+      ],
+      [
+        "Bacia de Hongu e Acampamento-Base do Baruntse",
+        "Cruze o Mera La passando por Seto Pokhari até o Acampamento-Base do Baruntse em barracas (~5.300 m), com amplas vistas do Mera Peak, Chamlang e Makalu, reservando os dias 11 a 28 para a escalada."
+      ],
+      [
+        "Retorno a Lukla",
+        "Refaça o vale ao longo de quatro dias de volta a Lukla antes do voo de retorno e de um dia de margem em Katmandu."
+      ]
+    ],
+    "preparation": "A clássica Aresta Sudeste do Baruntse envolve trechos íngremes de neve e gelo e acampamento frio de expedição por todo o Vale de Hongu. Compartilhe suas escaladas anteriores de 6.000 m para enviarmos as altitudes diárias dos acampamentos nos dois lados do Mera La.",
+    "includes": [
+      "Voos de ida e volta entre Katmandu e Lukla",
+      "Permissão de escalada e taxas de parque",
+      "Carregadores e barraca individual no acampamento-base"
+    ],
+    "excludes": [
+      "Voos internacionais e taxas de visto do Nepal",
+      "Equipamento pessoal e seguro",
+      "Bônus de sherpa"
+    ],
+    "question": "Vocês poderiam detalhar a caminhada pelo Mera La e o retorno a Lukla em etapas diárias com paradas de pernoite?",
+    "caveat": "Enviamos antes da reserva um cronograma completo dia a dia de acampamentos e altitudes cobrindo a semana de aproximação, a travessia do Mera La e o retorno a Lukla."
+  },
+  "annapurna-iii": {
+    "name": "Annapurna III",
+    "landmark": "Annapurna III",
+    "elevationFeature": "Annapurna III",
+    "angle": "Aproximação norte por Manang via Sabche Khola · 7.555 m",
+    "summary": "Desvie do Circuito do Annapurna perto de Pisang rumo ao impressionante circo glacial do Sabche Khola — seguindo a histórica aproximação norte de 1961 ao Annapurna III (7.555 m) antes de sair para oeste por Manang e Muktinath até o Kali Gandaki.",
+    "stages": [
+      [
+        "De Besisahar a Pisang e Sabche Khola",
+        "Acompanhe o Marsyangdi por Jagat, Tal, Chame e Pisang e depois vire para o sul pelo circo glacial do Sabche Khola até o Acampamento-Base do Annapurna III."
+      ],
+      [
+        "Janela de escalada",
+        "Os dias 11 a 29 ficam reservados para rotações nos acampamentos altos do Annapurna III antes de retomar a trilha de Manang."
+      ],
+      [
+        "Saída ocidental pelo Thorong La",
+        "Continue de Thorong Phedi cruzando o Thorong La até Muktinath, descendo por Jomsom, Kalopani e Tatopani até a estrada em Beni."
+      ]
+    ],
+    "preparation": "O Annapurna III é uma séria expedição himalaia de 7.500 m que requer ampla experiência em neve e gelo. Compartilhe seu histórico de escalada para detalharmos o plano da face norte e a longa saída pós-escalada.",
+    "includes": [
+      "Permissão de expedição e taxas de parque",
+      "Barraca individual no acampamento-base",
+      "Um sherpa de escalada por membro"
+    ],
+    "excludes": [
+      "Voos internacionais e taxas de visto do Nepal",
+      "Equipamento pessoal de escalada e seguro",
+      "Bônus de cume"
+    ],
+    "question": "Como a rota de Manang a Beni se encaixa no cronograma, e quais trechos percorreríamos a pé?",
+    "caveat": "Confirmamos no seu orçamento por escrito o objetivo da permissão do Annapurna III, as etapas exatas a pé vs. veículo após Manang e se os voos de Pokhara estão incluídos."
+  },
+  "muztagh-ata": {
+    "name": "Muztagh Ata",
+    "landmark": "Muztagh Ata",
+    "elevationFeature": "Muztagh Ata",
+    "angle": "Cúpula de 7.546 m no Pamir Oriental · Bisqueque e Kashgar",
+    "summary": "Viaje por terra de Bisqueque, no Quirguistão, atravessando o Passo Torugart até Kashgar, cidade da Rota da Seda em Xinjiang (China), e siga pela Rodovia do Karakoram passando pelo Lago Karakul até Subashi — aproximação com apoio de camelos para a ampla cúpula glacial do Muztagh Ata (7.546 m).",
+    "stages": [
+      [
+        "De Bisqueque pelo Passo Torugart até Kashgar",
+        "Siga por estrada passando por Balykchy e Naryn através da fronteira do Passo Torugart (3.752 m) rumo a Xinjiang, fazendo pausa na histórica cidade uigur da Rota da Seda, Kashgar."
+      ],
+      [
+        "Subashi e Acampamento-Base",
+        "Percorra a Rodovia do Karakoram até as pastagens quirguizes de Subashi e caminhe com transporte de bagagem em camelos até o Acampamento-Base (~4.450 m) para dois dias de preparação antes de duas semanas na montanha."
+      ],
+      [
+        "Retorno via Kashgar e Bisqueque",
+        "Reserve tempo em Kashgar antes de cruzar novamente o Passo Torugart por Naryn de volta a Bisqueque."
+      ]
+    ],
+    "preparation": "Embora suas encostas graduais de neve o tornem um objetivo célebre de esqui-montanhismo ou raquetes de neve de 7.500 m, o frio severo do Pamir e a altitude acima de 7.000 m exigem experiência comprovada em alta altitude.",
+    "includes": [
+      "Permissões de escalada",
+      "Transporte em camelos para suprimentos entre Subashi e o acampamento-base",
+      "Barraca individual no acampamento-base e barracas compartilhadas acima"
+    ],
+    "excludes": [
+      "Voos e taxas de visto de entrada",
+      "Equipamento pessoal de escalada ou esqui",
+      "Carregadores para cargas pessoais entre o acampamento-base e o Acampamento 1"
+    ],
+    "question": "Quem opera a expedição de cada lado de Torugart, e quais traslados e serviços de bagagem o orçamento cobre?",
+    "caveat": "Como esta rota cruza o Quirguistão e Xinjiang (China), confirmamos por escrito o parceiro local exato de cada lado do Passo Torugart, vistos, permissões de Xinjiang e transporte pessoal de carga para os acampamentos altos."
+  }
+}

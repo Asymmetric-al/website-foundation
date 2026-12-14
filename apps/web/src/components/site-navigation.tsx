@@ -1,11 +1,15 @@
 "use client";
 
 import { ArrowUpRight, Heart, Menu } from "lucide-react";
+import { useTranslations } from "next-intl";
 import Image from "next/image";
-import Link from "next/link";
 import type { ReactNode } from "react";
 import { useState } from "react";
 
+import {
+  HeaderLocaleSwitcher,
+  MobileLocaleSwitcher,
+} from "@/components/locale-switcher";
 import {
   Dialog,
   DialogContent,
@@ -20,159 +24,234 @@ import {
   NavigationMenuList,
   NavigationMenuTrigger,
 } from "@/components/ui/navigation-menu";
-import { activities, regionPath, regions } from "@/lib/region-constants";
+import type { SiteLocale } from "@/i18n/locales";
+import { Link } from "@/i18n/navigation";
+import { activityIds, regionIds } from "@/lib/canonical-ids";
+import { regionPath } from "@/lib/region-constants";
 
 import { useSavedCount } from "./saved-trips";
 
-const menus = [
-  {
-    title: "Destinations",
-    feature: {
-      image: "canyon",
-      title: "Upper Mustang",
-      href: "/trips/upper-mustang",
-      transitionType: "nav-forward" as const,
+const totalTripCount = 54;
+
+interface NavOption {
+  id: string;
+  label: string;
+  href: string;
+}
+
+interface NavMenuSection {
+  title: string;
+  feature: {
+    image: string;
+    title: string;
+    href: string;
+    transitionType: "nav-forward" | "reading";
+  };
+  filter: string;
+  showAllTrips: boolean;
+  options: NavOption[];
+}
+
+interface NavMenusResult {
+  menus: NavMenuSection[];
+  links: { title: string; href: string }[];
+}
+
+const useNavMenus = (): NavMenusResult => {
+  const t = useTranslations("Navigation");
+  const tCommon = useTranslations("Common");
+
+  const menus: NavMenuSection[] = [
+    {
+      title: t("destinations"),
+      feature: {
+        image: "canyon",
+        title: t("featureUpperMustang"),
+        href: "/trips/upper-mustang",
+        transitionType: "nav-forward",
+      },
+      filter: "region",
+      showAllTrips: true,
+      options: [
+        ...regionIds.map((id) => ({
+          id,
+          label: tCommon(`regions.${id}`),
+          href: regionPath(id),
+        })),
+        {
+          id: "beyond-nepal",
+          label: t("beyondNepal"),
+          href: "/discover/beyond-nepal",
+        },
+      ],
     },
-    filter: "region",
-    showAllTrips: true,
-    options: [...regions, "Beyond Nepal"],
-  },
-  {
-    title: "Activities",
-    feature: {
-      image: "ridge",
-      title: "Climb Mera Peak",
-      href: "/trips/mera-peak",
-      transitionType: "nav-forward" as const,
+    {
+      title: t("activities"),
+      feature: {
+        image: "ridge",
+        title: t("featureClimbMera"),
+        href: "/trips/mera-peak",
+        transitionType: "nav-forward",
+      },
+      filter: "activity",
+      showAllTrips: true,
+      options: [
+        ...activityIds.map((id) => ({
+          id,
+          label: tCommon(`activities.${id}`),
+          href: `/trips?activity=${id}`,
+        })),
+        {
+          id: "planning-notes",
+          label: t("customTripsOption"),
+          href: "/discover/planning-notes",
+        },
+      ],
     },
-    filter: "activity",
-    showAllTrips: true,
-    options: [...activities, "Homestays, tours & custom trips"],
-  },
-  {
-    title: "About us",
-    feature: {
-      image: "trek-trail-group",
-      title: "Meet your guides",
-      href: "/discover/team",
-      transitionType: "reading" as const,
+    {
+      title: t("aboutUs"),
+      feature: {
+        image: "trek-trail-group",
+        title: t("featureMeetGuides"),
+        href: "/discover/team",
+        transitionType: "reading",
+      },
+      filter: "company",
+      showAllTrips: false,
+      options: [
+        { id: "about", label: t("aboutFrontierTreks"), href: "/pages/about" },
+        { id: "team", label: t("ourTeam"), href: "/discover/team" },
+        {
+          id: "credentials",
+          label: t("credentials"),
+          href: "/credentials",
+        },
+        { id: "policies", label: t("policies"), href: "/policies" },
+        {
+          id: "community",
+          label: t("communityWork"),
+          href: "/discover/community",
+        },
+        {
+          id: "partnerships",
+          label: t("partnerships"),
+          href: "/discover/partnerships",
+        },
+      ],
     },
-    filter: "company",
-    showAllTrips: false,
-    options: [
-      "Frontier Treks",
-      "Our team",
-      "Credentials & licences",
-      "Pricing & policies",
-      "Community work",
-      "Partnerships",
-    ],
-  },
-];
+  ];
 
-const links = [{ title: "Travel guide", href: "/pages/travel-guide" }];
+  const links = [{ title: t("travelGuide"), href: "/pages/travel-guide" }];
 
-const destinations = new Map([
-  ["Frontier Treks", "/pages/about"],
-  ["Our team", "/discover/team"],
-  ["Credentials & licences", "/credentials"],
-  ["Pricing & policies", "/policies"],
-  ["Community work", "/discover/community"],
-  ["Partnerships", "/discover/partnerships"],
-  ["Homestays, tours & custom trips", "/discover/planning-notes"],
-  ["Beyond Nepal", "/discover/beyond-nepal"],
-]);
+  return { menus, links };
+};
 
-const filterHref = (key: string, value: string) =>
-  destinations.get(value) ??
-  (key === "region"
-    ? regionPath(value)
-    : `/trips?${key}=${encodeURIComponent(value)}`);
+export const Wordmark = () => {
+  const t = useTranslations("Navigation");
 
-export const Wordmark = () => (
-  <Link
-    className="wordmark"
-    transitionTypes={["nav-back"]}
-    href="/"
-    aria-label="Frontier Treks home"
-  >
-    <svg aria-hidden="true" viewBox="0 0 64 40" width="60" fill="currentColor">
-      <path d="M1 37 23 9l5 6L38 1l25 36H52L38 11 19 37h-8l11-15-1-2-14 17Z" />
-      <path d="m24 37 14-19 10 19-11-9-7 9Z" />
-      <circle cx="14" cy="8" r="4.2" fill="var(--sun)" />
-    </svg>
-    <span>
-      Frontier <span>Treks</span>
-    </span>
-  </Link>
-);
+  return (
+    <Link
+      aria-label={t("homeAria")}
+      className="wordmark"
+      dir="ltr"
+      href="/"
+      transitionTypes={["nav-back"]}
+    >
+      <svg
+        aria-hidden="true"
+        fill="currentColor"
+        viewBox="0 0 64 40"
+        width="60"
+      >
+        <path d="M1 37 23 9l5 6L38 1l25 36H52L38 11 19 37h-8l11-15-1-2-14 17Z" />
+        <path d="m24 37 14-19 10 19-11-9-7 9Z" />
+        <circle cx="14" cy="8" fill="var(--sun)" r="4.2" />
+      </svg>
+      <span>
+        Frontier <span>Treks</span>
+      </span>
+    </Link>
+  );
+};
 
-const DesktopMenu = () => (
-  <NavigationMenu className="desktop-menu" aria-label="Main">
-    <NavigationMenuList className="nav-list">
-      {menus.map((menu) => (
-        <NavigationMenuItem key={menu.title} value={menu.filter}>
-          <NavigationMenuTrigger>{menu.title}</NavigationMenuTrigger>
-          <NavigationMenuContent>
-            <div className="nav-options">
-              {menu.options.map((option) => (
-                <NavigationMenuLink
-                  key={option}
-                  render={
-                    <Link
-                      href={filterHref(menu.filter, option)}
-                      transitionTypes={["reading"]}
-                    />
-                  }
-                >
-                  {option}
-                </NavigationMenuLink>
-              ))}
-              {menu.showAllTrips && (
-                <NavigationMenuLink
-                  className="nav-all-trips"
-                  render={<Link href="/trips" transitionTypes={["reading"]} />}
-                >
-                  All trips <ArrowUpRight size={16} />
-                </NavigationMenuLink>
-              )}
-            </div>
-            <NavigationMenuLink
-              className="nav-feature"
-              render={
-                <Link
-                  href={menu.feature.href}
-                  transitionTypes={[menu.feature.transitionType]}
+const DesktopMenu = () => {
+  const t = useTranslations("Navigation");
+  const { menus, links } = useNavMenus();
+
+  return (
+    <NavigationMenu aria-label={t("mainNavAria")} className="desktop-menu">
+      <NavigationMenuList className="nav-list">
+        {menus.map((menu) => (
+          <NavigationMenuItem key={menu.filter} value={menu.filter}>
+            <NavigationMenuTrigger>{menu.title}</NavigationMenuTrigger>
+            <NavigationMenuContent>
+              <div className="nav-options">
+                {menu.options.map((option) => (
+                  <NavigationMenuLink
+                    key={option.id}
+                    render={
+                      <Link href={option.href} transitionTypes={["reading"]} />
+                    }
+                  >
+                    {option.label}
+                  </NavigationMenuLink>
+                ))}
+                {menu.showAllTrips && (
+                  <NavigationMenuLink
+                    className="nav-all-trips"
+                    render={
+                      <Link href="/trips" transitionTypes={["reading"]} />
+                    }
+                  >
+                    {t("allTrips")}{" "}
+                    <ArrowUpRight aria-hidden="true" data-mirror="" size={16} />
+                  </NavigationMenuLink>
+                )}
+              </div>
+              <NavigationMenuLink
+                className="nav-feature"
+                render={
+                  <Link
+                    href={menu.feature.href}
+                    transitionTypes={[menu.feature.transitionType]}
+                  />
+                }
+              >
+                <Image
+                  alt=""
+                  fill
+                  sizes="210px"
+                  src={`/images/${menu.feature.image}.webp`}
                 />
-              }
+                <span>
+                  {menu.feature.title}{" "}
+                  <ArrowUpRight aria-hidden="true" data-mirror="" size={17} />
+                </span>
+              </NavigationMenuLink>
+            </NavigationMenuContent>
+          </NavigationMenuItem>
+        ))}
+        {links.map((link) => (
+          <NavigationMenuItem key={link.href}>
+            <NavigationMenuLink
+              render={<Link href={link.href} transitionTypes={["reading"]} />}
             >
-              <Image
-                alt=""
-                src={`/images/${menu.feature.image}.webp`}
-                fill
-                sizes="210px"
-              />
-              <span>
-                {menu.feature.title} <ArrowUpRight size={17} />
-              </span>
+              {link.title}
             </NavigationMenuLink>
-          </NavigationMenuContent>
-        </NavigationMenuItem>
-      ))}
-      {links.map((link) => (
-        <NavigationMenuItem key={link.href}>
-          <NavigationMenuLink
-            render={<Link href={link.href} transitionTypes={["reading"]} />}
-          >
-            {link.title}
-          </NavigationMenuLink>
-        </NavigationMenuItem>
-      ))}
-    </NavigationMenuList>
-  </NavigationMenu>
-);
+          </NavigationMenuItem>
+        ))}
+      </NavigationMenuList>
+    </NavigationMenu>
+  );
+};
 
-const MobileMenu = () => {
+const MobileMenu = ({
+  availableLocales,
+}: {
+  availableLocales?: readonly SiteLocale[];
+}) => {
+  const t = useTranslations("Navigation");
+  const { menus, links } = useNavMenus();
   const [open, setOpen] = useState(false);
 
   const close = () => {
@@ -180,43 +259,44 @@ const MobileMenu = () => {
   };
 
   return (
-    <Dialog open={open} onOpenChange={setOpen}>
+    <Dialog onOpenChange={setOpen} open={open}>
       <DialogTrigger
-        aria-label="Open menu"
+        aria-label={t("openMenu")}
         className="mobile-trigger icon-link"
       >
-        <Menu />
+        <Menu aria-hidden="true" />
       </DialogTrigger>
       <DialogContent className="mobile-drawer">
-        <DialogTitle>Explore Frontier Treks</DialogTitle>
-        <nav aria-label="Mobile">
+        <DialogTitle>{t("mobileDrawerTitle")}</DialogTitle>
+        <nav aria-label={t("mobileNavAria")}>
           <Link
             className="cta cta-accent mobile-plan-cta"
-            transitionTypes={["nav-forward"]}
             href="/plan"
             onClick={close}
+            transitionTypes={["nav-forward"]}
           >
-            Plan a trip <ArrowUpRight />
+            {t("planATrip")} <ArrowUpRight aria-hidden="true" data-mirror="" />
           </Link>
+          <MobileLocaleSwitcher
+            availableLocales={availableLocales}
+            onNavigate={close}
+          />
           <Link href="/trips" onClick={close}>
-            All 54 trips <ArrowUpRight size={18} />
+            {t("allTripsWithCount", { count: totalTripCount })}{" "}
+            <ArrowUpRight aria-hidden="true" data-mirror="" size={18} />
           </Link>
           {menus.map((menu) => (
             <div key={menu.filter}>
               <span>{menu.title}</span>
               {menu.options.map((option) => (
-                <Link
-                  href={filterHref(menu.filter, option)}
-                  key={option}
-                  onClick={close}
-                >
-                  {option}
+                <Link href={option.href} key={option.id} onClick={close}>
+                  {option.label}
                 </Link>
               ))}
             </div>
           ))}
           {links.map((link) => (
-            <Link key={link.href} href={link.href} onClick={close}>
+            <Link href={link.href} key={link.href} onClick={close}>
               {link.title}
             </Link>
           ))}
@@ -227,38 +307,48 @@ const MobileMenu = () => {
 };
 
 const SavedTripsLink = () => {
+  const t = useTranslations("Navigation");
   const count = useSavedCount();
-  const countLabel = count === 1 ? "1 saved trip" : `${count} saved trips`;
+
+  const label = count > 0 ? t("savedCountAria", { count }) : t("savedTrips");
 
   return (
-    <Link
-      href="/saved"
-      aria-label={count > 0 ? countLabel : "Saved trips"}
-      className="icon-link"
-    >
-      <Heart size={22} strokeWidth={1.8} />
+    <Link aria-label={label} className="icon-link" href="/saved">
+      <Heart aria-hidden="true" size={22} strokeWidth={1.8} />
       {count > 0 && <span>{count}</span>}
     </Link>
   );
 };
 
-export const SiteNavigation = ({ search }: { search: ReactNode }) => (
-  <header className="site-header">
-    <div className="header-inner site-width">
-      <Wordmark />
-      <DesktopMenu />
-      <div className="header-actions">
-        {search}
-        <SavedTripsLink />
-        <Link
-          className="cta header-cta"
-          transitionTypes={["nav-forward"]}
-          href="/plan"
-        >
-          Plan a trip <ArrowUpRight size={18} />
-        </Link>
-        <MobileMenu />
+export const SiteNavigation = ({
+  search,
+  availableLocales,
+}: {
+  search: ReactNode;
+  availableLocales?: readonly SiteLocale[];
+}) => {
+  const t = useTranslations("Navigation");
+
+  return (
+    <header className="site-header">
+      <div className="header-inner site-width">
+        <Wordmark />
+        <DesktopMenu />
+        <div className="header-actions">
+          {search}
+          <HeaderLocaleSwitcher availableLocales={availableLocales} />
+          <SavedTripsLink />
+          <Link
+            className="cta header-cta"
+            href="/plan"
+            transitionTypes={["nav-forward"]}
+          >
+            {t("planATrip")}{" "}
+            <ArrowUpRight aria-hidden="true" data-mirror="" size={18} />
+          </Link>
+          <MobileMenu availableLocales={availableLocales} />
+        </div>
       </div>
-    </div>
-  </header>
-);
+    </header>
+  );
+};

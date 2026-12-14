@@ -1,11 +1,12 @@
 "use client";
 
 import { ArrowRight, ArrowUpRight, MapPin } from "lucide-react";
+import { useTranslations } from "next-intl";
 import Image from "next/image";
-import Link from "next/link";
 import { createContext, use, useCallback, useMemo, useState } from "react";
 import type { ComponentProps, ReactNode } from "react";
 
+import { BdiLtr } from "@/components/bdi-ltr";
 import { TripFacts } from "@/components/trip-facts";
 import {
   Carousel,
@@ -16,28 +17,20 @@ import {
   CarouselNext,
   CarouselPrevious,
 } from "@/components/ui/carousel";
-import { locationName } from "@/lib/region-constants";
+import { Link } from "@/i18n/navigation";
 import { photoPath, tripPath } from "@/lib/trip-paths";
 import type { HeroSlide } from "@/lib/trip-paths";
 
-const captions = new Map([
-  [
-    "everest-base-camp",
-    "Follow the Dudh Koshi past Namche and Tengboche to Kala Patthar and Everest Base Camp.",
-  ],
-  [
-    "annapurna-base-camp",
-    "Walk through stone Gurung villages and bamboo forest into the Annapurna Sanctuary.",
-  ],
-  [
-    "upper-mustang",
-    "Follow the Kali Gandaki north into the dry valleys and walled city of Lo Manthang.",
-  ],
-  [
-    "mera-peak",
-    "Trek the quiet Hinku Valley before a glaciated snow climb with views of five 8,000-metre peaks.",
-  ],
+const totalTripCount = 54;
+
+const heroCaptionSlugs = new Set([
+  "everest-base-camp",
+  "annapurna-base-camp",
+  "upper-mustang",
+  "mera-peak",
 ]);
+
+const renderEmphasis = (chunks: ReactNode) => <em>{chunks}</em>;
 
 type SlideDirection = 1 | -1;
 
@@ -126,6 +119,8 @@ const HeroProvider = ({
   slides: HeroSlide[];
   children: ReactNode;
 }) => {
+  const t = useTranslations("Hero");
+
   const [nav, setNav] = useState<{
     page: number;
     previousPage: number;
@@ -197,8 +192,8 @@ const HeroProvider = ({
   return (
     <HeroShowcaseContext value={contextValue}>
       <Carousel
+        aria-label={t("carouselAria")}
         className="hero"
-        aria-label="Himalayan journeys"
         defaultPage={1}
         loop
         onFocus={warmSlides}
@@ -213,6 +208,8 @@ const HeroProvider = ({
 };
 
 const HeroPanoramaTrack = () => {
+  const tCommon = useTranslations("Common");
+
   const {
     state: { slides, warmSecondary },
   } = useHeroShowcase();
@@ -221,29 +218,30 @@ const HeroPanoramaTrack = () => {
     <CarouselContent>
       {slides.map((trip, index) => {
         const first = index === 0;
+        const location = tCommon(`regionLocations.${trip.regionId}`);
 
         return (
           <CarouselItem
-            key={trip.slug}
+            aria-label={`${trip.name}, ${location}`}
             className="hero-slide"
-            aria-label={`${trip.name}, ${locationName(trip.region)}`}
+            key={trip.slug}
           >
             <picture className="landscape">
               {trip.image === "khumbu" && (
                 <source
                   media="(max-width: 740px)"
-                  type="image/avif"
                   srcSet="/images/khumbu-mobile.avif"
+                  type="image/avif"
                 />
               )}
               <Image
-                className={`scene-${trip.image}`}
-                src={photoPath(trip.heroImage ?? trip.image)}
-                fill
-                sizes="100vw"
                 alt=""
-                loading={first || warmSecondary ? "eager" : "lazy"}
+                className={`scene-${trip.image}`}
                 fetchPriority={first ? "high" : "low"}
+                fill
+                loading={first || warmSecondary ? "eager" : "lazy"}
+                sizes="100vw"
+                src={photoPath(trip.heroImage ?? trip.image)}
               />
             </picture>
           </CarouselItem>
@@ -253,54 +251,65 @@ const HeroPanoramaTrack = () => {
   );
 };
 
-const HeroScrim = () => <div className="hero-scrim" aria-hidden="true" />;
+const HeroScrim = () => <div aria-hidden="true" className="hero-scrim" />;
 
-const HeroBrandAnchor = () => (
-  <div className="hero-copy">
-    <div className="place">
-      <MapPin size={16} aria-hidden="true" />
-      Boudha, Kathmandu · Guiding across the Himalayas
+const HeroBrandAnchor = () => {
+  const t = useTranslations("Hero");
+
+  return (
+    <div className="hero-copy">
+      <div className="place">
+        <MapPin aria-hidden="true" size={16} />
+        {t("locationLine")}
+      </div>
+      <h1 className="hero-display">
+        {t.rich("heading", { em: renderEmphasis })}
+      </h1>
+      <p className="hero-promise">{t("promise")}</p>
+      <div className="hero-actions">
+        <Link
+          className="cta cta-accent"
+          href="/plan"
+          transitionTypes={["nav-forward"]}
+        >
+          {t("planATrip")}{" "}
+          <ArrowUpRight aria-hidden="true" data-mirror="" size={20} />
+        </Link>
+        <Link
+          className="cta cta-ghost"
+          href="/trips"
+          transitionTypes={["nav-forward"]}
+        >
+          {t("browseTrips", { count: totalTripCount })}{" "}
+          <ArrowRight aria-hidden="true" data-mirror="" size={19} />
+        </Link>
+      </div>
     </div>
-    <h1 className="hero-display">
-      Guided Himalayan treks, climbs <em>&amp; expeditions</em>
-    </h1>
-    <p className="hero-promise">
-      Tell our Kathmandu team when you want to travel and how you like to move.
-      We match the route to your pace and send a clear written itinerary and
-      quote.
-    </p>
-    <div className="hero-actions">
-      <Link
-        transitionTypes={["nav-forward"]}
-        href="/plan"
-        className="cta cta-accent"
-      >
-        Plan a trip <ArrowUpRight size={20} />
-      </Link>
-      <Link
-        transitionTypes={["nav-forward"]}
-        href="/trips"
-        className="cta cta-ghost"
-      >
-        Browse 54 trips <ArrowRight size={19} />
-      </Link>
-    </div>
-  </div>
-);
+  );
+};
 
 const HeroSpotlight = () => {
+  const t = useTranslations("Hero");
+  const tCommon = useTranslations("Common");
+
   const {
     state: { slides, activeIndex, previousIndex, direction, hasInteracted },
   } = useHeroShowcase();
 
   const total = formatStep(slides.length);
   const activeTrip = slides[activeIndex];
+  const activeLocation = tCommon(`regionLocations.${activeTrip.regionId}`);
 
   return (
-    <section className="hero-spotlight" aria-label="Featured destination">
-      <output className="sr-only" aria-live="polite" aria-atomic="true">
+    <section aria-label={t("spotlightAria")} className="hero-spotlight">
+      <output aria-atomic="true" aria-live="polite" className="sr-only">
         {hasInteracted
-          ? `Featured destination ${activeIndex + 1} of ${slides.length}: ${activeTrip.name}, ${locationName(activeTrip.region)}`
+          ? t("announcement", {
+              current: activeIndex + 1,
+              total: slides.length,
+              name: activeTrip.name,
+              location: activeLocation,
+            })
           : ""}
       </output>
       <div className="hero-spotlight-track">
@@ -314,35 +323,41 @@ const HeroSpotlight = () => {
             direction
           );
 
+          const caption = heroCaptionSlugs.has(trip.slug)
+            ? t(`captions.${trip.slug}`)
+            : trip.summary;
+
           return (
             <div
-              key={trip.slug}
+              aria-hidden={isActive ? undefined : true}
               className="hero-spotlight-item"
               data-state={state}
-              aria-hidden={isActive ? undefined : true}
               inert={isActive ? undefined : true}
+              key={trip.slug}
             >
               <div className="hero-spotlight-head">
                 <div className="place">
-                  <MapPin size={15} aria-hidden="true" />
-                  {locationName(trip.region)}
+                  <MapPin aria-hidden="true" size={15} />
+                  {tCommon(`regionLocations.${trip.regionId}`)}
                 </div>
-                <span className="hero-step-counter" aria-hidden="true">
-                  {formatStep(index + 1)} / {total}
+                <span aria-hidden="true" className="hero-step-counter">
+                  <BdiLtr>
+                    {formatStep(index + 1)} / {total}
+                  </BdiLtr>
                 </span>
               </div>
               <h2>{trip.name}</h2>
               <TripFacts trip={trip} />
-              <p className="spotlight-caption">
-                {captions.get(trip.slug) ?? trip.summary}
-              </p>
+              <p className="spotlight-caption">{caption}</p>
               <Link
-                transitionTypes={["nav-forward"]}
-                href={tripPath(trip)}
                 className="cta hero-cta"
+                href={tripPath(trip)}
+                transitionTypes={["nav-forward"]}
               >
-                Explore {trip.activity === "Trekking" ? "trek" : "climb"}{" "}
-                <ArrowRight size={18} />
+                {trip.activityId === "trekking"
+                  ? t("exploreTrek")
+                  : t("exploreClimb")}{" "}
+                <ArrowRight aria-hidden="true" data-mirror="" size={18} />
               </Link>
             </div>
           );
@@ -353,6 +368,8 @@ const HeroSpotlight = () => {
 };
 
 const HeroControls = () => {
+  const t = useTranslations("Hero");
+
   const {
     state: { slides },
     actions: { warmSlides },
@@ -361,26 +378,26 @@ const HeroControls = () => {
   return (
     <div
       className="hero-controls"
-      onPointerEnter={warmSlides}
       onFocusCapture={warmSlides}
+      onPointerEnter={warmSlides}
     >
       <div className="hero-controls-row">
         <CarouselIndicatorGroup
+          aria-label={t("filmstripAria")}
           className="filmstrip"
-          aria-label="Featured journeys"
         >
           {slides.map((slide, index) => (
             <CarouselIndicator
+              aria-label={t("showSlide", { name: slide.name })}
               key={slide.slug}
               page={index + 1}
-              aria-label={`Show ${slide.name}`}
             >
               <Image
                 alt=""
-                src={photoPath(slide.image)}
                 fill
-                sizes="70px"
                 loading="eager"
+                sizes="70px"
+                src={photoPath(slide.image)}
               />
               <span aria-hidden className="film-label">
                 {slide.name}
@@ -389,11 +406,11 @@ const HeroControls = () => {
           ))}
         </CarouselIndicatorGroup>
         <div className="hero-nav-buttons">
-          <CarouselPrevious aria-label="Previous trip" />
-          <CarouselNext aria-label="Next trip" />
+          <CarouselPrevious aria-label={t("previousTrip")} />
+          <CarouselNext aria-label={t("nextTrip")} />
         </div>
       </div>
-      <div className="hero-progress" aria-hidden="true">
+      <div aria-hidden="true" className="hero-progress">
         <span className="hero-progress-fill" />
       </div>
     </div>

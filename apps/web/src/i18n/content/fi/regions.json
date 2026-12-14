@@ -1,0 +1,110 @@
+{
+  "everest": {
+    "name": "Everest",
+    "locationLabel": "Everest, Nepal",
+    "planCta": "Suunnittele Everest-matka",
+    "headline": "Kaksi laaksoa Namchen yläpuolella",
+    "intro": "UNESCO:n maailmanperintökohteisiin kuuluvassa Sagarmathan kansallispuistossa polut haarautuvat sherpojen kauppakaupungin Namche Bazaarin yläpuolella. Itäinen haara nousee Tengbochen luostarin ohi Imja Kholaa pitkin kohti Everestin perusleiriä; läntinen haara seuraa Dudh Koshia Gokyon turkooseille, Ramsar-suojelluille jäätikköjärville.",
+    "choice": "Valitse klassinen perusleiripolku Tengbochen luostarin, Khumbun jäätikön ja Kala Pattharilta avautuvan laajan Everest-panoraaman vuoksi. Varaa lisäpäiviä Gokyon jäätikköjärville ja Cho Lalle tai yhdistä kaikki kolme laaksoa Kongma Lan, Cho Lan ja Renjo Lan yli. Jos siirryt 6 000 m huipulle – kuten Mera Peakille tai Baruntselle viereisessä Makalu Barunin kansallispuistossa – kerro ensin lumi- ja jäätikkökokemuksestasi ja varaa puskuripäiviä sääherkille Luklan lennoille (jotka ohjataan huippukausina usein Manthalin/Ramechhapin kautta).",
+    "question": "Kuinka paljon lisäaikaa Gokyon kiertotie vaatisi, ja missä yöpyisimme Cho Lan kummallakin puolella?"
+  },
+  "annapurna": {
+    "name": "Annapurna",
+    "locationLabel": "Annapurna, Nepal",
+    "planCta": "Suunnittele Annapurna-matka",
+    "headline": "Harjanne, kattila tai kierros",
+    "intro": "Nepalin suurimman suojelualueen, Annapurnan suojelualueen, polut kulkevat gurungien ja magarien pengerviljelmiltä korkeisiin jäätikkölaaksoihin ja kuiviin trans-himalajalaisiin laaksoihin. Ghorepanin harjanteelta katsot Dhaulagirille ja Annapurnoille; perusleirikattilassa kävelet itse amfiteatterin sisällä; kierroksella ylität Thorong Lan Mustangiin.",
+    "choice": "Poon Hill sopii lyhyemmälle 10 päivän alarinteiden vaellukselle klassisten kivikylien ja kevään alppiruusujen keskelle. Annapurnan perusleiri seuraa Modi Kholaa suoraan Annapurna I:n juurella sijaitsevaan jäätikkökattilaan. Täysi kierros ylittää Thorong Lan (5 416 m), kun taas erityisaluelupaa vaativat Narin ja Phun sivulaaksot esittelevät syrjäisiä tiibetiläisvaikutteisia kivikyliä ennen palaamista Manangiin. Koska ajotiet ulottuvat nykyään osaan sekä Marsyangdin että Kali Gandakin laaksoja, kysy meiltä, mitkä osuudet kulkevat tiestä erillisiä jalkapolkuja.",
+    "question": "Voisimmeko sisällyttää yön Ghandrukissa, ja millä päivillä on pisimmät kiviportaat?"
+  },
+  "langtang": {
+    "name": "Langtang",
+    "locationLabel": "Langtang, Nepal",
+    "planCta": "Suunnittele Langtang-matka",
+    "headline": "Jokipolulta avoimille laitumille",
+    "intro": "Suoraan Katmandun pohjoispuolella Langtangin kansallispuistossa – Nepalin ensimmäisessä Himalajan kansallispuistossa – polku seuraa Langtang Kholaa metsäisistä rotkoista tamangien kyliin, kiviaitojen reunustamille jakkilaitumille ja Langtang Lirungin jäätikköseinämille Kyanjin Gompan yläpuolella.",
+    "choice": "Koska polun alkupisteeseen Syabrubesiin ajetaan tietä pitkin Katmandusta ilman maan sisäisiä lentoja, Langtang sopii mainiosti tiukempaan aikatauluun eikä altista vuoristolentojen viivästyksille. 10 päivän vaelluksella kuljet jokilaaksoa ylös ja takaisin, ja aikaa jää Kyanjinin perinteiselle jakkijuustolalle ja näköalapaikoille. Jos haluat pidemmän kierroksen palaamatta samaa reittiä, jatka etelään Gosaikundan pyhien Ramsar-suojeltujen alppijärvien ohi ja Lauribina Lan yli Helambun hyolmo-kyliin.",
+    "question": "Voimmeko viettää ylimääräisen aamun Kyanjinissa, ja miten se muuttaisi paluutamme Katmanduun?"
+  },
+  "manaslu": {
+    "name": "Manaslu",
+    "locationLabel": "Manaslu, Nepal",
+    "planCta": "Suunnittele Manaslu-matka",
+    "headline": "Jokirotkosta korkealle solalle",
+    "intro": "Syvää Budhi Gandakin rotkoa Manaslun suojelualueella seuraava polku nousee gurungien alarinteiltä ja riippusilloilta tiibetiläisvaikutteisiin Nubrin kyliin Lhoon, Samagaoniin ja Samdoon ennen kuin kääntyy länteen Larkya Lan yli Marsyangdin laaksoon.",
+    "choice": "Manaslu tarjoaa rauhallisemman ja vähemmän teiden muokkaaman korkean solan kierroksen kuin alempi Annapurnan kierros, ja se edellyttää erityisaluelupaa sekä lisensoitua opasta rekisteröidyn katmandulaisen toimiston kautta. Pidempi 21 päivän reitti haarautuu Philimin jälkeen itään pyhään Tsumin laaksoon – tsumbien luostareiden ja elävän väkivallattomuusperinteen alueelle – ennen palaamista pääkierrokselle Larkya Laa varten.",
+    "question": "Missä kylissä yöpyisimme ennen Larkya Laa, ja mihin kävely päättyy meidän päivillämme?"
+  },
+  "mustang": {
+    "name": "Mustang",
+    "locationLabel": "Mustang, Nepal",
+    "planCta": "Suunnittele Mustang-matka",
+    "headline": "Jomsomin omenatarhojen tuolla puolen",
+    "intro": "Sekä Annapurnan että Dhaulagirin vuoristojen trans-himalajalaisessa sadevarjossa ylempi Kali Gandaki muuttuu Marphan ja Jomsomin thakalilaisista omenatarhoista tuulen muovaamiksi okranvärisiksi kallioseinämiksi, ikivanhoiksi kallioluoliksi ja kastelluiksi keidaskyliksi.",
+    "choice": "Ala-Mustangissa polku kääntyy Kagbenista itään Jhong Kholaa pitkin Muktinathin hindulaisille ja buddhalaisille pyhiinvaelluspyhäköille – tähän riittää tavanomainen suojelualuelupa. Ylä-Mustang jatkuu pohjoiseen erityisalueluvalla loba-kansan tiibetiläisbuddhalaiselle alueelle ja keskiaikaiseen muurien ympäröimään Lo Manthangin kaupunkiin (UNESCO:n maailmanperintökohteiden aielistalla). Koska kuiva sää tekee Mustangista kulkukelpoisen myös kesämonsuunin aikana ja laaksossa kulkee nykyään ajotie, kysy meiltä, miten reititämme kävelypäivät rauhallisemmille jalkapoluille.",
+    "question": "Voimmeko suunnitella enemmän jalkaisin kuljettavia osuuksia päätien ulkopuolella, ja miten järjestätte luvat Lo Manthangiin?"
+  },
+  "makalu": {
+    "name": "Makalu",
+    "locationLabel": "Makalu, Nepal",
+    "planCta": "Suunnittele Makalu-matka",
+    "headline": "Pitkä lähestyminen Barunin laaksoon",
+    "intro": "Makalu Barunin kansallispuisto kattaa poikkeuksellisen korkeuseron – yli 8 000 metriä Arunjoen subtrooppisista rain ja limbun alarinteiden metsistä sherpojen Tashigaonin ja usvaisten harjannesolien kautta jäätikköiseen Barunin laaksoon Makalun juurelle.",
+    "choice": "Tumlingtarin lentojen ja Khandbarin sekä Numin vuoristoteiden kautta saavutettava Barunin laakso palkitsee vaeltajat, jotka ovat valmiita syrjäisiin polkuihin ja vaatimattomiin kausimajataloihin tai telttaleireihin. 22 päivän perusleirivaellus palaa Barunin kautta takaisin, kun taas 26 päivän Sherpani Colin ylitys jatkuu jäätikköisten 6 000 m solien yli Khumbuun ja vaatii täyden teknisen leirituen. Makalun huiputukseen valitse 51 päivän retkikunta.",
+    "question": "Miten varuste-, telttailu- ja kokemusvaatimukset eroavat Makalun perusleirin ja Sherpani Colin välillä?"
+  },
+  "dolpo": {
+    "name": "Dolpo",
+    "locationLabel": "Dolpo, Nepal",
+    "planCta": "Suunnittele Dolpo-matka",
+    "headline": "Järvi karujen rinteiden keskellä",
+    "intro": "Shey Phoksundon kansallispuistossa – Nepalin suurimmassa ja ainoassa trans-himalajalaisessa kansallispuistossa – Ramsar-suojellun Phoksundojärven (Nepalin syvimmän järven) syvänturkoosi vesi lepää vaaleiden kalkkikiviseinämien alla avautuen dolpo-pa-kyliin ja yhdelle esibuddhalaisen bön-perinteen viimeisistä elävistä tukikohdista.",
+    "choice": "Dolpoon pääsy vaatii kaksi sääherkkää maan sisäistä lentoa Nepalgunjin ja Juphalin kautta sekä Ala- ja Ylä-Dolpon erityisalueluvat Katmandun kautta. Phoksundon jälkeen 24 päivän kierros ylittää Dolpon Kang Lan (Ngadra La) Shey Gompalle ja Saldangiin, sitten Jeng Lan Dho Tarapiin – edellyttäen retkikuntatason telttalogistiikkaa ja huolellista puskuripäivien suunnittelua.",
+    "question": "Mitkä Dolpon alueet lupamme kattaisivat, missä yövymme teltoissa ja montako puskuripäivää lennoille kannattaa varata?"
+  },
+  "kanchenjunga": {
+    "name": "Kanchenjunga",
+    "locationLabel": "Kanchenjunga, Nepal",
+    "planCta": "Suunnittele Kanchenjunga-matka",
+    "headline": "Itäisen vuorijonon kaksi puolta",
+    "intro": "Nepalin kaukaisimmassa idässä Taplejungin piirikunnassa yhteisöpohjaisesti hallinnoitu Kanchenjungan suojelualue nousee limbujen ja raiden jokilaaksoista tiibetiläisbuddhalaisiin sherpojen ja walungpojen kyliin, kuten Ghunsaan, Jannun (Kumbhakarna) jyrkän pohjoisseinämän alle.",
+    "choice": "Bhadrapurin lentojen ja Ilamin teekukkuloiden läpi kulkevien maisema-ajojen kautta saavutettava 23 päivän kierros tutkii maailman kolmanneksi korkeimman vuoren molemmat puolet: pohjoisessa Ghunsasta Kambachenin ja Lhonakin kautta kohti Pangpemaa, sitten Sele Len solien yli Cheramiin ja eteläisen Yalungin jäätikön näköalapaikoille. Sekä vaellus että 48 päivän retkikunta edellyttävät erityisaluelupia ja huolellista ennakkologistiikkaa.",
+    "question": "Sisältääkö ehdotettu kierros sekä Kanchenjungan pohjoisen että eteläisen näköalapaikan, ja missä ovat pisimmät kävelypäivät?"
+  },
+  "dhaulagiri": {
+    "name": "Dhaulagiri",
+    "locationLabel": "Dhaulagiri, Nepal",
+    "planCta": "Suunnittele Dhaulagiri-matka",
+    "headline": "Kierros Hidden Valleyn kautta",
+    "intro": "Kali Gandakin rotkon länsipuolella Dhaulagirin polut nousevat magarien viljelyskylistä Myagdi Kholan laaksossa karulle Chonbardanin jäätikölle Dhaulagiri I:n – korkeimman kokonaan Nepalissa sijaitsevan vuoren – juurelle ennen French Passin ylitystä autioon Hidden Valleyhin.",
+    "choice": "Toisin kuin teehuonereitit, Dhaulagirin kierros on täysimittainen korkean paikan telttavaellus, joka ylittää kaksi 5 000 m solaa – French Passin (~5 360 m) ja Dhampus Passin (~5 244 m) – ennen laskeutumista Marphan thakalilaiseen omenatarhakaupunkiin. Vertaa 19 päivän kierrosta 41 päivän huiputusretkikuntaan, joka lähestyy Marphan puolelta Dhampusin ja French Passin yli.",
+    "question": "Millaisia telttajärjestelyjä ja aiempaa jäätikkö- tai korkean solan kokemusta suosittelette Dhaulagirin kierrokselle?"
+  },
+  "pakistan": {
+    "name": "Pakistan",
+    "locationLabel": "Pakistan",
+    "planCta": "Suunnittele Pakistan-matka",
+    "headline": "Baltorolta Nanga Parbatille",
+    "intro": "Gilgit-Baltistan yhdistää kaksi eri vuoristomaailmaa: Central Karakoram National Parkin valtavat Karakorumin jäätiköt – missä 63 kilometrin mittainen Baltoron jäätikkö johtaa baltien maiden läpi Concordiaan K2:n, Broad Peakin ja Gasherbrumien juurelle – sekä Nanga Parbatin, joka ankkuroi läntisen Himalajan Indusin rotkon toisella puolella.",
+    "choice": "Nämä 8 000 m kohteet ovat räätälöityjä korkean vuoriston retkikuntatiedusteluja, jotka toteutetaan DTS-lisensoitujen pakistanilaisten paikalliskumppaneiden kautta. Gilgit-Baltistanin päivitetyn kiipeilijäkohtaisen lupamaksurakenteen mukaisesti retkikunnat edellyttävät myös Pakistanin vuorikiipeily- ja vaellusviisumia, pakollista valtion yhdysupseeria, Central Karakoram National Parkin jätehuoltomaksuja sekä aikataulupuskureita sääherkille Skardun lennoille verrattuna kaksipäiväiseen Karakoram Highwayn ajoon. Aloita kertomalla tavoitehuippusi ja aiempi 7 000–8 000 m kokemuksesi, jotta voimme vahvistaa kauden maksut, paikalliskumppanit ja perusleirin yläpuolisen tuen.",
+    "question": "Mikä paikallinen kumppani ja johtotiimi hoitaa retkikunnan Pakistanissa, ja mitä tukea sisältyy perusleirin yläpuolelle?"
+  },
+  "tibet": {
+    "name": "Tiibet",
+    "locationLabel": "Tiibet (Kiina)",
+    "planCta": "Suunnittele Tiibet-matka",
+    "headline": "Retkikuntia Tiibetin ylängöltä",
+    "intro": "Himalajan pääharjanteen toisella puolella Kiinan Tiibetin autonomisella alueella Cho Oyun ja Shishapangman pohjoiset lähestymiset ylittävät korkean ja kuivan ylängön yli 4 000 metriä merenpinnasta – joko kulttuurisella sopeutumisella Lhasassa ja Shigatsessa tai maitse Nepalista Rasuwagadhi–Kerungin (Gyirong) rajan kautta.",
+    "choice": "Tiibetin kiipeilyluvat (CTMA), Tiibetin matkustusluvat, ulkomaalaisten matkustusluvat ja maarajanylitykset (Gyirong/Kerung tai Zhangmu/Kodari) avautuvat, sulkeutuvat ja muuttuvat hallinnollisten ja sääpäätösten mukaan – ja Cho Oyun sekä Shishapangman ulkomaalaisluvissa on viime vuosina ollut tiukkoja kausisulkuja. Saapuminen Nepalista edellyttää lisäksi Katmandussa haettavaa Kiinan ryhmäviisumia (joka vaatii fyysiset passit, henkilökohtaisen biometrian, useita työpäiviä ja ryhmäkokoehtojen täyttymisen, ja mitätöi olemassa olevan Kiinan viisumin). Käsittele näitä kohteita räätälöityinä kausitiedusteluina: kirjoita ajoissa kiipeilytaustasi kanssa, jotta voimme varmistaa ajankohtaisen pääsyn ja paikallisen vastaanoton ennen lentojen varaamista.",
+    "question": "Mitkä Tiibetin huiput ovat avoinna lupahakemuksille tavoitekaudellamme, ja miten rajanylitys ja perusleiriyhteys järjestetään?"
+  },
+  "china": {
+    "name": "Kiina",
+    "locationLabel": "Xinjiang, Kiina",
+    "planCta": "Suunnittele Kiina-matka",
+    "headline": "Xinjiangin Pamir-huiput",
+    "intro": "Kaukaisessa Länsi-Xinjiangissa Kiinassa Muztagh Atan jäätikkökupoli kohoaa Karakuljärven ja kirgiisien paimentolaisniittyjen ylle itäisellä Pamirilla – maantieteeltään, kulttuuriltaan ja logistiikaltaan täysin erillään Tiibetin ylängöstä.",
+    "choice": "Muztagh Atan ohjelmamme alkaa maitse Biškekistä Kirgisiasta, ylittää Torugartin solan Kashgariin ja seuraa Karakoram Highwaytä Subashiin. Ulkomaiset nousut edellyttävät virallista Xinjiang Mountaineering Associationin (XMA/CMA) hyväksyntää vähintään kaksi–kolme kuukautta etukäteen, henkilökohtaista Kiinan viisumia, Kashgarin raja-aluelupaa Pamirin tien tarkastuspisteille sekä ennalta järjestettyjä lisensoituja ajoneuvovaihtoja Torugartin solan molemmin puolin. Tiedustele ajoissa, jotta voimme vahvistaa kauden pääsyn, paikalliset toimijat rajan molemmin puolin ja yläleirituen.",
+    "question": "Miten Kirgisian ja Kashgarin välinen rajavaihto, paikalliset toimijat ja yläleirilogistiikka järjestetään Muztagh Atalle?"
+  }
+}

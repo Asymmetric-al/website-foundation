@@ -11,5 +11,12 @@
     "skipLibCheck": true,
     "noEmit": true
   },
-  "include": ["*.mts", "scripts/*.mjs", "tests/**/*.ts"]
+  "include": [
+    "*.mts",
+    "collateral/*.mjs",
+    "scripts/*.mjs",
+    "scripts/**/*.ts",
+    "tests/**/*.ts",
+    "tests-unit/**/*.ts"
+  ]
 }

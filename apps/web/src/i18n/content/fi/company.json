@@ -1,0 +1,155 @@
+{
+  "team": {
+    "title": "Tapaa tiimi",
+    "intro": "Kun kirjoitat toimistollemme osoitteeseen Boudha-6, Katmandu, suunnittelet matkan suoraan Frontier Treks & Expeditionin ihmisten kanssa – et ulkomaisen puhelinkeskuksen tai nimettömän jälleenmyyjän kanssa.",
+    "imageAlt": "Nepalilainen vaellusopas pysähtyneenä kivetylle Himalajan vuoristopolulle osoittamassa kaukaista lumihuippuista harjannetta kahdelle päiväreppua ja vaellussauvoja kantavalle vaeltajalle kirkkaassa aamuvalossa",
+    "sections": [
+      {
+        "title": "Phurpu AB — Perustaja ja kansainvälinen toimitusjohtaja",
+        "body": "Perustajamme Phurpu AB:n oppaanura juontaa juurensa vuoteen 1989, jolloin hän nousi ensimmäisen kerran Island Peakille (Imja Tse). Nepalissa järjestettävien matkojen suunnittelun ja ulkomaisten matkakumppaneiden kanssa tehtävän työn rinnalla hän on pitkään ollut mukana tukemassa koulunkäyntiä ja käytännön taitokoulutusta kotiseudullaan Bhotkholassa, Sankhuwasabhassa."
+      },
+      {
+        "title": "Jenjen Lama — Vanhempi vuoristo-opas",
+        "body": "Sankhuwasabhan Makalun alueella syntynyt Jenjen tuntee syvällisesti sekä klassiset reitit että syrjäiset itäiset ja läntiset laaksot – mukaan lukien Arunin laakso, Dolpa ja Rolwaling – ja on kertonut työskennelleensä Everestin köysinkiinnitystiimissä 13. toukokuuta 2018."
+      },
+      {
+        "title": "Dawa Phinjo Bhote — Vuoristo-opas ja kouluttaja",
+        "body": "Dawan tausta kattaa vuoristo-opastuksen, kiipeilykoulutuksen ja pitkän köyden pelastustyön. Aina kun ohjelma siirtyy laaksovaelluksesta jäätikölle tai kiinteille köysille, käymme läpi kuka johtaa kutakin vaihetta ja missä kiipeilytiimi liittyy ryhmään."
+      },
+      {
+        "title": "Oikean oppaan valinta ryhmällesi",
+        "body": "Kerro meille matkapäiväsi, kielitoiveesi sekä vaellus- tai kiipeilytaustasi. Ennen matkan vahvistamista kerromme, kuka on käytettävissä johtamaan reittiäsi, jaamme hänen kokemuksensa kyseiseltä polulta tai huipulta – ja suuremmille tai eritahtisille ryhmille suunnittelemme apuopastuen, jotta kukaan ei joudu kiirehtimään tai jää jälkeen."
+      },
+      {
+        "title": "Yritysasiakirjat, luvat ja suositukset",
+        "body": "Matkustitpa yksityisesti tai tarkistat matkanjärjestäjää vaellusseuran, toimiston tai seurakunnan puolesta, voit tutustua julkiseen tarkistusrakenteeseemme Tiedot ja luvat -sivulla tai pyytää Boudhan toimistostamme ajantasaiset rekisteröintikopiot, oppaan luvat ja suositukset kirjallisen tarjouksen mukana."
+      }
+    ],
+    "action": "Suunnittele matka oppaidemme kanssa"
+  },
+  "community": {
+    "title": "Yhteisötyö Himalajalla",
+    "intro": "Kutsumme toimintatapaamme nimellä ”Business As Mission”. Jokainen matkustaja taustasta tai vakaumuksesta riippumatta on tervetullut poluillemme – millään vaelluksella tai kiipeilyllä ei ole uskonnollisia odotuksia – samalla kun uskomme ja juuremme Bhotkholan kaltaisissa vuoristoyhteisöissä ohjaavat tapaamme työskennellä ja yhteyttämme Reaching Himalayas Centeriin (RHC).",
+    "sections": [
+      {
+        "title": "Kaksi erillistä organisaatiota, yhteinen välittäminen korkeista laaksoista",
+        "body": "Frontier Treks & Expedition Pvt. Ltd. on kaupallinen vaellus- ja kiipeily-yrityksemme Katmandussa; Reaching Himalayas Center (RHC) on erillinen paikallinen järjestö, joka keskittyy henkiseen ja käytännön tukeen syrjäisissä Himalajan laaksoissa. Pidämme nämä kaksi selkeästi erillään ja jaamme RHC:n tarinan avoimesti, jotta näet missä yhteisösiteemme elävät."
+      },
+      {
+        "title": "Koulunkäynti lähellä kotia Bhotkholassa",
+        "body": "Linggamissa (Lingam), Bhotkholassa – Sankhuwasabhan ylemmässä Arunin laaksossa – pienten lasten lähettäminen kauas kouluun voi erottaa perheet kuukausiksi. RHC tukee paikallista koulutusta auttamalla Arun Top English Schoolin oppilaita koulumaksuissa, lämpimissä vaatteissa ja koululaukuissa sekä myöntämällä stipendejä saman kylän Arunodaya Higher Secondary Schooliin."
+      },
+      {
+        "title": "Paikallista toimeentuloa vuoristolaaksoissa",
+        "body": "RHC:n yhteisöhankkeet tähtäävät lyhytaikaisen avun sijaan arjen omavaraisuuteen – ompelu- ja maatalouskoulutuksesta pieneen siemenpääomaan paikallisille elinkeinoille, kuten perunanviljelylle, vuohenhoidolle ja jakkikuljetuksille, auttaen perheitä hankkimaan toimeentulon kotiseudullaan ja siirtämään taitoja eteenpäin."
+      },
+      {
+        "title": "Käytännön apu ja hätäapu",
+        "body": "Vuosien varrella RHC on kertonut myös leskien ruoka- ja vaateavusta, lasten huolenpidosta, käytännön matkakulutuesta huuli- ja suulakihalkiohoitoon hakeutuville perheille sekä suojasta, vedestä ja huovista maanjäristysten jälkeen. Koska paikalliset tarpeet muuttuvat vuodesta toiseen, kerromme mielellämme, mitkä hankkeet ovat käynnissä tänään."
+      },
+      {
+        "title": "Avoimuus rahoituksesta",
+        "body": "Siirrämme osan Frontier Treksin tuloista yhteisötyön tukemiseen. Sen sijaan, että painaisimme tälle sivulle tarkastamattoman prosenttiluvun tai antaisimme ymmärtää kiinteän varauskohtaisen lahjoituksen, kutsumme jokaisen kiinnostuneen kysymään suoraan Katmandun toimistoltamme, mitkä hankkeet ovat saaneet tukea viime aikoina ja miten voi kuulla paikallisilta hankejohtajilta."
+      },
+      {
+        "title": "Seurakuntaryhmät ja kutsusta järjestettävät vierailut",
+        "body": "Jos suunnittelet seurakuntavaellusta tai haluat oppia RHC:n työstä Bhotkholassa, kerro mikä tuo ryhmäsi Nepaliin. Emme myy pistäytymiskierroksia kouluihin tai kyliin – jokainen vierailu kouluun, perheeseen tai terveysleirille edellyttää nimenomaista kutsua paikallisilta järjestäjiltä, selkeää lastensuojelukäytäntöä ja asianmukaista ammatillista valvontaa."
+      }
+    ],
+    "action": "Kysy yhteisötyöstä"
+  },
+  "partnerships": {
+    "title": "Matkakumppanuudet",
+    "intro": "Järjestätkö Himalajan matkaa matkatoimistolle, vaellusseuralle, koululle tai vierailevalle seurakuntaryhmälle? Kirjoita Boudhan toimistollemme, millaista maajärjestelytukea tarvitset – karkea luonnos riittää mainiosti ensimmäiseen keskusteluun.",
+    "imageAlt": "Nepalilainen vuoristo-opas ja kaksi vaeltajaa istumassa kuluneen puisen teehuoneterassin pöydän ääressä teemukien kanssa tutkimassa taiteltua topografista karttaa; taustalla pengerviljelmiä ja kaukaisia Himalajan huippuja",
+    "sections": [
+      {
+        "title": "Kerro organisaatiostasi",
+        "body": "Jaa nimesi, roolisi, organisaatiosi ja maasi sekä se, kartoitatko vaihtoehtoja tulevalle kaudelle vai työskenteletkö kohti kiinteitä lähtöpäiviä ja päätösaikataulua."
+      },
+      {
+        "title": "Rakennettu todellisen ryhmädynamiikan ympärille",
+        "body": "Vaellusseura saattaa haluta kaksi päivittäistä tahtivaihtoehtoa, jotta sekä nopeammat että rauhallisemmat kulkijat nauttivat polusta; matkatoimisto saattaa tarvita yhden yhtenäisen maaohjelman eri lennoilla saapuville vieraille. Kerro arvioitu ryhmäkoko, kokemushaarukka ja missä kaikkien on määrä kohdata."
+      },
+      {
+        "title": "Selkeä vastuunjako",
+        "body": "Ennen minkään varaamista sovimme selkeästi, kuka hoitaa lentokenttäkuljetukset, maan sisäiset lennot, luvat, opas- ja kantajasopimukset, majoitukset ja päätöksenteon polulla – erityisesti silloin, kun oma matkanjohtajanne matkustaa Katmandun oppaidemme rinnalla."
+      },
+      {
+        "title": "Mitä kirjaamme jokaiseen kumppanitarjoukseen",
+        "body": "Laadimme eritellyn kirjallisen tarjouksen nimeämässäsi valuutassa tavoiteryhmäkoollesi – näyttäen miten henkilökohtainen hinta skaalautuu jos osallistujia on vähemmän, ryhmänjohtajan ehdot, tarjouksen voimassaolon, sisältyvät ja erilliset kulut, kirjalliset muutos- ja peruutusehdot sekä yritysrekisteri- ja opastiedot aina kun toimikuntanne niitä tarvitsee."
+      },
+      {
+        "title": "Kunnioittava koordinointi paikallisten isäntien kanssa",
+        "body": "Seurakuntavierailuilla tai yhteisötyöhön ja lääkärileireihin liittyvillä matkoilla tunnistamme kanssasi paikallisen isäntäorganisaation, varmistamme kirjalliset kutsut ja luvat sekä pidämme ammatilliset ja turvallisuusvastuut täysin selkeinä."
+      }
+    ],
+    "action": "Suunnittele kumppanimatka"
+  },
+  "beyond-nepal": {
+    "title": "Nepalin ulkopuolella",
+    "intro": "Nepalin yhdeksän alueemme rinnalla Katmandun toimistomme käsittelee räätälöityjä tiedusteluja Intiaan, Tiibetiin, Bhutaniin, Pakistaniin ja Xinjiangiin (Kiina). Koska rajanylityspaikat, luvat, kiipeilymaksut ja paikalliset toimijat muuttuvat kausittain, kerro mistä haluat aloittaa ja mihin päättää – kerromme suoraan mikä on auki, mitä hoidamme itse ja missä toimimme luotettujen paikalliskumppaneiden kanssa.",
+    "sections": [
+      {
+        "title": "Intia",
+        "body": "Kerro, mikä Intian Himalajan alue tai kaupunki sinulla on mielessä – oli kyse erillisestä vuoristovaelluksesta tai opastetuista päivistä laajemman Intian-matkan yhteydessä. Muista, että Intian e-Visa käy vain nimetyillä lentokentillä, satamissa ja valituilla maarajoilla (ei kaikilla Nepalin maarajoilla kuten Sunaulissa), Sikkimin, Ladakhin, Uttarakhandin ja Himachalin rajoitetut rajalaaksot vaativat osavaltion Protected- tai Inner Line -luvat (Sikkimissä vähintään kahden ulkomaalaisen sääntö), ja huippukiipeilyt edellyttävät Indian Mountaineering Foundation -varausta vähintään 90 päivää etukäteen kiipeilyviisumin ja yhdysupseerin kanssa."
+      },
+      {
+        "title": "Tiibet",
+        "body": "Kerro, suunnitteletko kulttuurista ylänkömatkaa vai vuoristolähestymistä Nepalista käsin. Ulkomaalaisten matkustaminen vaatii Tibet Travel Permit -luvan lisensoidun tiibetiläisen toimiston kautta, ja saapuminen Nepalista edellyttää Katmandussa myönnettävää Kiinan ryhmäviisumia (fyysiset passit, biometria, 3–5 arkipäivää ja ryhmäsaapumissäännöt – ja se mitätöi mahdollisen aiemman Kiinan viisumin). Koska Gyirongin ja Zhangmun maarajat sekä Cho Oyun ja Shishapangman CTMA-kiipeilyluvat avautuvat ja sulkeutuvat hallinnollisin päätöksin, tarkistamme ajantasaisen kausipääsyn ennen lentojen varaamista."
+      },
+      {
+        "title": "Bhutan",
+        "body": "Kerro toivomasi tasapaino luostareiden, laaksojen, festivaalien ja kävelypäivien välillä – sekä suunnitteletko lentäväsi Drukairilla tai Bhutan Airlinesilla Katmandun ja Paron välillä. Bhutanin kestävän kehityksen maksu (Sustainable Development Fee) on tällä hetkellä USD 100 aikuiselta yöltä (jatkettu vuoteen 2029 asti, hotellien, kuljetusten ja vaellustiimien sekä USD 40 viisumimaksun lisäksi), ja Bhutanin matkailuvirasto edellyttää kansainvälisiltä vierailta lisensoitua bhutanilaista opasta Parossa, Thimphussa ja kaikilla vaellusreiteillä."
+      },
+      {
+        "title": "Pakistan",
+        "body": "Karakorumille ja läntiselle Himalajalle kerro, vaellatko perusleiriin vai suunnitteletko 8 000 m retkikuntaa, aiempi korkeuskokemuksesi sekä millaista maatukea tarvitset Islamabadista ja Skardusta tai Chilasista. Rajoitettujen alueiden retkikunnat toimivat DTS-lisensoitujen pakistanilaisten kumppaneiden kautta Gilgit-Baltistanin kiipeilijäkohtaisilla lupamaksuilla, yhdysupseerivaatimuksilla ja puiston jätehuoltosäännöillä – Karakoram Highwayn maakuljetuspuskureita suositellaan sääherkkien Skardun lentojen ympärille."
+      },
+      {
+        "title": "Xinjiang (Kiina)",
+        "body": "Muztagh Atalle itäisellä Pamirilla ulkomaiset tiimit tarvitsevat Xinjiang Mountaineering Associationin (XMA/CMA) lupahyväksynnän kaksi–kolme kuukautta etukäteen, Kiinan viisumin, Kashgarin raja-alueluvan Karakoram Highwayn varrelle sekä ennalta sovitut toimijavaihdot, jos raja ylitetään maitse Kirgisiasta Torugartin solan kautta."
+      },
+      {
+        "title": "Selkeät rajanylitysvaihdot",
+        "body": "Jokaiselle rajan ylittävälle tai Nepalin ja naapurimaan yhdistävälle matkalle laadimme päivätyn kirjallisen suunnitelman, jossa nimetään kunkin osuuden paikallinen toimija, tarkat kohtaamispaikat, siirtymäkustannukset sekä ne viisumit ja luvat, jotka haet viranomaisilta."
+      }
+    ],
+    "action": "Suunnittele matka Nepalin ulkopuolelle"
+  },
+  "planning-notes": {
+    "title": "Suunnittele oma matkasi",
+    "intro": "Onko sinulla vapaa päivä Katmandussa, viikko lentojen välissä, lyhyempi harjannevaellus mielessä tai klassikkoreitti, jonka haluaisit kulkea rauhallisemmin? Aloita käytettävissä olevista päivistäsi ja siitä, mitä eniten haluat kokea – muovaamme realistisen suunnitelman ympärillesi.",
+    "sections": [
+      {
+        "title": "Bhotkhola tai Mardi Himal",
+        "body": "Kaksi hyvin erilaista Nepalin vaellusta, joista keskustelemme mielellämme pääluettelon ulkopuolella: Bhotkhola tarjoaa syrjäisiä kulttuurikylien polkuja ylemmässä Arunin laaksossa kaukaisessa itäisessä Sankhuwasabhassa, kun taas Mardi Himal nousee lyhyelle, näyttävälle korkealle harjanteelle Pokharan yläpuolella suoraan Machhapuchhren juurelle. Kerro päiväsi ja toivottu tyyli, niin jaamme ajankohtaiset reitit, yöpymiset ja kustannukset."
+      },
+      {
+        "title": "Päivä Katmandun laaksossa",
+        "body": "Tutustu historiallisiin newar-kaupunkeihin, sisäpihoihin ja UNESCO:n maailmanperintökohteisiin paikallisen oppaan kanssa tai lähde laakson reunaharjanteen päivävaellukselle. Kerro missä majoitut, kauanko haluat kävellä ja milloin sinun tulee palata."
+      },
+      {
+        "title": "Kotimajoitukset ja luonnonpuistosafarit",
+        "body": "Haluatko yhdistää vuoristovaellukseen kyläkotimajoituksen tai alankojen kansallispuiston? Kerromme kuka isännöi sinua, millaisia aterioita ja huoneita voi odottaa ja kuinka paljon varsinaista puistoaikaa jää matkustuspäivien jälkeen."
+      },
+      {
+        "title": "Vuoristolennot ja helikopterivaihtoehdot",
+        "body": "Välitämme tiedusteluja sekä kiinteäsiipisistä maisemavuoristolennoista että tilaus- ja jaetuista helikopterilennoista. Ennen varausta vahvistamme lähtöpaikat, mahdolliset sallitut laskeutumiset, matkatavararajat ja kirjalliset sääperuutusehdot."
+      },
+      {
+        "title": "Hyödylliset tiedot ensimmäiseen viestiisi",
+        "body": "Mainitse alustavat päivämäärät (tai vuodenaika), ryhmäkoko, vaellus- tai kiipeilytausta, huonetoiveet (esimerkiksi kaksi kahden hengen huonetta aamiaisella) sekä tavoitebudjetti valuuttoineen – ja kerro, koskeeko budjetti henkilöä vai koko ryhmää."
+      },
+      {
+        "title": "Mitä päiväkohtainen suunnitelmasi sisältää",
+        "body": "Kirjallinen ehdotuksemme merkitsee jokaisen yön kaupungissa, teehuoneissa tai teltoissa realististen kävelyaikojen, yöpymiskorkeuksien, pakkausohjeiden sekä selkeiden sääntöjen kera sen varalta, että vuoristosää viivästyttää lentoa."
+      },
+      {
+        "title": "Ajankohtaiset viisumit ja kausittaiset reittipäivitykset",
+        "body": "Maahantulosäännöt, maan sisäisten lentojen reititykset ja polkujen ajotiet muuttuvat kaudesta toiseen. Tarkista ajankohtaiset viisumivaatimukset aina virallisilta maahanmuuttoviranomaisilta ja lentoyhtiöltäsi, ja pyydä Boudhan toimistoltamme päivitetty ohjelma omalle matkaikkunallesi."
+      }
+    ],
+    "action": "Suunnittele oma matka"
+  }
+}

@@ -1,4 +1,5 @@
 import { Expand } from "lucide-react";
+import { useTranslations } from "next-intl";
 import Image from "next/image";
 
 import {
@@ -14,19 +15,23 @@ export const LandscapeViewer = ({
 }: {
   title: string;
   src: string;
-}) => (
-  <Dialog>
-    <DialogTrigger
-      className="landscape-open"
-      aria-label={`Expand image for ${title}`}
-    >
-      <Expand size={19} aria-hidden />
-    </DialogTrigger>
-    <DialogContent className="landscape-dialog">
-      <DialogTitle>{title}</DialogTitle>
-      <div className="landscape-full">
-        <Image fill alt="" src={src} sizes="96vw" />
-      </div>
-    </DialogContent>
-  </Dialog>
-);
+}) => {
+  const t = useTranslations("Common");
+
+  return (
+    <Dialog>
+      <DialogTrigger
+        aria-label={t("expandImage", { title })}
+        className="landscape-open"
+      >
+        <Expand aria-hidden size={19} />
+      </DialogTrigger>
+      <DialogContent className="landscape-dialog">
+        <DialogTitle>{title}</DialogTitle>
+        <div className="landscape-full">
+          <Image alt="" fill sizes="96vw" src={src} />
+        </div>
+      </DialogContent>
+    </Dialog>
+  );
+};

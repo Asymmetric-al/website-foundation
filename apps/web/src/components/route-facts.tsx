@@ -1,9 +1,15 @@
+import { useLocale, useTranslations } from "next-intl";
 import type { ReactNode } from "react";
 
-import { routeElevation } from "@/lib/route-elevation";
+import { isSiteLocale } from "@/i18n/locales";
+import type { SiteLocale } from "@/i18n/locales";
+import { routeElevationParts } from "@/lib/route-elevation";
 import type { Trip } from "@/lib/trip-model";
 
-type FactTrip = Pick<Trip, "activity" | "days" | "elevation" | "grade">;
+type FactTrip = Pick<
+  Trip,
+  "activityId" | "days" | "elevation" | "elevationKindId" | "grade"
+>;
 
 export const RouteFacts = ({
   trip,
@@ -12,24 +18,39 @@ export const RouteFacts = ({
   trip: FactTrip;
   children?: ReactNode;
 }) => {
-  const elevation = routeElevation(trip);
+  const rawLocale = useLocale();
+  const locale: SiteLocale = isSiteLocale(rawLocale) ? rawLocale : "en";
+  const t = useTranslations("Common");
+
+  const elevation = routeElevationParts(trip, {
+    locale,
+    kindLabel: t(`elevationKinds.${trip.elevationKindId}`),
+    exactTemplate: (metres) => t("elevationExact", { metres }),
+    aboutTemplate: (metres) => t("elevationAbout", { metres }),
+  });
 
   return (
     <dl className="route-facts">
       <div>
-        <dt>Length</dt>
-        <dd>
-          {trip.days} {trip.days === 1 ? "day" : "days"}
-        </dd>
+        <dt>{t("lengthLabel")}</dt>
+        <dd>{t("dayCount", { count: trip.days })}</dd>
       </div>
       <div>
         <dt>{elevation.label}</dt>
-        <dd>{elevation.value}</dd>
+        <dd>
+          {elevation.feature} · {elevation.height}
+        </dd>
       </div>
       <div>
-        <dt>{trip.activity === "Helicopter tour" ? "Travel mode" : "Grade"}</dt>
+        <dt>
+          {trip.activityId === "helicopter-tour"
+            ? t("travelModeLabel")
+            : t("gradeLabel")}
+        </dt>
         <dd>
-          {trip.activity === "Helicopter tour" ? "Helicopter" : trip.grade}
+          {trip.activityId === "helicopter-tour"
+            ? t("helicopterLabel")
+            : trip.grade}
         </dd>
       </div>
       {children}

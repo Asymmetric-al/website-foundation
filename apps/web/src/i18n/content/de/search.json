@@ -1,0 +1,209 @@
+{
+  "groupTitles": {
+    "trips": "Reisen",
+    "regions": "Regionen",
+    "editorial": "Wissen & Team"
+  },
+  "editorialItems": [
+    {
+      "href": "/pages/travel-guide",
+      "name": "Reiseführer",
+      "note": "Reisezeiten, Lukla-Flüge, Schwierigkeitsgrade und Angebote",
+      "aliases": [
+        "Planung und Vorbereitung",
+        "Lukla",
+        "Ramechhap",
+        "Manthali",
+        "Akklimatisierung",
+        "Höhenanpassung",
+        "Schwierigkeitsgrade",
+        "Reisezeit",
+        "Genehmigungen",
+        "Träger",
+        "Höhenkrankheit",
+        "Basislager",
+        "EBC",
+        "ABC",
+        "Reisezeiten",
+        "Puffertage",
+        "Hochpass",
+        "Lodge-Trekking",
+        "Beste Reisezeit"
+      ]
+    },
+    {
+      "href": "/pages/about",
+      "name": "Über Frontier Treks",
+      "note": "Unser Büro in Kathmandu und unsere Arbeitsweise",
+      "aliases": [
+        "Unsere Geschichte in Kathmandu",
+        "Boudha",
+        "Business As Mission",
+        "Über uns",
+        "Veranstalter Kathmandu",
+        "Direktplanung"
+      ]
+    },
+    {
+      "href": "/discover/team",
+      "name": "Unser Team",
+      "note": "Unsere Bergführer in Kathmandu kennenlernen",
+      "aliases": [
+        "Unsere Bergführer",
+        "Phurpu",
+        "Phurpu AB",
+        "Jenjen",
+        "Jenjen Lama",
+        "Dawa",
+        "Dawa Phinjo Bhote",
+        "Bergführer",
+        "Trekkingführer",
+        "Guide",
+        "Sherpa",
+        "Team"
+      ]
+    },
+    {
+      "href": "/credentials",
+      "name": "Nachweise & Lizenzen",
+      "note": "Firmenregistrierung, Lizenzen, Mitgliedschaften und Führernachweise",
+      "aliases": [
+        "Registrierung",
+        "Lizenz",
+        "Lizenzen",
+        "OCR",
+        "DoT",
+        "TAAN",
+        "NMA",
+        "KEEP",
+        "HRA",
+        "IFMGA",
+        "NNMGA",
+        "PAN",
+        "VAT",
+        "Rechtsdokumente",
+        "Verifizierung",
+        "UIAGM",
+        "NATHM",
+        "Nachweise",
+        "Handelsregister",
+        "Genehmigungen",
+        "Bergführer-Lizenz"
+      ]
+    },
+    {
+      "href": "/policies",
+      "name": "Preise, Buchung & Sicherheitsrichtlinien",
+      "note": "USD-Preisrahmen, Anzahlung, Stornierung, Versicherung und Rettung",
+      "aliases": [
+        "Preise",
+        "Kosten",
+        "USD",
+        "Anzahlung",
+        "Zahlung",
+        "Stornierung",
+        "Erstattung",
+        "Umbuchung",
+        "Übertragung",
+        "Versicherung",
+        "Evakuierung",
+        "Helikopterrettung",
+        "Lukla-Verspätung",
+        "Höhere Gewalt",
+        "Antwortzeit",
+        "Bedingungen",
+        "Bergrettung",
+        "Höhenkrankheit",
+        "Richtpreise",
+        "Rückerstattung",
+        "Auslandskrankenversicherung",
+        "GoP",
+        "VFR"
+      ]
+    },
+    {
+      "href": "/discover/community",
+      "name": "Engagement vor Ort",
+      "note": "„Business As Mission“ & Reaching Himalayas Center (RHC)",
+      "aliases": [
+        "Glaube und lokale Projekte",
+        "RHC",
+        "Reaching Himalayas Center",
+        "Business As Mission",
+        "Bhotkhola",
+        "Linggam",
+        "Gemeinde",
+        "Kirche",
+        "Soziales Engagement",
+        "Schulbildung",
+        "Gemeinschaftsprojekte"
+      ]
+    },
+    {
+      "href": "/discover/partnerships",
+      "name": "Partnerschaften",
+      "note": "Für Reiseagenturen, Alpenvereine und Gruppen",
+      "aliases": [
+        "Für Agenturen und Gruppen",
+        "Verein",
+        "DMC",
+        "Gemeinde",
+        "Kirche",
+        "Alpenverein",
+        "Wanderverein",
+        "Gruppenreisen",
+        "Reiseagentur",
+        "Schulreise"
+      ]
+    },
+    {
+      "href": "/discover/beyond-nepal",
+      "name": "Jenseits von Nepal",
+      "note": "Anfragen für Indien, Tibet, Bhutan, Pakistan und Xinjiang",
+      "aliases": [
+        "Indien",
+        "Tibet",
+        "Bhutan",
+        "Pakistan",
+        "Xinjiang",
+        "Grenzüberschreitend",
+        "Karakorum",
+        "Ladakh",
+        "Sikkim",
+        "Pamir",
+        "Nachbarländer"
+      ]
+    },
+    {
+      "href": "/discover/planning-notes",
+      "name": "Homestays & Wunschrouten",
+      "note": "Individuelle Touren, Mardi Himal, Bhotkhola & Safaris",
+      "aliases": [
+        "Individuelle Reise planen",
+        "Mardi Himal",
+        "Bhotkhola",
+        "Safari",
+        "Wildtiere",
+        "Homestay",
+        "Kathmandu-Tal",
+        "Tageswanderung",
+        "Wunschroute",
+        "Gastfamilie",
+        "Kulturreise",
+        "Rundflug"
+      ]
+    }
+  ],
+  "regionExtraAliases": {
+    "china": ["Xinjiang", "Pamir", "Kashgar", "Kaschgar", "Muztagh Ata", "XMA"],
+    "tibet": ["Lhasa", "CTMA", "Kerung", "Gyirong", "Cho Oyu", "Shishapangma"],
+    "pakistan": [
+      "Karakorum",
+      "Baltoro",
+      "Skardu",
+      "K2",
+      "Concordia",
+      "Nanga Parbat"
+    ]
+  }
+}

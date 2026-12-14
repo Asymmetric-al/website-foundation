@@ -1,0 +1,110 @@
+{
+  "everest": {
+    "name": "Everest",
+    "locationLabel": "Everest, Nepal",
+    "planCta": "Planlæg en Everest-tur",
+    "headline": "To dale over Namche",
+    "intro": "Inde i UNESCO-listede Sagarmatha National Park deler stierne sig oven for sherpa-handelsbyen Namche Bazaar. Den østlige gren stiger forbi Tengboche-klosteret langs Imja Khola mod Everest Base Camp; den vestlige følger Dudh Koshi til de turkise, Ramsar-beskyttede søer ved Gokyo.",
+    "choice": "Vælg den klassiske basecamp-rute for Tengboche-klosteret, Khumbu-gletsjeren og det brede Everest-panorama fra Kala Patthar. Afsæt ekstra dage til Gokyos gletsjersøer og Cho La, eller forbind alle tre dale over Kongma La, Cho La og Renjo La. Hvis du vil tage skridtet op til en 6.000 m-top – herunder Mera Peak eller Baruntse i naboparken Makalu Barun National Park – så start med at dele din sne- og gletsjererfaring, og indregn bufferdage til de vejrfølsomme Lukla-fly (som i højsæsonen ofte afvikles via Manthali/Ramechhap).",
+    "question": "Hvor meget ekstra tid vil afstikkeren over Gokyo kræve, og hvor vil vi overnatte på hver side af Cho La?"
+  },
+  "annapurna": {
+    "name": "Annapurna",
+    "locationLabel": "Annapurna, Nepal",
+    "planCta": "Planlæg en Annapurna-tur",
+    "headline": "En højderyg, en gletsjergryde eller en rundtur",
+    "intro": "Annapurna Conservation Area – Nepals største beskyttede naturområde – spænder fra terrasserede Gurung- og Magar-forbjerge til høje gletsjerbassiner og tørre trans-himalayiske dale. Fra kammen ved Ghorepani ser du over mod Dhaulagiri og Annapurna-toppene; i gletsjergryden går du midt inde i amfiteatret; på rundturen krydser du Thorong La ind i Mustang.",
+    "choice": "Poon Hill egner sig til en kortere 10-dages forbjergstur med klassiske stenlandsbyer og forårsrododendron. Annapurna Base Camp følger Modi Khola direkte ind i gletsjergryden under Annapurna I. Den fulde rundtur krydser Thorong La (5.416 m), mens de tilladelsesbelagte sidedale Nar og Phu byder på afsides tibetansk-prægede stenlandsbyer, før man vender tilbage til Manang. Da der nu er kørevej langs dele af både Marsyangdi- og Kali Gandaki-dalen, så spørg os, hvilke etaper der følger stier væk fra vejen.",
+    "question": "Kan vi lægge en overnatning ind i Ghandruk, og hvilke dage har de længste stræk med stentrapper?"
+  },
+  "langtang": {
+    "name": "Langtang",
+    "locationLabel": "Langtang, Nepal",
+    "planCta": "Planlæg en Langtang-tur",
+    "headline": "En flodvandring ind i åbne sæterenge",
+    "intro": "Lige nord for Kathmandu inde i Langtang National Park – Nepals første nationalpark i Himalaya – følger stien floden Langtang Khola fra skovklædte kløfter til Tamang-landsbyer, stengærdede yak-græsgange og gletsjervæggene på Langtang Lirung over Kyanjin Gompa.",
+    "choice": "Fordi rutestarten i Syabrubesi nås ad landevejen fra Kathmandu uden indenrigsfly, er Langtang velegnet til strammere tidsplaner og fri for bjergfly-forsinkelser. På 10-dages turen går du frem og tilbage gennem floddalen med tid til Kyanjins historiske yakostemejeri og udsigtspunkter. Vil du have en længere rundtur uden at gå samme vej tilbage, kan du fortsætte mod syd forbi de hellige Ramsar-listede bjergsøer ved Gosaikunda og over Lauribina La til Hyolmo-landsbyerne i Helambu.",
+    "question": "Kan vi få en ekstra formiddag i Kyanjin, og hvordan vil det påvirke vores hjemkomst til Kathmandu?"
+  },
+  "manaslu": {
+    "name": "Manaslu",
+    "locationLabel": "Manaslu, Nepal",
+    "planCta": "Planlæg en Manaslu-tur",
+    "headline": "Fra flodkløft til højt bjergpas",
+    "intro": "Langs den dybe Budhi Gandaki-kløft gennem Manaslu Conservation Area stiger stien fra Gurung-forbjerge og hængebroer til de tibetansk-prægede Nubri-landsbyer Lho, Samagaon og Samdo, før ruten svinger vestpå over Larkya La ned i Marsyangdi-dalen.",
+    "choice": "Manaslu giver en mere rolig og mindre vejpåvirket pasrundtur end den nedre del af Annapurna Circuit og kræver en særtilladelse til lukket område og en licenseret guide gennem et registreret bureau i Kathmandu. Den længere 21-dages rute drejer østpå efter Philim ind i den hellige Tsum-dal – hjemsted for Tsumba-klostre og en levende ikke-volds-tradition – før den igen slutter sig til hovedruten mod Larkya La.",
+    "question": "Hvilke landsbyer overnatter vi i før Larkya La, og hvor slutter vandringen for vores datoer?"
+  },
+  "mustang": {
+    "name": "Mustang",
+    "locationLabel": "Mustang, Nepal",
+    "planCta": "Planlæg en Mustang-tur",
+    "headline": "Forbi æblelundene ved Jomsom",
+    "intro": "I læ i den trans-himalayiske regnskygge bag både Annapurna- og Dhaulagiri-kæderne skifter den øvre Kali Gandaki fra Thakali-æblelunde ved Marpha og Jomsom til vindskårne okkerfarvede klipper, ældgamle huleboliger og kunstvandede oaselandsbyer.",
+    "choice": "I Lower Mustang drejer du østpå fra Kagbeni op langs Jhong Khola til de hinduistiske og buddhistiske pilgrimshelligdomme ved Muktinath – hvilket kun kræver almindelig naturfredningstilladelse. Upper Mustang fortsætter nordpå med særtilladelse ind i tibetansk-buddhistisk Loba-område og den middelalderlige befæstede by Lo Manthang (på Nepals tentativliste til UNESCO’s verdensarv). Fordi den tørre himmel gør Mustang mulig selv i sommermonsunen, og der nu går kørevej op gennem dalen, så spørg os, hvordan vi lægger vandredagene ad de roligere fodstier.",
+    "question": "Kan vi planlægge mere tid til fods væk fra hovedvejen, og hvordan ordner I tilladelserne til Lo Manthang?"
+  },
+  "makalu": {
+    "name": "Makalu",
+    "locationLabel": "Makalu, Nepal",
+    "planCta": "Planlæg en Makalu-tur",
+    "headline": "Den lange tilgang op gennem Barun",
+    "intro": "Makalu Barun National Park rummer et enestående højdespænd – over 8.000 meter fra de subtropiske Arun-flodskove i Rai- og Limbu-forbjergene gennem sherpa-landsbyen Tashigaon og tågede bjergkamme ind i den gletsjerprægede Barun-dal under Makalu.",
+    "choice": "Med fly til Tumlingtar og bjergveje gennem Khandbari og Num belønner Barun-dalen vandrere, der er klar på afsides stier og enkle sæsonåbne tehuse eller teltlejre. Den 22-dages basecamp-tur vender tilbage gennem Barun, mens den 26-dages Sherpani Col-travers fortsætter over gletsjerklædte 6.000 m-pas ind i Khumbu og kræver fuld teknisk lejrlogistik. Til et topforsøg på selve Makalu vælger man den 51-dages ekspedition.",
+    "question": "Hvordan adskiller kravene til udstyr, teltlejr og erfaring sig mellem Makalu Base Camp og Sherpani Col?"
+  },
+  "dolpo": {
+    "name": "Dolpo",
+    "locationLabel": "Dolpo, Nepal",
+    "planCta": "Planlæg en Dolpo-tur",
+    "headline": "En sø mellem nøgne bjerge",
+    "intro": "Inde i Shey Phoksundo National Park – Nepals største og eneste trans-himalayiske nationalpark – ligger det dybt turkise, Ramsar-listede vand i Phoksundo-søen (Nepals dybeste sø) under lyse kalkstensklipper og åbner videre mod Dolpo-pa-landsbyer og et af de sidste levende kerneområder for den før-buddhistiske Bon-tradition.",
+    "choice": "Vejen til Dolpo kræver to vejrfølsomme indenrigsfly via Nepalgunj og Juphal samt særtilladelser til både Lower og Upper Dolpo ordnet via Kathmandu. Bag Phoksundo krydser den 24-dages rundtur Dolpos Kang La (Ngadra La) til Shey Gompa og Saldang og videre over Jeng La til Dho Tarap – med ekspeditionspræget teltstøtte og omhyggelig bufferplanlægning.",
+    "question": "Hvilke dele af Dolpo dækker vores tilladelser, hvor camperer vi, og hvor mange bufferdage bør vi afsætte til flyene?"
+  },
+  "kanchenjunga": {
+    "name": "Kanchenjunga",
+    "locationLabel": "Kanchenjunga, Nepal",
+    "planCta": "Planlæg en Kanchenjunga-tur",
+    "headline": "To sider af den østlige kæde",
+    "intro": "I Nepals østligste distrikt Taplejung stiger det lokalt forvaltede Kanchenjunga Conservation Area fra Limbu- og Rai-floddale op til tibetansk-buddhistiske sherpa- og Walungpa-bebyggelser som Ghunsa under den dramatiske nordvæg på Jannu (Kumbhakarna).",
+    "choice": "Med fly til Bhadrapur og naturskøn kørsel gennem tebakkerne i Ilam udforsker den 23-dages rundtur begge sider af verdens tredjehøjeste bjerg: mod nord fra Ghunsa gennem Kambachen og Lhonak mod Pangpema, og derefter over Sele Le-passene til Cheram og udsigterne over Yalung-gletsjeren i syd. Både trekket og den 48-dages ekspedition kræver særtilladelser til lukket område og grundig forhåndslogistik.",
+    "question": "Besøger den foreslåede rundtur både nord- og sydudsigtspunkterne ved Kanchenjunga, og hvor ligger de længste vandredage?"
+  },
+  "dhaulagiri": {
+    "name": "Dhaulagiri",
+    "locationLabel": "Dhaulagiri, Nepal",
+    "planCta": "Planlæg en Dhaulagiri-tur",
+    "headline": "En rundtur gennem Hidden Valley",
+    "intro": "Vest for Kali Gandaki-kløften stiger stierne ved Dhaulagiri op fra Magar-landbrugslandsbyerne i Myagdi Khola-dalen ud på den rå Chonbardan-gletsjer under Dhaulagiri I – Nepals højeste bjerg, der ligger helt inden for landets grænser – før de krydser French Pass ind i det golde Hidden Valley.",
+    "choice": "I modsætning til tehusruterne er Dhaulagiri Circuit et rent højalpint telttrek, der krydser to 5.000 m-pas – French Pass (~5.360 m) og Dhampus Pass (~5.244 m) – før nedstigningen til Thakali-æblebyen Marpha. Sammenlign den 19-dages rundtur med den 41-dages topekspedition, som går ind fra Marpha-siden over Dhampus Pass og French Pass.",
+    "question": "Hvilke teltforhold og hvilken tidligere gletsjer- eller højpaserfaring anbefaler I til Dhaulagiri Circuit?"
+  },
+  "pakistan": {
+    "name": "Pakistan",
+    "locationLabel": "Pakistan",
+    "planCta": "Planlæg en Pakistan-tur",
+    "headline": "Fra Baltoro til Nanga Parbat",
+    "intro": "Gilgit-Baltistan rummer to vidt forskellige bjergverdener: de vældige Karakoram-gletsjere i Central Karakoram National Park – hvor den 63 kilometer lange Baltoro-gletsjer fører gennem Balti-land til Concordia under K2, Broad Peak og Gasherbrum-toppene – samt Nanga Parbat, der forankrer det vestlige Himalaya på den anden side af Indus-kløften.",
+    "choice": "Disse 8.000 m-ruter er skræddersyede forespørgsler på højalpine ekspeditioner koordineret via DTS-licenserede pakistanske partnere på stedet. Under Gilgit-Baltistans opdaterede individuelle afgiftsstruktur pr. klatrer kræver ekspeditioner desuden et Pakistan Mountaineering and Trekking-visum, en obligatorisk statslig Liaison Officer, affaldsgebyrer til Central Karakoram National Park samt tidsbuffer omkring de vejrfølsomme fly til Skardu kontra todageskørslen ad Karakoram Highway. Begynd med dit målbjerg og tidligere 7.000–8.000 m-erfaring, så vi kan bekræfte aktuelle sæsonafgifter, lokale partnere og støtte over basecamp.",
+    "question": "Hvilken lokal partner og hvilket lederhold står for ekspeditionen i Pakistan, og hvilken støtte er inkluderet over basecamp?"
+  },
+  "tibet": {
+    "name": "Tibet",
+    "locationLabel": "Tibet (Kina)",
+    "planCta": "Planlæg en Tibet-tur",
+    "headline": "Ekspeditioner fra den tibetanske højslette",
+    "intro": "På den anden side af Himalayakammen i Den autonome region Tibet i Kina krydser nordruterne til Cho Oyu og Shishapangma den høje, tørre højslette over 4.000 meter – enten med kulturel akklimatisering i Lhasa og Shigatse eller over land fra Nepal gennem grænseovergangen Rasuwagadhi–Kerung (Gyirong).",
+    "choice": "Tibetanske klatretilladelser (CTMA), Tibet Travel Permits, Aliens’ Travel Permits og landegrænseovergange (Gyirong/Kerung eller Zhangmu/Kodari) åbnes, lukkes og ændres ved administrative og vejrmæssige beslutninger – og udenlandske tilladelser til Cho Oyu og Shishapangma har i de senere sæsoner været ramt af stramme lukninger. Indrejse fra Nepal kræver desuden et China Group Visa behandlet i Kathmandu (med fysiske pas, personlig biometri, flere hverdages behandlingstid og krav om gruppestørrelse, og det annullerer et eventuelt eksisterende kinesisk visum). Betragt disse ruter som skræddersyede sæsonforespørgsler: skriv i god tid med dit klatre-CV, så vi kan kontrollere aktuel adgang og lokal modtagelse, før du booker fly.",
+    "question": "Hvilke tibetanske toppe er åbne for tilladelsesansøgninger i vores ønskede sæson, og hvordan arrangeres grænseovergang og adgang til basecamp?"
+  },
+  "china": {
+    "name": "Kina",
+    "locationLabel": "Xinjiang, Kina",
+    "planCta": "Planlæg en Kina-tur",
+    "headline": "Pamir-toppene i Xinjiang",
+    "intro": "I det fjerneste vestlige Xinjiang i Kina rejser den gletsjerklædte kuppel på Muztagh Ata sig over Karakul-søen og kirgisiske græsstepper i de østlige Pamir-bjerge – markant forskellig i geografi, kultur og logistik fra den tibetanske højslette.",
+    "choice": "Vores Muztagh Ata-rute begynder over land i Bishkek i Kirgisistan, krydser Torugart-passet ind til Kashgar og følger Karakoram Highway til Subashi. Udenlandske bestigninger kræver officiel godkendelse fra Xinjiang Mountaineering Association (XMA/CMA) søgt mindst to til tre måneder i forvejen, et individuelt kinesisk visum, grænsezonetilladelse i Kashgar til kontrolposterne langs Pamir-landevejen samt forhåndsaftalte licenserede bilskift på begge sider af Torugart-passet. Henvend dig i god tid, så vi kan bekræfte aktuel sæsonadgang, lokale operatører på begge sider af grænsen og støtte i højlejrene.",
+    "question": "Hvordan arrangeres grænseoverdragelsen fra Kirgisistan til Kashgar, de lokale operatører og højlejrlogistikken til Muztagh Ata?"
+  }
+}

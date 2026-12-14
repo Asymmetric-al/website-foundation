@@ -1,0 +1,201 @@
+{
+  "groupTitles": {
+    "trips": "Resor",
+    "regions": "Regioner",
+    "editorial": "Reseguide och team"
+  },
+  "editorialItems": [
+    {
+      "href": "/pages/travel-guide",
+      "name": "Reseguide",
+      "note": "Säsonger, Luklaflyg, svårighetsgrader och offerter",
+      "aliases": [
+        "Planering och förberedelser",
+        "Lukla",
+        "Ramechhap",
+        "Manthali",
+        "acklimatisering",
+        "höjdanpassning",
+        "svårighetsgrader",
+        "säsonger",
+        "tillstånd",
+        "bärare",
+        "höjdsjuka",
+        "guider",
+        "basläger",
+        "EBC",
+        "ABC",
+        "Katmandu",
+        "tehusvandring",
+        "packlista"
+      ]
+    },
+    {
+      "href": "/pages/about",
+      "name": "Om Frontier Treks",
+      "note": "Vårt kontor i Katmandu och vårt arbetssätt",
+      "aliases": [
+        "Vår berättelse i Katmandu",
+        "Boudha",
+        "Business As Mission",
+        "Katmandu",
+        "arrangör",
+        "vandring",
+        "toppbestigning"
+      ]
+    },
+    {
+      "href": "/discover/team",
+      "name": "Vårt team",
+      "note": "Möt guiderna i Katmandu",
+      "aliases": [
+        "Möt guiderna",
+        "Phurpu",
+        "Phurpu AB",
+        "Jenjen",
+        "Jenjen Lama",
+        "Dawa",
+        "Dawa Phinjo Bhote",
+        "guider",
+        "bergsguide",
+        "sherpa",
+        "Katmandu"
+      ]
+    },
+    {
+      "href": "/credentials",
+      "name": "Registrering och licenser",
+      "note": "Bolagsregistrering, licenser, organisationer och guidemeriter",
+      "aliases": [
+        "registrering",
+        "licenser",
+        "tillstånd",
+        "OCR",
+        "DoT",
+        "TAAN",
+        "NMA",
+        "KEEP",
+        "HRA",
+        "IFMGA",
+        "NNMGA",
+        "PAN",
+        "VAT",
+        "juridiska handlingar",
+        "verifiering",
+        "guider",
+        "guidemeriter",
+        "företagsregister"
+      ]
+    },
+    {
+      "href": "/policies",
+      "name": "Priser, boknings- och säkerhetsvillkor",
+      "note": "USD-riktpriser, handpenning, avbokning, försäkring och evakuering",
+      "aliases": [
+        "priser",
+        "kostnad",
+        "USD",
+        "handpenning",
+        "betalning",
+        "avbokning",
+        "återbetalning",
+        "ombokning",
+        "överlåtelse",
+        "försäkring",
+        "evakuering",
+        "helikopterräddning",
+        "Luklaförsening",
+        "force majeure",
+        "svarstid",
+        "villkor",
+        "offert",
+        "höjdsjuka",
+        "räddning"
+      ]
+    },
+    {
+      "href": "/discover/community",
+      "name": "Samhällsarbete",
+      "note": "”Business As Mission” och Reaching Himalayas Center",
+      "aliases": [
+        "Tro och lokala projekt",
+        "RHC",
+        "Reaching Himalayas Center",
+        "Business As Mission",
+        "Bhotkhola",
+        "Linggam",
+        "församling",
+        "kyrka",
+        "skolgång",
+        "samhällsprojekt"
+      ]
+    },
+    {
+      "href": "/discover/partnerships",
+      "name": "Samarbeten",
+      "note": "För resebyråer, vandringsföreningar och grupper",
+      "aliases": [
+        "För byråer och grupper",
+        "förening",
+        "DMC",
+        "församling",
+        "kyrka",
+        "resebyrå",
+        "skola",
+        "gruppresa"
+      ]
+    },
+    {
+      "href": "/discover/beyond-nepal",
+      "name": "Bortom Nepal",
+      "note": "Förfrågningar för Indien, Tibet, Bhutan, Pakistan och Xinjiang",
+      "aliases": [
+        "Indien",
+        "Tibet",
+        "Bhutan",
+        "Pakistan",
+        "Xinjiang",
+        "gränsöverskridande",
+        "Kina",
+        "visum",
+        "tillstånd"
+      ]
+    },
+    {
+      "href": "/discover/planning-notes",
+      "name": "Hemvistelser och turer",
+      "note": "Skräddarsydda resor, Mardi Himal, Bhotkhola & safari",
+      "aliases": [
+        "Skapa en skräddarsydd resa",
+        "Mardi Himal",
+        "Bhotkhola",
+        "safari",
+        "djurliv",
+        "hemvistelse",
+        "Katmandudalen",
+        "dagsvandring",
+        "Katmandu",
+        "helikoptertur"
+      ]
+    }
+  ],
+  "regionExtraAliases": {
+    "china": [
+      "Xinjiang",
+      "Pamir",
+      "Kashgar",
+      "Kina",
+      "Östpamir",
+      "Muztagh Ata"
+    ],
+    "tibet": ["Lhasa", "CTMA", "Kerung", "Gyirong", "Shigatse", "basläger"],
+    "pakistan": [
+      "Karakoram",
+      "Baltoro",
+      "Skardu",
+      "Concordia",
+      "basläger",
+      "K2"
+    ]
+  }
+}

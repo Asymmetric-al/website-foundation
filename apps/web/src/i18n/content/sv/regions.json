@@ -1,0 +1,110 @@
+{
+  "everest": {
+    "name": "Everest",
+    "locationLabel": "Everest, Nepal",
+    "planCta": "Planera en Everestresa",
+    "headline": "Två dalar ovanför Namche",
+    "intro": "Inne i den UNESCO-listade nationalparken Sagarmatha delar sig lederna ovanför sherpastaden Namche Bazaar. Den östra grenen stiger förbi klostret i Tengboche längs Imja Khola mot Everest Base Camp; den västra grenen följer Dudh Koshi upp till Gokyos turkosa, Ramsar-skyddade glaciärsjöar.",
+    "choice": "Välj den klassiska baslägerleden för klostret i Tengboche, Khumbuglaciären och den vida utsikten mot Everest från Kala Patthar. Lägg till extra dagar för Gokyos glaciärsjöar och Cho La, eller bind samman alla tre dalarna över Kongma La, Cho La och Renjo La. Siktar du på en 6 000-meterstopp – däribland Mera Peak eller Baruntse i angränsande Makalu Barun nationalpark – börja med att berätta om din snö- och glaciärerfarenhet, och räkna in buffertdagar för de väderkänsliga flygen till Lukla (som under högsäsong ofta avgår från Manthali/Ramechhap).",
+    "question": "Hur många extra dagar innebär avstickaren till Gokyo, och var sover vi på respektive sida om Cho La?"
+  },
+  "annapurna": {
+    "name": "Annapurna",
+    "locationLabel": "Annapurna, Nepal",
+    "planCta": "Planera en Annapurnaresa",
+    "headline": "En bergsrygg, en helgedom eller en rundtur",
+    "intro": "Annapurnas naturskyddsområde är Nepals största skyddade område och sträcker sig från terrasserade gurung- och magarbyar i förbergen upp till högalpina glaciärgrytor och torra transhimalayanska dalar. Från ryggen vid Ghorepani ser du ut över Dhaulagiri och Annapurnamassivet; i helgedomen vandrar du rakt in i själva bergsamfiteatern; på rundturen korsar du Thorong La in i Mustang.",
+    "choice": "Poon Hill passar en kortare 10-dagarsvandring i förbergen med klassiska stenbyar och vårblommande rhododendron. Annapurna Base Camp följer Modi Khola rakt in i glaciärgrytan nedanför Annapurna I. Hela rundturen går över Thorong La (5 416 m), medan sidodalarna Nar och Phu – som kräver särskilt tillstånd – bjuder på avlägsna tibetanskinfluerade stenbyar innan leden ansluter till Manang. Eftersom vägar numera når delar av både Marsyangdi- och Kali Gandakidalen är du välkommen att fråga oss vilka etapper som går längs bilfria stigar.",
+    "question": "Kan vi lägga in en natt i Ghandruk, och vilka dagar har de längsta stentrapporna?"
+  },
+  "langtang": {
+    "name": "Langtang",
+    "locationLabel": "Langtang, Nepal",
+    "planCta": "Planera en Langtangresa",
+    "headline": "En älvdal som öppnar sig i högfjällsbeten",
+    "intro": "Rakt norr om Katmandu, i Nepals första nationalpark i Himalaya – Langtang nationalpark – följer leden Langtang Khola från skogsklädda raviner upp till tamangbyar, steninramade jakbeten och Langtang Lirungs glaciärväggar ovanför Kyanjin Gompa.",
+    "choice": "Eftersom ledstarten i Syabrubesi nås med bil från Katmandu utan inrikesflyg passar Langtang utmärkt när schemat är tajt och du vill slippa risken för inställda bergsflyg. På 10-dagarsvandringen följer du dalen upp och ner med tid att dröja kvar vid Kyanjins anrika jakostmejeri och utsiktspunkter. För en längre rundtur utan att gå samma väg tillbaka fortsätter du söderut förbi de heliga, Ramsar-listade alpsjöarna vid Gosaikunda och över Lauribina La ner i hyolmobygderna i Helambu.",
+    "question": "Kan vi stanna en extra morgon i Kyanjin, och hur påverkar det vår återresa till Katmandu?"
+  },
+  "manaslu": {
+    "name": "Manaslu",
+    "locationLabel": "Manaslu, Nepal",
+    "planCta": "Planera en Manasluresa",
+    "headline": "Från älvravin till högalpint pass",
+    "intro": "Längs den djupa Budhi Gandaki-ravinen genom Manaslus naturskyddsområde stiger leden från gurungbyar och hängbroar in i de tibetanskinfluerade nubribyarna Lho, Samagaon och Samdo, innan den svänger västerut över Larkya La ner i Marsyangdidalen.",
+    "choice": "Manaslu erbjuder en lugnare och mindre vägpåverkad högpassrunda än nedre delen av Annapurna Circuit, och kräver tillstånd för begränsat område samt licensierad guide ordnad via en registrerad arrangör i Katmandu. Den längre 21-dagarsrutten viker av österut bortom Philim in i den heliga Tsumdalen – hem för tsumbakloster och en levande icke-våldstradition – innan den återansluter till huvudleden inför Larkya La.",
+    "question": "Vilka byar sover vi i före Larkya La, och var slutar vandringen för våra datum?"
+  },
+  "mustang": {
+    "name": "Mustang",
+    "locationLabel": "Mustang, Nepal",
+    "planCta": "Planera en Mustangresa",
+    "headline": "Bortom äppelodlingarna i Jomsom",
+    "intro": "I den transhimalayanska regnskuggan bakom både Annapurna och Dhaulagiri övergår övre Kali Gandaki från thakalibygdens äppelodlingar i Marpha och Jomsom till vindslipade ockraklippor, uråldriga klippgrottor och konstbevattnade oasbyar.",
+    "choice": "I Lower Mustang viker du av österut från Kagbeni uppför Jhong Khola till de hinduiska och buddhistiska vallfartstemplen i Muktinath – där ett vanligt naturskyddstillstånd räcker. Upper Mustang fortsätter norrut med tillstånd för begränsat område in i lobafolkets tibetansk-buddhistiska landskap och den medeltida muromgärdade staden Lo Manthang (på Nepals tentativa UNESCO-världsarvslista). Eftersom det torra klimatet gör Mustang vandringsbart även under sommarmonsunen – och en bilväg numera löper genom dalen – fråga oss hur vi lägger vandringsdagarna på lugnare stigar vid sidan av vägen.",
+    "question": "Kan vi planera in mer tid till fots bortom huvudvägen, och hur ordnar ni tillstånden till Lo Manthang?"
+  },
+  "makalu": {
+    "name": "Makalu",
+    "locationLabel": "Makalu, Nepal",
+    "planCta": "Planera en Makaluresa",
+    "headline": "Den långa färden uppför Barundalen",
+    "intro": "Makalu Barun nationalpark spänner över en makalös höjdskillnad – över 8 000 höjdmeter från subtropiska skogar längs Arunfloden i rai- och limbubygder, genom sherpabyn Tashigaon och dimhöljda bergspass in i den glaciärformade Barundalen nedanför Makalu.",
+    "choice": "Barundalen nås via flyg till Tumlingtar och bergsvägar förbi Khandbari och Num och belönar vandrare som trivs på avlägsna stigar med enkla säsongslodger eller tältläger. 22-dagarsvandringen till baslägret vänder tillbaka genom Barundalen, medan den 26 dagar långa Sherpani Col-traversen fortsätter över glaciärklädda 6 000-meterspass in i Khumbu och kräver full teknisk tältsupport. För ett toppförsök på själva Makalu väljer du den 51 dagar långa expeditionen.",
+    "question": "Hur skiljer sig kraven på utrustning, tältning och erfarenhet mellan Makalu Base Camp och Sherpani Col?"
+  },
+  "dolpo": {
+    "name": "Dolpo",
+    "locationLabel": "Dolpo, Nepal",
+    "planCta": "Planera en Dolporesa",
+    "headline": "En sjö bland karga berg",
+    "intro": "Inne i Shey Phoksundo nationalpark – Nepals största och enda transhimalayanska nationalpark – vilar Phoksundosjöns djupt turkosa, Ramsar-listade vatten (Nepals djupaste sjö) under ljusa kalkstensväggar och öppnar vägen mot dolpo-pabyar och ett av de sista levande fästena för förbuddhistisk bontradition.",
+    "choice": "Resan till Dolpo innefattar två väderkänsliga inrikesflyg via Nepalgunj och Juphal samt tillstånd för begränsat område för både nedre och övre Dolpo, ordnade genom Katmandu. Bortom Phoksundo korsar den 24 dagar långa rundturen Dolpos Kang La (Ngadra La) till Shey Gompa och Saldang, och sedan Jeng La in i Dho Tarap – en färd som kräver expeditionstältning och väl tilltagna buffertdagar.",
+    "question": "Vilka delar av Dolpo täcker våra tillstånd, var tältar vi och hur många buffertdagar bör vi räkna in för flygen?"
+  },
+  "kanchenjunga": {
+    "name": "Kanchenjunga",
+    "locationLabel": "Kanchenjunga, Nepal",
+    "planCta": "Planera en Kanchenjungaresa",
+    "headline": "Två sidor av det östliga massivet",
+    "intro": "I Taplejung längst i östra Nepal stiger det lokalt förvaltade naturskyddsområdet Kanchenjunga från limbu- och raidalar upp till tibetansk-buddhistiska sherpa- och walungpabyar som Ghunsa under den dramatiska nordväggen på Jannu (Kumbhakarna).",
+    "choice": "Med flyg till Bhadrapur och slingrande väg genom Ilams tekullar utforskar 23-dagarsrundan båda sidorna av världens tredje högsta berg: norrut från Ghunsa via Kambachen och Lhonak mot Pangpema, sedan över passkomplexet Sele Le till Cheram och utsikten över Yalungglaciären i söder. Både vandringen och den 48 dagar långa expeditionen kräver tillstånd för begränsat område och god framförhållning i logistiken.",
+    "question": "Besöker rundturen både norra och södra utsiktspunkten mot Kanchenjunga, och vilka vandringsdagar är längst?"
+  },
+  "dhaulagiri": {
+    "name": "Dhaulagiri",
+    "locationLabel": "Dhaulagiri, Nepal",
+    "planCta": "Planera en Dhaulagiriresa",
+    "headline": "En rundtur genom Hidden Valley",
+    "intro": "Väster om Kali Gandaki-ravinen stiger Dhaulagiris leder ur magarbyarnas jordbruksmarker i Myagdi Khola-dalen upp på den karga Chonbardanglaciären nedanför Dhaulagiri I – Nepals högsta berg som ligger helt inom landets gränser – innan de korsar French Pass in i det öde Hidden Valley.",
+    "choice": "Till skillnad från tehusstråken är Dhaulagiri Circuit en renodlad tältvandring på hög höjd över två 5 000-meterspass – French Pass (ca 5 360 m) och Dhampus Pass (ca 5 244 m) – innan nedstigningen till thakalibyn Marpha med sina äppelodlingar. Jämför 19-dagarsrundan med den 41 dagar långa toppexpeditionen, som går in från Marphasidan över Dhampus och French Pass.",
+    "question": "Vilket tältupplägg och vilken tidigare erfarenhet av glaciär eller höga pass rekommenderar ni för Dhaulagiri Circuit?"
+  },
+  "pakistan": {
+    "name": "Pakistan",
+    "locationLabel": "Pakistan",
+    "planCta": "Planera en Pakistanresa",
+    "headline": "Från Baltoro till Nanga Parbat",
+    "intro": "Gilgit-Baltistan rymmer två skilda bergsvärldar: de väldiga Karakoramglaciärerna i Central Karakoram nationalpark – där den 63 km långa Baltoroglaciären leder genom baltibygd till Concordia under K2, Broad Peak och Gasherbrumtopparna – samt Nanga Parbat som förankrar västra Himalaya på andra sidan Indusravinen.",
+    "choice": "Dessa 8 000-metersresor är skräddarsydda expeditionsförfrågningar som samordnas med DTS-licensierade lokala markpartners i Pakistan. Under Gilgit-Baltistans uppdaterade individuella toppavgifter per klättrare krävs även bergsbestignings- och vandringsvisum för Pakistan, obligatorisk statlig sambandsofficer, avfallsavgifter i Central Karakoram nationalpark samt tidsbuffert för de väderkänsliga flygen till Skardu kontra tvådagarsresan längs Karakoram Highway. Börja med ditt målberg och din tidigare erfarenhet på 7 000–8 000 m så bekräftar vi årets avgifter, lokal partner och stöd ovanför baslägret.",
+    "question": "Vilken lokal partner och ledargrupp sköter expeditionen i Pakistan, och vilket stöd ingår ovanför baslägret?"
+  },
+  "tibet": {
+    "name": "Tibet",
+    "locationLabel": "Tibet (Kina)",
+    "planCta": "Planera en Tibetresa",
+    "headline": "Expeditioner från den tibetanska högplatån",
+    "intro": "På andra sidan Himalayakammen i Tibetanska autonoma regionen i Kina löper de norra anmarscherna mot Cho Oyu och Shishapangma över den torra högplatån ovanför 4 000 meter – antingen med kulturell acklimatisering i Lhasa och Shigatse eller landvägen från Nepal över gränsövergången Rasuwagadhi–Kerung (Gyirong).",
+    "choice": "Klättertillstånd i Tibet (CTMA), Tibet Travel Permits, Aliens’ Travel Permits samt landgränserna (Gyirong/Kerung eller Zhangmu/Kodari) öppnas, stängs och ändras genom myndighets- och väderbeslut – och utländska tillstånd för Cho Oyu och Shishapangma har under senare år haft strikta säsongsstängningar. Inresa från Nepal kräver dessutom ett kinesiskt gruppvisum utfärdat i Katmandu (med fysiska pass, biometri, flera arbetsdagars handläggning och gruppkrav – vilket dessutom ogiltigförklarar ett eventuellt befintligt Kinavisum). Se dessa resor som skräddarsydda säsongsförfrågningar: hör av dig i god tid med ditt klätter-CV så verifierar vi aktuell tillgång och lokalt mottagande innan du bokar flyg.",
+    "question": "Vilka tibetanska toppar är öppna för tillståndsansökan under vår säsong, och hur ordnas gränspassage och ankomst till baslägret?"
+  },
+  "china": {
+    "name": "Kina",
+    "locationLabel": "Xinjiang, Kina",
+    "planCta": "Planera en Kinaresa",
+    "headline": "Pamirtopparna i Xinjiang",
+    "intro": "Längst i västra Xinjiang i Kina reser sig den glaciärklädda kupolen Muztagh Ata ovanför Karakulsjön och kirgiziska betesmarker i Östpamir – med en geografi, kultur och logistik som skiljer sig tydligt från den tibetanska högplatån.",
+    "choice": "Vårt program för Muztagh Ata startar landvägen i Bisjkek i Kirgizistan, korsar Torugartpasset till Kashgar och följer Karakoram Highway till Subashi. Utländska bestigningar kräver godkännande från Xinjiang Mountaineering Association (XMA/CMA) sökt minst två till tre månader i förväg, individuellt Kinavisum, gränspass för Kashgar längs Karakoram Highway samt förbokade licensierade fordonsbyten på båda sidor av Torugartpasset. Hör av dig tidigt så bekräftar vi säsongens tillgång, lokala operatörer på vardera sidan av gränsen och stöd i höglägren.",
+    "question": "Hur ordnas gränsöverlämningen mellan Kirgizistan och Kashgar, de lokala operatörerna och logistiken i höglägren på Muztagh Ata?"
+  }
+}

@@ -1,3 +1,12 @@
+import type {
+  ActivityId,
+  DurationId,
+  ElevationKindId,
+  GradeId,
+  RegionId,
+  SeasonWindowId,
+} from "./canonical-ids.ts";
+
 export interface TripElevation {
   kind:
     | "Base camp"
@@ -11,7 +20,7 @@ export interface TripElevation {
   approximate?: true;
 }
 
-export interface Trip {
+export interface RawTrip {
   slug: string;
   name: string;
   source: string;
@@ -33,4 +42,15 @@ export interface Trip {
   includes: string[];
   excludes: string[];
   caveat?: string;
+}
+
+export interface Trip extends RawTrip {
+  regionId: RegionId;
+  activityId: ActivityId;
+  gradeId: GradeId;
+  elevationKindId: ElevationKindId;
+  durationId: DurationId;
+  englishName: string;
+  mapQuery: string;
+  seasonWindowId?: SeasonWindowId;
 }

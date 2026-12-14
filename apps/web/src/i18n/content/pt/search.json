@@ -1,0 +1,184 @@
+{
+  "groupTitles": {
+    "trips": "Roteiros",
+    "regions": "Regiões",
+    "editorial": "Viagem e equipe"
+  },
+  "editorialItems": [
+    {
+      "href": "/pages/travel-guide",
+      "name": "Guia de viagem",
+      "note": "Temporadas, voos a Lukla, graus e orçamentos",
+      "aliases": [
+        "Planejamento e preparação",
+        "Lukla",
+        "Ramechhap",
+        "Manthali",
+        "aclimatação",
+        "altitude",
+        "graus",
+        "temporadas",
+        "permissões",
+        "carregadores",
+        "acampamento base",
+        "acampamento-base",
+        "EBC",
+        "ABC",
+        "guias",
+        "Catmandu",
+        "Katmandu"
+      ]
+    },
+    {
+      "href": "/pages/about",
+      "name": "Sobre a Frontier Treks",
+      "note": "Nosso escritório em Katmandu e abordagem",
+      "aliases": [
+        "Nossa história em Katmandu",
+        "Boudha",
+        "Business As Mission",
+        "Catmandu",
+        "Katmandu",
+        "sobre nós"
+      ]
+    },
+    {
+      "href": "/discover/team",
+      "name": "Nossa equipe",
+      "note": "Conheça os guias em Katmandu",
+      "aliases": [
+        "Conheça os guias",
+        "Phurpu",
+        "Phurpu AB",
+        "Jenjen",
+        "Jenjen Lama",
+        "Dawa",
+        "Dawa Phinjo Bhote",
+        "guias",
+        "carregadores",
+        "sherpas",
+        "Catmandu"
+      ]
+    },
+    {
+      "href": "/credentials",
+      "name": "Credenciais e licenças",
+      "note": "Registro societário, licenças, afiliações e registros de guias",
+      "aliases": [
+        "registro",
+        "licença",
+        "licenças",
+        "OCR",
+        "DoT",
+        "TAAN",
+        "NMA",
+        "KEEP",
+        "HRA",
+        "IFMGA",
+        "NNMGA",
+        "PAN",
+        "VAT",
+        "documentos legais",
+        "verificação",
+        "credenciais",
+        "guias",
+        "permissões"
+      ]
+    },
+    {
+      "href": "/policies",
+      "name": "Políticas de preços, reservas e segurança",
+      "note": "Faixas em USD, sinais, cancelamentos, seguro e evacuação",
+      "aliases": [
+        "preços",
+        "custos",
+        "USD",
+        "sinal",
+        "pagamento",
+        "cancelamento",
+        "reembolso",
+        "adiamento",
+        "transferência",
+        "seguro",
+        "evacuação",
+        "resgate de helicóptero",
+        "atraso Lukla",
+        "força maior",
+        "prazo de resposta",
+        "termos",
+        "orçamento",
+        "aclimatação",
+        "helicóptero"
+      ]
+    },
+    {
+      "href": "/discover/community",
+      "name": "Trabalho comunitário",
+      "note": "Business As Mission e Reaching Himalayas Center",
+      "aliases": [
+        "Fé e projetos locais",
+        "RHC",
+        "Reaching Himalayas Center",
+        "Business As Mission",
+        "Bhotkhola",
+        "Linggam",
+        "comunidade",
+        "igreja"
+      ]
+    },
+    {
+      "href": "/discover/partnerships",
+      "name": "Parcerias",
+      "note": "Para agências, clubes de caminhada e grupos",
+      "aliases": [
+        "Para agências e grupos",
+        "clube",
+        "DMC",
+        "grupos",
+        "igreja",
+        "parcerias",
+        "escolas"
+      ]
+    },
+    {
+      "href": "/discover/beyond-nepal",
+      "name": "Além do Nepal",
+      "note": "Consultas para Índia, Tibete, Butão, Paquistão e Xinjiang",
+      "aliases": [
+        "Índia",
+        "Tibete",
+        "Butão",
+        "Paquistão",
+        "Xinjiang",
+        "internacional",
+        "fronteiras",
+        "permissões"
+      ]
+    },
+    {
+      "href": "/discover/planning-notes",
+      "name": "Hospedagens familiares e passeios",
+      "note": "Viagens sob medida, Mardi Himal, Bhotkhola e safáris",
+      "aliases": [
+        "Montar viagem sob medida",
+        "Mardi Himal",
+        "Bhotkhola",
+        "safári",
+        "vida selvagem",
+        "hospedagem familiar",
+        "Vale de Katmandu",
+        "caminhada de um dia",
+        "Catmandu",
+        "roteiro sob medida",
+        "acampamento base",
+        "EBC",
+        "ABC"
+      ]
+    }
+  ],
+  "regionExtraAliases": {
+    "china": ["Xinjiang", "Pamir", "Kashgar", "Pamirs"],
+    "tibet": ["Lhasa", "CTMA", "Kerung", "Tibete"],
+    "pakistan": ["Karakoram", "Baltoro", "Skardu", "Caracórum", "Paquistão"]
+  }
+}

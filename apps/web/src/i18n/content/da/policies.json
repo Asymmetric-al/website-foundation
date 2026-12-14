@@ -1,0 +1,499 @@
+{
+  "policyPageMeta": {
+    "title": "Priser, booking & sikkerhedspolitik",
+    "description": "Vejledende prisrammer i USD, frister for depositum og restbetaling, gennemskuelig afbestillingsberegning uden dobbeltberegning, regler ved flyforsinkelser, obligatoriske forsikringskrav og svartider fra Kathmandu.",
+    "eyebrow": "Klare vilkår fra Boudha, Kathmandu",
+    "intro": "Før du køber flybilletter eller overfører depositum, bør du vide, hvad en rejse i Himalaya realistisk koster, hvornår betalinger forfalder, hvordan afbestillinger og vejr-forsinkelser ved Lukla fungerer, og hvad der sker, hvis nogen bliver syg på stien."
+  },
+  "policyAnchors": {
+    "pricing": "Vejledende priser",
+    "booking": "Booking & betaling",
+    "cancellations": "Afbestilling & refusion",
+    "disruptions": "Vejr & forstyrrelser",
+    "safety": "Forsikring & evakuering",
+    "response": "Svartider & kontakt"
+  },
+  "atAGlance": [
+    {
+      "topic": "Vejledende priser",
+      "summary": "USD 750–5.400 treks · USD 1.900–4.400 topbestigninger",
+      "detail": "Angivet i USD pr. person (ved 2+ deltagere, der deler), med ekspeditioner fra USD 7.500 til USD 65.000 og nøjagtige priser bekræftet i et udspecificeret skriftligt tilbud."
+    },
+    {
+      "topic": "Booking & depositum",
+      "summary": "20%–35% depositum (op til 50% grænseoverskridende) · helt uforpligtende",
+      "detail": "At lave et mailudkast i rejseplanlæggeren booker aldrig en rejse. En booking er først bindende ved godkendt skriftlig dagsplan, virksomhedsfaktura og modtaget depositum."
+    },
+    {
+      "topic": "Rimelig afbestillingsberegning",
+      "summary": "Ingen dobbeltberegning på tilladelser eller fly",
+      "detail": "Faktiske ikke-refunderbare tredjepartstilladelser eller flybilletter fratrækkes én gang; afbestillingssatsen beregnes udelukkende af den resterende landdel."
+    },
+    {
+      "topic": "Vejr & Lukla-forsinkelser",
+      "summary": "Indlæg mindst 2 bufferdage i Kathmandu",
+      "detail": "Hovedguiden har afgørende myndighed til at vende om af sikkerhedshensyn. Flyselskaberne overfører forsinkede Lukla-/Manthali-passagerer til standby; vi koordinerer alternativer og forsikringsbreve."
+    },
+    {
+      "topic": "Forsikring & evakuering",
+      "summary": "Obligatorisk redningsforsikring tilpasset højden",
+      "detail": "Nedstigning er altid første indsats ved højdesyge. Helikopterevakuering kræver dagslys og sigtbarhed samt en betalingsgaranti fra forsikringsselskabet eller direkte betaling."
+    },
+    {
+      "topic": "Svartider fra Kathmandu",
+      "summary": "Mål: inden for 2 hverdage i Kathmandu",
+      "detail": "Kontortid søndag–fredag kl. 09:00–17:30 NPT (UTC+5:45). Komplekse ekspeditions- eller grænseoverskridende tilbud samt højsæson kan tage 3–5 hverdage."
+    }
+  ],
+  "pricingBasisPoints": [
+    {
+      "title": "Valuta & deling mellem deltagere",
+      "body": "Alle vejledende prisrammer nedenfor er angivet i amerikanske dollar (USD) pr. person baseret på to eller flere rejsende, der deler dobbeltværelser på hotel, tehusværelser eller ekspeditionstelte (undtagen privat helikoptercharter, som prissættes pr. helikopter)."
+    },
+    {
+      "title": "Solorejsende & gruppestørrelse",
+      "body": "Private soloafgange er velkomne på vores ruter. Prisen pr. person er højere for én rejsende, fordi faste turomkostninger – løn til licenseret guide, privat transport, basecamp-opsætning eller regional bemanding – ikke deles mellem flere deltagere. Større private grupper (4+ eller forenings-/bureaugrupper på 8+) sænker prisen pr. person; hvert skriftligt tilbud viser, hvordan prisen justeres, hvis gruppestørrelsen ændrer sig."
+    },
+    {
+      "title": "Vejledende prisrammer vs. bindende skriftligt tilbud",
+      "body": "De offentliggjorte prisrammer er realistiske budgetpejlemærker, ikke faste katalogpriser. Din bekræftede pris fastsættes altid i et dateret, udspecificeret skriftligt tilbud skræddersyet til jeres præcise datoer, sæson, indenrigsfly, tilladelsestype, indkvarteringsstandard og støtteniveau (f.eks. ren basecamp-logistik kontra fuldt guidet bestigning)."
+    }
+  ],
+  "pricingBands": [
+    {
+      "category": "Almindelige tehus-treks",
+      "tier": "Kortere forbjergs- & vejtilgængelige treks",
+      "examples": "Poon Hill, Langtang-dalen, Lower Mustang",
+      "duration": "10–12 dage",
+      "bandUsd": "USD 750 – 1.250",
+      "basis": "Pr. person (ved 2+ deltagere)",
+      "assumptions": "Landtransport fra Kathmandu eller Pokhara (eller Jomsom-etape i Lower Mustang), almindelige delt-værelse tehuse, måltider på trekket, standard nationalpark-/naturfredningstilladelser, licenseret guide og bærerstøtte."
+    },
+    {
+      "category": "Almindelige tehus-treks",
+      "tier": "Klassiske dal- & flytilgængelige treks",
+      "examples": "Annapurna Base Camp, Everest Base Camp, Langtang–Gosaikunda–Helambu, Gokyo-søerne",
+      "duration": "12–17 dage",
+      "bandUsd": "USD 1.200 – 2.100",
+      "basis": "Pr. person (ved 2+ deltagere)",
+      "assumptions": "Den lave ende afspejler landevejstilgang i Annapurna og Langtang; den høje ende afspejler returbillet med bjergfly til Lukla (~USD 450–550 retur), hotelnætter i Kathmandu, tehuse og fuldpension på stien."
+    },
+    {
+      "category": "Almindelige tehus-treks",
+      "tier": "Længere rundture, flerpaskrydsninger & helikopterretur",
+      "examples": "Everest Three Passes (18 d.), Annapurna Circuit (20 d.), VIP Everest Base Camp (11 d. delt helikopterretur)",
+      "duration": "11–20 dage",
+      "bandUsd": "USD 1.950 – 3.200",
+      "basis": "Pr. person (ved 2+ deltagere)",
+      "assumptions": "Ekstra vandredage over høje pas eller hele rundture, Lukla-fly t/r, hotelophold i Kathmandu, delt helikopterretur Pheriche–Lukla (VIP EBC) eller opgraderede Khumbu-lodges hvor muligt."
+    },
+    {
+      "category": "Afsides treks & ruter med særtilladelse",
+      "tier": "Tehus- og hybridtreks i lukkede områder",
+      "examples": "Manaslu Circuit, Tsum-dalen, Nar Phu, Makalu Base Camp, Kanchenjunga",
+      "duration": "14–23 dage",
+      "bandUsd": "USD 1.650 – 3.400",
+      "basis": "Pr. person (ved 2+ deltagere)",
+      "assumptions": "Inkluderer særtilladelser til lukkede områder (hvor påkrævet), naturfredningsgebyrer, fjerne indenrigsfly eller 4WD-jeeptransfer, enkle tehuse eller kombinerede teltlejre, guide og bærere."
+    },
+    {
+      "category": "Afsides treks & ruter med særtilladelse",
+      "tier": "Dyre RAP-tilladelser & ekspeditionsprægede telttreks",
+      "examples": "Upper Mustang, Dhaulagiri Circuit og Upper Dolpo",
+      "duration": "14–26 dage",
+      "bandUsd": "USD 2.400 – 5.400",
+      "basis": "Pr. person (ved 2+ deltagere)",
+      "assumptions": "Afspejler høje statslige særtilladelser (f.eks. USD 50/dag i Upper Mustang; USD 500 for 10 dage + USD 50/dag i Upper Dolpo), fly til Jomsom eller Juphal samt komplet telt-, køkken- og bærerhold på Dhaulagiri og Dolpo."
+    },
+    {
+      "category": "6.000 m-topbestigninger",
+      "tier": "Toppe under 5.800 m & alpin indgangsniveau",
+      "examples": "Yala Peak, Naya Kanga og Tent Peak (Tharpu Chuli)",
+      "duration": "14–21 dage",
+      "bandUsd": "USD 1.900 – 2.900",
+      "basis": "Pr. person (ved 2+ deltagere)",
+      "assumptions": "Inkluderer parktilladelser, håndtering af NMA-affaldsdepositum, certificeret klatreguide, basecamp-telte, køkkenhold og fælles gruppereb. (Yala og Tharpu Chuli har p.t. USD 0 i klatreafgift under Nepals fritagelse for toppe under 5.800 m.)"
+    },
+    {
+      "category": "6.000 m-topbestigninger",
+      "tier": "Gletsjerklædte 6.000 m-trekkingtoppe",
+      "examples": "Island Peak (Imja Tse), Mera Peak, Lobuche East, Pisang, Chulu East/West og Singu Chuli",
+      "duration": "16–22 dage",
+      "bandUsd": "USD 2.400 – 4.400",
+      "basis": "Pr. person (ved 2+ deltagere)",
+      "assumptions": "Inkluderer Lukla-fly eller regionale fly t/r, NMA-klatreafgift (USD 350 forår / USD 175 efterår for toppe over 5.800 m), håndtering af affaldsdepositum, base- og højlejre, aftalt klatresherpa-forhold samt eventuelle EBC-/Gokyo-tilgangsdage."
+    },
+    {
+      "category": "Store ekspeditioner (6.800–8.849 m)",
+      "tier": "Tekniske Himalayatoppe på 6.800–7.900 m",
+      "examples": "Ama Dablam, Baruntse, Pumori, Annapurna III og Nuptse",
+      "duration": "28–44 dage",
+      "bandUsd": "USD 7.500 – 14.500",
+      "basis": "Pr. person (afhængigt af omfang)",
+      "assumptions": "Den lave ende dækker udelukkende basecamp-service; den høje ende dækker fuldt guidet bestigning med højdesherpa-støtte, højlejre, klatreafgift til Department of Tourism (f.eks. USD 1.000 forår/efterår på Ama Dablam) og holdets affaldsdepositum."
+    },
+    {
+      "category": "Store ekspeditioner (6.800–8.849 m)",
+      "tier": "Nepals 8.000 m-toppe (ekskl. Everest)",
+      "examples": "Manaslu, Lhotse, Makalu, Dhaulagiri, Annapurna og Kanchenjunga",
+      "duration": "40–55 dage",
+      "bandUsd": "USD 12.000 – 26.000",
+      "basis": "Pr. person (afhængigt af omfang)",
+      "assumptions": "Den lave ende dækker basecamp-logistik for selvhjulpne klatrere; den høje ende dækker fuldt guidet støtte med 1:1 klatresherpa, iltsystem, højlejrtelte og DoT-klatreafgift (USD 3.000 hovedsæson / USD 1.500 mellemsæson)."
+    },
+    {
+      "category": "Store ekspeditioner (6.800–8.849 m)",
+      "tier": "Mount Everest via South Col (Nepal)",
+      "examples": "Everest South-East Ridge",
+      "duration": "55–60 dage",
+      "bandUsd": "USD 42.000 – 65.000",
+      "basis": "Pr. person (afhængigt af omfang)",
+      "assumptions": "Afspejler Nepals klatreafgift på USD 15.000 om foråret for South-East Ridge (USD 7.500 om efteråret), gebyrer til Khumbu Icefall og rebopsætning, individuelt basecamp-telt, 1:1 klatresherpa og iltplan – udspecificeret linje for linje mellem basecamp og fuldt guidet omfang."
+    },
+    {
+      "category": "Helikopterture",
+      "tier": "Everest udsigtsflyvning & Khumbu-charter",
+      "examples": "Everest med helikopter (dagstur), charter Kathmandu–Lukla",
+      "duration": "1 dag",
+      "bandUsd": "USD 1.250 – 1.650 (delt) · USD 4.800 – 7.500 (charter)",
+      "basis": "Delt pr. sæde (4–5 pax) eller pr. helikopter",
+      "assumptions": "Inkluderer lufthavnstransfers i Kathmandu, luftfartsafgifter og statslig VAT. Envejscharter Kathmandu–Lukla ligger typisk omkring USD 2.300–2.800 pr. helikopter, underlagt højdevægtgrænser og gældende luftfartsregler."
+    },
+    {
+      "category": "Grænseoverskridende rejser",
+      "tier": "Bhutan, Tibet, Indien, Pakistan & Xinjiang",
+      "examples": "Kultur/treks i Bhutan; vandreture i Tibet & Ladakh/Sikkim; Muztagh Ata, Cho Oyu, Shishapangma, K2, Broad Peak, Gasherbrum",
+      "duration": "5–62 dage",
+      "bandUsd": "USD 1.100 – 4.800 (regional/Bhutan) · USD 8.500 – 55.000 (ekspeditioner)",
+      "basis": "Pr. person (ved 2+ deltagere eller ekspeditionshold)",
+      "assumptions": "Tilbud til Bhutan (USD 2.100–4.800 for 5–12 dage) inkluderer den lovpligtige Sustainable Development Fee (SDF) på USD 100/voksen/nat. Ekspeditionstilbud spænder fra Muztagh Ata (USD 8.500–13.500) til 8.000 m-toppe i Karakoram og Tibet (USD 18.000–55.000) via kvalitetssikrede lokale partnere og aktuelle udenlandske afgifter."
+    }
+  ],
+  "standardInclusions": [
+    "Lufthavnsafhentning i Kathmandu (og Pokhara hvor relevant) samt anførte hotelnætter med morgenmad på delt dobbeltværelse",
+    "Anførte indenrigsfly (såsom Lukla, Jomsom, Juphal, Tumlingtar eller Bhadrapur) eller landtransport til rutestart som specificeret i tilbuddet",
+    "Påkrævede nationalpark-, naturfrednings-, Restricted Area Permit (RAP), NMA- eller Department of Tourism-klatretilladelser angivet i dit omfang",
+    "Licenseret nepalesisk trekkingguide, bærerstøtte (eller muldyr-/yaktransport) samt – til bestigninger og ekspeditioner – certificerede klatresherpaer, køkkenhold og lejrpersonale",
+    "Tehusværelser eller ekspeditionstelte samt tre daglige måltider (morgenmad, frokost og aftensmad) under trekking- og lejretaper som udspecificeret",
+    "Personalelønninger, kost og logi på ruten, udstyrstilskud samt nepalesisk lovpligtig ulykkes- og redningsforsikring til personalet"
+  ],
+  "standardExclusions": [
+    "Internationale fly til og fra Kathmandu (eller grænseoverskridende startbyer som Islamabad, Lhasa, Paro, Leh eller Bishkek)",
+    "Visumgebyrer til Nepal og eventuelle udenlandske visa (Kina/Tibet, Pakistan, Bhutan eller Indien hvor det ikke er indregnet)",
+    "Obligatorisk rejse-, syge- og højalpin nødevakueringsforsikring (skal være på plads før afrejse)",
+    "Frokost og aftensmad i Kathmandu eller Pokhara (ud over eventuelt angivet velkomst- eller afskedsmiddag)",
+    "Personligt vandre- eller teknisk klatreudstyr, dobbeltstøvler, sovepose og personlig medicin (leje i Kathmandu/Khare prissættes separat ved behov)",
+    "Personlige ekstraudgifter på stien: varme bade, batteriopladning, Wi-Fi, flaske- eller kogt drikkevand, drikkevarer, snacks og tøjvask",
+    "Ekstra hotelnætter, måltider, ekstra personaledage eller tilvalgt helikoptertransport ved vejr-forsinkelser på indenrigsfly eller frivillig afbrydelse af turen",
+    "Sædvanlige drikkepenge til personalet samt – på 6.000 m-toppe og 7.000–8.000 m-ekspeditioner – topbonus til klatresherpaer (vejledende satser oplyses altid skriftligt på forhånd)"
+  ],
+  "trailCashGuide": {
+    "title": "Forventede daglige kontantudgifter på stien i nepalesiske rupees",
+    "summary": "Da afsides tehuse opkræver betaling særskilt for strøm, brændsel og båret proviant, bør du medbringe kontanter i nepalesiske rupees (hævet i Kathmandu eller Pokhara før rutestart):",
+    "items": [
+      "Daglige ekstrating på tehuse: budgettér ca. USD 15–35 pr. person pr. dag (højere over 4.000 m) til varme bade (USD 4–8), opladning af udstyr (USD 3–6), Wi-Fi-kort på tehuse (USD 3–10), opfyldning af kogt vand samt ekstra snacks eller drikkevarer.",
+      "Frokost og aftensmad i byerne: ca. USD 15–30 pr. dag i Kathmandu eller Pokhara afhængigt af restaurantvalg.",
+      "Sædvanlige drikkepenge på treks: som generel rettesnor i Nepal ved god service regner rejsende typisk med ca. USD 10–15 pr. gruppe pr. dag til hovedguiden og USD 8–10 pr. bærer pr. dag (delt i gruppen).",
+      "Topbonus på topbestigninger og ekspeditioner: på 6.000 m-bestigninger og 7.000–8.000 m-ekspeditioner er bæretillæg og topbonus til klatresherpaer særskilt fra grundlønnen – vi angiver præcise forventede beløb i dit skriftlige tilbud, før du bekræfter."
+    ]
+  },
+  "confirmationSteps": [
+    {
+      "title": "1. Forespørgsel & skriftligt oplæg (uforpligtende)",
+      "body": "At oprette et mailudkast på siden Planlæg en rejse eller skrive til vores kontor i Boudha koster ingenting og binder dig aldrig til en booking. Vi svarer med dag-for-dag-rute, overnatningshøjder, inklusioner, undtagelser og et udspecificeret skriftligt tilbud."
+    },
+    {
+      "title": "2. Skriftlig godkendelse & oplysninger før afrejse",
+      "body": "Når du er klar til at gå videre, bekræfter du den tilbudte rute og datoerne pr. e-mail og sender passcanninger (til tilladelser og fly), kost- eller helbredsoplysninger samt – ved topbestigninger og ekspeditioner – din tidligere højde- og sne-/rebklatreerfaring."
+    },
+    {
+      "title": "3. Modtaget depositum & bookingbekræftelse",
+      "body": "En booking er først bindende, når dit betalte depositum er indgået på Frontier Treks & Expedition Pvt. Ltd.’s erhvervskonto, og vi har udstedt en skriftlig bookingbekræftelse og kvittering med turdatoer, bekræftet pris, modtaget depositum og forfaldsdato for restbeløbet."
+    }
+  ],
+  "paymentTerms": [
+    {
+      "category": "Almindelige tehus-treks",
+      "deposit": "20% af tilbudt pris",
+      "balanceDue": "14 dage før ankomst (eller ved ankomst i Kathmandu, når det udtrykkeligt er aftalt skriftligt på fakturaen)",
+      "rationale": "Sikrer guide- og bærerbooking, hoteller i Kathmandu og tidlige pladser på indenrigsfly til Lukla/Jomsom."
+    },
+    {
+      "category": "Afsides treks & ruter med særtilladelse",
+      "deposit": "25% af tilbudt pris",
+      "balanceDue": "30 dage før ankomst",
+      "rationale": "Dækker særtilladelser fra Department of Immigration, fjerne indenrigsfly (Juphal/Jomsom/Bhadrapur) og teltproviant før afgang."
+    },
+    {
+      "category": "6.000 m-topbestigninger",
+      "deposit": "25% af tilbudt pris",
+      "balanceDue": "30 dage før ankomst",
+      "rationale": "Låser NMA-klatretilladelser, refunderbare hold-affaldsdeposita, klatresherpa-vagter og fly til Khumbu/regioner, før højsæsonen fyldes op."
+    },
+    {
+      "category": "Store ekspeditioner (6.800–8.849 m)",
+      "deposit": "30% af tilbudt pris (plus eventuel straksbetaling af DoT-klatreafgift eller Icefall-forudbetaling anført på fakturaen)",
+      "balanceDue": "60 dage før ankomst",
+      "rationale": "Afgifter til Department of Tourism (op til USD 15.000 for forårs-Everest), gebyrer til Liaison Officer, iltbestillinger og basecamp-fragt skal betales forud."
+    },
+    {
+      "category": "Helikopterture",
+      "deposit": "25% af tilbudt sæde- eller charterpris",
+      "balanceDue": "7 dage før flyvning (eller 100% ved bekræftelse, hvis der bookes inden for 7 dage)",
+      "rationale": "Nepalesiske helikopteroperatører reserverer kun flytider mod indgået forudbetaling før afgang."
+    },
+    {
+      "category": "Grænseoverskridende rejser (Tibet, Pakistan, Xinjiang, Bhutan, Indien)",
+      "deposit": "35% af tilbudt pris (op til 50%, hvor Bhutan SDF, CTMA Tibet eller udenlandsk partner kræver forudbetaling)",
+      "balanceDue": "60 dage før ankomst (45 dage for korte kulturrejser i Bhutan, Tibet eller Indien)",
+      "rationale": "Udenlandske turismemyndigheder, Bhutans SDF-portal, Tibet TTB-/CTMA-tilladelser og lokale partnere kræver indgåede internationale overførsler før ansøgning."
+    }
+  ],
+  "shortNoticePaymentNote": "Bookinger, der bekræftes inden for ovenstående restbetalingsfrist, kræver 100% indgået betaling ved bekræftelse, så tilladelser, fly og bemanding kan udstedes med det samme.",
+  "paymentMethods": [
+    {
+      "name": "International bankoverførsel (SWIFT) — Foretrukket",
+      "availability": "Alle turkategorier (depositum og restbetaling)",
+      "fees": "Afsender betaler alle udgående og mellemliggende bankgebyrer (instruér banken med »OUR«), så hele nettobeløbet på fakturaen når vores erhvervskonto i Kathmandu.",
+      "notes": "Overfør udelukkende til Frontier Treks & Expedition Pvt. Ltd.’s officielle erhvervskonto i udenlandsk valuta som anført på din underskrevne faktura – aldrig til en privatpersonkonto."
+    },
+    {
+      "name": "Kortbetalingslink eller betalingsterminal i Kathmandu (når aftalt på fakturaen)",
+      "availability": "Tilgængelig hvor bekræftet på din skriftlige faktura (Visa / Mastercard)",
+      "fees": "Nepalesiske indløsende banker opkræver et internationalt kortgebyr på 3,5%–4,0%. Vi angiver det præcise gebyr på forhånd på fakturaen, så du kan vælge mellem kort og bankoverførsel.",
+      "notes": "Kortgebyrer går direkte til indløsningsbanken og refunderes ikke, hvis en tur senere afbestilles."
+    },
+    {
+      "name": "Kontant restbetaling i Kathmandu (efter forudgående skriftlig aftale)",
+      "availability": "Godkendte restbetalinger for almindelige tehus-treks afregnet på vores kontor i Boudha før afgang til stien",
+      "fees": "Intet kort- eller overførselsgebyr. Modtages i rene, ubeskadigede USD-sedler udstedt efter 2013 (eller nepalesiske rupees til dagens salgskurs fra Nepal Rastra Bank) mod underskrevet virksomhedskvittering.",
+      "notes": "Kan ikke anvendes til ekspeditionsafgifter, helikoptercharter eller grænseoverskridende forudbetalinger, der skal være indgået før ankomst."
+    }
+  ],
+  "cancellationFormula": {
+    "headline": "Én klar afbestillingsformel uden dobbeltberegning",
+    "intro": "Afbestilling skal sendes skriftligt pr. e-mail og får virkning på den hverdag i Kathmandu, hvor vi modtager den. For at holde beregningen gennemskuelig og fair opkræver vi aldrig procentgebyr oven i allerede fratrukne tilladelser eller flybilletter:",
+    "steps": [
+      "Trin 1 — Forpligtede tredjepartsudgifter til faktisk kostpris (P): Først opgør vi eventuelle faktiske, ikke-refunderbare tredjepartsbetalinger, der allerede er betalt eller bindende forpligtet i dit navn på afbestillingsdatoen – såsom udstedte DoT-/NMA-klatreafgifter, udstedte særtilladelser, ikke-refunderbare fly- eller helikoptergebyrer, Bhutan SDF eller grænseoverskridende partnerdeposita. Vi deler leverandørkvitteringer eller opgørelser på forespørgsel.",
+      "Trin 2 — Trindelt gebyr udelukkende af Frontier Treks’ resterende landdel (L = Samlet pris − P): Nedenstående procentsats anvendes kun på vores resterende landdel (L), aldrig på P. Samlet tilbageholdt beløb svarer til P + (procent × L) og kan aldrig overstige 100% af den tilbudte turpris."
+    ]
+  },
+  "cancellationTiers": [
+    {
+      "category": "Almindelige tehus-treks",
+      "subtitle": "Procentsats anvendes kun på den resterende landdel (L)",
+      "windows": [
+        {
+          "notice": "45+ dage før ankomst",
+          "fee": "10% af L (eller overfør 100% af uforpligtede midler én gang til en ny dato inden for 24 måneder)"
+        },
+        {
+          "notice": "30–44 dage før ankomst",
+          "fee": "25% af L"
+        },
+        {
+          "notice": "15–29 dage før ankomst",
+          "fee": "50% af L"
+        },
+        {
+          "notice": "7–14 dage før ankomst",
+          "fee": "75% af L"
+        },
+        {
+          "notice": "Under 7 dage eller udeblivelse",
+          "fee": "100% af L"
+        }
+      ]
+    },
+    {
+      "category": "Afsides / lukkede treks & 6.000 m-topbestigninger",
+      "subtitle": "Procentsats anvendes kun på den resterende landdel (L)",
+      "windows": [
+        {
+          "notice": "60+ dage før ankomst",
+          "fee": "15% af L (eller overfør 100% af uforpligtede midler én gang til en ny dato inden for 24 måneder)"
+        },
+        {
+          "notice": "30–59 dage før ankomst",
+          "fee": "35% af L"
+        },
+        {
+          "notice": "15–29 dage før ankomst",
+          "fee": "65% af L"
+        },
+        {
+          "notice": "Under 15 dage eller udeblivelse",
+          "fee": "100% af L"
+        }
+      ]
+    },
+    {
+      "category": "Store ekspeditioner (6.800–8.849 m) & grænseoverskridende rejser",
+      "subtitle": "Procentsats anvendes kun på den resterende landdel (L)",
+      "windows": [
+        {
+          "notice": "90+ dage før ankomst",
+          "fee": "20% af L (eller overfør 100% af uforpligtede Frontier-landbeløb til næste åbne sæson inden for 24 måneder)"
+        },
+        {
+          "notice": "60–89 dage før ankomst",
+          "fee": "40% af L"
+        },
+        {
+          "notice": "30–59 dage før ankomst",
+          "fee": "60% af L"
+        },
+        {
+          "notice": "Under 30 dage eller udeblivelse",
+          "fee": "100% af L"
+        }
+      ]
+    },
+    {
+      "category": "Helikopterture",
+      "subtitle": "Afbestilling fra kundens side (aflysning pga. vejr refunderes 100%)",
+      "windows": [
+        {
+          "notice": "7+ dage før flyvning",
+          "fee": "10% af L"
+        },
+        {
+          "notice": "48 timer – 6 dage før flyvning",
+          "fee": "50% af L"
+        },
+        {
+          "notice": "Under 48 timer eller udeblivelse",
+          "fee": "100% af L"
+        }
+      ]
+    }
+  ],
+  "workedExamples": [
+    {
+      "title": "Eksempel 1: Almindeligt tehus-trek afbestilt 25 dage før ankomst",
+      "scenario": "Everest Base Camp-trek tilbudt til USD 1.650 (betalt fuldt ud). Skriftlig afbestilling modtaget 25 dage før ankomst (50%-trin). Returfly til Lukla var allerede udstedt med USD 100 i flyselskabets afbestillingsgebyr; nationalparktilladelser var endnu ikke købt.",
+      "steps": [
+        "Trin 1 — Ikke-refunderbar tredjepartsudgift (P): USD 100 flygebyr.",
+        "Trin 2 — Resterende Frontier Treks landdel (L): USD 1.650 − USD 100 = USD 1.550.",
+        "Trindelt gebyr (50% af L): 50% × USD 1.550 = USD 775.",
+        "Samlet tilbageholdt beløb: USD 100 + USD 775 = USD 875."
+      ],
+      "outcome": "Refusion udbetalt: USD 775 (flygebyret på USD 100 opkræves aldrig to gange)."
+    },
+    {
+      "title": "Eksempel 2: Stor ekspedition afbestilt 40 dage før ankomst",
+      "scenario": "Manaslu 8.163 m-ekspedition tilbudt til USD 16.000 (betalt fuldt ud 60 dage før). Skriftlig afbestilling modtaget 40 dage før ankomst (60%-trin). Efterårets DoT-klatreafgift (USD 3.000) og afsendt basecamp-fragt (USD 1.000) er allerede ikke-refunderbare.",
+      "steps": [
+        "Trin 1 — Ikke-refunderbar tredjepartsudgift (P): USD 3.000 klatreafgift + USD 1.000 fragt = USD 4.000.",
+        "Trin 2 — Resterende Frontier Treks landdel (L): USD 16.000 − USD 4.000 = USD 12.000.",
+        "Trindelt gebyr (60% af L): 60% × USD 12.000 = USD 7.200.",
+        "Samlet tilbageholdt beløb: USD 4.000 + USD 7.200 = USD 11.200."
+      ],
+      "outcome": "Refusion udbetalt: USD 4.800 (de USD 4.000 i bundne afgifter og fragt fratrækkes én gang, ikke ganget med 60%)."
+    }
+  ],
+  "changeAndRefundClauses": [
+    {
+      "title": "Udsættelse & datoændringer",
+      "body": "Hvis du skriver for at flytte dine datoer inden for det gebyrfri udsættelsesvindue (45+ dage før ankomst for almindelige treks; 60+ dage for lukkede treks og 6.000 m-toppe; 90+ dage for ekspeditioner og grænseoverskridende ture; 7+ dage for helikopterture), giver vi én gratis udsættelse inden for 24 måneder uden administrationsgebyr fra Frontier Treks. Du betaler kun faktiske, ikke-refunderbare ombookningsgebyrer fra tredjepart på billetter/tilladelser samt en eventuel offentliggjort sæsonprisforskel på de nye datoer."
+    },
+    {
+      "title": "Overdragelse af din plads til en anden rejsende",
+      "body": "Før offentlige tilladelser eller indenrigsflybilletter er udstedt i dit pasnavn (typisk 30+ dage før treks/topbestigninger og 60+ dage før ekspeditioner/grænseoverskridende rejser), kan du overdrage din booking til en anden egnet rejsende, der opfylder rutens fysiske eller klatremæssige krav og accepterer vores skriftlige vilkår, mod kun at betale faktiske navneændringsgebyrer hos tredjepart. Når nepalesiske RAP-tilladelser, DoT-/NMA-tilladelser, Bhutan SDF eller Tibet-visa først er udstedt i et pasnavn, tillader myndighederne ikke navneoverdragelse."
+    },
+    {
+      "title": "Udeblivelse & frivillig tidlig afbrydelse på stien",
+      "body": "Udeblivelse fra det aftalte startpunkt uden forudgående skriftlig besked behandles som udeblivelse uden refusion. Når turen først er påbegyndt, refunderes ubrugte tehusværelser, måltider på stien, guide-/bærerdage, lejre og tilladelser ikke, hvis du forlader turen før tid af personlige grunde, træthed, tempoønsker eller medicinsk evakuering, fordi hold og logistik fortsat er kontraktbundet. Ekstra hotelnætter i Kathmandu eller Pokhara, ombookede indenrigs- eller internationale fly, ekstra transport eller en ledsagende hjælpeguide tilbage er for den rejsendes egen regning; vi udsteder udspecificerede kvitteringer til dit forsikringsselskab."
+    },
+    {
+      "title": "Valuta, metode & tidsramme for refusion",
+      "body": "Godkendte refusioner tilbagebetales i den oprindeligt modtagne valuta (typisk USD) via samme betalingsvej inden for 14 hverdage i Kathmandu efter bekræftelse af den skriftlige refusionsopgørelse – eller inden for 21 hverdage i Kathmandu, hvis vi afventer dokumenteret tilbagebetaling fra flyselskab eller udenlandsk partner. Ved kundeinitieret afbestilling fratrækkes faktiske udgående bankoverførselsgebyrer til kostpris uden tillæg; ved operatørinitieret aflysning dækker Frontier Treks udgående overførselsgebyrer."
+    }
+  ],
+  "statutoryRightsNote": "Kommercielle vilkår vs. ufravigelig lovgivning: Ovenstående vilkår for afbestilling, udsættelse og refusion beskriver vores standardvilkår som en Nepal-registreret operatør. Intet i disse vilkår begrænser eller udelukker ufravigelige lovbestemte forbrugerrettigheder, der ikke lovligt kan fraviges efter gældende lovgivning i Nepal eller i dit hjemland.",
+  "disruptionClauses": [
+    {
+      "title": "Hvis Frontier Treks må aflyse før afrejse",
+      "body": "Hvis vi bliver nødt til at aflyse en bekræftet rejse af driftsmæssige årsager inden for vores kontrol, kan du vælge enten 100% refusion af alle beløb betalt til Frontier Treks (hvor Frontier Treks dækker udgående bankgebyrer) eller en tilsvarende alternativ rute eller tilgodehavende. Medmindre ufravigelig lovgivning kræver det, kan vi ikke refundere særskilte rejseudgifter købt uden om vores faktura (såsom internationale flybilletter eller separate visa), og derfor er en god afbestillingsforsikring afgørende."
+    },
+    {
+      "title": "Hovedguidens myndighed & realistisk bjergdømmekraft",
+      "body": "Vejr i højbjergene, sneforhold, jordskred, stisikkerhed og individuel akklimatisering kan ikke garanteres på forhånd. Ingen top, pasovergang, udsigt eller flylanding loves nogensinde. Din hovedguide eller ekspeditionsleder har den endelige myndighed over dagligt tempo, hviledage, ruteændringer og beslutninger om at vende om, når helbred eller sikkerhed kræver det – at vende om i tide er ansvarlig bjergdømmekraft, ikke en mangel ved turen."
+    },
+    {
+      "title": "Lukla / Manthali (Ramechhap) & forstyrrelser på bjergfly",
+      "body": "Bjerglandingsbaner (Lukla, Jomsom, Juphal og Tumlingtar) afhænger fuldstændigt af morgensigtbarhed og dalvinde. I højsæsonen forår (marts–maj) og efterår (september–november) omlægger luftfartsreglerne rutinemæssigt Lukla-fly til Manthali Airport (Ramechhap) – en tidlig morgenkørsel på 4 til 5 timer fra Kathmandu. Når skyer aflyser fly, flytter flyselskaberne billetterne til næste morgens standby-kø uden at dække hoteller eller måltider. Indlæg mindst 2 bufferdage i Kathmandu før hjemrejsen. Ved forsinkelser koordinerer vores kontor ombooking, overnatning og eventuelle helikopteralternativer (typisk ca. USD 500–700 pr. delt sæde eller USD 2.300–2.800 pr. helikopter Kathmandu–Lukla, afhængigt af vejr og redningsprioritet), mens ekstra nætter, måltider, ekstra personaledage og helikopteropgradering er for den rejsendes egen regning. Vi udsteder formelle skriftlige forsinkelsesbreve og kvitteringer til din rejseforsikring."
+    },
+    {
+      "title": "Helikopteraflysninger pga. vejr & redningsprioritet",
+      "body": "Kommercielle helikopterflyvninger opererer udelukkende under visuelle flyveregler i dagslys (VFR), højdevægtgrænser og tilladelser fra luftfartsmyndighederne – og akutte lægeevakueringer har altid førsteprioritet over sightseeingcharter. Hvis vejr, luftfartsrestriktioner eller en nødredning forhindrer din flyvning før start, kan du ombooke til næste ledige tid uden gebyr eller modtage 100% refusion af den helikopterbetaling, du har erlagt til Frontier Treks. Hvis helikopteren letter og må vende om undervejs pga. vejr eller sikkerhed, fratrækkes kun den faktisk fløjne chartertid faktureret af flyselskabet, og resten refunderes."
+    },
+    {
+      "title": "Jordskred på veje, tilladelses- eller grænselukninger & force majeure",
+      "body": "Ekstraordinære hændelser uden for parternes rimelige kontrol – ekstremt vejr, jordskælv, jordskred på hovedveje, luftfartsstop, uroligheder, strejker (bandhs), epidemier eller pludselige statslige, lukkede områders eller grænseoverskridende tilladelseslukninger (herunder Tibet CTMA eller lukning af grænseovergange) – håndteres efter gennemsigtig omkostningsdeling. Før afrejse inddriver vi hver eneste refunderbare dollar fra flyselskaber, tehuse og lokale partnere, opkræver nul afbestillingsavance eller administrationsgebyr fra Frontier Treks og refunderer eller krediterer 100% af de inddrevne midler (med fradrag udelukkende for dokumenterede, ikke-refunderbare statslige eller partnerudlæg). Undervejs på turen arbejder vi aktivt for at omlægge til en åben sti eller sikker dal; ekstra transport-, overnatnings- eller omlægningsudgifter ud over den aftalte rute viderefaktureres til dokumenteret kostpris med kvitteringer til dit forsikringsselskab."
+    }
+  ],
+  "insuranceTiers": [
+    {
+      "tier": "Niveau 1 — Forbjergs- & daltreks",
+      "elevation": "Op til 4.500 m",
+      "examples": "Poon Hill, Annapurna Base Camp, Lower Mustang, Langtang-dalen (op til Kyanjin Gompa; Niveau 2 kræves til Kyanjin Ri / Tserko Ri)",
+      "medicalMinimum": "Mindst USD 100.000",
+      "evacuationMinimum": "Mindst USD 50.000 (USD 100.000+ anbefales) til land- og helikopterevakuering samt hjemtransport",
+      "policyWording": "Skal udtrykkeligt dække guidet trekking op til 4.500 m, akut medicinsk evakuering og hospitalsbehandling i Nepal samt rejseafbrydelse/-forsinkelse."
+    },
+    {
+      "tier": "Niveau 2 — Højpas- & afsides treks",
+      "elevation": "Op til 6.000 m",
+      "examples": "Everest Base Camp, Gokyo, Three Passes, Annapurna Circuit, Langtang (Kyanjin Ri / Tserko Ri), Manaslu, Upper Mustang, Dolpo, Makalu Base Camp, Kanchenjunga og Dhaulagiri",
+      "medicalMinimum": "Mindst USD 100.000 (USD 250.000+ anbefales)",
+      "evacuationMinimum": "Mindst USD 100.000 til helikopterevakuering, eftersøgning & redning samt medicinsk hjemtransport",
+      "policyWording": "Skal udtrykkeligt dække trekking over 5.000 m op til 6.000 m (standardgrænser på 3.000–4.500 m er ikke tilstrækkelige); mulighed for direkte betaling / betalingsgaranti anbefales kraftigt, plus dækning ved vejrforsinkelse."
+    },
+    {
+      "tier": "Niveau 3 — Tekniske bestigninger & ekspeditioner over 6.000 m",
+      "elevation": "Tekniske toppe & 6.000 m+-ruter (op til 8.849 m)",
+      "examples": "Alle NMA-trekkingtoppe (Island, Mera, Lobuche, Yala, Tent, Naya Kanga, Chulu, Pisang, Singu Chuli), Makalu–Sherpani Col-traversen, Ama Dablam, 7.000 m- & 8.000 m-toppe i Nepal, Pakistan, Tibet & Xinjiang",
+      "medicalMinimum": "Mindst USD 250.000",
+      "evacuationMinimum": "Mindst USD 150.000 – 250.000 til teknisk bjergbestignings-eftersøgning, redning, højalpin helikopterevakuering & hjemtransport",
+      "policyWording": "Skal udtrykkeligt omfatte bjergbestigning i reb / alpin klatring med steigeisen og isøkser op til rutens nøjagtige top- eller pashøjde (f.eks. 6.200 m, 6.500 m, 7.500 m eller 8.850 m+) og udtrykkeligt inkludere Pakistan, Kina/Tibet eller Indien ved grænseoverskridende ture."
+    }
+  ],
+  "insuranceVerificationNote": "Send os dit forsikringsbevis, policenummer samt forsikringsselskabets 24/7-alarmcentral på telefon og e-mail, før du forlader Kathmandu mod stien (eller før grænseoverskridende afrejse). Tegn afbestillingsforsikring straks efter betaling af depositum – mange selskaber kræver tegning inden for 14–21 dage efter første indbetaling for fuld dækning.",
+  "rescueIntegrityNote": "Forpligtelse til redningsetik: Frontier Treks tilskynder aldrig til unødvendige helikopterevakueringer og modtager ingen provision fra klinikker eller helikopterselskaber for medicinske henvisninger. Hvor sæsonåbne uafhængige lægeposter – såsom Himalayan Rescue Associations (HRA) poster i Pheriche eller Manang – er åbne langs ruten, hilser vi uafhængig lægelig vurdering velkommen sideløbende med direkte dialog med dit forsikringsselskab.",
+  "evacuationStages": [
+    {
+      "step": "Trin 1",
+      "title": "Sig til tidligt på stien",
+      "body": "Fortæl straks din guide om vedvarende hovedpine, kvalme, appetitløshed, usædvanlig træthed, svimmelhed, åndenød i hvile, vedvarende hoste, manglende koordination eller skader. Tidlig melding gør det muligt for holdet at reagere roligt, før milde højdesymptomer udvikler sig."
+    },
+    {
+      "step": "Trin 2",
+      "title": "Vurdering i felten & princippet om nedstigning først",
+      "body": "Din guide standser yderligere opstigning, vurderer symptomerne og afgør, om hvile, væske og øjeblikkelig nedstigning – til fods med en guide, med hest eller bærer hvor terrænet tillader det, eller ned til en lavere landsby eller sæsonåben lægepost – er den sikreste løsning. Nedstigning er altid den primære behandling ved højdesyge; helikopter loves aldrig som førstevalg."
+    },
+    {
+      "step": "Trin 3",
+      "title": "Koordinering mellem Kathmandu-kontor, forsikring & transport",
+      "body": "Hvis akut evakuering er lægeligt påkrævet, eller nedstigning til fods ikke er forsvarlig, kontakter din guide vores kontor i Boudha via mobilnet, tehus-Wi-Fi/fastnet eller ekspeditionsradio/satellitudstyr, hvor det medbringes. Vores kontor i Kathmandu videresender dit policenummer, GPS-/landsbyposition, højde og symptomnoter til dit forsikringsselskabs 24/7-alarmcentral og koordinerer med licenserede lokale luft- eller landoperatører og modtagende hospitaler i Kathmandu (eller regionale centre som Pokhara, Skardu, Lhasa eller Kashgar)."
+    },
+    {
+      "step": "Trin 4",
+      "title": "Betalingsgaranti (GoP) & omkostningsansvar",
+      "body": "Kommercielle helikopteroperatører i Nepal og nabolandene sender ikke en helikopter af sted på et forsikringskort alene – de kræver enten en skriftlig betalingsgaranti (GoP) fra dit forsikringsselskabs alarmcentral eller direkte betaling / kortreservation fra dig eller din pårørende. (Sæsonåbne klinikker som HRA’s lægeposter yder førstehjælp og radiokontakt, ikke gratis helikoptere eller økonomiske garantier.) Hvis din forsikring fungerer ved efterfølgende refusion frem for direkte betaling, eller hvis et selskab forsinker en GoP i en tidskritisk nødsituation, hæfter den rejsende selv for charter- og hospitalsudgifter på stedet og søger bagefter refusion med vores udspecificerede fakturaer og hændelsesrapport."
+    }
+  ],
+  "operationalLimits": [
+    "Dagslys- & sigtbarhedsgrænser: Redningshelikoptere i Himalaya flyver udelukkende efter visuelle flyveregler i dagslys (VFR). Mørke, dalskyer, snefald, lav sigtbarhed eller stærk vind kan holde helikoptere på jorden i timer eller dage.",
+    "Terræn- & højdegrænser: Stejle kløfter, ustabile moræner, snefelter og tynd luft over ~5.000–6.000 m begrænser, hvor helikoptere kan lande sikkert, og hvor meget vægt de kan løfte, hvilket undertiden kræver nedstigning til fods til en fri landingsplads eller specialiseret højderedning, hvor tilgængelig.",
+    "Flykapacitet & afsides kommunikation: I højsæsonmorgener forår og efterår er der stor efterspørgsel på redningsflyvninger i flere dale samtidig, og dybe bjergkløfter har ustabil mobildækning – hvilket betyder, at koordinering kan tage timer selv i klart vejr.",
+    "Ærlige grænser for vores ydelser: Frontier Treks koordinerer med licenserede nepalesiske luftfartsoperatører og lokale regionale partnere; vi driver ikke en privat flåde af redningshelikoptere, lover ikke bestemte udrykningstider i minutter og inkluderer ikke en ekspeditionslæge, medmindre det udtrykkeligt er aftalt og navngivet skriftligt i en skræddersyet ekspeditionsaftale."
+  ],
+  "responsePolicy": {
+    "target": "Inden for 2 hverdage i Kathmandu",
+    "hours": "Søndag til fredag, 09:00 – 17:30 Nepal Time (NPT, UTC+5:45)",
+    "closedNote": "Lørdag er Nepals ugentlige helligdag, og store nepalesiske højtider (såsom Dashain og Tihar) kan sætte banker og offentlige tilladelseskontorer på pause.",
+    "complexNote": "Flere uger lange 7.000–8.000 m-ekspeditioner, skræddersyede flerlandsrejser (Tibet, Pakistan, Xinjiang, Bhutan eller Indien) og forespørgsler i højsæsonerne forår (april–maj) og efterår (oktober–november) kan tage 3 til 5 hverdage i Kathmandu, mens vi bekræfter tilladelsesvinduer, ledige guider og lokale partnerpriser. Hvis et detaljeret tilbud kræver ekstra tid, sender vi en kort besked om, hvornår du kan forvente det.",
+    "urgentNote": "Bekræftede rejsende med hastende ændringer i fly, ankomst eller tidsplan før afrejse kan ringe direkte til vores kontor i Boudha frem for at vente på e-mail. Bekræftede rejseplaner indeholder desuden et dedikeret driftsnummer i Kathmandu i din afrejsemappe."
+  }
+}

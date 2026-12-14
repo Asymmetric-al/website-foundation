@@ -1,0 +1,499 @@
+{
+  "policyPageMeta": {
+    "title": "Preise, Buchung & Sicherheitsrichtlinien",
+    "description": "Richtpreisrahmen in USD, Anzahlungs- und Restzahlungsfristen, transparente Stornoberechnung ohne Doppelberechnung, Regeln bei Flugstörungen, Pflichtversicherung und Antwortzeiten aus Kathmandu.",
+    "eyebrow": "Klare Bedingungen aus Boudha, Kathmandu",
+    "intro": "Bevor Sie Flüge buchen oder eine Anzahlung überweisen, sollten Sie wissen, was eine Himalaya-Reise realistisch kostet, wann Zahlungen fällig sind, wie Stornierungen und Lukla-Wetterverzögerungen geregelt werden und was geschieht, falls unterwegs jemand erkrankt."
+  },
+  "policyAnchors": {
+    "pricing": "Richtpreise",
+    "booking": "Buchung & Zahlung",
+    "cancellations": "Stornierung & Erstattung",
+    "disruptions": "Wetter & Störungen",
+    "safety": "Versicherung & Rettung",
+    "response": "Antwortzeiten & Kontakt"
+  },
+  "atAGlance": [
+    {
+      "topic": "Richtpreise",
+      "summary": "USD 750–5.400 Treks · USD 1.900–4.400 Gipfel",
+      "detail": "Kalkuliert in USD pro Person (bei 2+ Teilnehmenden), mit Expeditionen von USD 7.500 bis USD 65.000; der genaue Endpreis wird stets in einem detaillierten schriftlichen Angebot bestätigt."
+    },
+    {
+      "topic": "Buchung & Anzahlung",
+      "summary": "20%–35% Anzahlung (bis 50% grenzüberschreitend) · unverbindliche Anfrage",
+      "detail": "Das Erstellen eines E-Mail-Entwurfs im Reiseplaner bucht niemals eine Reise. Eine Buchung wird erst mit bestätigtem Tagesplan, Firmenrechnung und eingegangener Anzahlung verbindlich."
+    },
+    {
+      "topic": "Faire Stornoberechnung",
+      "summary": "Keine Doppelberechnung bei Genehmigungen oder Flügen",
+      "detail": "Tatsächliche, nicht erstattbare Fremdkosten für Genehmigungen oder Tickets werden einmalig abgezogen; prozentuale Stornostaffeln gelten ausschließlich auf das verbleibende Landhonorar."
+    },
+    {
+      "topic": "Wetter & Lukla-Verzögerungen",
+      "summary": "Mindestens 2 Puffertage in Kathmandu einplanen",
+      "detail": "Hauptbergführer haben aus Sicherheitsgründen die Umkehrhoheit. Fluggesellschaften setzen verspätete Lukla-/Manthali-Passagiere auf die Warteliste; wir koordinieren Alternativen und Versicherungsbescheinigungen."
+    },
+    {
+      "topic": "Versicherung & Evakuierung",
+      "summary": "Verbindlicher, höhenangepasster Rettungsschutz",
+      "detail": "Abstieg ist die erste Maßnahme bei Höhenkrankheit. Helikopter-Evakuierungen erfordern Sichtflugwetter bei Tageslicht sowie eine Kostenübernahmegarantie des Versicherers oder direkte Zahlung."
+    },
+    {
+      "topic": "Antwortzeiten aus Kathmandu",
+      "summary": "Ziel: innerhalb von 2 Werktagen (Kathmandu)",
+      "detail": "Bürozeiten Sonntag–Freitag, 09:00–17:30 NPT (UTC+5:45). Komplexe Expeditions- oder grenzüberschreitende Angebote sowie Hauptsaisonen können 3–5 Werktage dauern."
+    }
+  ],
+  "pricingBasisPoints": [
+    {
+      "title": "Währung & Basis bei Zweibett-Belegung",
+      "body": "Alle Richtpreisrahmen unten verstehen sich in US-Dollar (USD) pro Person auf Basis von zwei oder mehr Reisenden im Zweibett-Hotelzimmer, Zweibett-Lodgezimmer oder Zweipersonen-Expeditionszelt (außer private Helikopter-Charter, die pro Helikopter kalkuliert werden)."
+    },
+    {
+      "title": "Alleinreisende & Gruppenstaffelung",
+      "body": "Private Einzelreisen sind auf unseren Routen willkommen. Der Pro-Person-Preis liegt für Alleinreisende höher, weil Fixkosten – lizenzierte Führerlöhne, Privatfahrzeuge, Basislageraufbau oder regionale Teams – nicht auf mehrere Personen verteilt werden. Größere Privatgruppen (ab 4 Personen oder Vereins-/Agenturgruppen ab 8 Personen) senken den Preis pro Person; jedes schriftliche Angebot zeigt transparent, wie sich der Preis bei veränderter Gruppengröße anpasst."
+    },
+    {
+      "title": "Richtpreisrahmen vs. verbindliches schriftliches Angebot",
+      "body": "Die veröffentlichten Spannen sind realistische Orientierungshilfen, keine starren Katalogpreise. Ihr verbindlicher Preis steht stets in einem datierten, postenweise aufgeschlüsselten schriftlichen Angebot für Ihre genauen Reisedaten, Saison, Inlandsflüge, Genehmigungsart, Unterkunftskategorie und Betreuungsstufe (z. B. reine Basislager-Logistik gegenüber voll geführter Besteigung)."
+    }
+  ],
+  "pricingBands": [
+    {
+      "category": "Klassische Lodge-Treks",
+      "tier": "Kurze Vorgebirgs- & Straßenzugangs-Treks",
+      "examples": "Poon Hill, Langtang-Tal, Lower Mustang",
+      "duration": "10–12 Tage",
+      "bandUsd": "USD 750 – 1.250",
+      "basis": "Pro Person (ab 2 Personen)",
+      "assumptions": "Überlandtransport ab Kathmandu oder Pokhara (bzw. Jomsom-Strecke im Lower Mustang), reguläre Zweibett-Lodges, Verpflegung am Trek, reguläre Park-/Schutzgebietsgenehmigungen, lizenzierter Bergführer und Träger."
+    },
+    {
+      "category": "Klassische Lodge-Treks",
+      "tier": "Klassische Tal- & Flugzugangs-Treks",
+      "examples": "Annapurna Base Camp, Everest Base Camp, Langtang–Gosaikunda–Helambu, Gokyo-Seen",
+      "duration": "12–17 Tage",
+      "bandUsd": "USD 1.200 – 2.100",
+      "basis": "Pro Person (ab 2 Personen)",
+      "assumptions": "Das untere Ende entspricht Überlandzugängen im Annapurna- und Langtang-Gebiet; das obere Ende berücksichtigt Hin- und Rückflüge nach Lukla (ca. USD 450–550), Hotelnächte in Kathmandu, Lodges und volle Trek-Verpflegung."
+    },
+    {
+      "category": "Klassische Lodge-Treks",
+      "tier": "Längere Umrundungen, Mehrfach-Pässe & Heli-Rückflug-Treks",
+      "examples": "Everest Three Passes (18 Tage), Annapurna Circuit (20 Tage), VIP Everest Base Camp (11 Tage, geteilter Heli-Rückflug)",
+      "duration": "11–20 Tage",
+      "bandUsd": "USD 1.950 – 3.200",
+      "basis": "Pro Person (ab 2 Personen)",
+      "assumptions": "Zusätzliche Hochpass- oder volle Umrundungstage, Hin- und Rückflüge Lukla, Hotelnächte in Kathmandu, geteilter Helikopter-Rückflug Pheriche–Lukla (VIP EBC) oder höherwertige Khumbu-Lodges, soweit verfügbar."
+    },
+    {
+      "category": "Abgelegene & sperrgebietspflichtige Treks",
+      "tier": "Sperrgebiets-Lodge- & Hybrid-Treks",
+      "examples": "Manaslu Circuit, Tsum-Tal, Nar Phu, Makalu Base Camp, Kanchenjunga",
+      "duration": "14–23 Tage",
+      "bandUsd": "USD 1.650 – 3.400",
+      "basis": "Pro Person (ab 2 Personen)",
+      "assumptions": "Enthält Sperrgebietsgenehmigungen (sofern vorgeschrieben), Schutzgebietsgebühren, entlegene Regionalflüge oder 4WD-Jeeptransfers, einfache Lodges oder Hybrid-Zeltlager, Bergführer und Träger."
+    },
+    {
+      "category": "Abgelegene & sperrgebietspflichtige Treks",
+      "tier": "Hoch-RAP- & Zelt-Expeditionstreks",
+      "examples": "Upper Mustang, Dhaulagiri Circuit und Upper Dolpo",
+      "duration": "14–26 Tage",
+      "bandUsd": "USD 2.400 – 5.400",
+      "basis": "Pro Person (ab 2 Personen)",
+      "assumptions": "Spiegelt hohe staatliche Sperrgebietsgebühren (z. B. USD 50/Tag in Upper Mustang; USD 500 für 10 Tage + USD 50/Tag in Upper Dolpo), Flüge nach Jomsom oder Juphal sowie volle Zelt-, Küchen- und Trägerteams am Dhaulagiri und in Dolpo wider."
+    },
+    {
+      "category": "6.000 m-Gipfelbesteigungen",
+      "tier": "Gipfel unter 5.800 m & Einstiegs-Alpingipfel",
+      "examples": "Yala Peak, Naya Kanga und Tent Peak (Tharpu Chuli)",
+      "duration": "14–21 Tage",
+      "bandUsd": "USD 1.900 – 2.900",
+      "basis": "Pro Person (ab 2 Personen)",
+      "assumptions": "Enthält Parkgenehmigungen, Abwicklung der NMA-Müllkaution, zertifizierten Bergführer, Basislagerzelte, Küchenteam und gemeinschaftliche Seile. (Für Yala und Tharpu Chuli gilt derzeit USD 0 Gipfelgebühr unter Nepals Gebührenbefreiung unter 5.800 m.)"
+    },
+    {
+      "category": "6.000 m-Gipfelbesteigungen",
+      "tier": "Vergletscherte 6.000 m-Trekkinggipfel",
+      "examples": "Island Peak (Imja Tse), Mera Peak, Lobuche East, Pisang, Chulu East/West und Singu Chuli",
+      "duration": "16–22 Tage",
+      "bandUsd": "USD 2.400 – 4.400",
+      "basis": "Pro Person (ab 2 Personen)",
+      "assumptions": "Enthält Hin- und Rückflüge nach Lukla oder Regionalflüge, NMA-Gipfelgebühr (USD 350 Frühjahr / USD 175 Herbst für Gipfel über 5.800 m), Abwicklung der Müllkaution, Basis-/Hochlager, Kletter-Sherpa-Verhältnis und optionale EBC-/Gokyo-Zustiegstage."
+    },
+    {
+      "category": "Große Expeditionen (6.800–8.849 m)",
+      "tier": "Technische 6.800–7.900 m-Himalaya-Gipfel",
+      "examples": "Ama Dablam, Baruntse, Pumori, Annapurna III und Nuptse",
+      "duration": "28–44 Tage",
+      "bandUsd": "USD 7.500 – 14.500",
+      "basis": "Pro Person (umfangabhängig)",
+      "assumptions": "Das untere Ende deckt reine Basislager-Leistungen ab; das obere Ende umfasst voll geführte Besteigungen mit Höhen-Sherpas, Hochlagern, DoT-Gipfelgebühr (z. B. USD 1.000 Frühjahr/Herbst am Ama Dablam) und Team-Müllkaution."
+    },
+    {
+      "category": "Große Expeditionen (6.800–8.849 m)",
+      "tier": "Nepalesische 8.000 m-Gipfel (ohne Everest)",
+      "examples": "Manaslu, Lhotse, Makalu, Dhaulagiri, Annapurna und Kanchenjunga",
+      "duration": "40–55 Tage",
+      "bandUsd": "USD 12.000 – 26.000",
+      "basis": "Pro Person (umfangabhängig)",
+      "assumptions": "Das untere Ende deckt Basislager-Logistik für eigenständige Bergsteiger ab; das obere Ende umfasst volle Führung mit 1:1-Kletter-Sherpa, Flaschensauerstoff-System, Hochlagerzelten und DoT-Gipfelgebühr (USD 3.000 Hauptsaison / USD 1.500 Nebensaison)."
+    },
+    {
+      "category": "Große Expeditionen (6.800–8.849 m)",
+      "tier": "Mount Everest Südsattel (Nepal)",
+      "examples": "Everest Südostgrat",
+      "duration": "55–60 Tage",
+      "bandUsd": "USD 42.000 – 65.000",
+      "basis": "Pro Person (umfangabhängig)",
+      "assumptions": "Berücksichtigt Nepals Frühjahrs-Gipfelgebühr von USD 15.000 am Südostgrat (USD 7.500 Herbst), Khumbu-Eisbruch- & Fixseilgebühren, Einzelzelt im Basislager, 1:1-Kletter-Sherpa und Sauerstoffplan – postenweise kalkuliert zwischen Basislager- und Vollbetreuung."
+    },
+    {
+      "category": "Helikopterflüge",
+      "tier": "Everest-Rundflug & Khumbu-Charter",
+      "examples": "Everest-Tagesflug per Helikopter, Charter Kathmandu–Lukla",
+      "duration": "1 Tag",
+      "bandUsd": "USD 1.250 – 1.650 (geteilt) · USD 4.800 – 7.500 (Charter)",
+      "basis": "Pro Sitzplatz (4–5 Personen) oder pro Helikopter",
+      "assumptions": "Enthält Flughafentransfers in Kathmandu, Luftfahrtsteuern und staatliche VAT. Punkt-zu-Punkt-Charter Kathmandu–Lukla (einfach) liegen meist bei USD 2.300–2.800 pro Helikopter, vorbehaltlich Höhen-Gewichtslimits und geltender Luftfahrtregeln."
+    },
+    {
+      "category": "Grenzüberschreitende Reisen",
+      "tier": "Bhutan, Tibet, Indien, Pakistan & Xinjiang",
+      "examples": "Bhutan Kultur/Treks; Tibet- & Ladakh-/Sikkim-Touren; Muztagh Ata, Cho Oyu, Shishapangma, K2, Broad Peak, Gasherbrums",
+      "duration": "5–62 Tage",
+      "bandUsd": "USD 1.100 – 4.800 (regional/Bhutan) · USD 8.500 – 55.000 (Expeditionen)",
+      "basis": "Pro Person (ab 2 Personen oder Expeditionsteam)",
+      "assumptions": "Bhutan-Angebote (USD 2.100–4.800 für 5–12 Tage) enthalten die verbindliche Sustainable Development Fee (SDF) von USD 100/Erwachsenem/Nacht. Expeditionsangebote reichen vom Muztagh Ata (USD 8.500–13.500) bis zu Karakorum- und Tibet-8.000ern (USD 18.000–55.000) über geprüfte lokale Partner und aktuelle ausländische Gipfelgebühren."
+    }
+  ],
+  "standardInclusions": [
+    "Flughafentransfers in Kathmandu (und Pokhara, sofern Teil der Route) sowie genannte Hotelnächte mit Frühstück im Zweibettzimmer",
+    "Genannte Inlandsflüge (wie Lukla, Jomsom, Juphal, Tumlingtar oder Bhadrapur) oder Überlandtransfers zum Ausgangspunkt gemäß Angebot",
+    "Erforderliche Nationalpark-, Schutzgebiets-, Sperrgebiets- (RAP), NMA- oder Department-of-Tourism-Gipfelgenehmigungen gemäß Leistungsumfang",
+    "Lizenzierter nepalesischer Trekkingführer, Träger (oder Maultier-/Yaktransport) sowie bei Gipfeln und Expeditionen zertifizierte Kletter-Sherpas, Küchenteam und Lagerpersonal",
+    "Lodgezimmer oder Expeditionszelte sowie drei tägliche Mahlzeiten unterwegs (Frühstück, Mittag- und Abendessen) während der Trekking- und Lageretappen wie aufgeschlüsselt",
+    "Löhne, Verpflegung, Unterkunft, Ausrüstungszuschläge sowie gesetzliche nepalesische Unfall- und Rettungsversicherung für das Begleitteam"
+  ],
+  "standardExclusions": [
+    "Internationale Flüge nach und ab Kathmandu (oder grenzüberschreitende Startstädte wie Islamabad, Lhasa, Paro, Leh oder Bischkek)",
+    "Einreisevisum für Nepal sowie ausländische Visa (Bearbeitungsgebühren für China/Tibet, Pakistan, Bhutan oder Indien, sofern nicht gebündelt)",
+    "Verbindliche Reise-, Auslandskranken- und Höhen-Evakuierungsversicherung (vor Abreise nachzuweisen)",
+    "Mittag- und Abendessen in Kathmandu oder Pokhara (außer ausdrücklich genannten Begrüßungs- oder Abschiedsessen)",
+    "Persönliche Trekking- oder technische Hochtourenausrüstung, Doppelstiefel, Schlafsack und persönliche Medikamente (Leihmaterial in Kathmandu/Khare auf Wunsch separat kalkuliert)",
+    "Persönliche Nebenkosten unterwegs: heiße Duschen, Laden von Akkus, WLAN, Flaschen-/abgekochtes Trinkwasser, Bargetränke, Snacks und Wäsche",
+    "Zusätzliche Hotelnächte, Mahlzeiten, Teamtage oder optionale Helikopter-Umbuchungen infolge wetterbedingter Inlandsflug-Verzögerungen oder freiwilligen vorzeitigen Abbruchs",
+    "Übliche Trinkgelder für das Team sowie – bei 6.000 m-Gipfeln und 7.000–8.000 m-Expeditionen – Gipfelboni für Kletter-Sherpas (Richtwerte werden stets vorab schriftlich genannt)"
+  ],
+  "trailCashGuide": {
+    "title": "Typische tägliche Nebenkosten unterwegs in nepalesischen Rupien",
+    "summary": "Da abgelegene Berglodges Strom, Brennstoff und von Trägern hinaufgebrachte Waren separat berechnen, nehmen Sie bitte Bargeld in nepalesischen Rupien mit (vorab in Kathmandu oder Pokhara abgehoben):",
+    "items": [
+      "Tägliche Lodge-Extras: Rechnen Sie grob mit USD 15–35 pro Person und Tag (oberhalb von 4.000 m höher) für heiße Duschen (USD 4–8), Laden von Geräten (USD 3–6), Lodge-WLAN-Karten (USD 3–10), abgekochtes Wasser sowie zusätzliche Snacks oder Getränke.",
+      "Mittag- & Abendessen in der Stadt: grob USD 15–30 pro Tag in Kathmandu oder Pokhara je nach Restaurantwahl.",
+      "Übliche Trek-Trinkgelder: Als allgemeiner Nepal-Richtwert bei gutem Service planen Reisende häufig etwa USD 10–15 pro Gruppe und Tag für den Haupttrekkingführer sowie USD 8–10 pro Träger und Tag ein (geteilt durch die Gruppe).",
+      "Gipfel- & Expeditionsboni: Bei 6.000 m-Gipfeln und 7.000–8.000 m-Expeditionen kommen Lastenzulagen und Gipfelboni für Kletter-Sherpas getrennt zum Grundlohn hinzu – wir nennen die genauen Richtwerte vor Ihrer Zusage in Ihrem schriftlichen Angebot."
+    ]
+  },
+  "confirmationSteps": [
+    {
+      "title": "1. Anfrage & schriftliches Angebot (völlig unverbindlich)",
+      "body": "Das Erstellen eines E-Mail-Entwurfs auf unserer Seite „Reise planen“ oder eine Nachricht an unser Büro in Boudha kostet nichts und bucht niemals eine Reise. Wir antworten mit einer Tagesübersicht, Schlafhöhen, Leistungen, Ausschlüssen und einem detaillierten schriftlichen Angebot."
+    },
+    {
+      "title": "2. Schriftliche Zustimmung & Reisedaten",
+      "body": "Sobald Sie buchen möchten, bestätigen Sie den angebotenen Ablauf und die Daten per E-Mail und senden Passkopien (für Genehmigungen und Flüge), Ernährungs- oder Gesundheitshinweise sowie – bei Gipfelbesteigungen und Expeditionen – Ihre bisherigen Höhen- und Schnee-/Seilerfahrungen."
+    },
+    {
+      "title": "3. Eingegangene Anzahlung & Buchungsbestätigung",
+      "body": "Eine Buchung wird erst verbindlich, wenn Ihre Anzahlung auf dem Firmenkonto von Frontier Treks & Expedition Pvt. Ltd. gutgeschrieben ist und wir eine schriftliche Buchungsbestätigung samt Zahlungsbeleg mit Reisedaten, bestätigtem Preis, eingegangener Anzahlung und Fälligkeit der Restzahlung ausstellen."
+    }
+  ],
+  "paymentTerms": [
+    {
+      "category": "Klassische Lodge-Treks",
+      "deposit": "20% des Angebotspreises",
+      "balanceDue": "14 Tage vor Anreise (oder bei Ankunft in Kathmandu, sofern ausdrücklich schriftlich auf der Rechnung vereinbart)",
+      "rationale": "Sichert die Zuteilung von Bergführer und Trägern, Hotels in Kathmandu sowie frühe Inlandsflugplätze nach Lukla/Jomsom."
+    },
+    {
+      "category": "Abgelegene & sperrgebietspflichtige Treks",
+      "deposit": "25% des Angebotspreises",
+      "balanceDue": "30 Tage vor Anreise",
+      "rationale": "Deckt Sperrgebietsgenehmigungen der Einwanderungsbehörde, Regionalflüge (Juphal/Jomsom/Bhadrapur) und Zeltverpflegung vor Abreise."
+    },
+    {
+      "category": "6.000 m-Gipfelbesteigungen",
+      "deposit": "25% des Angebotspreises",
+      "balanceDue": "30 Tage vor Anreise",
+      "rationale": "Sichert NMA-Gipfelgenehmigungen, erstattbare Team-Müllkautionen, Kletter-Sherpa-Einsätze und Khumbu-/Regionalflüge vor Auslastung der Hauptsaison."
+    },
+    {
+      "category": "Große Expeditionen (6.800–8.849 m)",
+      "deposit": "30% des Angebotspreises (zuzüglich etwaiger auf der Rechnung ausgewiesener sofortiger DoT-Gipfelgebühren oder Eisbruch-Vorauszahlungen)",
+      "balanceDue": "60 Tage vor Anreise",
+      "rationale": "DoT-Gipfelgebühren (bis zu USD 15.000 für Everest im Frühjahr), Gebühren für Verbindungsoffiziere, Sauerstoffbestellungen und Basislager-Fracht müssen vorab bezahlt werden."
+    },
+    {
+      "category": "Helikopterflüge",
+      "deposit": "25% des angebotenen Sitzplatz- oder Charterpreises",
+      "balanceDue": "7 Tage vor Flug (oder 100% bei Bestätigung innerhalb von 7 Tagen)",
+      "rationale": "Nepalesische Helikopter-Charterunternehmen reservieren Flugfenster ausschließlich gegen eingegangene Vorauszahlung."
+    },
+    {
+      "category": "Grenzüberschreitende Reisen (Tibet, Pakistan, Xinjiang, Bhutan, Indien)",
+      "deposit": "35% des Angebotspreises (bis zu 50%, sofern Bhutan-SDF, CTMA Tibet oder ausländische Partner eine höhere Vorauszahlung verlangen)",
+      "balanceDue": "60 Tage vor Anreise (45 Tage bei kurzen Kulturreisen in Bhutan, Tibet oder Indien)",
+      "rationale": "Ausländische Tourismusbehörden, Bhutans SDF-Portal, Tibet-TTB-/CTMA-Genehmigungen und lokale Partneragenturen verlangen eingegangene Auslandsüberweisungen vor Antragstellung."
+    }
+  ],
+  "shortNoticePaymentNote": "Buchungen, die innerhalb der oben genannten Restzahlungsfrist bestätigt werden, erfordern 100% Zahlungseingang bei Bestätigung, damit Genehmigungen, Flüge und Team sofort veranlasst werden können.",
+  "paymentMethods": [
+    {
+      "name": "Internationale Banküberweisung (SWIFT) — Bevorzugt",
+      "availability": "Alle Reisekategorien (Anzahlungen und Restzahlungen)",
+      "fees": "Die absendende Person trägt sämtliche Ausgangs- und Korrespondenzbankgebühren (Überweisungsauftrag als „OUR“), sodass der volle Netto-Rechnungsbetrag auf unserem Firmenkonto in Kathmandu eingeht.",
+      "notes": "Überweisen Sie ausschließlich auf das offizielle Fremdwährungs-Firmenkonto von Frontier Treks & Expedition Pvt. Ltd. laut Ihrer unterzeichneten Rechnung – niemals auf ein Privatkonto."
+    },
+    {
+      "name": "Kartenzahlungslink oder Terminal in Kathmandu (sofern auf Rechnung vereinbart)",
+      "availability": "Verfügbar, sofern auf Ihrer schriftlichen Rechnung bestätigt (Visa / Mastercard)",
+      "fees": "Nepalesische Acquiring-Banken erheben einen internationalen Kartenzuschlag von 3,5%–4,0%. Wir weisen den exakten Zuschlag vorab auf Ihrer Rechnung aus, damit Sie zwischen Karte und Banküberweisung wählen können.",
+      "notes": "Kartenzuschläge gehen direkt an die abwickelnde Händlerbank und sind bei späterer Stornierung nicht erstattungsfähig."
+    },
+    {
+      "name": "Barzahlung des Restbetrags in Kathmandu (nach vorheriger schriftlicher Vereinbarung)",
+      "availability": "Zulässige Restbeträge klassischer Lodge-Treks in unserem Büro in Boudha vor Tourbeginn",
+      "fees": "Keine Karten- oder Überweisungsgebühr. Akzeptiert werden saubere, unbeschädigte USD-Banknoten ab Ausgabejahr 2013 (oder nepalesische Rupien zum Tagesverkaufskurs der Nepal Rastra Bank) gegen unterzeichnete Firmenquittung.",
+      "notes": "Nicht verfügbar für Expeditions-Gipfelgebühren, Helikopter-Charter oder grenzüberschreitende Vorauszahlungen, die vor Ihrer Anreise beglichen sein müssen."
+    }
+  ],
+  "cancellationFormula": {
+    "headline": "Eine klare Stornoformel ohne Doppelberechnung",
+    "intro": "Stornierungen müssen schriftlich per E-Mail eingehen und werden an dem Werktag in Kathmandu wirksam, an dem wir sie erhalten. Für transparente und faire Abrechnung erheben wir niemals prozentuale Gebühren auf bereits abgezogene Genehmigungen oder Tickets:",
+    "steps": [
+      "Schritt 1 — Tatsächlich gebundene Fremdkosten (P): Zunächst erfassen wir alle tatsächlich bereits bezahlten oder am Stornierungstag in Ihrem Namen verbindlich gebuchten, nicht erstattbaren Drittkosten – etwa ausgestellte DoT-/NMA-Gipfelgebühren, gedruckte Sperrgebietsgenehmigungen, nicht erstattbare Flug- oder Helikoptergebühren, Bhutan-SDF oder grenzüberschreitende Partneranzahlungen. Auf Wunsch legen wir Lieferantenbelege oder Abrechnungen vor.",
+      "Schritt 2 — Staffelsatz ausschließlich auf das verbleibende Frontier-Treks-Landhonorar (L = Gesamtpreis − P): Der untenstehende Prozentsatz gilt allein für unser verbleibendes Landhonorar (L), niemals für P. Die insgesamt einbehaltenen Kosten betragen P + (Prozentsatz × L) und können niemals 100% des vereinbarten Reisepreises überschreiten."
+    ]
+  },
+  "cancellationTiers": [
+    {
+      "category": "Klassische Lodge-Treks",
+      "subtitle": "Prozentsatz gilt ausschließlich auf das verbleibende Landhonorar (L)",
+      "windows": [
+        {
+          "notice": "45+ Tage vor Anreise",
+          "fee": "10% von L (oder einmalige Übertragung von 100% der ungebundenen Beträge auf einen neuen Termin innerhalb von 24 Monaten)"
+        },
+        {
+          "notice": "30–44 Tage vor Anreise",
+          "fee": "25% von L"
+        },
+        {
+          "notice": "15–29 Tage vor Anreise",
+          "fee": "50% von L"
+        },
+        {
+          "notice": "7–14 Tage vor Anreise",
+          "fee": "75% von L"
+        },
+        {
+          "notice": "Unter 7 Tagen oder Nichtantritt",
+          "fee": "100% von L"
+        }
+      ]
+    },
+    {
+      "category": "Abgelegene / Sperrgebiets-Treks & 6.000 m-Gipfelbesteigungen",
+      "subtitle": "Prozentsatz gilt ausschließlich auf das verbleibende Landhonorar (L)",
+      "windows": [
+        {
+          "notice": "60+ Tage vor Anreise",
+          "fee": "15% von L (oder einmalige Übertragung von 100% der ungebundenen Beträge auf einen neuen Termin innerhalb von 24 Monaten)"
+        },
+        {
+          "notice": "30–59 Tage vor Anreise",
+          "fee": "35% von L"
+        },
+        {
+          "notice": "15–29 Tage vor Anreise",
+          "fee": "65% von L"
+        },
+        {
+          "notice": "Unter 15 Tagen oder Nichtantritt",
+          "fee": "100% von L"
+        }
+      ]
+    },
+    {
+      "category": "Große Expeditionen (6.800–8.849 m) & grenzüberschreitende Reisen",
+      "subtitle": "Prozentsatz gilt ausschließlich auf das verbleibende Landhonorar (L)",
+      "windows": [
+        {
+          "notice": "90+ Tage vor Anreise",
+          "fee": "20% von L (oder einmalige Übertragung von 100% der ungebundenen Frontier-Landhonorare auf die nächste offene Saison innerhalb von 24 Monaten)"
+        },
+        {
+          "notice": "60–89 Tage vor Anreise",
+          "fee": "40% von L"
+        },
+        {
+          "notice": "30–59 Tage vor Anreise",
+          "fee": "60% von L"
+        },
+        {
+          "notice": "Unter 30 Tagen oder Nichtantritt",
+          "fee": "100% von L"
+        }
+      ]
+    },
+    {
+      "category": "Helikopterflüge",
+      "subtitle": "Stornierung durch Kundschaft (wetterbedingte Flugausfälle werden zu 100% erstattet)",
+      "windows": [
+        {
+          "notice": "7+ Tage vor Flug",
+          "fee": "10% von L"
+        },
+        {
+          "notice": "48 Stunden – 6 Tage vor Flug",
+          "fee": "50% von L"
+        },
+        {
+          "notice": "Unter 48 Stunden oder Nichtantritt",
+          "fee": "100% von L"
+        }
+      ]
+    }
+  ],
+  "workedExamples": [
+    {
+      "title": "Beispiel 1: Klassischer Lodge-Trek, storniert 25 Tage vor Anreise",
+      "scenario": "Everest-Base-Camp-Trek zum Preis von USD 1.650 (vollständig bezahlt). Schriftliche Stornierung geht 25 Tage vor Anreise ein (50%-Stufe). Der Hin- und Rückflug nach Lukla war bereits ausgestellt mit einer Airline-Stornogebühr von USD 100; Parkgenehmigungen waren noch nicht gekauft.",
+      "steps": [
+        "Schritt 1 — Nicht erstattbare Fremdkosten (P): USD 100 Airline-Stornogebühr.",
+        "Schritt 2 — Verbleibendes Frontier-Treks-Landhonorar (L): USD 1.650 − USD 100 = USD 1.550.",
+        "Staffelgebühr (50% von L): 50% × USD 1.550 = USD 775.",
+        "Gesamt einbehalten: USD 100 + USD 775 = USD 875."
+      ],
+      "outcome": "Erstattungsbetrag: USD 775 (die USD 100 Airline-Gebühr wird niemals doppelt berechnet)."
+    },
+    {
+      "title": "Beispiel 2: Große Expedition, storniert 40 Tage vor Anreise",
+      "scenario": "Manaslu-8.163 m-Expedition zum Preis von USD 16.000 (60 Tage vorher vollständig bezahlt). Schriftliche Stornierung geht 40 Tage vor Anreise ein (60%-Stufe). Herbst-DoT-Gipfelgebühr (USD 3.000) und versandte Basislager-Fracht (USD 1.000) sind bereits nicht erstattbar.",
+      "steps": [
+        "Schritt 1 — Nicht erstattbare Fremdkosten (P): USD 3.000 Gipfelgebühr + USD 1.000 Fracht = USD 4.000.",
+        "Schritt 2 — Verbleibendes Frontier-Treks-Landhonorar (L): USD 16.000 − USD 4.000 = USD 12.000.",
+        "Staffelgebühr (60% von L): 60% × USD 12.000 = USD 7.200.",
+        "Gesamt einbehalten: USD 4.000 + USD 7.200 = USD 11.200."
+      ],
+      "outcome": "Erstattungsbetrag: USD 4.800 (die gebundenen USD 4.000 für Gipfelgebühr und Fracht werden einmalig abgezogen, nicht mit 60% belastet)."
+    }
+  ],
+  "changeAndRefundClauses": [
+    {
+      "title": "Terminverschiebungen & Umbuchungen",
+      "body": "Wenn Sie innerhalb der kostenfreien Verschiebungsfrist schriftlich umbuchen (45+ Tage vor Anreise bei klassischen Treks; 60+ Tage bei Sperrgebietstreks und 6.000 m-Gipfeln; 90+ Tage bei Expeditionen und grenzüberschreitenden Reisen; 7+ Tage bei Helikopterflügen), ermöglichen wir eine einmalige Terminverschiebung innerhalb von 24 Monaten ohne Bearbeitungsgebühr von Frontier Treks. Sie tragen lediglich tatsächliche, nicht erstattbare Umbuchungskosten Dritter für Tickets/Genehmigungen sowie etwaige veröffentlichte Saisondifferenzen für den neuen Zeitraum."
+    },
+    {
+      "title": "Übertragung Ihres Platzes auf eine andere Person",
+      "body": "Bevor behördliche Genehmigungen oder Inlandsflugtickets auf Ihren Passnamen ausgestellt sind (typischerweise 30+ Tage vor Treks/Gipfeln und 60+ Tage vor Expeditionen/grenzüberschreitenden Reisen), können Sie Ihre Buchung auf eine andere geeignete Person übertragen, die Fitness- oder Klettervoraussetzungen erfüllt und unsere schriftlichen Bedingungen akzeptiert – gegen Erstattung rein tatsächlicher Namensänderungsgebühren Dritter. Sobald nepalesische Einwanderungs-RAPs, DoT-/NMA-Genehmigungen, Bhutan-SDF oder Tibet-Visa auf einen Passnamen ausgestellt sind, untersagen die Behörden eine Namensübertragung."
+    },
+    {
+      "title": "Nichtantritt & freiwilliger vorzeitiger Abbruch unterwegs",
+      "body": "Das Nichterscheinen am vereinbarten Treffpunkt ohne vorherige schriftliche Mitteilung gilt als Nichtantritt ohne Erstattung. Nach Reisebeginn sind ungenutzte Lodgezimmer, Trek-Mahlzeiten, Führer-/Trägertage, Lager und Genehmigungen bei vorzeitiger Rückkehr aus persönlichen Gründen, Ermüdung, Tempowunsch oder medizinischer Evakuierung nicht erstattungsfähig, da Team und Logistik vertraglich gebunden bleiben. Zusätzliche Hotelnächte in Kathmandu oder Pokhara, umgebuchte Inlands- oder Auslandsflüge, Extratransfers oder ein begleitender Assistenzführer gehen zulasten der reisenden Person; wir stellen detaillierte Belege für Ihre Versicherung aus."
+    },
+    {
+      "title": "Währung, Zahlungsweg & Frist von Erstattungen",
+      "body": "Genehmigte Erstattungen erfolgen in der ursprünglich empfangenen Währung (in der Regel USD) über den ursprünglichen Zahlungsweg innerhalb von 14 Werktagen (Kathmandu) nach Bestätigung der schriftlichen Abrechnung – oder innerhalb von 21 Werktagen, sofern wir auf dokumentierte Erstattungen von Fluggesellschaften oder ausländischen Partnern warten. Bei Stornierung durch Kundschaft werden reine ausgehende Bankgebühren ohne Aufschlag abgezogen; bei Absage durch den Veranstalter trägt Frontier Treks die ausgehenden Überweisungsgebühren."
+    }
+  ],
+  "statutoryRightsNote": "Geschäftsbedingungen vs. zwingendes Recht: Die obigen Storno-, Umbuchungs- und Erstattungsregeln beschreiben unsere regulären Geschäftsbedingungen als in Nepal registrierter Veranstalter. Nichts in diesen Bedingungen schränkt zwingende gesetzliche Verbraucherrechte ein, die nach geltendem Recht in Nepal oder in Ihrem Wohnsitzland nicht wirksam ausgeschlossen werden können.",
+  "disruptionClauses": [
+    {
+      "title": "Falls Frontier Treks vor Abreise absagen muss",
+      "body": "Müssen wir eine bestätigte Reise aus betrieblichen Gründen in unserem Einflussbereich absagen, wählen Sie zwischen einer 100%-Erstattung sämtlicher an Frontier Treks geleisteter Zahlungen (wobei Frontier Treks die ausgehenden Überweisungsgebühren trägt) oder einer gleichwertigen Ersatzroute bzw. einem Guthaben. Soweit nicht gesetzlich zwingend vorgeschrieben, können wir separat außerhalb unserer Rechnung gebuchte Leistungen (wie internationale Flüge oder separate Visa) nicht erstatten – weshalb eine umfassende Reiserücktrittsversicherung unverzichtbar ist."
+    },
+    {
+      "title": "Entscheidungshoheit des Hauptführers & realistische Risikobewertung",
+      "body": "Hochgebirgswetter, Schneelage, Erdrutsche, Wegsicherheit und individuelle Akklimatisierung lassen sich im Voraus nicht garantieren. Weder ein Gipfel noch eine Passüberquerung, ein Aussichtspunkt oder eine Fluglandung werden jemals zugesichert. Ihr Hauptbergführer oder Expeditionsleiter hat die letzte Entscheidungsgewalt über Tagestempo, Ruhetage, Routenänderungen und Umkehrentscheidungen, wann immer Gesundheit oder Sicherheit dies verlangen – rechtzeitiges Umkehren ist verantwortungsvolles alpines Handeln, kein Leistungsmangel."
+    },
+    {
+      "title": "Lukla / Manthali (Ramechhap) & Störungen bei Gebirgsflügen",
+      "body": "Gebirgsflugplätze (Lukla, Jomsom, Juphal und Tumlingtar) hängen vollständig von morgendlicher Sicht und Talwinden ab. In den Hauptsaisonen im Frühling (März–Mai) und Herbst (September–November) verlegen zivile Luftfahrtregeln Lukla-Flächenflüge regelmäßig zum Flughafen Manthali (Ramechhap) – rund 4 bis 5 Stunden frühmorgendliche Autofahrt ab Kathmandu. Wenn Wolken Flüge ausfallen lassen, setzen die Airlines Tickets auf die Warteliste des Folgemorgens, ohne Hotels oder Mahlzeiten zu übernehmen. Planen Sie mindestens 2 Puffertage in Kathmandu vor Ihrem Heimflug ein. Bei Verzögerungen koordiniert unser Büro Umbuchungen, Unterkünfte und optionale Helikopter-Alternativen (meist ca. USD 500–700 pro geteiltem Sitzplatz oder USD 2.300–2.800 pro Helikopter Kathmandu–Lukla, abhängig von Wetter und Rettungsvorrang); Zusatznächte, Mahlzeiten, zusätzliche Teamtage und Helikopter-Upgrades bleiben Kosten der Reisenden. Wir stellen offizielle schriftliche Verspätungsbestätigungen und Quittungen für Versicherungsansprüche aus."
+    },
+    {
+      "title": "Wetterbedingte Helikopter-Ausfälle & Vorrang von Rettungseinsätzen",
+      "body": "Gewerbliche Helikopterflüge unterliegen strikt Sichtflugregeln bei Tageslicht (VFR), Höhen-Nutzlastgrenzen und zivilluftfahrtlichen Genehmigungen – und medizinische Notfallevakuierungen haben stets Vorrang vor Rundflug-Chartern. Verhindern Wetter, Luftraumsperren oder ein Rettungseinsatz Ihren Flug vor dem Start, können Sie kostenlos auf das nächste freie Zeitfenster umbuchen oder erhalten eine 100%-Erstattung des an Frontier Treks gezahlten Helikopterpreises. Muss ein Helikopter nach dem Start aus Wetter- oder Sicherheitsgründen umkehren, wird ausschließlich die vom Luftfahrtunternehmen berechnete tatsächliche Flugzeit abgezogen und der Restbetrag erstattet."
+    },
+    {
+      "title": "Straßenerdrutsche, Genehmigungs- oder Grenzschließungen & höhere Gewalt",
+      "body": "Außergewöhnliche Ereignisse außerhalb des zumutbaren Einflusses beider Parteien – Unwetter, Erdbeben, Erdrutsche auf Überlandstraßen, Flugbetriebsstopps, zivile Unruhen, Streiks (Bandhs), Epidemien oder plötzliche Sperrungen von Regierungs-, Sperrgebiets- oder grenzüberschreitenden Genehmigungen (einschließlich Tibet-CTMA- oder Grenzübergangssperren) – werden nach transparenter Kostenteilung geregelt. Vor Abreise fordern wir jeden erstattbaren Betrag von Airlines, Lodges und lokalen Partnern zurück, erheben keinerlei Stornogewinn oder Bearbeitungsgebühr von Frontier Treks und erstatten oder schreiben 100% der rückforderbaren Gelder gut (unter Abzug nur belegter, nicht erstattbarer Behörden- oder Partnerauslagen). Vor Ort bemühen wir uns aktiv um Umleitung auf eine offene Route oder ein sicheres Tal; zusätzliche Transport-, Unterkunfts- oder Umleitungskosten jenseits des vereinbarten Ablaufs werden gegen Beleg für Ihre Versicherung zum Selbstkostenpreis weiterberechnet."
+    }
+  ],
+  "insuranceTiers": [
+    {
+      "tier": "Stufe 1 — Vorgebirgs- & Tal-Treks",
+      "elevation": "Bis 4.500 m",
+      "examples": "Poon Hill, Annapurna Base Camp, Lower Mustang, Langtang Valley (bis Kyanjin Gompa; für Kyanjin Ri / Tserko Ri ist Stufe 2 erforderlich)",
+      "medicalMinimum": "Mindestens USD 100.000",
+      "evacuationMinimum": "Mindestens USD 50.000 (USD 100.000+ empfohlen) für Boden- & Helikopter-Evakuierung sowie Rücktransport",
+      "policyWording": "Muss ausdrücklich geführtes Trekking bis 4.500 m, medizinische Notfallevakuierung und Krankenhausbehandlung in Nepal sowie Reiseabbruch/-verzögerung abdecken."
+    },
+    {
+      "tier": "Stufe 2 — Hochpass- & abgelegene Treks",
+      "elevation": "Bis 6.000 m",
+      "examples": "Everest Base Camp, Gokyo-Seen, Three Passes, Annapurna Circuit, Langtang (Kyanjin Ri / Tserko Ri), Manaslu, Upper Mustang, Dolpo, Makalu Base Camp, Kanchenjunga, Dhaulagiri",
+      "medicalMinimum": "Mindestens USD 100.000 (USD 250.000+ empfohlen)",
+      "evacuationMinimum": "Mindestens USD 100.000 für Helikopter-Evakuierung, Such- & Bergungskosten sowie medizinischen Rücktransport",
+      "policyWording": "Muss ausdrücklich Trekking über 5.000 m bis 6.000 m abdecken (Standardgrenzen von 3.000–4.500 m genügen nicht); Direktabrechnung/Kostenübernahmegarantie (GoP) dringend empfohlen, plus Schutz bei Wetterverzögerung."
+    },
+    {
+      "tier": "Stufe 3 — Technische Gipfel & Expeditionen über 6.000 m",
+      "elevation": "Technische Gipfel & Routen ab 6.000 m (bis 8.849 m)",
+      "examples": "Alle NMA-Trekkinggipfel (Island, Mera, Lobuche, Yala, Tent, Naya Kanga, Chulu, Pisang, Singu Chuli), Makalu–Sherpani-Col-Überschreitung, Ama Dablam, 7.000 m- & 8.000 m-Gipfel in Nepal, Pakistan, Tibet & Xinjiang",
+      "medicalMinimum": "Mindestens USD 250.000",
+      "evacuationMinimum": "Mindestens USD 150.000 – 250.000 für technische Bergrettung, Suche, Höhen-Helikopter-Evakuierung & Rücktransport",
+      "policyWording": "Muss ausdrücklich Bergsteigen am Seil / Hochtouren mit Steigeisen und Eispickel bis zur exakten Gipfel- oder Schartenhöhe Ihrer Route (z. B. 6.200 m, 6.500 m, 7.500 m oder 8.850 m+) nennen und bei Grenzübertritten ausdrücklich Pakistan, China/Tibet oder Indien einschließen."
+    }
+  ],
+  "insuranceVerificationNote": "Senden Sie uns Ihren Versicherungsschein, Ihre Policennummer sowie die 24/7-Notfallnummer und E-Mail-Adresse Ihres Versicherers vor dem Aufbruch aus Kathmandu (bzw. vor grenzüberschreitender Abreise). Schließen Sie eine Reiserücktrittsversicherung zügig nach Ihrer Anzahlung ab – viele Versicherer verlangen den Abschluss innerhalb von 14–21 Tagen nach der ersten Anzahlung für vollen Rücktrittsschutz.",
+  "rescueIntegrityNote": "Verpflichtung zur Rettungsintegrität: Frontier Treks fördert niemals unnötige Helikopter-Evakuierungen und nimmt keine Provisionen von Kliniken oder Helikopterunternehmen für medizinische Überweisungen an. Wo saisonale unabhängige Höhenambulanzen – etwa die Stationen der Himalayan Rescue Association (HRA) in Pheriche oder Manang – entlang Ihrer Route geöffnet sind, begrüßen wir eine unabhängige ärztliche Einschätzung neben der direkten Abstimmung mit Ihrer Versicherung.",
+  "evacuationStages": [
+    {
+      "step": "Stufe 1",
+      "title": "Symptome unterwegs frühzeitig ansprechen",
+      "body": "Informieren Sie Ihren Bergführer sofort über anhaltende Kopfschmerzen, Übelkeit, Appetitverlust, ungewöhnliche Erschöpfung, Schwindel, Atemnot in Ruhe, anhaltenden Husten, Koordinationsstörungen oder Verletzungen. Frühe Offenheit erlaubt ruhiges Handeln, bevor leichte Höhenbeschwerden eskalieren."
+    },
+    {
+      "step": "Stufe 2",
+      "title": "Einschätzung vor Ort & Grundsatz „Abstieg zuerst“",
+      "body": "Ihr Bergführer stoppt den weiteren Aufstieg, beurteilt die Symptome und entscheidet, ob Ruhe, Flüssigkeit und sofortiger Abstieg – zu Fuß in Begleitung, per Pferd oder Träger, wo das Gelände es erlaubt, oder zu einem tieferen Dorf bzw. einer saisonalen Ambulanz – die sicherste Maßnahme ist. Abstieg ist stets die wichtigste Behandlung bei Höhenkrankheit; ein Helikopter wird niemals als Erstmaßnahme versprochen."
+    },
+    {
+      "step": "Stufe 3",
+      "title": "Koordination mit Büro in Kathmandu, Versicherung & Transport",
+      "body": "Ist eine rasche Evakuierung medizinisch geboten oder ein Abstieg zu Fuß unsicher, kontaktiert Ihr Führer unser Büro in Boudha über Mobilfunk, Lodge-WLAN/Festnetz oder ein mitgeführtes Expeditionsfunk-/Satellitengerät. Unser Büro in Kathmandu übermittelt Policennummer, GPS-/Ortsangabe, Höhe und Symptome an die 24/7-Notfallzentrale Ihrer Versicherung und koordiniert lizenzierte lokale Flug- oder Bodendienste sowie aufnehmende Kliniken in Kathmandu (oder regionalen Zentren wie Pokhara, Skardu, Lhasa oder Kaschgar)."
+    },
+    {
+      "step": "Stufe 4",
+      "title": "Kostenübernahmegarantie (GoP) & Kostenverantwortung",
+      "body": "Gewerbliche Helikopterbetreiber in Nepal und Nachbarregionen entsenden kein Fluggerät allein auf Vorlage einer Versicherungskarte – sie verlangen entweder eine schriftliche Kostenübernahmegarantie (GoP) der Notfallzentrale Ihrer Versicherung oder eine direkte Zahlung bzw. Kartenautorisierung durch Sie oder Ihren Notfallkontakt. (Saisonale Stationen wie HRA-Ambulanzen leisten medizinische Triage und Funkhilfe, stellen aber weder kostenlose Helikopter noch finanzielle Garantien bereit.) Arbeitet Ihre Police auf Erstattungsbasis statt Direktabrechnung oder verzögert ein Versicherer die GoP in einer zeitkritischen Lage, bleibt die reisende Person vorab für Charter- und Klinikkosten verantwortlich und reicht diese anschließend anhand unserer detaillierten Rechnungen und des Einsatzberichts ein."
+    }
+  ],
+  "operationalLimits": [
+    "Tageslicht- & Sichtwettergrenzen: Rettungshubschrauber im Himalaya fliegen ausschließlich nach Sichtflugregeln bei Tageslicht (VFR). Dunkelheit, Talbewölkung, Schneefall, schlechte Sicht oder starker Wind können Helikopter über Stunden oder Tage am Boden halten.",
+    "Gelände- & Höhengrenzen: Steile Schluchten, instabile Moränen, Schneefelder und dünne Luft oberhalb von ca. 5.000–6.000 m schränken sichere Landepunkte und Zuladung ein; mitunter ist ein Abstieg zu Fuß zu einem freien Landeplatz oder eine spezialisierte Hochgebirgsbergung erforderlich, sofern verfügbar.",
+    "Fluggeräte-Verfügbarkeit & Funklöcher: An Hauptsaison-Morgen im Frühling und Herbst herrscht in mehreren Tälern zugleich hoher Rettungsbedarf, und tiefe Schluchten weisen lückenhaften Mobilfunk auf – die Koordination kann selbst bei klarem Wetter Stunden dauern.",
+    "Ehrliche Leistungsgrenzen: Frontier Treks koordiniert mit lizenzierten nepalesischen Luftfahrtunternehmen und lokalen Regionalpartnern; wir betreiben keine eigene private Rettungshubschrauberflotte, versprechen keine garantierten Eintreffzeiten und stellen keinen Expeditionsarzt, sofern dies nicht ausdrücklich schriftlich in einem individuellen Expeditionsvertrag vereinbart und namentlich benannt wird."
+  ],
+  "responsePolicy": {
+    "target": "Innerhalb von 2 Werktagen (Kathmandu)",
+    "hours": "Sonntag bis Freitag, 09:00 – 17:30 Nepal Time (NPT, UTC+5:45)",
+    "closedNote": "Samstag ist Nepals wöchentlicher Ruhetag, und große nepalesische Feste (wie Dashain und Tihar) können Banken und staatliche Genehmigungsstellen vorübergehend schließen.",
+    "complexNote": "Mehrwöchige 7.000–8.000 m-Expeditionen, individuelle Mehrländer-Routen (Tibet, Pakistan, Xinjiang, Bhutan oder Indien) sowie Anfragen während der Hauptfeldsaisonen im Frühling (April–Mai) oder Herbst (Oktober–November) können 3 bis 5 Werktage (Kathmandu) beanspruchen, während wir Genehmigungsfenster, Führerverfügbarkeit und lokale Partnertarife klären. Benötigt ein ausführliches Angebot mehr Zeit, senden wir vorab eine kurze Nachricht mit dem erwarteten Termin.",
+    "urgentNote": "Bestätigte Reisende mit dringenden Flug-, Ankunfts- oder Ablaufänderungen vor Abreise rufen bitte direkt unser Büro in Boudha an, statt auf E-Mail zu warten. Bestätigte Reiseunterlagen enthalten zudem eine eigene Kathmandu-Einsatznummer für unterwegs."
+  }
+}

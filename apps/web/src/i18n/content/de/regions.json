@@ -1,0 +1,110 @@
+{
+  "everest": {
+    "name": "Everest",
+    "locationLabel": "Everest, Nepal",
+    "planCta": "Everest-Reise planen",
+    "headline": "Zwei Hochtäler oberhalb von Namche",
+    "intro": "Im UNESCO-Welterbe des Sagarmatha-Nationalparks teilen sich die Wege oberhalb des Sherpa-Marktorts Namche Bazaar. Der östliche Zweig steigt am Kloster Tengboche vorbei entlang des Imja Khola zum Everest Base Camp; der westliche folgt dem Dudh Koshi zu den türkisfarbenen, nach der Ramsar-Konvention geschützten Gletscherseen von Gokyo.",
+    "choice": "Wählen Sie den klassischen Weg ins Basislager für das Kloster Tengboche, den Khumbu-Gletscher und das weite Everest-Panorama vom Kala Patthar. Planen Sie zusätzliche Tage für die Gletscherseen von Gokyo und den Cho La ein oder verbinden Sie alle drei Täler über Kongma La, Cho La und Renjo La. Wenn Sie einen 6.000 m hohen Gipfel anpeilen – einschließlich Mera Peak oder Baruntse im benachbarten Makalu-Barun-Nationalpark –, teilen Sie uns zunächst Ihre Schnee- und Gletschererfahrung mit und planen Sie Puffertage für wetterabhängige Lukla-Flüge ein (in Hauptsaisonen häufig über Manthali/Ramechhap).",
+    "question": "Wie viel zusätzliche Zeit erfordert der Abstecher nach Gokyo, und wo übernachten wir auf beiden Seiten des Cho La?"
+  },
+  "annapurna": {
+    "name": "Annapurna",
+    "locationLabel": "Annapurna, Nepal",
+    "planCta": "Annapurna-Reise planen",
+    "headline": "Ein Höhenkamm, ein Kessel oder eine Umrundung",
+    "intro": "Im größten Schutzgebiet Nepals, der Annapurna Conservation Area, wechseln terrassierte Gurung- und Magar-Ausläufer mit hochalpinen Gletscherkesseln und trockenen Transhimalaya-Tälern. Vom Höhenkamm bei Ghorepani blicken Sie hinüber zu Dhaulagiri und Annapurna; im Sanctuary gehen Sie mitten in das vergletscherte Amphitheater hinein; auf der Umrundung überschreiten Sie den Thorong La nach Mustang.",
+    "choice": "Poon Hill eignet sich für eine kürzere 10-tägige Vorgebirgstour durch steinerne Dörfer und frühlingshafte Rhododendronwälder. Das Annapurna Base Camp folgt dem Modi Khola direkt in den Gletscherkessel unter der Annapurna I. Die vollständige Umrundung quert den Thorong La (5.416 m), während die sperrgebietspflichtigen Seitentäler Nar und Phu entlegene tibetisch geprägte Steindörfer erschließen, bevor sie bei Manang wieder einmünden. Da Fahrpisten heute Abschnitte im Marsyangdi- und Kali-Gandaki-Tal erreichen, fragen Sie uns, welche Etappen abseits der Straße verlaufen.",
+    "question": "Können wir eine Übernachtung in Ghandruk einplanen, und an welchen Tagen warten die längsten Steintreppen?"
+  },
+  "langtang": {
+    "name": "Langtang",
+    "locationLabel": "Langtang, Nepal",
+    "planCta": "Langtang-Reise planen",
+    "headline": "Dem Fluss entlang bis zu weiten Yakweiden",
+    "intro": "Direkt nördlich von Kathmandu im Langtang-Nationalpark – Nepals erstem Himalaya-Nationalpark – folgt der Weg dem Langtang Khola aus bewaldeten Schluchten in Tamang-Dörfer, zu steinumfassten Yakweiden und zu den vergletscherten Flanken des Langtang Lirung oberhalb von Kyanjin Gompa.",
+    "choice": "Da der Ausgangspunkt Syabrubesi direkt per Straße ab Kathmandu ohne Inlandsflug erreicht wird, eignet sich Langtang hervorragend für engere Zeitpläne ohne Gebirgsflug-Risiko. Auf dem 10-tägigen Trek kehren Sie durch dasselbe Tal zurück – mit Zeit für die traditionsreiche Yak-Käserei und die Aussichtsgipfel bei Kyanjin. Für eine längere Rundtour ohne Rückweg auf derselben Strecke ziehen Sie südlich an den heiligen, Ramsar-gelisteten Bergseen von Gosaikunda vorbei und über den Lauribina La in die Hyolmo-Dörfer von Helambu.",
+    "question": "Können wir einen zusätzlichen Vormittag in Kyanjin verbringen, und wie verändert das unsere Rückfahrt nach Kathmandu?"
+  },
+  "manaslu": {
+    "name": "Manaslu",
+    "locationLabel": "Manaslu, Nepal",
+    "planCta": "Manaslu-Reise planen",
+    "headline": "Aus tiefer Flussschlucht über den Hochpass",
+    "intro": "Entlang der tiefen Budhi-Gandaki-Schlucht durch die Manaslu Conservation Area steigt der Pfad von Gurung-Ausläufern und Hängebrücken in die tibetisch geprägten Nubri-Dörfer Lho, Samagaon und Samdo auf, bevor er nach Westen über den Larkya La ins Marsyangdi-Tal schwenkt.",
+    "choice": "Manaslu bietet eine ruhigere, weniger von Pisten betroffene Hochpass-Umrundung als der untere Annapurna Circuit und erfordert eine über eine registrierte Agentur in Kathmandu organisierte Sperrgebietsgenehmigung samt lizenziertem Führer. Die längere 21-tägige Route zweigt hinter Philim nach Osten ins heilige Tsum-Tal ab – Heimat der Tsumba-Klöster und einer gelebten Gewaltfreiheitstradition –, bevor sie für den Larkya La wieder auf den Hauptweg trifft.",
+    "question": "In welchen Dörfern übernachten wir vor dem Larkya La, und wo endet die Wanderung zu unseren Terminen?"
+  },
+  "mustang": {
+    "name": "Mustang",
+    "locationLabel": "Mustang, Nepal",
+    "planCta": "Mustang-Reise planen",
+    "headline": "Hinter den Apfelgärten von Jomsom",
+    "intro": "Geschützt im Transhimalaya-Regenschatten von Annapurna und Dhaulagiri wandelt sich das obere Kali-Gandaki-Tal von den Thakali-Apfelgärten rund um Marpha und Jomsom zu windgeschliffenen Ockerfelsen, uralten Höhlensiedlungen und bewässerten Oasendörfern.",
+    "choice": "Im Lower Mustang biegen Sie bei Kagbeni ostwärts den Jhong Khola hinauf zu den hinduistischen und buddhistischen Pilgerstätten von Muktinath – hier genügt eine reguläre Schutzgebietsgenehmigung. Upper Mustang führt unter einer Sperrgebietsgenehmigung weiter nach Norden in die tibetisch-buddhistische Kultur der Loba und zur mittelalterlichen ummauerten Stadt Lo Manthang (auf der UNESCO-Welterbe-Vorschlagsliste). Da das trockene Klima Mustang selbst im Sommermonsun begehbar macht und eine Piste das Tal durchzieht, fragen Sie uns, wie wir die Geh-Etappen über ruhigere Pfade abseits der Straße legen.",
+    "question": "Können wir mehr Etappen zu Fuß abseits der Hauptpiste gehen, und wie organisieren Sie die Genehmigungen für Lo Manthang?"
+  },
+  "makalu": {
+    "name": "Makalu",
+    "locationLabel": "Makalu, Nepal",
+    "planCta": "Makalu-Reise planen",
+    "headline": "Der weite Anmarsch durch das Barun-Tal",
+    "intro": "Der Makalu-Barun-Nationalpark umfasst eine außergewöhnliche Höhenspanne – über 8.000 Höhenmeter von subtropischen Wäldern am Arun-Fluss in den Rai- und Limbu-Bergen über das Sherpa-Dorf Tashigaon und neblige Kammpässe bis ins vergletscherte Barun-Tal unterhalb des Makalu.",
+    "choice": "Über Flüge nach Tumlingtar und Bergstraßen via Khandbari und Num erreichbar, belohnt das Barun-Tal Trekker, die auf abgeschiedene Pfade und einfache saisonale Lodges oder Zeltlager eingestellt sind. Der 22-tägige Basislager-Trek kehrt durch das Barun-Tal zurück, während die 26-tägige Überschreitung über den Sherpani Col vergletscherte 6.000 m hohe Scharten in den Khumbu quert und volle technische Zeltlogistik verlangt. Für eine Besteigung des Makalu selbst wählen Sie die 51-tägige Expedition.",
+    "question": "Wie unterscheiden sich Ausrüstung, Zeltlogistik und Erfahrungsanforderungen zwischen Makalu Base Camp und Sherpani Col?"
+  },
+  "dolpo": {
+    "name": "Dolpo",
+    "locationLabel": "Dolpo, Nepal",
+    "planCta": "Dolpo-Reise planen",
+    "headline": "Ein türkisfarbener See zwischen kargen Bergen",
+    "intro": "Im Shey-Phoksundo-Nationalpark – Nepals größtem und einzigem Transhimalaya-Nationalpark – ruht das tief türkisfarbene, Ramsar-gelistete Wasser des Phoksundo-Sees (Nepals tiefstem See) unter hellen Kalksteinfelsen und öffnet den Weg zu den Dörfern der Dolpo-pa und einer der letzten lebendigen Bastionen der vorbuddhistischen Bön-Kultur.",
+    "choice": "Die Anreise nach Dolpo umfasst zwei wetterabhängige Inlandsflüge über Nepalgunj und Juphal sowie Sperrgebietsgenehmigungen für Lower und Upper Dolpo aus Kathmandu. Hinter dem Phoksundo-See überschreitet die 24-tägige Runde Dolpos Kang La (Ngadra La) nach Shey Gompa und Saldang sowie den Jeng La nach Dho Tarap – mit voller Zelt-Expeditionslogistik und sorgfältigen Flugpuffern.",
+    "question": "Welche Teile von Dolpo decken unsere Genehmigungen ab, wo zelten wir und wie viele Puffertage sollten wir für die Flüge einplanen?"
+  },
+  "kanchenjunga": {
+    "name": "Kanchenjunga",
+    "locationLabel": "Kanchenjunga, Nepal",
+    "planCta": "Kanchenjunga-Reise planen",
+    "headline": "Zwei Flanken des östlichsten Achttausenders",
+    "intro": "Im äußersten Osten Nepals im Distrikt Taplejung steigt die gemeinschaftlich verwaltete Kanchenjunga Conservation Area aus den Flusstälern der Limbu und Rai in tibetisch-buddhistische Sherpa- und Walungpa-Siedlungen wie Ghunsa unter der gewaltigen Nordwand des Jannu (Kumbhakarna) hinauf.",
+    "choice": "Über Flüge nach Bhadrapur und landschaftlich reizvolle Fahrten durch die Teehügel von Ilam erschließt die 23-tägige Umrundung beide Seiten des dritthöchsten Berges der Erde: im Norden von Ghunsa über Kambachen und Lhonak nach Pangpema, dann über die Sele-Le-Pässe nach Cheram und zu den Südblicken am Yalung-Gletscher. Sowohl der Trek als auch die 48-tägige Expedition erfordern Sperrgebietsgenehmigungen und frühzeitige Logistik.",
+    "question": "Umfasst die vorgeschlagene Umrundung sowohl die Nord- als auch die Südaussichtspunkte des Kanchenjunga, und wo liegen die längsten Wandertage?"
+  },
+  "dhaulagiri": {
+    "name": "Dhaulagiri",
+    "locationLabel": "Dhaulagiri, Nepal",
+    "planCta": "Dhaulagiri-Reise planen",
+    "headline": "Eine Umrundung durch das Hidden Valley",
+    "intro": "Westlich der Kali-Gandaki-Schlucht steigen die Wege rund um den Dhaulagiri aus den Magar-Bauerndörfern im Myagdi-Khola-Tal auf den rauen Chonbardan-Gletscher unter dem Dhaulagiri I – dem höchsten vollständig in Nepal gelegenen Berg – und führen über den French Pass ins karge Hidden Valley.",
+    "choice": "Anders als klassische Lodge-Routen ist der Dhaulagiri Circuit ein vollwertiges Hochgebirgs-Zelttrekking über zwei 5.000 m hohe Pässe – French Pass (ca. 5.360 m) und Dhampus Pass (ca. 5.244 m) – vor dem Abstieg ins Thakali-Apfeldorf Marpha. Vergleichen Sie die 19-tägige Umrundung mit der 41-tägigen Gipfelexpedition, die von der Marpha-Seite über Dhampus und French Pass zustößt.",
+    "question": "Welche Zeltlogistik und welche vorherige Gletscher- oder Hochpass-Erfahrung empfehlen Sie für den Dhaulagiri Circuit?"
+  },
+  "pakistan": {
+    "name": "Pakistan",
+    "locationLabel": "Pakistan",
+    "planCta": "Pakistan-Reise planen",
+    "headline": "Vom Baltoro-Gletscher zum Nanga Parbat",
+    "intro": "Gilgit-Baltistan vereint zwei eigenständige Gebirgswelten: die gewaltigen Karakorum-Gletscher des Central-Karakoram-Nationalparks – wo der 63 Kilometer lange Baltoro-Gletscher durch das Land der Balti nach Concordia unter K2, Broad Peak und den Gasherbrums führt – sowie den Nanga Parbat als westlichen Eckpfeiler des Himalaya jenseits der Indusschlucht.",
+    "choice": "Diese 8.000 m-Einträge sind individuelle Hochgebirgs-Expeditionsanfragen, die in Zusammenarbeit mit DTS-lizenzierten pakistanischen Partneragenturen koordiniert werden. Unter Gilgit-Baltistans aktualisierter Pro-Bergsteiger-Gipfelgebühr erfordern Expeditionen zudem ein pakistanisches Bergsteiger- und Trekkingvisum, einen obligatorischen staatlichen Verbindungsoffizier, Abfallgebühren im Central-Karakoram-Nationalpark sowie Zeitpuffer für wetterabhängige Skardu-Flüge gegenüber der zweitägigen Fahrt über den Karakorum Highway. Nennen Sie uns zunächst Ihren Zielgipfel und Ihre bisherigen Erfahrungen zwischen 7.000 und 8.000 m, damit wir aktuelle Saisongebühren, Partner vor Ort und die Unterstützung oberhalb des Basislagers bestätigen können.",
+    "question": "Welcher lokale Partner und welches Führungsteam betreuen die Expedition in Pakistan, und welche Unterstützung ist oberhalb des Basislagers enthalten?"
+  },
+  "tibet": {
+    "name": "Tibet",
+    "locationLabel": "Tibet (China)",
+    "planCta": "Tibet-Reise planen",
+    "headline": "Expeditionen vom tibetischen Hochplateau",
+    "intro": "Jenseits des Himalaya-Hauptkamms im Autonomen Gebiet Tibet (China) queren die Nordzugänge zu Cho Oyu und Shishapangma das trockene Hochplateau über 4.000 Meter – entweder über kulturelle Akklimatisierung in Lhasa und Shigatse oder auf dem Landweg aus Nepal über die Grenze Rasuwagadhi–Kerung (Gyirong).",
+    "choice": "Tibetische Klettergenehmigungen (CTMA), Tibet Travel Permits, Aliens’ Travel Permits und Landgrenzübergänge (Gyirong/Kerung oder Zhangmu/Kodari) öffnen, schließen und ändern sich nach behördlichen und wetterbedingten Entscheidungen – zudem kam es bei ausländischen Genehmigungen für Cho Oyu und Shishapangma in jüngerer Zeit zu strengen Saisonschließungen. Die Einreise aus Nepal erfordert außerdem ein in Kathmandu beantragtes China-Gruppenvisum (mit physischen Reisepässen, persönlicher Biometrie, mehreren Werktagen Bearbeitungszeit und Gruppenregeln; bestehende chinesische Visa werden dadurch ungültig). Betrachten Sie diese Einträge als individuelle Saisonanfragen: Schreiben Sie uns frühzeitig mit Ihrem Tourenprofil, damit wir aktuelle Zugänge und Partner vor Ort prüfen, bevor Sie Flüge buchen.",
+    "question": "Welche tibetischen Gipfel sind in unserer Wunschsaison für Genehmigungsanträge geöffnet, und wie werden Grenzübertritt und Basislager-Zugang organisiert?"
+  },
+  "china": {
+    "name": "China",
+    "locationLabel": "Xinjiang, China",
+    "planCta": "China-Reise planen",
+    "headline": "Die Pamir-Gipfel von Xinjiang",
+    "intro": "Im äußersten Westen Xinjiangs (China) erhebt sich die vergletscherte Kuppel des Muztagh Ata über dem Karakul-See und den kirgisischen Weideflächen im Ostpamir – geografisch, kulturell und logistisch ganz eigenständig gegenüber dem tibetischen Hochplateau.",
+    "choice": "Unsere Muztagh-Ata-Route startet auf dem Landweg in Bischkek (Kirgisistan), quert den Torugart-Pass nach Kaschgar und folgt dem Karakorum Highway nach Subashi. Ausländische Besteigungen erfordern eine offizielle Genehmigung der Xinjiang Mountaineering Association (XMA/CMA) mindestens zwei bis drei Monate im Voraus, ein individuelles chinesisches Visum, eine Grenzgebietsgenehmigung für Kaschgar an den Kontrollpunkten des Pamir-Highways sowie vorab vereinbarte, lizenzierte Fahrzeugübergaben auf beiden Seiten des Torugart-Passes. Fragen Sie frühzeitig an, damit wir aktuelle Saisonzugänge, lokale Partner beiderseits der Grenze und Hochlagerlogistik klären können.",
+    "question": "Wie werden die Grenzübergabe von Kirgisistan nach Kaschgar, die lokalen Veranstalter und die Hochlagerlogistik am Muztagh Ata organisiert?"
+  }
+}

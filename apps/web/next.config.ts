@@ -1,14 +1,19 @@
 import { withPayload } from "@payloadcms/next/withPayload";
 import type { NextConfig } from "next";
+import createNextIntlPlugin from "next-intl/plugin";
 
 import { redirects } from "./src/lib/redirects.ts";
 import { canIndexSite } from "./src/lib/site.ts";
+
+const withNextIntl = createNextIntlPlugin("./src/i18n/request.ts");
 
 const privateRoutes = [
   "/admin/:path*",
   "/api/:path*",
   "/preview/:path*",
+  "/:locale/preview/:path*",
   "/search-index.json",
+  "/search-index/:path*",
 ];
 
 const noIndex = { key: "X-Robots-Tag", value: "noindex, nofollow" };
@@ -59,6 +64,10 @@ const baseSecurityHeaders = (indexable: boolean) => [
 
 const config: NextConfig = {
   poweredByHeader: false,
+  // Next.js 16.5.1 normalizes 127.0.0.1 -> localhost in NextURL while keeping
+  // --hostname 127.0.0.1 on initUrl, causing an external proxy redirect loop
+  // on as-needed locale rewrites without this flag.
+  skipProxyUrlNormalize: true,
   async redirects() {
     const rules = canIndexSite()
       ? []
@@ -102,7 +111,9 @@ const config: NextConfig = {
     const privateHeaders = privateRoutes.map((source) => ({
       source,
       headers:
-        source === "/search-index.json" ? [noIndex] : [noIndex, privateCache],
+        source === "/search-index.json" || source === "/search-index/:path*"
+          ? [noIndex]
+          : [noIndex, privateCache],
     }));
 
     const rules = indexable
@@ -117,7 +128,7 @@ const config: NextConfig = {
   },
 };
 
-const payloadConfig = withPayload(config);
+const payloadConfig = withPayload(withNextIntl(config));
 
 export default {
   ...payloadConfig,

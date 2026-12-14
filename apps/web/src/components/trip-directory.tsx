@@ -1,37 +1,33 @@
 import { ArrowDown, ArrowUpRight } from "lucide-react";
+import { useTranslations } from "next-intl";
 import Image from "next/image";
-import Link from "next/link";
 import { ViewTransition } from "react";
 
 import { RouteFacts } from "@/components/route-facts";
 import { SaveTrip } from "@/components/saved-trips";
 import { TripGrid } from "@/components/trip-card";
-import { activities } from "@/lib/regions";
-import { photoPath, tripPath } from "@/lib/trips";
-import type { Trip } from "@/lib/trips";
+import { Link } from "@/i18n/navigation";
+import { activityIds } from "@/lib/canonical-ids";
+import type { ActivityId } from "@/lib/canonical-ids";
+import type { Trip } from "@/lib/trip-model";
+import { photoPath, tripPath } from "@/lib/trip-paths";
 
-const activityNotes = new Map([
-  [
-    "Trekking",
-    "Teahouse and camping trails across Nepal—from 3,210 m foothill viewpoints to 5,000 m+ and glaciated 6,000 m passes.",
-  ],
-  [
-    "Peak climbing",
-    "6,000 m Nepal peaks combining multi-day treks with roped glacier and fixed-line summit climbing.",
-  ],
-  [
-    "Expedition",
-    "6,800 m to 8,849 m mountaineering objectives—quoted as Base Camp logistics or full guided climbs.",
-  ],
-  [
-    "Helicopter tour",
-    "Scenic mountain flights by private charter or seat sharing, subject to weather windows.",
-  ],
-]);
+const activityNoteKeys: Record<
+  ActivityId,
+  | "activityNoteExpedition"
+  | "activityNoteHelicopter"
+  | "activityNotePeakClimbing"
+  | "activityNoteTrekking"
+> = {
+  trekking: "activityNoteTrekking",
+  "peak-climbing": "activityNotePeakClimbing",
+  expedition: "activityNoteExpedition",
+  "helicopter-tour": "activityNoteHelicopter",
+};
 
-const flagshipOrder = new Map<string, string[]>([
+const flagshipOrder = new Map<ActivityId, string[]>([
   [
-    "Trekking",
+    "trekking",
     [
       "everest-base-camp",
       "annapurna-base-camp",
@@ -43,7 +39,7 @@ const flagshipOrder = new Map<string, string[]>([
     ],
   ],
   [
-    "Peak climbing",
+    "peak-climbing",
     [
       "mera-peak",
       "island-peak",
@@ -54,7 +50,7 @@ const flagshipOrder = new Map<string, string[]>([
     ],
   ],
   [
-    "Expedition",
+    "expedition",
     [
       "ama-dablam",
       "everest-expedition",
@@ -64,19 +60,19 @@ const flagshipOrder = new Map<string, string[]>([
       "dhaulagiri",
     ],
   ],
-  ["Helicopter tour", ["everest-helicopter"]],
+  ["helicopter-tour", ["everest-helicopter"]],
 ]);
 
 const emptyTrips: Trip[] = [];
 
-const orderHighlights = (activity: string, routes: Trip[]) => {
+const orderHighlights = (activityId: ActivityId, routes: Trip[]) => {
   const shortest = routes.toSorted((a, b) => a.days - b.days);
 
   if (routes.length <= 3) {
     return { cards: shortest, rows: emptyTrips };
   }
 
-  const priority = flagshipOrder.get(activity) ?? [];
+  const priority = flagshipOrder.get(activityId) ?? [];
   const rank = new Map(priority.map((slug, index) => [slug, index]));
 
   const ranked = routes.toSorted((a, b) => {
@@ -97,39 +93,35 @@ const orderHighlights = (activity: string, routes: Trip[]) => {
   return { cards, rows };
 };
 
-const groupByActivity = (items: Trip[]) =>
-  activities
-    .map((activity) => ({
-      activity,
-      id: activity.toLowerCase().replaceAll(" ", "-"),
-      routes: items
-        .filter((trip) => trip.activity === activity)
-        .toSorted((a, b) => a.days - b.days),
-    }))
-    .filter((group) => group.routes.length > 0);
+interface DirectoryGroup {
+  id: ActivityId;
+  activity: string;
+  routes: Trip[];
+}
 
 const DirectoryRows = ({ rows }: { rows: Trip[] }) => (
   <div className="directory-list">
     {rows.map((trip) => (
       <ViewTransition
+        default="none"
         key={trip.slug}
         name={`row-${trip.slug}`}
-        default="none"
         share={{ rearrange: "same-row", default: "none" }}
       >
         <article>
-          <Link transitionTypes={["nav-forward"]} href={tripPath(trip)}>
+          <Link href={tripPath(trip)} transitionTypes={["nav-forward"]}>
             <div>
               <Image
+                alt=""
                 className="row-scene"
-                width={110}
                 height={78}
                 src={photoPath(trip.image)}
-                alt=""
+                width={110}
               />
               <span>{trip.region}</span>
               <h3>
-                {trip.name} <ArrowUpRight aria-hidden size={17} />
+                {trip.name}{" "}
+                <ArrowUpRight aria-hidden data-mirror="" size={17} />
               </h3>
               {trip.angle !== undefined && (
                 <p className="row-angle">{trip.angle}</p>
@@ -137,93 +129,85 @@ const DirectoryRows = ({ rows }: { rows: Trip[] }) => (
             </div>
             <RouteFacts trip={trip} />
           </Link>
-          <SaveTrip slug={trip.slug} name={trip.name} />
+          <SaveTrip name={trip.name} slug={trip.slug} />
         </article>
       </ViewTransition>
     ))}
   </div>
 );
 
-interface DirectoryGroup {
-  id: string;
-  activity: string;
-  routes: Trip[];
-}
-
 const ActivityDirectory = ({
-  groups,
-  renderGroup,
+  items,
+  mode,
 }: {
-  groups: DirectoryGroup[];
-  renderGroup: (group: DirectoryGroup) => {
-    sortLabel: string;
-    cards: Trip[];
-    rows: Trip[];
-  };
-}) => (
-  <div className="directory">
-    {groups.length > 1 && (
-      <nav aria-label="Jump to an activity">
-        {groups.map((group) => (
-          <a key={group.id} href={`#${group.id}`}>
-            {group.activity} ({group.routes.length}){" "}
-            <ArrowDown aria-hidden size={15} />
-          </a>
-        ))}
-      </nav>
-    )}
-    {groups.map((group) => {
-      const { sortLabel, cards, rows } = renderGroup(group);
-      const note = activityNotes.get(group.activity);
+  items: Trip[];
+  mode: "highlights" | "list";
+}) => {
+  const t = useTranslations("Trips");
+  const tCommon = useTranslations("Common");
 
-      return (
-        <section key={group.id} id={group.id}>
-          <div className="directory-heading">
-            <div>
-              <h2>{group.activity}</h2>
-              {note !== undefined && <p className="directory-note">{note}</p>}
+  const groups: DirectoryGroup[] = activityIds.flatMap((id) => {
+    const routes = items
+      .filter((trip) => trip.activityId === id)
+      .toSorted((a, b) => a.days - b.days);
+
+    return routes.length > 0
+      ? [{ id, activity: tCommon(`activities.${id}`), routes }]
+      : [];
+  });
+
+  return (
+    <div className="directory">
+      {groups.length > 1 && (
+        <nav aria-label={t("jumpToActivityAria")}>
+          {groups.map((group) => (
+            <a href={`#${group.id}`} key={group.id}>
+              {group.activity} ({group.routes.length}){" "}
+              <ArrowDown aria-hidden size={15} />
+            </a>
+          ))}
+        </nav>
+      )}
+      {groups.map((group) => {
+        const isHighlights = mode === "highlights";
+
+        const { cards, rows } = isHighlights
+          ? orderHighlights(group.id, group.routes)
+          : { cards: emptyTrips, rows: group.routes };
+
+        const sortLabel =
+          isHighlights && group.routes.length > 3
+            ? t("sortFeaturedThenShortest")
+            : t("sortShortestFirst");
+
+        return (
+          <section id={group.id} key={group.id}>
+            <div className="directory-heading">
+              <div>
+                <h2>{group.activity}</h2>
+                <p className="directory-note">
+                  {t(activityNoteKeys[group.id])}
+                </p>
+              </div>
+              {group.routes.length > 1 && <span>{sortLabel}</span>}
             </div>
-            {group.routes.length > 1 && <span>{sortLabel}</span>}
-          </div>
-          {cards.length > 0 && <TripGrid items={cards} />}
-          {rows.length > 0 && <DirectoryRows rows={rows} />}
-        </section>
-      );
-    })}
-  </div>
-);
+            {cards.length > 0 && <TripGrid items={cards} />}
+            {rows.length > 0 && <DirectoryRows rows={rows} />}
+          </section>
+        );
+      })}
+    </div>
+  );
+};
 
 export const TripHighlightsDirectory = ({ items }: { items: Trip[] }) => {
   if (items.length <= 8) {
     return <TripGrid items={items} />;
   }
 
-  return (
-    <ActivityDirectory
-      groups={groupByActivity(items)}
-      renderGroup={({ activity, routes }) => {
-        const { cards, rows } = orderHighlights(activity, routes);
-
-        return {
-          sortLabel:
-            routes.length > 3
-              ? "Featured highlights · then shortest"
-              : "Shortest first",
-          cards,
-          rows,
-        };
-      }}
-    />
-  );
+  return <ActivityDirectory items={items} mode="highlights" />;
 };
 
 export const TripListDirectory = ({ items }: { items: Trip[] }) => (
-  <ActivityDirectory
-    groups={groupByActivity(items)}
-    renderGroup={({ routes }) => ({
-      sortLabel: "Shortest first",
-      cards: emptyTrips,
-      rows: routes,
-    })}
-  />
+  <ActivityDirectory items={items} mode="list" />
 );

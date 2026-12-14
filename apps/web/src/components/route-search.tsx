@@ -10,9 +10,9 @@ import {
   CommandList,
 } from "@ui-sdk/react/command";
 import { ArrowUpRight, Search } from "lucide-react";
+import { useLocale, useTranslations } from "next-intl";
 import Image from "next/image";
-import Link from "next/link";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 
 import {
   Dialog,
@@ -20,10 +20,12 @@ import {
   DialogTitle,
   DialogTrigger,
 } from "@/components/ui/dialog";
+import { isSiteLocale } from "@/i18n/locales";
+import type { SiteLocale } from "@/i18n/locales";
+import { Link } from "@/i18n/navigation";
+import { createLocaleSearchCache } from "@/lib/search-cache";
 import type { SearchGroup } from "@/lib/search-index";
-
-let cachedGroups: SearchGroup[] | null = null;
-let pendingGroups: Promise<SearchGroup[]> | null = null;
+import { matchSearchItem } from "@/lib/search-matcher";
 
 const isSearchEntry = (value: unknown): value is SearchGroup["items"][number] =>
   typeof value === "object" &&
@@ -51,68 +53,110 @@ const isSearchGroup = (value: unknown): value is SearchGroup =>
 const isSearchGroups = (value: unknown): value is SearchGroup[] =>
   Array.isArray(value) && value.every(isSearchGroup);
 
-const fetchSearchGroups = async (): Promise<SearchGroup[]> => {
-  try {
-    const response = await fetch("/search-index.json");
+const searchIndexCache = createLocaleSearchCache(async (locale, signal) => {
+  const endpoint =
+    locale === "en" ? "/search-index.json" : `/search-index/${locale}.json`;
 
-    if (!response.ok) {
-      throw new Error(`Search index returned HTTP ${response.status}`);
-    }
+  const response = await fetch(endpoint, { signal });
 
-    const data: unknown = await response.json();
-
-    if (!isSearchGroups(data)) {
-      throw new TypeError("Search index payload was invalid.");
-    }
-
-    cachedGroups = data;
-
-    return data;
-  } catch (error) {
-    pendingGroups = null;
-    throw error;
-  }
-};
-
-const loadSearchGroups = async (): Promise<SearchGroup[]> => {
-  if (cachedGroups !== null) {
-    return cachedGroups;
+  if (!response.ok) {
+    throw new Error(`Search index returned HTTP ${response.status}`);
   }
 
-  pendingGroups ??= fetchSearchGroups();
+  const data: unknown = await response.json();
 
-  return await pendingGroups;
-};
+  if (!isSearchGroups(data)) {
+    throw new TypeError("Search index payload was invalid.");
+  }
+
+  return data;
+});
+
+const commandFilter = (
+  item: { label: string; keywords?: string[] },
+  query: string
+): boolean => matchSearchItem(query, item.label, item.keywords);
 
 export const RouteSearch = () => {
+  const rawLocale = useLocale();
+  const locale: SiteLocale = isSiteLocale(rawLocale) ? rawLocale : "en";
+  const t = useTranslations("Search");
   const [open, setOpen] = useState(false);
   const [query, setQuery] = useState("");
 
-  const [groups, setGroups] = useState<SearchGroup[] | null>(
-    () => cachedGroups
-  );
+  const [loaded, setLoaded] = useState<{
+    locale: SiteLocale;
+    groups: SearchGroup[];
+  } | null>(() => {
+    const cached = searchIndexCache.getCached(locale);
 
-  const [loadFailed, setLoadFailed] = useState(false);
+    return cached === null ? null : { locale, groups: cached };
+  });
 
-  const warmIndex = async () => {
-    if (cachedGroups !== null) {
-      setGroups(cachedGroups);
-      setLoadFailed(false);
+  const [failedLocale, setFailedLocale] = useState<SiteLocale | null>(null);
+
+  const groups =
+    loaded?.locale === locale
+      ? loaded.groups
+      : searchIndexCache.getCached(locale);
+
+  const loadFailed = failedLocale === locale && groups === null;
+
+  const warmIndex = async (targetLocale: SiteLocale) => {
+    const cached = searchIndexCache.getCached(targetLocale);
+
+    if (cached !== null) {
+      setLoaded({ locale: targetLocale, groups: cached });
+      setFailedLocale(null);
 
       return;
     }
 
     try {
-      const data = await loadSearchGroups();
-      setGroups(data);
-      setLoadFailed(false);
+      const data = await searchIndexCache.load(targetLocale);
+
+      if (data === null) {
+        return;
+      }
+
+      setLoaded({ locale: targetLocale, groups: data });
+      setFailedLocale(null);
     } catch {
-      setLoadFailed(true);
+      setFailedLocale(targetLocale);
     }
   };
 
+  useEffect(() => {
+    let cancelled = false;
+
+    if (open) {
+      const syncForLocale = async () => {
+        try {
+          const data = await searchIndexCache.load(locale);
+
+          if (cancelled || data === null) {
+            return;
+          }
+
+          setLoaded({ locale, groups: data });
+          setFailedLocale(null);
+        } catch {
+          if (!cancelled) {
+            setFailedLocale(locale);
+          }
+        }
+      };
+
+      void syncForLocale();
+    }
+
+    return () => {
+      cancelled = true;
+    };
+  }, [locale, open]);
+
   const triggerWarm = () => {
-    void warmIndex();
+    void warmIndex(locale);
   };
 
   const close = () => {
@@ -121,7 +165,6 @@ export const RouteSearch = () => {
 
   return (
     <Dialog
-      open={open}
       onOpenChange={(next) => {
         if (next) {
           setQuery("");
@@ -130,59 +173,58 @@ export const RouteSearch = () => {
 
         setOpen(next);
       }}
+      open={open}
     >
       <DialogTrigger
+        aria-label={t("triggerAria")}
         className="icon-link"
-        aria-label="Search Frontier Treks"
+        data-route-search=""
         onFocus={triggerWarm}
         onPointerEnter={triggerWarm}
       >
         <Search aria-hidden size={21} />
       </DialogTrigger>
       <DialogContent className="route-search">
-        <DialogTitle>Where would you like to go?</DialogTitle>
-        <Command filter="contains" query={query} onQueryChange={setQuery}>
+        <DialogTitle>{t("dialogTitle")}</DialogTitle>
+        <Command filter={commandFilter} onQueryChange={setQuery} query={query}>
           <label className="route-input" htmlFor="search-frontier">
             <Search aria-hidden size={20} />
             <CommandInput
-              id="search-frontier"
+              aria-label={t("inputAria")}
               data-autofocus=""
+              dir="auto"
+              id="search-frontier"
               maxLength={70}
-              aria-label="Search trips, regions and guides"
-              placeholder="Try Gokyo, EBC, Bhutan or Phurpu"
+              placeholder={t("placeholder")}
             />
           </label>
           {groups === null && !loadFailed && (
-            <p className="route-empty">Loading routes…</p>
+            <p className="route-empty">{t("loading")}</p>
           )}
           {loadFailed && (
             <div className="route-empty">
-              <p>
-                Couldn’t load the quick search list right now. Browse all trips
-                or send your idea directly.
-              </p>
+              <p>{t("loadError")}</p>
               <Link
                 className="text-link"
                 href={`/plan?purpose=custom&idea=${encodeURIComponent(query.trim())}`}
                 onClick={close}
               >
-                Plan a custom trip <ArrowUpRight size={18} />
+                {t("planCustom")}{" "}
+                <ArrowUpRight aria-hidden="true" data-mirror="" size={18} />
               </Link>
             </div>
           )}
           {groups !== null && (
             <>
               <CommandEmpty className="route-empty">
-                <p>
-                  No matches. Try a shorter name, or tell us what you have in
-                  mind.
-                </p>
+                <p>{t("empty")}</p>
                 <Link
                   className="text-link"
                   href={`/plan?purpose=custom&idea=${encodeURIComponent(query.trim())}`}
                   onClick={close}
                 >
-                  Plan a custom trip <ArrowUpRight size={18} />
+                  {t("planCustom")}{" "}
+                  <ArrowUpRight aria-hidden="true" data-mirror="" size={18} />
                 </Link>
               </CommandEmpty>
               <CommandList className="route-matches">
@@ -194,24 +236,24 @@ export const RouteSearch = () => {
                     {items.map(({ href, name, note, image, aliases }) => (
                       <CommandItem
                         className="route-result"
-                        label={name}
-                        keywords={aliases}
                         key={href}
-                        value={href}
+                        keywords={aliases}
+                        label={name}
                         render={
                           <Link
                             href={href}
-                            prefetch={false}
                             onNavigate={close}
+                            prefetch={false}
                           />
                         }
+                        value={href}
                       >
-                        <Image src={image} alt="" width={64} height={48} />
+                        <Image alt="" height={48} src={image} width={64} />
                         <span>
                           {name}
                           <small>{note}</small>
                         </span>
-                        <ArrowUpRight size={17} aria-hidden />
+                        <ArrowUpRight aria-hidden data-mirror="" size={17} />
                       </CommandItem>
                     ))}
                   </CommandGroup>
@@ -221,7 +263,8 @@ export const RouteSearch = () => {
           )}
         </Command>
         <Link className="text-link" href="/trips" onClick={close}>
-          Browse all trips <ArrowUpRight size={18} />
+          {t("browseAll")}{" "}
+          <ArrowUpRight aria-hidden="true" data-mirror="" size={18} />
         </Link>
       </DialogContent>
     </Dialog>

@@ -1,0 +1,33 @@
+{
+  "planningBrief": {
+    "documentTitle": "Nepalin matkasuunnitelma | Frontier Treks",
+    "headerTagline": "Himalaja  /  Ryhmän suunnittelulomake",
+    "heading": "Suunnittele Himalajan matkasi",
+    "intro": "Käytä tätä yhden sivun lomaketta ryhmäsi kanssa ennen tarjouspyyntöä. Jätä epävarmat kohdat avoimiksi ja ota ne esiin viestissäsi.",
+    "sectionCompare": "Valitse kaksi reittiä vertailuun",
+    "firstChoice": "Ensisijainen reitti tai alue",
+    "anotherOption": "Toinen vaihtoehto",
+    "mostLikeToSee": "Mitä haluaisitte eniten nähdä tai kokea?",
+    "sectionDays": "Laske päivänne Nepalissa",
+    "earliestArrival": "Aikaisin saapuminen Katmanduun",
+    "latestDeparture": "Viimeisin lähtö Katmandusta",
+    "daysForRoute": "Reitille käytettävissä olevat päivät",
+    "daysBuffer": "Varapäivät muutoksille ja säälle",
+    "sectionGroup": "Kuvaile ryhmääsi",
+    "yourName": "Nimesi",
+    "travellerCount": "Matkustajien määrä",
+    "recentWalks": "Viimeaikaiset vaellukset tai kiipeilyt (pisin päivä jalkaisin)",
+    "paceAndSupport": "Toivottu tahti, lepopäivät ja keskusteltava tuki",
+    "sectionDecide": "Mikä auttaisi teitä päättämään?",
+    "questionsPrompt": "Kysymykset reitistä, järjestelyistä tai kustannuksista",
+    "asideHeading": "Lähetä muistiinpanosi suoraan Katmandun tiimillemme",
+    "asideBody": "Jaa suosikkireittisi, päivämäärät ja ryhmäkoko pyytääksesi päiväohjelman kävelytunteineen, yöpymiskorkeuksineen ja eritellyn kirjallisen tarjouksen.",
+    "replyLanguageNote": "Boudhan toimistomme Katmandussa vastaa englanniksi."
+  },
+  "shareCard": {
+    "siteHeading": "Nepal",
+    "siteSubtitle": "Vaellukset, kiipeilyt ja retkikunnat",
+    "illustrationCredit": "Tekoälyllä luotu kuvitus",
+    "socialAlt": "Frontier Treks, Himalajan vaellukset, kiipeilyt ja retkikunnat"
+  }
+}

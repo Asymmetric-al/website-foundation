@@ -1,6 +1,7 @@
 "use client";
 
 import { CalendarDays, MapPin, MountainSnow, Search } from "lucide-react";
+import { useLocale, useTranslations } from "next-intl";
 import Form from "next/form";
 import { useState } from "react";
 import type { ReactNode } from "react";
@@ -15,42 +16,20 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
-import { activities, durations, regions } from "@/lib/region-constants";
+import { getPathname } from "@/i18n/navigation";
+import { activityIds, durationIds, regionIds } from "@/lib/canonical-ids";
+import type { ActivityId, DurationId, RegionId } from "@/lib/canonical-ids";
 import type { TripFacet } from "@/lib/trip-paths";
 
 type FilterKey = "region" | "activity" | "duration";
 
-const filters: {
-  name: FilterKey;
-  label: string;
-  placeholder: string;
-  options: string[];
-  icon: typeof MapPin;
-}[] = [
-  {
-    name: "region",
-    label: "Destination",
-    placeholder: "All regions",
-    options: regions,
-    icon: MapPin,
-  },
-  {
-    name: "activity",
-    label: "Activity",
-    placeholder: "All activities",
-    options: activities,
-    icon: MountainSnow,
-  },
-  {
-    name: "duration",
-    label: "Duration",
-    placeholder: "Any duration",
-    options: durations,
-    icon: CalendarDays,
-  },
-];
+interface FilterValues {
+  region: RegionId | "";
+  activity: ActivityId | "";
+  duration: DurationId | "";
+}
 
-const countMatches = (facets: TripFacet[], chosen: Record<FilterKey, string>) =>
+const countMatches = (facets: TripFacet[], chosen: FilterValues) =>
   facets.filter(
     (facet) =>
       (!chosen.region || facet.region === chosen.region) &&
@@ -65,15 +44,59 @@ const TripFinderShell = ({
   leading,
 }: {
   facets: TripFacet[];
-  initialValues?: Partial<Record<FilterKey, string>>;
+  initialValues?: Partial<FilterValues>;
   hasQuery?: boolean;
   leading?: ReactNode;
 }) => {
-  const [chosen, setChosen] = useState<Record<FilterKey, string>>({
+  const locale = useLocale();
+  const t = useTranslations("Finder");
+  const tCommon = useTranslations("Common");
+  const tripsAction = getPathname({ locale, href: "/trips" });
+
+  const [chosen, setChosen] = useState<FilterValues>({
     region: initialValues?.region ?? "",
     activity: initialValues?.activity ?? "",
     duration: initialValues?.duration ?? "",
   });
+
+  const filters: {
+    name: FilterKey;
+    label: string;
+    placeholder: string;
+    options: { id: string; label: string }[];
+    icon: typeof MapPin;
+  }[] = [
+    {
+      name: "region",
+      label: t("destinationLabel"),
+      placeholder: t("allRegions"),
+      options: regionIds.map((id) => ({
+        id,
+        label: tCommon(`regions.${id}`),
+      })),
+      icon: MapPin,
+    },
+    {
+      name: "activity",
+      label: t("activityLabel"),
+      placeholder: t("allActivities"),
+      options: activityIds.map((id) => ({
+        id,
+        label: tCommon(`activities.${id}`),
+      })),
+      icon: MountainSnow,
+    },
+    {
+      name: "duration",
+      label: t("durationLabel"),
+      placeholder: t("anyDuration"),
+      options: durationIds.map((id) => ({
+        id,
+        label: tCommon(`durations.${id}`),
+      })),
+      icon: CalendarDays,
+    },
+  ];
 
   const hasFacets = facets.length > 0;
 
@@ -85,11 +108,11 @@ const TripFinderShell = ({
 
   const submitLabel =
     hasFacets && hasFilter && !hasQuery
-      ? `Show ${matchingCount} ${matchingCount === 1 ? "trip" : "trips"}`
-      : "Search trips";
+      ? t("showCount", { count: matchingCount })
+      : t("searchTrips");
 
   return (
-    <Form action="/trips" className="finder" aria-label="Find a trip">
+    <Form action={tripsAction} aria-label={t("formAria")} className="finder">
       {leading}
       {filters.map(({ name, label, options, placeholder, icon: Icon }) => {
         const items = [
@@ -99,39 +122,40 @@ const TripFinderShell = ({
             disabled: false,
             display: placeholder,
           },
-          ...options.map((option) => {
+          ...options.map(({ id, label: optionLabel }) => {
             const count = hasFacets
-              ? countMatches(facets, { ...chosen, [name]: option })
+              ? countMatches(facets, { ...chosen, [name]: id })
               : null;
 
-            const isCurrent = chosen[name] === option;
+            const isCurrent = chosen[name] === id;
             const disabled = count === 0 && !isCurrent;
 
             return {
-              value: option,
-              label: option,
+              value: id,
+              label: optionLabel,
               disabled,
-              display: count === null ? option : `${option} (${count})`,
+              display:
+                count === null ? optionLabel : `${optionLabel} (${count})`,
             };
           }),
         ];
 
         return (
           <Select
-            key={name}
-            name={name}
             items={items.map(({ value, label: itemLabel, disabled }) => ({
               value,
               label: itemLabel,
               disabled,
             }))}
-            value={chosen[name]}
+            key={name}
+            name={name}
             onValueChange={(next) => {
               setChosen((prev) => ({ ...prev, [name]: next ?? "" }));
             }}
+            value={chosen[name]}
           >
-            <SelectTrigger className="finder-trigger" aria-label={label}>
-              <Icon className="finder-icon" aria-hidden="true" />
+            <SelectTrigger aria-label={label} className="finder-trigger">
+              <Icon aria-hidden="true" className="finder-icon" />
               <span className="finder-text">
                 <span aria-hidden="true">{label}</span>
                 <SelectValue />
@@ -141,9 +165,9 @@ const TripFinderShell = ({
               <SelectGroup>
                 {items.map((item) => (
                   <SelectItem
-                    value={item.value}
-                    key={item.value}
                     disabled={item.disabled}
+                    key={item.value}
+                    value={item.value}
                   >
                     {item.display}
                   </SelectItem>
@@ -153,8 +177,8 @@ const TripFinderShell = ({
           </Select>
         );
       })}
-      <Button type="submit" className="cta finder-submit">
-        <Search size={20} />
+      <Button className="cta finder-submit" type="submit">
+        <Search aria-hidden="true" size={20} />
         {submitLabel}
       </Button>
     </Form>
@@ -172,34 +196,36 @@ export const CatalogueTripFinder = ({
   facets,
 }: {
   view: "highlights" | "list";
-  values: Record<FilterKey, string>;
+  values: FilterValues;
   search: string;
   facets: TripFacet[];
 }) => {
+  const t = useTranslations("Finder");
   const [hasQuery, setHasQuery] = useState(search.trim().length > 0);
 
   return (
     <TripFinderShell
       facets={facets}
-      initialValues={values}
       hasQuery={hasQuery}
+      initialValues={values}
       leading={
         <>
-          {view === "list" && <input type="hidden" name="view" value="list" />}
+          {view === "list" && <input name="view" type="hidden" value="list" />}
           <div className="query">
-            <label htmlFor="trip-name">Trip name</label>
+            <label htmlFor="trip-name">{t("tripNameLabel")}</label>
             <Input
-              id="trip-name"
-              name="q"
-              type="search"
               autoComplete="off"
-              spellCheck={false}
-              maxLength={70}
               defaultValue={search}
+              dir="auto"
+              id="trip-name"
+              maxLength={70}
+              name="q"
               onChange={(event) => {
                 setHasQuery(event.currentTarget.value.trim().length > 0);
               }}
-              placeholder="e.g. Everest, Mera"
+              placeholder={t("tripNamePlaceholder")}
+              spellCheck={false}
+              type="search"
             />
           </div>
         </>
