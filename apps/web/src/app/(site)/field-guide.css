@@ -883,8 +883,15 @@ textarea {
 .planner-photo {
   background: #d1d8d6;
 }
-.planner-panel button[data-hydrating="true"]:disabled {
-  opacity: 1;
+/* The planner renders disabled until hydration so the no-JS page falls back
+   to its mailto address. With scripting that state lasts a moment: draw it as
+   the enabled form so hydration does not flash. */
+@media (scripting: enabled) {
+  .planner-panel [data-hydrating="true"]:disabled,
+  .planner-panel fieldset[data-hydrating="true"] :disabled {
+    opacity: 1;
+    cursor: auto;
+  }
 }
 .review-enquiry h2 {
   scroll-margin-top: 2rem;

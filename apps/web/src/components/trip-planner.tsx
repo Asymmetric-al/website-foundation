@@ -476,6 +476,9 @@ const EnquiryShell = ({
   const localTemplates = useDraftTemplates();
   const hydrated = useHydrated();
   const isReady = ready && hydrated;
+  // Server HTML stays disabled for the no-JS fallback; CSS draws this brief
+  // pre-hydration state as the enabled form so it never flashes.
+  const hydrating = ready && !hydrated ? "true" : undefined;
   const [step, setStep] = useState<"build" | "review">("build");
 
   const [draftFormat, setDraftFormat] = useState<EnquiryFormatMode>(() =>
@@ -665,13 +668,13 @@ const EnquiryShell = ({
                 });
               }}
             >
-              <fieldset disabled={!ready}>
+              <fieldset data-hydrating={hydrating} disabled={!isReady}>
                 <FieldGroup>{children}</FieldGroup>
               </fieldset>
               <p>{t("nextStepNote")}</p>
               <Button
                 className="cta cta-accent"
-                data-hydrating={ready && !hydrated ? "true" : undefined}
+                data-hydrating={hydrating}
                 disabled={!isReady}
                 type="submit"
               >
