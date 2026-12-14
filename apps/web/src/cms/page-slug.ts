@@ -474,16 +474,16 @@ const isParamBagBlocked = (bag: AnonymousReadParamBag | null | undefined) => {
 
   const draftBlocked = isPrimitiveQueryValue(bag.draft)
     ? isDraftRequested(bag.draft)
-    : Array.isArray(bag.draft) &&
+    : !Array.isArray(bag.draft) ||
       bag.draft.some(
-        (item) => isPrimitiveQueryValue(item) && isDraftRequested(item)
+        (item) => !isPrimitiveQueryValue(item) || isDraftRequested(item)
       );
 
   const flattenBlocked = isPrimitiveQueryValue(bag.flattenLocales)
     ? isFlattenDisabled(bag.flattenLocales)
-    : Array.isArray(bag.flattenLocales) &&
+    : !Array.isArray(bag.flattenLocales) ||
       bag.flattenLocales.some(
-        (item) => isPrimitiveQueryValue(item) && isFlattenDisabled(item)
+        (item) => !isPrimitiveQueryValue(item) || isFlattenDisabled(item)
       );
 
   return (

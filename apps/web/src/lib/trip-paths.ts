@@ -1,6 +1,5 @@
 import { formatList } from "../i18n/format.ts";
 import type { SiteLocale } from "../i18n/locales.ts";
-import { durationIdForDays, englishDurationLabels } from "./canonical-ids.ts";
 import type { ActivityId, DurationId, RegionId } from "./canonical-ids.ts";
 import type { Trip } from "./trip-model.ts";
 
@@ -58,9 +57,6 @@ export const tripPath = (trip: { slug: string }) => `/trips/${trip.slug}`;
 export const photoPath = (image: string) => `/images/${image}.webp`;
 
 export const planPath = (trip: { slug: string }) => `/plan?trip=${trip.slug}`;
-
-export const tripDuration = (days: number) =>
-  englishDurationLabels[durationIdForDays(days)];
 
 const shortlistLabel = (names: string[]): string | undefined => {
   if (names.length === 0) {

@@ -207,19 +207,23 @@ const resolvePlanState = ({
   if (sharedSlugs.size > 0) {
     const selected = plannerTrips.filter(({ slug }) => sharedSlugs.has(slug));
 
-    const { initial, canonicalInitial, notes } = describeShortlist(selected, {
-      locale,
-      formatCompareNotes: (list) => t("shortlistCompareNotes", { list }),
-    });
+    if (selected.length > 0) {
+      const { initial, canonicalInitial, notes } = describeShortlist(selected, {
+        locale,
+        formatCompareNotes: (list) => t("shortlistCompareNotes", { list }),
+      });
 
-    return {
-      purposeKey: undefined,
-      useBrowserShortlist: false,
-      initial,
-      canonicalInitial,
-      notes,
-      draftKey: `shared:${[...sharedSlugs].toSorted().join(",")}`,
-    };
+      const matchedSlugs = selected.map(({ slug }) => slug).toSorted();
+
+      return {
+        purposeKey: undefined,
+        useBrowserShortlist: false,
+        initial,
+        canonicalInitial,
+        notes,
+        draftKey: `shared:${matchedSlugs.join(",")}`,
+      };
+    }
   }
 
   if (shortlistParam === "1") {

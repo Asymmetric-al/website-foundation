@@ -28,6 +28,7 @@ import { isSiteLocale, toLocalePath } from "@/i18n/locales";
 import type { SiteLocale } from "@/i18n/locales";
 import { Link } from "@/i18n/navigation";
 import { planningBriefPath } from "@/lib/i18n/alternates";
+import { computeRailScrollDelta } from "@/lib/i18n/direction";
 import { photoPath, planPath, tripPath } from "@/lib/trip-paths";
 import type { SavedTripSummary } from "@/lib/trip-paths";
 
@@ -49,17 +50,26 @@ export const SavedList = ({ catalog }: { catalog: SavedTripSummary[] }) => {
   >(null);
 
   const resetTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const mounted = useRef(true);
 
-  useEffect(
-    () => () => {
+  useEffect(() => {
+    mounted.current = true;
+
+    return () => {
+      mounted.current = false;
+
       if (resetTimer.current !== null) {
         clearTimeout(resetTimer.current);
+        resetTimer.current = null;
       }
-    },
-    []
-  );
+    };
+  }, []);
 
   const showTransientStatus = (status: "copied" | "failed" | "saved") => {
+    if (!mounted.current) {
+      return;
+    }
+
     if (resetTimer.current !== null) {
       clearTimeout(resetTimer.current);
     }
@@ -92,18 +102,22 @@ export const SavedList = ({ catalog }: { catalog: SavedTripSummary[] }) => {
   const viewingShared = sharedItems.length > 0;
   const items = viewingShared ? sharedItems : localItems;
 
-  const move = (direction: number) => {
+  const move = (direction: -1 | 1) => {
     const columns = rail.current?.querySelectorAll("li");
 
     if (!columns || columns.length < 2) {
       return;
     }
 
-    const step =
-      columns[1].getBoundingClientRect().left -
-      columns[0].getBoundingClientRect().left;
+    const delta = computeRailScrollDelta(
+      columns[0].getBoundingClientRect().left,
+      columns[1].getBoundingClientRect().left,
+      direction
+    );
 
-    rail.current?.scrollBy({ left: step * direction });
+    if (delta !== 0) {
+      rail.current?.scrollBy({ left: delta });
+    }
   };
 
   const focusNeighbour = (index: number) => {

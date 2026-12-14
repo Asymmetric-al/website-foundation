@@ -219,7 +219,7 @@ def install(packages):
                 destination, candidate = SKILLS / name, staging / name
                 if destination.exists() or destination.is_symlink():
                     verify_installed(package)
-                    backup = AGENTS / f"{staging.name}.{name}.previous"
+                    backup = staging / f"{name}.previous"
                     destination.rename(backup)
                     try:
                         candidate.rename(destination)
@@ -237,7 +237,7 @@ def main():
     parser.add_argument("command", choices=("list", "install", "verify"), nargs="?", default="list")
     parser.add_argument("selectors", metavar="skill-or-group", nargs="*")
     args = parser.parse_args()
-    if args.command != "list" and not args.selectors:
+    if args.command == "install" and not args.selectors:
         parser.error("Choose a skill or group shown by list")
     try:
         packages = select_packages(args.selectors)
@@ -249,7 +249,14 @@ def main():
         else:
             require_directory(AGENTS)
             require_directory(SKILLS)
-            for package in packages:
+            targets = packages if args.selectors else [
+                package
+                for package in packages
+                if (SKILLS / package["name"]).exists() or (SKILLS / package["name"]).is_symlink()
+            ]
+            if not targets:
+                raise ValueError("No manifest skills are currently installed under .agents/skills")
+            for package in targets:
                 if verify_installed(package) != package["revision"]:
                     raise ValueError(f"Installed skill differs from manifest: {package['name']}")
                 print(f"Verified {package['name']} @ {package['revision']}")

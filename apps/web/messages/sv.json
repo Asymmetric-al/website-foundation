@@ -72,7 +72,9 @@
     "close": "Stäng",
     "previousSlide": "Föregående bild",
     "nextSlide": "Nästa bild",
-    "expandImage": "Förstora bild för {title}"
+    "expandImage": "Förstora bild för {title}",
+    "carouselRoleDescription": "karusell",
+    "slideRoleDescription": "bild"
   },
   "Navigation": {
     "homeAria": "Frontier Treks startsida",
@@ -120,7 +122,8 @@
     "loadError": "Det gick inte att ladda snabbsöklistan just nu. Bläddra bland alla resor eller skicka din idé direkt.",
     "empty": "Inga träffar. Prova ett kortare sökord eller berätta vad du har i tankarna.",
     "planCustom": "Planera en skräddarsydd resa",
-    "browseAll": "Bläddra bland alla resor"
+    "browseAll": "Bläddra bland alla resor",
+    "resultsAnnouncement": "{count, plural, one {# resultat} other {# resultat}}"
   },
   "SavedToast": {
     "dismiss": "Stäng avisering",
@@ -131,9 +134,9 @@
     "removedMessage": "Tog bort {name}",
     "savedButton": "Sparad",
     "saveButton": "Spara",
-    "savedAria": "Sparad: {name}",
     "saveAria": "Spara {name}",
-    "clearedMessage": "{count, plural, one {Rensade # sparad resa} other {Rensade # sparade resor}}"
+    "clearedMessage": "{count, plural, one {Rensade # sparad resa} other {Rensade # sparade resor}}",
+    "regionAria": "Aviseringar för sparade resor"
   },
   "Layout": {
     "siteDescription": "Guidade vandringar, toppbestigningar och expeditioner i Himalaya – planerade direkt med vårt team i Boudha, Katmandu.",

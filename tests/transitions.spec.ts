@@ -134,14 +134,28 @@ test("the finder, navigation and gallery work without the transition API", async
 test("a newer destination wins during a slow navigation", async ({ page }) => {
   const hold = Promise.withResolvers<undefined>();
   const requestStarted = Promise.withResolvers<undefined>();
-  await page.route("**/trips/poon-hill**", async (route) => {
-    requestStarted.resolve(undefined);
-    await hold.promise;
-    await route.continue();
-  });
+  const inFlight: Promise<void>[] = [];
 
   try {
     const card = await openIndex(page);
+
+    await page.route("**/trips/poon-hill**", async (route) => {
+      if (route.request().headers()["next-router-prefetch"] !== undefined) {
+        await route.continue();
+
+        return;
+      }
+
+      requestStarted.resolve(undefined);
+
+      const pending = (async () => {
+        await hold.promise;
+        await route.continue();
+      })();
+
+      inFlight.push(pending);
+      await pending;
+    });
 
     await page.emulateMedia({ reducedMotion: "no-preference" });
     await recordMotion(page);
@@ -156,6 +170,8 @@ test("a newer destination wins during a slow navigation", async ({ page }) => {
       .toEqual(["moving:::view-transition-group(trip-annapurna-base-camp)"]);
   } finally {
     hold.resolve(undefined);
+    await Promise.allSettled(inFlight);
+    await page.unroute("**/trips/poon-hill**");
   }
 
   await expect(
@@ -515,10 +531,10 @@ test("hero brand anchor stays stationary while destinations scroll, wrap, and al
   await expect(brandHeading).toBeVisible();
 });
 
-test("hero spotlight suppresses transitions under reduced motion and keyboard input", async ({
+test("hero spotlight suppresses transitions under keyboard input and reduced motion", async ({
   page,
 }) => {
-  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.emulateMedia({ reducedMotion: "no-preference" });
   await page.goto("/");
 
   const next = page.getByRole("button", { name: "Next trip" });
@@ -528,11 +544,24 @@ test("hero spotlight suppresses transitions under reduced motion and keyboard in
     page.getByRole("heading", { level: 2, name: "Annapurna Base Camp" })
   ).toBeVisible();
 
-  const duration = await page
+  const keyboardDuration = await page
     .locator('.hero-spotlight-item[data-state="active"]')
     .evaluate((el) => getComputedStyle(el).transitionDuration);
 
-  expect(duration).toBe("0s");
+  expect(keyboardDuration).toBe("0s");
+
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await next.click();
+
+  await expect(
+    page.getByRole("heading", { level: 2, name: "Mera Peak" })
+  ).toBeVisible();
+
+  const reducedDuration = await page
+    .locator('.hero-spotlight-item[data-state="active"]')
+    .evaluate((el) => getComputedStyle(el).transitionDuration);
+
+  expect(reducedDuration).toBe("0s");
 });
 
 for (const { label, regionUrl, homePattern } of [

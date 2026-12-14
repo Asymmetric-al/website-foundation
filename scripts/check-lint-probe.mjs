@@ -1,17 +1,21 @@
 import { spawnSync } from "node:child_process";
 import { randomUUID } from "node:crypto";
 import { unlinkSync, writeFileSync } from "node:fs";
+import path from "node:path";
 
-const probe = `apps/web/src/ultracite-probe-${randomUUID()}.ts`;
+const repoRoot = path.resolve(import.meta.dirname, "..");
+const probeRelative = `apps/web/src/ultracite-probe-${randomUUID()}.ts`;
+const probePath = path.join(repoRoot, probeRelative);
 
 writeFileSync(
-  probe,
+  probePath,
   "export function probe(value:unknown):unknown { debugger; return value; }\n",
   { flag: "wx" }
 );
 
 try {
-  const result = spawnSync("bun", ["run", "check", probe], {
+  const result = spawnSync("bun", ["run", "check", probeRelative], {
+    cwd: repoRoot,
     encoding: "utf-8",
   });
 
@@ -19,7 +23,7 @@ try {
     throw result.error;
   }
 
-  const output = result.stdout + result.stderr;
+  const output = `${result.stdout ?? ""}${result.stderr ?? ""}`;
 
   if (
     result.status === 0 ||
@@ -34,5 +38,5 @@ try {
 
   process.stdout.write(output);
 } finally {
-  unlinkSync(probe);
+  unlinkSync(probePath);
 }

@@ -19,13 +19,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     return [];
   }
 
-  let cmsRows: Awaited<ReturnType<typeof listPublicPagesByLocale>> = [];
-
-  try {
-    cmsRows = await listPublicPagesByLocale();
-  } catch (error: unknown) {
-    console.error("Failed to list localized CMS pages for sitemap:", error);
-  }
+  const cmsRows = await listPublicPagesByLocale();
 
   const staticPaths = [
     "/",

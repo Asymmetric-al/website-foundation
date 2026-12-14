@@ -72,7 +72,9 @@
     "close": "Sulje",
     "previousSlide": "Edellinen kuva",
     "nextSlide": "Seuraava kuva",
-    "expandImage": "Suurenna kuva: {title}"
+    "expandImage": "Suurenna kuva: {title}",
+    "carouselRoleDescription": "karuselli",
+    "slideRoleDescription": "dia"
   },
   "Navigation": {
     "homeAria": "Frontier Treks etusivu",
@@ -120,7 +122,8 @@
     "loadError": "Pikahaun lataaminen ei onnistunut juuri nyt. Selaa kaikkia matkoja tai lähetä ideasi suoraan.",
     "empty": "Ei osumia. Kokeile lyhyempää hakusanaa tai kerro meille, millainen matka sinulla on mielessä.",
     "planCustom": "Suunnittele oma matka",
-    "browseAll": "Selaa kaikkia matkoja"
+    "browseAll": "Selaa kaikkia matkoja",
+    "resultsAnnouncement": "{count, plural, one {# tulos} other {# tulosta}}"
   },
   "SavedToast": {
     "dismiss": "Sulje ilmoitus",
@@ -131,9 +134,9 @@
     "removedMessage": "Poistettiin {name}",
     "savedButton": "Tallennettu",
     "saveButton": "Tallenna",
-    "savedAria": "Tallennettu: {name}",
     "saveAria": "Tallenna: {name}",
-    "clearedMessage": "{count, plural, one {Tyhjennettiin # tallennettu matka} other {Tyhjennettiin # tallennettua matkaa}}"
+    "clearedMessage": "{count, plural, one {Tyhjennettiin # tallennettu matka} other {Tyhjennettiin # tallennettua matkaa}}",
+    "regionAria": "Tallennettujen matkojen ilmoitukset"
   },
   "Layout": {
     "siteDescription": "Opastettuja vaelluksia, huippukiipeilyjä ja Himalajan retkikuntia suunniteltuna suoraan Boudhan tiimimme kanssa Katmandussa.",

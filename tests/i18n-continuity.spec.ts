@@ -117,6 +117,7 @@ test("quick search fetches per-locale indexes and resolves canonical EBC links i
 
 test("LocaleSwitcher works on CMS pages without producing broken 404 targets", async ({
   page,
+  request,
 }) => {
   await page.goto("/pages/about");
   await page.locator('[data-locale-switcher="header"]').click();
@@ -130,7 +131,19 @@ test("LocaleSwitcher works on CMS pages without producing broken 404 targets", a
     .getByRole("link", { name: "Deutsch" })
     .getAttribute("href");
 
-  expect(germanHref === "/de/pages/about" || germanHref === "/de").toBe(true);
+  expect(germanHref).toBe("/de/pages/about");
+
+  const hrefs = await links.evaluateAll((anchors) =>
+    anchors.map((anchor) => anchor.getAttribute("href") ?? "")
+  );
+
+  await Promise.all(
+    hrefs.map(async (href) => {
+      expect(href).toMatch(/\/pages\/about$/u);
+      const response = await request.get(href);
+      expect(response.status(), href).toBe(200);
+    })
+  );
 });
 
 test("soft navigation from an English-only CMS page resets LocaleSwitcher availability on all-locale routes", async ({

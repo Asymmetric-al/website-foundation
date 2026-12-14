@@ -1,9 +1,12 @@
 import assert from "node:assert/strict";
+import path from "node:path";
 
 import { chromium } from "@playwright/test";
 
 import { getLocalizedCollateral } from "../apps/web/src/i18n/catalog.ts";
 import { getLocaleConfig, siteLocales } from "../apps/web/src/i18n/locales.ts";
+
+const repoRoot = path.resolve(import.meta.dirname, "..");
 
 /**
  * Count explicit PDF page objects emitted by Chromium (`pdf()`).
@@ -89,15 +92,21 @@ try {
     const config = getLocaleConfig(locale);
     const overlay = await getLocalizedCollateral(locale);
 
-    const sharePath =
-      locale === "en"
-        ? "apps/web/public/frontier-share.png"
-        : `apps/web/public/frontier-share-${locale}.png`;
+    const sharePath = path.join(
+      repoRoot,
+      "apps",
+      "web",
+      "public",
+      locale === "en" ? "frontier-share.png" : `frontier-share-${locale}.png`
+    );
 
-    const pdfPath =
-      locale === "en"
-        ? "apps/web/public/planning-brief.pdf"
-        : `apps/web/public/planning-brief-${locale}.pdf`;
+    const pdfPath = path.join(
+      repoRoot,
+      "apps",
+      "web",
+      "public",
+      locale === "en" ? "planning-brief.pdf" : `planning-brief-${locale}.pdf`
+    );
 
     await renderArtwork(
       "share.html",
@@ -114,7 +123,7 @@ try {
 
     if (locale === "en") {
       await page.locator("#trip").screenshot({
-        path: "collateral/everest-base-camp.jpg",
+        path: path.join(repoRoot, "collateral", "everest-base-camp.jpg"),
         quality: 94,
       });
     }

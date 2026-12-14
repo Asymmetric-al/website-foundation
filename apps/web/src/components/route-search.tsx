@@ -13,6 +13,7 @@ import { ArrowUpRight, Search } from "lucide-react";
 import { useLocale, useTranslations } from "next-intl";
 import Image from "next/image";
 import { useEffect, useState } from "react";
+import type { ComponentProps } from "react";
 
 import {
   Dialog,
@@ -27,6 +28,8 @@ import { createLocaleSearchCache } from "@/lib/search-cache";
 import type { SearchGroup } from "@/lib/search-index";
 import { matchSearchItem } from "@/lib/search-matcher";
 
+const isString = (value: unknown): value is string => typeof value === "string";
+
 const isSearchEntry = (value: unknown): value is SearchGroup["items"][number] =>
   typeof value === "object" &&
   value !== null &&
@@ -39,7 +42,8 @@ const isSearchEntry = (value: unknown): value is SearchGroup["items"][number] =>
   "image" in value &&
   typeof value.image === "string" &&
   "aliases" in value &&
-  Array.isArray(value.aliases);
+  Array.isArray(value.aliases) &&
+  value.aliases.every(isString);
 
 const isSearchGroup = (value: unknown): value is SearchGroup =>
   typeof value === "object" &&
@@ -102,34 +106,10 @@ export const RouteSearch = () => {
 
   const loadFailed = failedLocale === locale && groups === null;
 
-  const warmIndex = async (targetLocale: SiteLocale) => {
-    const cached = searchIndexCache.getCached(targetLocale);
-
-    if (cached !== null) {
-      setLoaded({ locale: targetLocale, groups: cached });
-      setFailedLocale(null);
-
-      return;
-    }
-
-    try {
-      const data = await searchIndexCache.load(targetLocale);
-
-      if (data === null) {
-        return;
-      }
-
-      setLoaded({ locale: targetLocale, groups: data });
-      setFailedLocale(null);
-    } catch {
-      setFailedLocale(targetLocale);
-    }
-  };
-
   useEffect(() => {
     let cancelled = false;
 
-    if (open) {
+    if (open && searchIndexCache.getCached(locale) === null) {
       const syncForLocale = async () => {
         try {
           const data = await searchIndexCache.load(locale);
@@ -155,9 +135,34 @@ export const RouteSearch = () => {
     };
   }, [locale, open]);
 
-  const triggerWarm = () => {
-    void warmIndex(locale);
+  const warmCache = () => {
+    void searchIndexCache.load(locale).catch(() => {
+      // Opening the dialog surfaces any load error via the active effect.
+    });
   };
+
+  const announceResults: NonNullable<
+    ComponentProps<typeof Command>["announcement"]
+  > = (change) => {
+    if (change.type !== "results") {
+      return null;
+    }
+
+    if (change.loading) {
+      return t("loading");
+    }
+
+    return change.count > 0
+      ? t("resultsAnnouncement", { count: change.count })
+      : t("empty");
+  };
+
+  const trimmedQuery = query.trim();
+
+  const customPlanHref =
+    trimmedQuery === ""
+      ? "/plan?purpose=custom"
+      : `/plan?purpose=custom&idea=${encodeURIComponent(trimmedQuery)}`;
 
   const close = () => {
     setOpen(false);
@@ -168,7 +173,6 @@ export const RouteSearch = () => {
       onOpenChange={(next) => {
         if (next) {
           setQuery("");
-          triggerWarm();
         }
 
         setOpen(next);
@@ -179,14 +183,19 @@ export const RouteSearch = () => {
         aria-label={t("triggerAria")}
         className="icon-link"
         data-route-search=""
-        onFocus={triggerWarm}
-        onPointerEnter={triggerWarm}
+        onFocus={warmCache}
+        onPointerEnter={warmCache}
       >
         <Search aria-hidden size={21} />
       </DialogTrigger>
       <DialogContent className="route-search">
         <DialogTitle>{t("dialogTitle")}</DialogTitle>
-        <Command filter={commandFilter} onQueryChange={setQuery} query={query}>
+        <Command
+          announcement={announceResults}
+          filter={commandFilter}
+          onQueryChange={setQuery}
+          query={query}
+        >
           <label className="route-input" htmlFor="search-frontier">
             <Search aria-hidden size={20} />
             <CommandInput
@@ -204,11 +213,7 @@ export const RouteSearch = () => {
           {loadFailed && (
             <div className="route-empty">
               <p>{t("loadError")}</p>
-              <Link
-                className="text-link"
-                href={`/plan?purpose=custom&idea=${encodeURIComponent(query.trim())}`}
-                onClick={close}
-              >
+              <Link className="text-link" href={customPlanHref} onClick={close}>
                 {t("planCustom")}{" "}
                 <ArrowUpRight aria-hidden="true" data-mirror="" size={18} />
               </Link>
@@ -220,7 +225,7 @@ export const RouteSearch = () => {
                 <p>{t("empty")}</p>
                 <Link
                   className="text-link"
-                  href={`/plan?purpose=custom&idea=${encodeURIComponent(query.trim())}`}
+                  href={customPlanHref}
                   onClick={close}
                 >
                   {t("planCustom")}{" "}

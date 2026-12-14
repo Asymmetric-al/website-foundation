@@ -72,7 +72,9 @@
     "close": "Fechar",
     "previousSlide": "Slide anterior",
     "nextSlide": "Próximo slide",
-    "expandImage": "Ampliar imagem de {title}"
+    "expandImage": "Ampliar imagem de {title}",
+    "carouselRoleDescription": "carrossel",
+    "slideRoleDescription": "diapositivo"
   },
   "Navigation": {
     "homeAria": "Página inicial da Frontier Treks",
@@ -120,7 +122,8 @@
     "loadError": "Não foi possível carregar a lista de busca rápida agora. Explore todos os roteiros ou envie sua ideia diretamente.",
     "empty": "Nenhum resultado encontrado. Tente um termo mais curto ou conte para nós o que você tem em mente.",
     "planCustom": "Planejar viagem sob medida",
-    "browseAll": "Explorar todos os roteiros"
+    "browseAll": "Explorar todos os roteiros",
+    "resultsAnnouncement": "{count, plural, one {# resultado} other {# resultados}}"
   },
   "SavedToast": {
     "dismiss": "Dispensar notificação",
@@ -131,9 +134,9 @@
     "removedMessage": "{name} removido",
     "savedButton": "Salvo",
     "saveButton": "Salvar",
-    "savedAria": "{name} salvo",
     "saveAria": "Salvar {name}",
-    "clearedMessage": "{count, plural, one {# roteiro salvo removido} other {# roteiros salvos removidos}}"
+    "clearedMessage": "{count, plural, one {# roteiro salvo removido} other {# roteiros salvos removidos}}",
+    "regionAria": "Notificações de viagens salvas"
   },
   "Layout": {
     "siteDescription": "Trekkings guiados, escaladas de picos e expedições no Himalaia planejados diretamente com nossa equipe em Boudha, Katmandu.",

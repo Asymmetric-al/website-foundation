@@ -2,10 +2,6 @@ import type { ReactNode } from "react";
 
 import { splitIsolatedLtrTokens } from "@/lib/i18n/ltr-tokens";
 
-export type { IsolatedLtrTokenSegment } from "@/lib/i18n/ltr-tokens";
-
-export { splitIsolatedLtrTokens } from "@/lib/i18n/ltr-tokens";
-
 const isNoWrapLtrToken = (token: string): boolean =>
   token.startsWith("USD") || token === "Pvt. Ltd.";
 

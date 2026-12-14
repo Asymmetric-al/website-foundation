@@ -1,5 +1,8 @@
 const allowedProtocols = new Set(["https:", "http:", "mailto:", "tel:"]);
 
+// oxlint-disable-next-line no-control-regex
+const asciiControlCharPattern = /[\u0000-\u001F\u007F]/u;
+
 const isString = (value: unknown): value is string => typeof value === "string";
 
 // Payload's beforeValidate hook receives unvalidated input from the editor API.
@@ -14,7 +17,7 @@ export const isSafeLinkUrl = (value: unknown): value is string => {
 
   const trimmed = value.trim();
 
-  if (trimmed === "") {
+  if (trimmed === "" || asciiControlCharPattern.test(trimmed)) {
     return false;
   }
 

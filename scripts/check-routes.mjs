@@ -22,6 +22,8 @@ import { trips, tripPath } from "../apps/web/src/lib/trips.ts";
 const origin = new URL(process.argv[2] ?? "http://127.0.0.1:3100");
 const canonical = process.argv.at(3);
 
+assert.equal(origin.protocol, "http:");
+
 assert.equal(origin.hostname, "127.0.0.1");
 
 const htmlTagPattern = /<html\b(?<attrs>[^>]*)>/iu;
@@ -359,7 +361,11 @@ const verifyPublicRoutes = async (allRoutes) => {
     const indexed = canonical !== undefined;
     assert.equal(meta.robots.includes("noindex"), !indexed, `${path} robots`);
 
-    const expectedOgImage = `${canonical ?? origin.origin}${socialShareImagePath(locale)}`;
+    const expectedOgImage = new URL(
+      socialShareImagePath(locale),
+      canonical ?? origin.origin
+    ).href;
+
     assert.equal(meta.ogImage, expectedOgImage, `${path} og:image`);
     assert.equal(meta.ogLocale, config.ogLocale, `${path} og:locale`);
 
@@ -472,26 +478,25 @@ const verifyLegacyRedirectsAndNotFound = async () => {
     );
   });
 
-  await runBatched(
-    [
-      "/trips/missing",
-      "/regions/missing",
-      "/discover/missing",
-      "/preview/about",
-      "/pages/missing",
-      "/xx/trips",
-      "/de/trips/missing",
-      "/ar/pages/missing",
-    ],
-    8,
-    async (missingPath) => {
-      const response = await fetch(new URL(missingPath, origin), {
-        redirect: "manual",
-      });
+  const missingPaths = [
+    "/trips/missing",
+    "/regions/missing",
+    "/discover/missing",
+    "/preview/about",
+    "/pages/missing",
+    "/xx/trips",
+    "/de/trips/missing",
+    "/ar/pages/missing",
+    ...(canonical === undefined ? [] : ["/pages/foundation", "/sample"]),
+  ];
 
-      assert.equal(response.status, 404, missingPath);
-    }
-  );
+  await runBatched(missingPaths, 8, async (missingPath) => {
+    const response = await fetch(new URL(missingPath, origin), {
+      redirect: "manual",
+    });
+
+    assert.equal(response.status, 404, missingPath);
+  });
 };
 
 const verifyNoJsBrowserTier = async () => {

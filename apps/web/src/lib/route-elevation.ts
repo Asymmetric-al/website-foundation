@@ -27,27 +27,6 @@ export interface RouteElevationSummary {
   value: string;
 }
 
-export const routeElevation = (
-  { elevation }: { elevation: TripElevation },
-  options?: RouteElevationOptions
-): RouteElevationSummary => {
-  const locale = options?.locale ?? "en";
-  const exactTemplate = options?.exactTemplate ?? defaultExactTemplate;
-  const aboutTemplate = options?.aboutTemplate ?? defaultAboutTemplate;
-
-  return {
-    label: options?.kindLabel ?? elevation.kind,
-    value: formatElevationValue({
-      feature: elevation.feature,
-      metres: elevation.metres,
-      approximate: elevation.approximate === true,
-      locale,
-      exactTemplate,
-      aboutTemplate,
-    }),
-  };
-};
-
 export const routeElevationParts = (
   { elevation }: { elevation: TripElevation },
   options?: RouteElevationOptions
@@ -66,6 +45,22 @@ export const routeElevationParts = (
     label: options?.kindLabel ?? elevation.kind,
     feature: elevation.feature,
     height,
-    value: `${elevation.feature} · ${height}`,
+    value: formatElevationValue({
+      feature: elevation.feature,
+      metres: elevation.metres,
+      approximate: elevation.approximate === true,
+      locale,
+      exactTemplate,
+      aboutTemplate,
+    }),
   };
+};
+
+export const routeElevation = (
+  trip: { elevation: TripElevation },
+  options?: RouteElevationOptions
+): RouteElevationSummary => {
+  const { label, value } = routeElevationParts(trip, options);
+
+  return { label, value };
 };

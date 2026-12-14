@@ -4,6 +4,8 @@ const scenarios = [
   {
     locale: "en",
     path: "/",
+    expectedClass: "font-script-latin",
+    minFontFiles: 1,
     maxFontFiles: 2,
     maxFontBytes: 120_000,
     forbiddenFontPattern: /latin_ext|onest|lora|noto/iu,
@@ -12,6 +14,8 @@ const scenarios = [
   {
     locale: "de",
     path: "/de",
+    expectedClass: "font-script-latin-ext",
+    minFontFiles: 1,
     maxFontFiles: 4,
     maxFontBytes: 200_000,
     forbiddenFontPattern: /onest|lora|noto/iu,
@@ -20,6 +24,8 @@ const scenarios = [
   {
     locale: "zh",
     path: "/zh",
+    expectedClass: "font-script-zh",
+    minFontFiles: 0,
     maxFontFiles: 0,
     maxFontBytes: 0,
     forbiddenFontPattern: /.+/u,
@@ -28,6 +34,8 @@ const scenarios = [
   {
     locale: "ru",
     path: "/ru",
+    expectedClass: "font-script-cyrillic",
+    minFontFiles: 1,
     maxFontFiles: 4,
     maxFontBytes: 220_000,
     forbiddenFontPattern: /dm_sans|newsreader|noto/iu,
@@ -36,7 +44,9 @@ const scenarios = [
   {
     locale: "ar",
     path: "/ar",
-    maxFontFiles: 4,
+    expectedClass: "font-script-arabic",
+    minFontFiles: 1,
+    maxFontFiles: 3,
     maxFontBytes: 310_000,
     forbiddenFontPattern: /onest|lora|newsreader/iu,
     requiredFontPattern: /noto/iu,
@@ -44,7 +54,7 @@ const scenarios = [
 ] as const;
 
 for (const scenario of scenarios) {
-  test(`visitor on ${scenario.locale} only downloads fonts and assets for that locale`, async ({
+  test(`visitor on ${scenario.locale} only downloads self-hosted fonts and assets for that locale`, async ({
     browser,
     isMobile,
     baseURL,
@@ -55,17 +65,31 @@ for (const scenario of scenarios) {
     const page = await context.newPage();
     const fontResponses: { url: string; bytes: number }[] = [];
     const searchIndexResponses: string[] = [];
+    const errors: string[] = [];
+    const pendingReads: Promise<void>[] = [];
 
-    page.on("response", async (response) => {
+    page.on("response", (response) => {
       const url = response.url();
 
       if (url.includes(".woff2")) {
-        const body = await response.body().catch(() => Buffer.alloc(0));
-        fontResponses.push({ url, bytes: body.length });
+        pendingReads.push(
+          (async () => {
+            const body = await response.body();
+            fontResponses.push({ url, bytes: body.length });
+          })()
+        );
       }
 
       if (url.includes("/search-index")) {
         searchIndexResponses.push(url);
+      }
+    });
+    page.on("pageerror", (error) => {
+      errors.push(error.message);
+    });
+    page.on("console", (message) => {
+      if (message.type() === "error") {
+        errors.push(message.text());
       }
     });
 
@@ -75,11 +99,26 @@ for (const scenario of scenarios) {
       });
 
       expect(response?.status(), scenario.path).toBe(200);
+      await page.evaluate(async () => {
+        await document.fonts.ready;
+      });
+      await Promise.all(pendingReads);
+
+      const htmlClass = await page.evaluate(
+        () => document.documentElement.className
+      );
+
+      expect(htmlClass, scenario.path).toContain(scenario.expectedClass);
 
       const totalFontBytes = fontResponses.reduce(
         (sum, entry) => sum + entry.bytes,
         0
       );
+
+      expect(
+        fontResponses.length,
+        `${scenario.locale} downloaded fonts: ${fontResponses.map((item) => item.url).join(", ")}`
+      ).toBeGreaterThanOrEqual(scenario.minFontFiles);
 
       expect(
         fontResponses.length,
@@ -91,7 +130,10 @@ for (const scenario of scenarios) {
         `${scenario.locale} total font bytes`
       ).toBeLessThanOrEqual(scenario.maxFontBytes);
 
+      const pageOrigin = new URL(page.url()).origin;
+
       for (const entry of fontResponses) {
+        expect(new URL(entry.url).origin, scenario.locale).toBe(pageOrigin);
         expect(entry.url, `${scenario.locale} forbidden font`).not.toMatch(
           scenario.forbiddenFontPattern
         );
@@ -109,6 +151,7 @@ for (const scenario of scenarios) {
       // Visiting the page without opening quick search should not eagerly fetch
       // any search index, and never another locale's search index.
       expect(searchIndexResponses, scenario.locale).toEqual([]);
+      expect(errors, scenario.locale).toEqual([]);
     } finally {
       await context.close();
     }

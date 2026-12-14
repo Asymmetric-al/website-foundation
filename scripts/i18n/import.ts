@@ -24,23 +24,46 @@ import {
 const args = process.argv.slice(2);
 let localeArg: SiteLocale | null = null;
 let inPath: string | null = null;
-const force = args.includes("--force");
+let force = false;
 
 for (let index = 0; index < args.length; index += 1) {
-  if (args[index] === "--locale") {
+  const arg = args[index];
+
+  if (arg === "--force") {
+    force = true;
+  } else if (arg === "--locale") {
     const candidate = args[index + 1];
 
-    if (candidate !== undefined && isSiteLocale(candidate)) {
-      localeArg = candidate;
-      index += 1;
+    if (
+      candidate === undefined ||
+      !isSiteLocale(candidate) ||
+      candidate === "en"
+    ) {
+      process.stderr.write(
+        `Invalid --locale "${candidate ?? ""}". Pass a non-English site locale.\n`
+      );
+      process.exit(1);
     }
-  } else if (args[index] === "--in") {
-    inPath = args[index + 1] ?? null;
+
+    localeArg = candidate;
     index += 1;
+  } else if (arg === "--in") {
+    const candidate = args[index + 1];
+
+    if (candidate === undefined || candidate.startsWith("--")) {
+      process.stderr.write("Flag --in requires a file path.\n");
+      process.exit(1);
+    }
+
+    inPath = candidate;
+    index += 1;
+  } else {
+    process.stderr.write(`Unknown argument "${arg ?? ""}".\n`);
+    process.exit(1);
   }
 }
 
-if (localeArg === null || localeArg === "en" || inPath === null) {
+if (localeArg === null || inPath === null) {
   process.stderr.write(
     "Usage: node scripts/i18n/import.ts --locale <non-en-locale> --in <bundle.json> [--force]\n"
   );
@@ -48,6 +71,16 @@ if (localeArg === null || localeArg === "en" || inPath === null) {
 }
 
 const rawPayload = readJsonObject(path.resolve(inPath));
+
+if (
+  rawPayload.locale !== undefined &&
+  (!isStringNode(rawPayload.locale) || rawPayload.locale !== localeArg)
+) {
+  process.stderr.write(
+    `Import aborted: bundle locale ${JSON.stringify(rawPayload.locale)} does not match --locale "${localeArg}".\n`
+  );
+  process.exit(1);
+}
 
 const payloadMessages: TranslationObject = isPlainTranslationObject(
   rawPayload.messages
@@ -84,96 +117,71 @@ const currentBundle = loadLocaleBundle(localeArg);
 let updated = 0;
 let skippedLocked = 0;
 const staleRejected: string[] = [];
+const unknownEntries: string[] = [];
 
 const nextMessages: TranslationObject = { ...currentBundle.messages };
 const nextContent: TranslationObject = { ...currentBundle.content };
 
-for (const [namespace, value] of Object.entries(payloadMessages)) {
-  const entryKey = `messages:${namespace}`;
-  const currentEnHash = enHashes.get(entryKey);
+const applyPayloadEntries = (
+  prefix: "content" | "messages",
+  payloadEntries: TranslationObject,
+  target: TranslationObject
+): void => {
+  for (const [key, value] of Object.entries(payloadEntries)) {
+    const entryKey = `${prefix}:${key}`;
+    const currentEnHash = enHashes.get(entryKey);
 
-  if (currentEnHash === undefined) {
-    continue;
+    if (currentEnHash === undefined) {
+      unknownEntries.push(entryKey);
+      continue;
+    }
+
+    const decision = planTranslationImport({
+      manifest,
+      entryKey,
+      locale: localeArg,
+      currentEnHash,
+      batchEnHash: readBatchEnHash(entryKey),
+      force,
+    });
+
+    if (decision.action === "skip-locked") {
+      skippedLocked += 1;
+      continue;
+    }
+
+    if (decision.action === "skip-stale-source") {
+      staleRejected.push(entryKey);
+      continue;
+    }
+
+    target[key] = value;
+
+    const entry = manifest.entries[entryKey] ?? {
+      enHash: currentEnHash,
+      locales: {},
+    };
+
+    entry.enHash = currentEnHash;
+    entry.locales[localeArg] = {
+      syncedEnHash: decision.nextSyncedEnHash,
+      reviewStatus: decision.nextReviewStatus,
+      lock: decision.nextLock,
+    };
+    manifest.entries[entryKey] = entry;
+    updated += 1;
   }
+};
 
-  const decision = planTranslationImport({
-    manifest,
-    entryKey,
-    locale: localeArg,
-    currentEnHash,
-    batchEnHash: readBatchEnHash(entryKey),
-    force,
-  });
+applyPayloadEntries("messages", payloadMessages, nextMessages);
 
-  if (decision.action === "skip-locked") {
-    skippedLocked += 1;
-    continue;
-  }
+applyPayloadEntries("content", payloadContent, nextContent);
 
-  if (decision.action === "skip-stale-source") {
-    staleRejected.push(entryKey);
-    continue;
-  }
-
-  nextMessages[namespace] = value;
-
-  const entry = manifest.entries[entryKey] ?? {
-    enHash: currentEnHash,
-    locales: {},
-  };
-
-  entry.enHash = currentEnHash;
-  entry.locales[localeArg] = {
-    syncedEnHash: decision.nextSyncedEnHash,
-    reviewStatus: decision.nextReviewStatus,
-    lock: decision.nextLock,
-  };
-  manifest.entries[entryKey] = entry;
-  updated += 1;
-}
-
-for (const [domain, value] of Object.entries(payloadContent)) {
-  const entryKey = `content:${domain}`;
-  const currentEnHash = enHashes.get(entryKey);
-
-  if (currentEnHash === undefined) {
-    continue;
-  }
-
-  const decision = planTranslationImport({
-    manifest,
-    entryKey,
-    locale: localeArg,
-    currentEnHash,
-    batchEnHash: readBatchEnHash(entryKey),
-    force,
-  });
-
-  if (decision.action === "skip-locked") {
-    skippedLocked += 1;
-    continue;
-  }
-
-  if (decision.action === "skip-stale-source") {
-    staleRejected.push(entryKey);
-    continue;
-  }
-
-  nextContent[domain] = value;
-
-  const entry = manifest.entries[entryKey] ?? {
-    enHash: currentEnHash,
-    locales: {},
-  };
-
-  entry.enHash = currentEnHash;
-  entry.locales[localeArg] = {
-    syncedEnHash: decision.nextSyncedEnHash,
-    reviewStatus: decision.nextReviewStatus,
-    lock: decision.nextLock,
-  };
-  manifest.entries[entryKey] = entry;
-  updated += 1;
+if (unknownEntries.length > 0) {
+  process.stderr.write(
+    `Import aborted: unknown entry key(s) in bundle (${unknownEntries.join(", ")}).\n`
+  );
+  process.exit(1);
 }
 
 if (staleRejected.length > 0) {

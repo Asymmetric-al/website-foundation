@@ -12,8 +12,6 @@ import {
   isPageSlug,
 } from "./page-slug";
 
-export { computeCmsEnglishHash } from "./page-slug";
-
 export interface PublishedCmsPageEntry {
   slug: string;
   locale: SiteLocale;
@@ -279,25 +277,4 @@ export const listPublishedCmsSlugsForLocale = async (
         : []
     )
   );
-};
-
-export const listPublicPages = async (): Promise<
-  Pick<Page, "isFixture" | "slug">[]
-> => {
-  const payload = await getPayload({ config });
-
-  const { docs } = await payload.find({
-    collection: "pages",
-    depth: 0,
-    draft: false,
-    fallbackLocale: false,
-    locale: defaultLocale,
-    overrideAccess: false,
-    pagination: false,
-    select: { isFixture: true, slug: true },
-    sort: "slug",
-    where: { _status: { equals: "published" }, isFixture: { equals: false } },
-  });
-
-  return docs;
 };

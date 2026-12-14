@@ -74,21 +74,23 @@ export const normalizeSearchText = (value: string): string => {
 export const expandSearchAliases = (normalizedQuery: string): string[] => {
   const variants = new Set<string>([normalizedQuery]);
 
-  if (ebcWordPattern.test(normalizedQuery)) {
-    variants.add(
-      normalizedQuery.replaceAll(ebcWordPattern, "everest base camp")
-    );
+  const expandedEbc = normalizedQuery.replaceAll(
+    ebcWordPattern,
+    "everest base camp"
+  );
+
+  if (expandedEbc !== normalizedQuery) {
+    variants.add(expandedEbc);
   }
 
-  ebcWordPattern.lastIndex = 0;
+  const expandedAbc = normalizedQuery.replaceAll(
+    abcWordPattern,
+    "annapurna base camp"
+  );
 
-  if (abcWordPattern.test(normalizedQuery)) {
-    variants.add(
-      normalizedQuery.replaceAll(abcWordPattern, "annapurna base camp")
-    );
+  if (expandedAbc !== normalizedQuery) {
+    variants.add(expandedAbc);
   }
-
-  abcWordPattern.lastIndex = 0;
 
   return [...variants];
 };

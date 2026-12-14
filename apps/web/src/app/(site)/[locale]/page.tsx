@@ -30,8 +30,6 @@ import { regionAnchor, regionPath } from "@/lib/region-constants";
 import { photoPath } from "@/lib/trip-paths";
 import { tripFacets } from "@/lib/trips";
 
-const totalTripCount = 54;
-
 const heroFeatureSlugs = [
   "everest-base-camp",
   "annapurna-base-camp",
@@ -159,7 +157,7 @@ export default async function HomePage({ params }: HomeProps) {
           locale={rawLocale}
           messages={pickMessages(messages, homeClientNamespaces)}
         >
-          <TripHero slides={features} />
+          <TripHero slides={features} tripCount={localizedTrips.length} />
           <div className="site-width finder-home">
             <HomeTripFinder facets={tripFacets} />
           </div>
@@ -189,7 +187,7 @@ export default async function HomePage({ params }: HomeProps) {
               href="/trips"
               transitionTypes={["nav-forward"]}
             >
-              {t("viewAllTrips", { count: totalTripCount })}{" "}
+              {t("viewAllTrips", { count: localizedTrips.length })}{" "}
               <ArrowRight aria-hidden="true" data-mirror="" size={18} />
             </Link>
           </div>

@@ -697,6 +697,46 @@ const verifyLiveCmsFreshness = async (
   assert.equal(isCmsTranslationStale(enBefore), false);
   assert.equal(isCmsTranslationStale(deBefore), false);
 
+  // Saving an unpublished English draft must NOT mutate the live published englishSourceHash
+  // or poison a subsequent non-English publish.
+  await payload.update({
+    collection: "pages",
+    id: aboutId,
+    locale: "en",
+    draft: true,
+    overrideAccess: true,
+    publishAllLocales: false,
+    data: {
+      summary: `${enBefore.summary} Unpublished draft edit.`,
+      _status: "draft",
+    },
+  });
+
+  await payload.update({
+    collection: "pages",
+    id: aboutId,
+    locale: "de",
+    draft: false,
+    overrideAccess: true,
+    publishAllLocales: false,
+    data: {
+      title: `${initialDeTitle} 2`,
+      _status: "published",
+    },
+  });
+
+  const enAfterDraft = await getPublicPage("about", "en");
+  const deAfterDraft = await getPublicPage("about", "de");
+
+  assert.ok(enAfterDraft !== null && deAfterDraft !== null);
+  assert.equal(
+    enAfterDraft.englishSourceHash,
+    enBefore.englishSourceHash,
+    "An unpublished English draft must not overwrite the live published englishSourceHash."
+  );
+  assert.equal(isCmsTranslationStale(enAfterDraft), false);
+  assert.equal(isCmsTranslationStale(deAfterDraft), false);
+
   // Update English about -> englishSourceHash changes -> German immediately becomes stale.
   await payload.update({
     collection: "pages",
@@ -823,22 +863,24 @@ const runIsolatedWorker = async (): Promise<void> => {
   const { getPayload } = await import("payload");
   const configMod = await import("../payload.config");
 
-  await verifyMigrationPreservation(dbPath);
-  await verifySeedAndRtl();
-  const aboutId = await verifyDraftUnpublishAndRestHardening();
-  const { refreshedDeTitle } = await verifyLiveCmsFreshness(aboutId);
+  try {
+    await verifyMigrationPreservation(dbPath);
+    await verifySeedAndRtl();
+    const aboutId = await verifyDraftUnpublishAndRestHardening();
+    const { refreshedDeTitle } = await verifyLiveCmsFreshness(aboutId);
 
-  // Run hot VACUUM INTO backup while Payload's connection is live.
-  const backupPath = createHotBackup(dbPath, tempDir);
+    // Run hot VACUUM INTO backup while Payload's connection is live.
+    const backupPath = createHotBackup(dbPath, tempDir);
 
-  writeFileSync(
-    path.join(tempDir, "restore-check.json"),
-    JSON.stringify({ backupPath, refreshedDeTitle }),
-    "utf-8"
-  );
-
-  const payload = await getPayload({ config: configMod.default });
-  await payload.destroy();
+    writeFileSync(
+      path.join(tempDir, "restore-check.json"),
+      JSON.stringify({ backupPath, refreshedDeTitle }),
+      "utf-8"
+    );
+  } finally {
+    const payload = await getPayload({ config: configMod.default });
+    await payload.destroy();
+  }
 };
 
 const assertImage = (html: string, key: string, alt: string) => {
@@ -889,6 +931,140 @@ const verifyAnonymousRestHardeningHttp = async (
   for (const probe of hardenedProbes) {
     assert.equal(probe.status, 403);
   }
+};
+
+const verifyUnsafeLinkRejection = async (
+  requestFn: (routePath: string, options?: RequestOptions) => Promise<Response>,
+  cookie: string
+): Promise<void> => {
+  const unsafeLinkBody = {
+    root: {
+      type: "root",
+      direction: "ltr",
+      format: "",
+      indent: 0,
+      version: 1,
+      children: [
+        {
+          type: "paragraph",
+          direction: "ltr",
+          format: "",
+          indent: 0,
+          textFormat: 0,
+          textStyle: "",
+          version: 1,
+          children: [
+            {
+              type: "link",
+              direction: "ltr",
+              format: "",
+              indent: 0,
+              version: 3,
+              fields: {
+                linkType: "custom",
+                newTab: false,
+                url: ["javascript", "alert(1)"].join(":"),
+              },
+              children: [
+                {
+                  detail: 0,
+                  format: 0,
+                  mode: "normal",
+                  style: "",
+                  text: "Unsafe link",
+                  type: "text",
+                  version: 1,
+                },
+              ],
+            },
+          ],
+        },
+      ],
+    },
+  };
+
+  const unsafeLinkPage = await requestFn("/api/pages", {
+    cookie,
+    body: JSON.stringify({
+      _status: "published",
+      body: unsafeLinkBody,
+      isFixture: true,
+      slug: `unsafe-link-${randomUUID()}`,
+      summary: "Unsafe link rejection probe",
+      title: "Unsafe link rejection probe",
+    }),
+    method: "POST",
+  });
+
+  assert.equal(
+    unsafeLinkPage.status,
+    400,
+    "The editor must reject unsafe executable link schemes."
+  );
+};
+
+const verifyIndexableDeploymentHttp = async ({
+  apiPath,
+  canonicalOrigin,
+  cookie,
+  publicPath,
+  publishedHTML,
+  publishedPage,
+  publishedTitle,
+  requestFn,
+}: {
+  apiPath: string;
+  canonicalOrigin: string;
+  cookie: string;
+  publicPath: string;
+  publishedHTML: string;
+  publishedPage: Response;
+  publishedTitle: string;
+  requestFn: (routePath: string, options?: RequestOptions) => Promise<Response>;
+}): Promise<void> => {
+  const canonical = new URL(publicPath, canonicalOrigin).href;
+  assert.equal(publishedPage.headers.get("X-Robots-Tag"), null);
+  assert.match(
+    publishedPage.headers.get("Strict-Transport-Security") ?? "",
+    /max-age=\d+/iu,
+    "Indexable HTTPS deployment must send Strict-Transport-Security."
+  );
+  assert.ok(publishedHTML.includes(`rel="canonical" href="${canonical}"`));
+
+  const fixturePage = await requestFn("/pages/foundation");
+  assert.equal(
+    fixturePage.status,
+    404,
+    "Indexable deployment must hide the foundation fixture page."
+  );
+
+  const csrfBlocked = await requestFn(apiPath, {
+    cookie,
+    origin: "https://evil.example",
+    body: JSON.stringify({ _status: "published", title: "CSRF probe" }),
+    method: "PATCH",
+  });
+
+  assert.equal(
+    csrfBlocked.status,
+    403,
+    "Cross-origin authenticated write must be rejected with HTTP 403."
+  );
+
+  const jsonLd =
+    /<script type="application\/ld\+json">(?<schema>[^<]+)<\/script>/u.exec(
+      publishedHTML
+    )?.groups?.schema;
+
+  assert.ok(jsonLd !== undefined);
+  assert.deepEqual(JSON.parse(jsonLd), {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    inLanguage: "en",
+    url: canonical,
+    name: publishedTitle,
+    description: "Local workflow proof",
+  });
 };
 
 const runHttpVerification = async (): Promise<void> => {
@@ -1038,6 +1214,8 @@ const runHttpVerification = async (): Promise<void> => {
     "The editor must reject invalid slugs."
   );
 
+  await verifyUnsafeLinkRejection(request, cookie);
+
   const createDraft = async (
     pageSlug: string,
     title: string,
@@ -1167,23 +1345,15 @@ const runHttpVerification = async (): Promise<void> => {
     assert.equal(unpublishedDe.status, 404);
 
     if (CMS_VERIFY_CANONICAL_ORIGIN !== undefined) {
-      const canonical = new URL(publicPath, CMS_VERIFY_CANONICAL_ORIGIN).href;
-      assert.equal(publishedPage.headers.get("X-Robots-Tag"), null);
-      assert.ok(publishedHTML.includes(`rel="canonical" href="${canonical}"`));
-
-      const jsonLd =
-        /<script type="application\/ld\+json">(?<schema>[^<]+)<\/script>/u.exec(
-          publishedHTML
-        )?.groups?.schema;
-
-      assert.ok(jsonLd !== undefined);
-      assert.deepEqual(JSON.parse(jsonLd), {
-        "@context": "https://schema.org",
-        "@type": "WebPage",
-        inLanguage: "en",
-        url: canonical,
-        name: publishedTitle,
-        description: "Local workflow proof",
+      await verifyIndexableDeploymentHttp({
+        apiPath,
+        canonicalOrigin: CMS_VERIFY_CANONICAL_ORIGIN,
+        cookie,
+        publicPath,
+        publishedHTML,
+        publishedPage,
+        publishedTitle,
+        requestFn: request,
       });
     }
 

@@ -496,6 +496,27 @@ await test("cms-backup CLI supports the documented create subcommand and --help,
 
     assert.match(createOut, /Backup created:/u);
     assert.ok(verifyBackupChecksum(backupPath).sha256.length === 64);
+
+    // Unknown flags (such as passing --out instead of --target to restore) must fail
+    // instead of silently overwriting the default live database.
+    assert.throws(() => {
+      execFileSync(
+        process.execPath,
+        [
+          scriptPath,
+          "restore",
+          "--in",
+          backupPath,
+          "--out",
+          path.join(tempDir, "other.sqlite"),
+        ],
+        {
+          encoding: "utf-8",
+          env: { ...process.env, PAYLOAD_DATABASE_URL: `file://${dbPath}` },
+          stdio: "pipe",
+        }
+      );
+    }, /Unexpected argument "--out"/u);
   } finally {
     rmSync(tempDir, { recursive: true, force: true });
   }

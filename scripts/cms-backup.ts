@@ -91,7 +91,10 @@ export const backupDatabase = ({
   const checksumStagingPath = `${checksumPath}.tmp.${process.pid}.${randomUUID()}`;
 
   try {
-    const sourceDb = new DatabaseSync(resolvedSource, { readOnly: true });
+    const sourceDb = new DatabaseSync(resolvedSource, {
+      readOnly: true,
+      timeout: 5000,
+    });
 
     try {
       sourceDb.exec(`VACUUM INTO '${escapeSqlStringLiteral(stagingPath)}'`);
@@ -184,11 +187,11 @@ export const restoreDatabase = ({
 
     assertSqliteIntegrity(stagingPath);
 
-    // Clear stale WAL/SHM sidecars so SQLite never replays old frames onto the restored DB.
+    renameSync(stagingPath, resolvedTarget);
+
+    // Clear stale WAL/SHM sidecars only after the target replacement succeeds.
     rmSync(`${resolvedTarget}-wal`, { force: true });
     rmSync(`${resolvedTarget}-shm`, { force: true });
-
-    renameSync(stagingPath, resolvedTarget);
 
     return {
       targetPath: resolvedTarget,
@@ -201,6 +204,8 @@ export const restoreDatabase = ({
   }
 };
 
+const repoRoot = path.resolve(import.meta.dirname, "..");
+
 const resolveDefaultDatabasePath = (): string => {
   const override = process.env.PAYLOAD_DATABASE_URL?.trim();
 
@@ -208,33 +213,47 @@ const resolveDefaultDatabasePath = (): string => {
     return fileURLToPath(override);
   }
 
-  return path.resolve(process.cwd(), "apps", "web", ".data", "payload.sqlite");
+  return path.resolve(repoRoot, "apps", "web", ".data", "payload.sqlite");
 };
 
 const formatBackupTimestamp = (): string =>
   new Date().toISOString().replaceAll(/[:.]/gu, "-");
 
-const parseFlagValue = (
+const parseFlags = (
   args: readonly string[],
-  flag: string
-): string | null => {
-  const index = args.indexOf(flag);
+  allowedFlags: ReadonlySet<string>
+): Map<string, string> => {
+  const parsed = new Map<string, string>();
 
-  if (index === -1) {
-    return null;
+  for (let index = 0; index < args.length; index += 1) {
+    const arg = args[index];
+
+    if (arg === undefined || !allowedFlags.has(arg)) {
+      throw new Error(`Unexpected argument "${arg ?? ""}".\n${cliUsage}`);
+    }
+
+    if (parsed.has(arg)) {
+      throw new Error(`Flag ${arg} was provided more than once.`);
+    }
+
+    const next = args[index + 1];
+
+    if (next === undefined || next.startsWith("--")) {
+      throw new Error(`Flag ${arg} requires a value.`);
+    }
+
+    parsed.set(arg, next);
+    index += 1;
   }
 
-  const next = args[index + 1];
-
-  if (next === undefined || next.startsWith("--")) {
-    throw new Error(`Flag ${flag} requires a value.`);
-  }
-
-  return next;
+  return parsed;
 };
 
 const cliUsage =
   "Usage: node scripts/cms-backup.ts <create|backup [--source path] [--out path] | restore --in path [--target dbPath]>";
+
+const backupFlags = new Set(["--source", "--out"]);
+const restoreFlags = new Set(["--in", "--target"]);
 
 const runCli = (): void => {
   const [command, ...rest] = process.argv.slice(2);
@@ -246,8 +265,8 @@ const runCli = (): void => {
   }
 
   if (command === "create" || command === "backup") {
-    const sourcePath =
-      parseFlagValue(rest, "--source") ?? resolveDefaultDatabasePath();
+    const flags = parseFlags(rest, backupFlags);
+    const sourcePath = flags.get("--source") ?? resolveDefaultDatabasePath();
 
     const defaultOut = path.resolve(
       path.dirname(sourcePath),
@@ -255,7 +274,7 @@ const runCli = (): void => {
       `payload-${formatBackupTimestamp()}.sqlite`
     );
 
-    const outPath = parseFlagValue(rest, "--out") ?? defaultOut;
+    const outPath = flags.get("--out") ?? defaultOut;
     const result = backupDatabase({ sourcePath, outPath });
 
     process.stdout.write(
@@ -266,17 +285,16 @@ const runCli = (): void => {
   }
 
   if (command === "restore") {
-    const backupPath = parseFlagValue(rest, "--in");
+    const flags = parseFlags(rest, restoreFlags);
+    const backupPath = flags.get("--in");
 
-    if (backupPath === null) {
+    if (backupPath === undefined) {
       throw new Error(
         "Usage: node scripts/cms-backup.ts restore --in <backupPath> [--target <dbPath>]"
       );
     }
 
-    const targetPath =
-      parseFlagValue(rest, "--target") ?? resolveDefaultDatabasePath();
-
+    const targetPath = flags.get("--target") ?? resolveDefaultDatabasePath();
     const result = restoreDatabase({ backupPath, targetPath });
 
     process.stdout.write(

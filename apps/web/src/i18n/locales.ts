@@ -173,7 +173,8 @@ const splitPathSuffix = (path: string): PathParts => {
 
 export const stripLocalePrefix = (inputPath: string): StrippedLocalePath => {
   const { pathname } = splitPathSuffix(inputPath);
-  const normalized = pathname.startsWith("/") ? pathname : `/${pathname}`;
+  const prefixed = pathname.startsWith("/") ? pathname : `/${pathname}`;
+  const normalized = prefixed.replace(/^\/+/u, "/");
   const [, firstSegment, ...restSegments] = normalized.split("/");
 
   if (isSiteLocale(firstSegment)) {

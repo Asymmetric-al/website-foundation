@@ -19,7 +19,7 @@ Every indexable public route below is served unprefixed for English and under `/
 | `/pages/[slug]` (+ `/{locale}/pages/[slug]`) | Published About and travel guide articles | Self-canonical HTTPS URL, localized `og:image`/`og:image:alt`, and `hreflang` restricted strictly to published locales for that slug |
 | `/preview/[slug]` (+ `/{locale}/preview/[slug]`) | Signed-in editor reviews a saved locale draft | Authenticated, `noindex`, absent from sitemap; anonymous request returns `404` |
 | `/admin`, `/api` | Editor interface and content API | `noindex`. Payload enforces access and blocks cross-locale anonymous probes. |
-| `/en` & `/en/...` | Redundant English prefix | Permanent redirect (`307`/`308`) to unprefixed English URL, stripping internal `_rsc` |
+| `/en` & `/en/...` | Redundant English prefix | Temporary redirect (`307`) to unprefixed English URL, stripping internal `_rsc` |
 | `/robots.txt`, `/sitemap.xml` | Crawler discovery | Preview allows crawlers to see `noindex` with an empty sitemap. Production emits 858 URLs with `xhtml:link` alternates matching HTML `hreflang`. |
 
 ## Multilingual SEO & indexing rules

@@ -15,14 +15,23 @@ const Carousel = ({
   align = "start",
   className,
   ...props
-}: React.ComponentProps<typeof CarouselPrimitive.Carousel>) => (
-  <CarouselPrimitive.Carousel
-    orientation={orientation}
-    align={align}
-    className={cn("group/carousel relative", className)}
-    {...props}
-  />
-);
+}: React.ComponentProps<typeof CarouselPrimitive.Carousel>) => {
+  const t = useTranslations();
+
+  const roleDescription = t.has("Common.carouselRoleDescription")
+    ? t("Common.carouselRoleDescription")
+    : undefined;
+
+  return (
+    <CarouselPrimitive.Carousel
+      aria-roledescription={roleDescription}
+      orientation={orientation}
+      align={align}
+      className={cn("group/carousel relative", className)}
+      {...props}
+    />
+  );
+};
 
 const CarouselContent = ({
   className,
@@ -39,12 +48,21 @@ const CarouselContent = ({
 const CarouselItem = ({
   className,
   ...props
-}: React.ComponentProps<typeof CarouselPrimitive.CarouselItem>) => (
-  <CarouselPrimitive.CarouselItem
-    className={cn("min-w-0 shrink-0 grow-0 basis-full", className)}
-    {...props}
-  />
-);
+}: React.ComponentProps<typeof CarouselPrimitive.CarouselItem>) => {
+  const t = useTranslations();
+
+  const roleDescription = t.has("Common.slideRoleDescription")
+    ? t("Common.slideRoleDescription")
+    : undefined;
+
+  return (
+    <CarouselPrimitive.CarouselItem
+      aria-roledescription={roleDescription}
+      className={cn("min-w-0 shrink-0 grow-0 basis-full", className)}
+      {...props}
+    />
+  );
+};
 
 const CarouselPrevious = ({
   className,

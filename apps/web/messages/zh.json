@@ -72,7 +72,9 @@
     "close": "关闭",
     "previousSlide": "上一张",
     "nextSlide": "下一张",
-    "expandImage": "放大查看 {title} 的图片"
+    "expandImage": "放大查看 {title} 的图片",
+    "carouselRoleDescription": "轮播",
+    "slideRoleDescription": "幻灯片"
   },
   "Navigation": {
     "homeAria": "Frontier Treks 首页",
@@ -120,7 +122,8 @@
     "loadError": "暂时无法加载快捷搜索列表。您可以浏览全部行程，或直接发送您的想法。",
     "empty": "未找到匹配结果。请尝试更简短的关键词，或直接告诉我们您的出行想法。",
     "planCustom": "规划定制行程",
-    "browseAll": "浏览全部行程"
+    "browseAll": "浏览全部行程",
+    "resultsAnnouncement": "{count, plural, other {# 个结果}}"
   },
   "SavedToast": {
     "dismiss": "关闭提示",
@@ -131,9 +134,9 @@
     "removedMessage": "已移除 {name}",
     "savedButton": "已收藏",
     "saveButton": "收藏",
-    "savedAria": "已收藏 {name}",
     "saveAria": "收藏 {name}",
-    "clearedMessage": "{count, plural, other {已清空 # 条收藏行程}}"
+    "clearedMessage": "{count, plural, other {已清空 # 条收藏行程}}",
+    "regionAria": "已收藏行程通知"
   },
   "Layout": {
     "siteDescription": "由我们位于加德满都博达哈的团队直接为您规划带队徒步、雪山攀登与喜马拉雅高海拔探险。",

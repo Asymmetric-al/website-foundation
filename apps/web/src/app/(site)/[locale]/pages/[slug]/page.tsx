@@ -1,6 +1,5 @@
 import type { Metadata, ResolvingMetadata } from "next";
 import { notFound } from "next/navigation";
-import { cache } from "react";
 
 import { getPagePublishedLocales, getPublicPage } from "@/cms/pages";
 import { PageArticle } from "@/components/page-article";
@@ -9,7 +8,6 @@ import { getLocalizedCollateral } from "@/i18n/catalog";
 import { getLocaleConfig, isSiteLocale } from "@/i18n/locales";
 import type { SiteLocale } from "@/i18n/locales";
 import { getCanonicalPageUrl, getPageMetadata } from "@/lib/page-metadata";
-import { canIndexSite } from "@/lib/site";
 
 export const dynamic = "force-dynamic";
 
@@ -17,15 +15,15 @@ interface PublishedPageProps {
   params: Promise<{ locale: string; slug: string }>;
 }
 
-const readPage = cache(async (slug: string, locale: SiteLocale) => {
+const readPage = async (slug: string, locale: SiteLocale) => {
   const page = await getPublicPage(slug, locale);
 
-  if (!page || (page.isFixture && canIndexSite())) {
+  if (!page) {
     notFound();
   }
 
   return page;
-});
+};
 
 export const generateMetadata = async (
   { params }: PublishedPageProps,
