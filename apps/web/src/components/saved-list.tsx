@@ -108,9 +108,11 @@ const observeRailBounds = (
   };
 };
 
+// itemCount re-runs the measurement when trips are added or removed (for
+// example from another tab) without changing the rail's own box size.
 const useRailBounds = (
   rail: RefObject<HTMLDivElement | null>,
-  enabled: boolean
+  itemCount: number
 ): RailBounds => {
   const [railBounds, setRailBounds] = useState<RailBounds>({
     canPrev: false,
@@ -118,12 +120,12 @@ const useRailBounds = (
   });
 
   useEffect(() => {
-    const scroller = enabled ? rail.current : null;
+    const scroller = itemCount > 2 ? rail.current : null;
 
     return scroller === null
       ? undefined
       : observeRailBounds(scroller, setRailBounds);
-  }, [enabled, rail]);
+  }, [itemCount, rail]);
 
   return railBounds;
 };
@@ -223,7 +225,7 @@ export const SavedList = ({
     };
   }, []);
 
-  const railBounds = useRailBounds(rail, visibleCount > 2);
+  const railBounds = useRailBounds(rail, visibleCount);
 
   const showTransientStatus = (status: "copied" | "failed" | "saved") => {
     if (!mounted.current) {

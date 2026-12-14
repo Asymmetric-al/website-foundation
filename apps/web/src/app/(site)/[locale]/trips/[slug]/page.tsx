@@ -199,11 +199,7 @@ export default async function TripPage({ params }: TripProps) {
                 src={photoPath(trip.image)}
                 {...photoBlurProps(trip.image)}
               />
-              <LandscapeViewer
-                sizes="(max-width: 960px) 92vw, 50vw"
-                src={photoPath(trip.image)}
-                title={trip.name}
-              />
+              <LandscapeViewer src={photoPath(trip.image)} title={trip.name} />
             </div>
           </SharedLandscape>
         </div>

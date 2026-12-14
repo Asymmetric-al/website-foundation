@@ -2032,6 +2032,11 @@ body:has(.hero) .wordmark:focus-visible,
     transform: scale(0.97);
   }
 }
+/* Header controls invert between hero and interior routes instantly, like
+   .header-cta: keep only the press scale, never a colour fade. */
+.site-header :is(.icon-link, .locale-switcher-trigger) {
+  transition: transform 130ms var(--quick-out);
+}
 .directory nav,
 .directory-heading {
   display: flex;

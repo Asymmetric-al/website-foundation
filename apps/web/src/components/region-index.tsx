@@ -351,7 +351,13 @@ class RegionShelfController {
   };
 
   private readonly handlePointerMove = (event: PointerEvent) => {
-    if (event.pointerType === "touch" || !this.desktopQuery.matches) {
+    // A keyboard-focused region keeps the shelf until a pointer press moves
+    // focus, so Enter always opens the region that is visibly expanded.
+    if (
+      event.pointerType === "touch" ||
+      !this.desktopQuery.matches ||
+      this.shelf.querySelector(":focus-visible") !== null
+    ) {
       return;
     }
 

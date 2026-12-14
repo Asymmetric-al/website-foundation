@@ -332,7 +332,12 @@ class TeamAccordionController {
   };
 
   private readonly handlePointerMove = (event: PointerEvent) => {
-    if (event.pointerType === "touch" || !this.desktopQuery.matches) {
+    // Keyboard focus keeps the selected portrait until a pointer press.
+    if (
+      event.pointerType === "touch" ||
+      !this.desktopQuery.matches ||
+      this.row.querySelector(":focus-visible") !== null
+    ) {
       return;
     }
 

@@ -148,7 +148,6 @@ export default async function StoryPage({ params }: StoryProps) {
                 {...photoBlurProps(story.image)}
               />
               <LandscapeViewer
-                sizes="(max-width:800px) 96vw, 47vw"
                 src={photoPath(story.image)}
                 title={story.title}
               />

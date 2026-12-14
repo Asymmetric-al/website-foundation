@@ -462,6 +462,50 @@ test("region shelf ignores panel gaps and prevents spine/caption collision durin
     .toBe(true);
 });
 
+test("a keyboard-focused region keeps the shelf while the pointer moves", async ({
+  page,
+  isMobile,
+}) => {
+  test.skip(isMobile, "Desktop region shelf interaction check.");
+  await page.emulateMedia({ reducedMotion: "no-preference" });
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto("/#regions");
+
+  const shelf = page.locator(".region-shelf");
+  const everest = page.locator("#region-everest");
+  const annapurna = page.locator("#region-annapurna");
+
+  await shelf.scrollIntoViewIfNeeded();
+  await expect(shelf).toHaveAttribute("data-shelf-ready", "true");
+
+  await everest.focus();
+  await page.keyboard.press("Tab");
+  await expect(annapurna).toBeFocused();
+  await expect(annapurna).toHaveAttribute("data-shelf-state", "active");
+
+  const box = await shelf.boundingBox();
+
+  expect(box).not.toBeNull();
+
+  if (box === null) {
+    return;
+  }
+
+  // Sweep across the collapsed strips after Annapurna: the keyboard choice
+  // must stay expanded so Enter opens the region the visitor can see.
+  const midY = box.y + box.height / 2;
+
+  await page.mouse.move(box.x + (box.width * 4.5) / 7, midY);
+  await page.mouse.move(box.x + (box.width * 6.5) / 7, midY, { steps: 8 });
+  await page.waitForTimeout(200);
+
+  await expect(annapurna).toBeFocused();
+  await expect(annapurna).toHaveAttribute("data-shelf-state", "active");
+  await expect(
+    shelf.locator(':scope > a[data-shelf-state="active"]')
+  ).toHaveCount(1);
+});
+
 test("All regions returns to the guide just read, including one beyond the first screen", async ({
   page,
 }) => {

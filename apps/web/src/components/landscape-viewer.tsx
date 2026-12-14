@@ -13,11 +13,9 @@ import { imagePathBlurProps } from "@/lib/image-placeholders";
 export const LandscapeViewer = ({
   title,
   src,
-  sizes = "(max-width: 960px) 92vw, 50vw",
 }: {
   title: string;
   src: string;
-  sizes?: string;
 }) => {
   const t = useTranslations("Common");
 
@@ -35,7 +33,7 @@ export const LandscapeViewer = ({
           <Image
             alt=""
             fill
-            sizes={sizes}
+            sizes="min(94vw, 74rem)"
             src={src}
             {...imagePathBlurProps(src)}
           />

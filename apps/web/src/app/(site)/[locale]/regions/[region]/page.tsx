@@ -152,11 +152,7 @@ export default async function RegionPage({ params }: RegionProps) {
                 </p>
               </div>
             </RegionCaption>
-            <LandscapeViewer
-              sizes="(max-width: 1150px) 90vw, min(86vw, 1296px)"
-              src={photoPath(note.image)}
-              title={note.name}
-            />
+            <LandscapeViewer src={photoPath(note.image)} title={note.name} />
           </div>
         </SharedLandscape>
         <div className="region-letter">
