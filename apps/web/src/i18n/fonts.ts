@@ -5,7 +5,7 @@ import type { SiteLocale } from "./locales";
 const dmSans = localFont({
   src: "../../node_modules/@fontsource-variable/dm-sans/files/dm-sans-latin-wght-normal.woff2",
   weight: "100 1000",
-  display: "swap",
+  display: "optional",
   preload: false,
   variable: "--font-dm-sans",
   declarations: [
@@ -20,7 +20,7 @@ const dmSans = localFont({
 const dmSansExt = localFont({
   src: "../../node_modules/@fontsource-variable/dm-sans/files/dm-sans-latin-ext-wght-normal.woff2",
   weight: "100 1000",
-  display: "swap",
+  display: "optional",
   preload: false,
   adjustFontFallback: false,
   variable: "--font-dm-sans-ext",
@@ -37,7 +37,7 @@ const newsreader = localFont({
   src: "../../node_modules/@fontsource-variable/newsreader/files/newsreader-latin-wght-italic.woff2",
   weight: "200 800",
   style: "italic",
-  display: "swap",
+  display: "optional",
   preload: false,
   adjustFontFallback: "Times New Roman",
   variable: "--font-newsreader",
@@ -54,7 +54,7 @@ const newsreaderExt = localFont({
   src: "../../node_modules/@fontsource-variable/newsreader/files/newsreader-latin-ext-wght-italic.woff2",
   weight: "200 800",
   style: "italic",
-  display: "swap",
+  display: "optional",
   preload: false,
   adjustFontFallback: false,
   variable: "--font-newsreader-ext",
@@ -70,7 +70,7 @@ const newsreaderExt = localFont({
 const onestCyrillic = localFont({
   src: "../../node_modules/@fontsource-variable/onest/files/onest-cyrillic-wght-normal.woff2",
   weight: "100 900",
-  display: "swap",
+  display: "optional",
   preload: false,
   adjustFontFallback: false,
   variable: "--font-onest-cyr",
@@ -85,7 +85,7 @@ const onestCyrillic = localFont({
 const onestLatin = localFont({
   src: "../../node_modules/@fontsource-variable/onest/files/onest-latin-wght-normal.woff2",
   weight: "100 900",
-  display: "swap",
+  display: "optional",
   preload: false,
   variable: "--font-onest-lat",
   declarations: [
@@ -101,7 +101,7 @@ const loraCyrillic = localFont({
   src: "../../node_modules/@fontsource-variable/lora/files/lora-cyrillic-wght-italic.woff2",
   weight: "400 700",
   style: "italic",
-  display: "swap",
+  display: "optional",
   preload: false,
   adjustFontFallback: false,
   variable: "--font-lora-cyr",
@@ -117,7 +117,7 @@ const loraLatin = localFont({
   src: "../../node_modules/@fontsource-variable/lora/files/lora-latin-wght-italic.woff2",
   weight: "400 700",
   style: "italic",
-  display: "swap",
+  display: "optional",
   preload: false,
   adjustFontFallback: "Times New Roman",
   variable: "--font-lora-lat",
@@ -133,7 +133,7 @@ const loraLatin = localFont({
 const notoSansArabic = localFont({
   src: "../../node_modules/@fontsource-variable/noto-sans-arabic/files/noto-sans-arabic-arabic-wght-normal.woff2",
   weight: "100 900",
-  display: "swap",
+  display: "optional",
   preload: false,
   adjustFontFallback: false,
   variable: "--font-noto-sans-ar",
@@ -149,7 +149,7 @@ const notoSansArabic = localFont({
 const notoNaskhArabic = localFont({
   src: "../../node_modules/@fontsource-variable/noto-naskh-arabic/files/noto-naskh-arabic-arabic-wght-normal.woff2",
   weight: "400 700",
-  display: "swap",
+  display: "optional",
   preload: false,
   adjustFontFallback: false,
   variable: "--font-noto-naskh-ar",

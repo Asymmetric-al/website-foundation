@@ -13,6 +13,7 @@ import { useLocale, useTranslations } from "next-intl";
 import Image from "next/image";
 import { useSearchParams } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
+import type { RefObject } from "react";
 
 import { SharedLandscape } from "@/components/page-turn";
 import { RouteFacts } from "@/components/route-facts";
@@ -29,13 +30,158 @@ import type { SiteLocale } from "@/i18n/locales";
 import { Link } from "@/i18n/navigation";
 import { planningBriefPath } from "@/lib/i18n/alternates";
 import { computeRailScrollDelta } from "@/lib/i18n/direction";
+import { photoBlurProps } from "@/lib/image-placeholders";
 import { photoPath, planPath, tripPath } from "@/lib/trip-paths";
 import type { SavedTripSummary } from "@/lib/trip-paths";
+
+const emptySharedSlugs: readonly string[] = [];
+
+const resolveSharedSlugs = (
+  queryTripParams: string[],
+  initialSharedSlugs: readonly string[]
+): Set<string> => {
+  const rawShared =
+    queryTripParams.length > 0 ? queryTripParams : initialSharedSlugs;
+
+  return new Set(
+    rawShared
+      .flatMap((value) => value.split(","))
+      .map((slug) => slug.trim())
+      .filter(Boolean)
+  );
+};
+
+const StableButtonLabel = ({
+  active,
+  first,
+  second,
+}: {
+  active: string;
+  first: string;
+  second: string;
+}) => (
+  <span className="stable-label">
+    <span>{active}</span>
+    <span aria-hidden="true" className="stable-label-sizer">
+      {first}
+    </span>
+    <span aria-hidden="true" className="stable-label-sizer">
+      {second}
+    </span>
+  </span>
+);
+
+interface RailBounds {
+  canPrev: boolean;
+  canNext: boolean;
+}
+
+// Tracks whether a horizontal rail can scroll further in either inline
+// direction. scrollLeft is negative in RTL, so the offset is compared by size.
+const observeRailBounds = (
+  scroller: HTMLElement,
+  onChange: (update: (current: RailBounds) => RailBounds) => void
+) => {
+  const syncBounds = () => {
+    const maxScroll = Math.max(0, scroller.scrollWidth - scroller.clientWidth);
+    const offset = Math.abs(scroller.scrollLeft);
+    const canPrev = offset > 2;
+    const canNext = maxScroll > 2 && offset < maxScroll - 2;
+
+    onChange((current) =>
+      current.canPrev === canPrev && current.canNext === canNext
+        ? current
+        : { canPrev, canNext }
+    );
+  };
+
+  syncBounds();
+  scroller.addEventListener("scroll", syncBounds, { passive: true });
+
+  const observer = new ResizeObserver(syncBounds);
+
+  observer.observe(scroller);
+
+  return () => {
+    scroller.removeEventListener("scroll", syncBounds);
+    observer.disconnect();
+  };
+};
+
+const useRailBounds = (
+  rail: RefObject<HTMLDivElement | null>,
+  enabled: boolean
+): RailBounds => {
+  const [railBounds, setRailBounds] = useState<RailBounds>({
+    canPrev: false,
+    canNext: true,
+  });
+
+  useEffect(() => {
+    const scroller = enabled ? rail.current : null;
+
+    return scroller === null
+      ? undefined
+      : observeRailBounds(scroller, setRailBounds);
+  }, [enabled, rail]);
+
+  return railBounds;
+};
+
+const shareStatusMessageKeys = {
+  copied: "statusCopied",
+  failed: "statusFailed",
+  saved: "statusSaved",
+} as const;
+
+const CompareRailControls = ({
+  bounds,
+  count,
+  labels,
+  onMove,
+}: {
+  bounds: RailBounds;
+  count: number;
+  labels: { count: string; next: string; previous: string };
+  onMove: (direction: -1 | 1) => void;
+}) => (
+  <div className={count === 3 ? "compare-buttons three" : "compare-buttons"}>
+    <span>{labels.count}</span>
+    <Button
+      aria-label={labels.previous}
+      disabled={!bounds.canPrev}
+      onClick={() => {
+        onMove(-1);
+      }}
+      size="icon"
+      variant="outline"
+    >
+      <ArrowLeft aria-hidden="true" data-mirror="" />
+    </Button>
+    <Button
+      aria-label={labels.next}
+      disabled={!bounds.canNext}
+      onClick={() => {
+        onMove(1);
+      }}
+      size="icon"
+      variant="outline"
+    >
+      <ArrowRight aria-hidden="true" data-mirror="" />
+    </Button>
+  </div>
+);
 
 const summariseList = (entries: string[], fallback: string) =>
   entries.length ? entries.slice(0, 4).join(" · ") : fallback;
 
-export const SavedList = ({ catalog }: { catalog: SavedTripSummary[] }) => {
+export const SavedList = ({
+  catalog,
+  initialSharedSlugs = emptySharedSlugs,
+}: {
+  catalog: SavedTripSummary[];
+  initialSharedSlugs?: readonly string[];
+}) => {
   const rawLocale = useLocale();
   const locale: SiteLocale = isSiteLocale(rawLocale) ? rawLocale : "en";
   const t = useTranslations("SavedPage");
@@ -52,6 +198,18 @@ export const SavedList = ({ catalog }: { catalog: SavedTripSummary[] }) => {
   const resetTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const mounted = useRef(true);
 
+  const sharedSlugs = resolveSharedSlugs(
+    searchParams.getAll("trips"),
+    initialSharedSlugs
+  );
+
+  const sharedItems = catalog.filter(({ slug }) => sharedSlugs.has(slug));
+  const viewingShared = sharedItems.length > 0;
+
+  const visibleCount = viewingShared
+    ? sharedItems.length
+    : (localSlugs?.size ?? 0);
+
   useEffect(() => {
     mounted.current = true;
 
@@ -64,6 +222,8 @@ export const SavedList = ({ catalog }: { catalog: SavedTripSummary[] }) => {
       }
     };
   }, []);
+
+  const railBounds = useRailBounds(rail, visibleCount > 2);
 
   const showTransientStatus = (status: "copied" | "failed" | "saved") => {
     if (!mounted.current) {
@@ -84,22 +244,19 @@ export const SavedList = ({ catalog }: { catalog: SavedTripSummary[] }) => {
     }
   };
 
-  if (localSlugs === null) {
-    return <output>{t("loading")}</output>;
+  if (!viewingShared && localSlugs === null) {
+    return (
+      <div className="saved-loading">
+        <output>{t("loading")}</output>
+      </div>
+    );
   }
 
-  const sharedSlugs = new Set(
-    searchParams
-      .getAll("trips")
-      .flatMap((value) => value.split(","))
-      .map((slug) => slug.trim())
-      .filter(Boolean)
-  );
+  const localItems =
+    localSlugs === null
+      ? []
+      : catalog.filter(({ slug }) => localSlugs.has(slug));
 
-  const sharedItems = catalog.filter(({ slug }) => sharedSlugs.has(slug));
-  const localItems = catalog.filter(({ slug }) => localSlugs.has(slug));
-
-  const viewingShared = sharedItems.length > 0;
   const items = viewingShared ? sharedItems : localItems;
 
   const move = (direction: -1 | 1) => {
@@ -179,7 +336,15 @@ export const SavedList = ({ catalog }: { catalog: SavedTripSummary[] }) => {
             }}
             variant="outline"
           >
-            {shareStatus === "saved" ? t("savedToBrowser") : t("saveToBrowser")}
+            <StableButtonLabel
+              active={
+                shareStatus === "saved"
+                  ? t("savedToBrowser")
+                  : t("saveToBrowser")
+              }
+              first={t("saveToBrowser")}
+              second={t("savedToBrowser")}
+            />
           </Button>
         </div>
       )}
@@ -200,14 +365,17 @@ export const SavedList = ({ catalog }: { catalog: SavedTripSummary[] }) => {
             variant="outline"
           >
             {shareStatus === "copied" ? (
-              <>
-                <Check aria-hidden="true" size={16} /> {t("linkCopied")}
-              </>
+              <Check aria-hidden="true" size={16} />
             ) : (
-              <>
-                <Link2 aria-hidden="true" size={16} /> {t("copyShareLink")}
-              </>
+              <Link2 aria-hidden="true" size={16} />
             )}
+            <StableButtonLabel
+              active={
+                shareStatus === "copied" ? t("linkCopied") : t("copyShareLink")
+              }
+              first={t("copyShareLink")}
+              second={t("linkCopied")}
+            />
           </Button>
           {!viewingShared && (
             <Button
@@ -241,38 +409,19 @@ export const SavedList = ({ catalog }: { catalog: SavedTripSummary[] }) => {
         </div>
       </div>
       <output className="share-status">
-        {shareStatus === "copied" && t("statusCopied")}
-        {shareStatus === "saved" && t("statusSaved")}
-        {shareStatus === "failed" && t("statusFailed")}
+        {shareStatus === null ? null : t(shareStatusMessageKeys[shareStatus])}
       </output>
       {items.length > 2 && (
-        <div
-          className={
-            items.length === 3 ? "compare-buttons three" : "compare-buttons"
-          }
-        >
-          <span>{t("compareCount", { count: items.length })}</span>
-          <Button
-            aria-label={t("showPrevious")}
-            onClick={() => {
-              move(-1);
-            }}
-            size="icon"
-            variant="outline"
-          >
-            <ArrowLeft aria-hidden="true" data-mirror="" />
-          </Button>
-          <Button
-            aria-label={t("showNext")}
-            onClick={() => {
-              move(1);
-            }}
-            size="icon"
-            variant="outline"
-          >
-            <ArrowRight aria-hidden="true" data-mirror="" />
-          </Button>
-        </div>
+        <CompareRailControls
+          bounds={railBounds}
+          count={items.length}
+          labels={{
+            count: t("compareCount", { count: items.length }),
+            next: t("showNext"),
+            previous: t("showPrevious"),
+          }}
+          onMove={move}
+        />
       )}
       <div className="comparison-scroll" ref={rail}>
         <ul className="shortlist">
@@ -287,9 +436,10 @@ export const SavedList = ({ catalog }: { catalog: SavedTripSummary[] }) => {
                   <Image
                     alt=""
                     height={360}
-                    sizes="(max-width:680px) 44vw, 390px"
+                    sizes="(max-width: 620px) 92vw, (max-width: 850px) 46vw, 600px"
                     src={photoPath(trip.image)}
                     width={550}
+                    {...photoBlurProps(trip.image)}
                   />
                 </SharedLandscape>
                 <span>

@@ -8,13 +8,16 @@ import {
   DialogTitle,
   DialogTrigger,
 } from "@/components/ui/dialog";
+import { imagePathBlurProps } from "@/lib/image-placeholders";
 
 export const LandscapeViewer = ({
   title,
   src,
+  sizes = "(max-width: 960px) 92vw, 50vw",
 }: {
   title: string;
   src: string;
+  sizes?: string;
 }) => {
   const t = useTranslations("Common");
 
@@ -29,7 +32,13 @@ export const LandscapeViewer = ({
       <DialogContent className="landscape-dialog">
         <DialogTitle>{title}</DialogTitle>
         <div className="landscape-full">
-          <Image alt="" fill sizes="96vw" src={src} />
+          <Image
+            alt=""
+            fill
+            sizes={sizes}
+            src={src}
+            {...imagePathBlurProps(src)}
+          />
         </div>
       </DialogContent>
     </Dialog>

@@ -35,6 +35,7 @@ import {
 } from "@/lib/canonical-ids";
 import { contact } from "@/lib/contact";
 import { planningBriefPath } from "@/lib/i18n/alternates";
+import { imagePathBlurProps } from "@/lib/image-placeholders";
 import { routeMetadata } from "@/lib/page-metadata";
 import { describeShortlist } from "@/lib/trip-paths";
 import type { PlannerTrip } from "@/lib/trip-paths";
@@ -407,12 +408,11 @@ export default async function Plan({ params, searchParams }: PlanProps) {
           <Image
             alt={t("photoAlt")}
             className="planner-photo"
-            fetchPriority="high"
             height={832}
-            preload
-            sizes="(max-width: 900px) 92vw, 550px"
+            sizes="(max-width: 960px) 1px, 550px"
             src="/images/trek-briefing.webp"
             width={1248}
+            {...imagePathBlurProps("/images/trek-briefing.webp")}
           />
           <address>
             <a href={`mailto:${contact.email}`}>

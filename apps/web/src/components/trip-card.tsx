@@ -9,6 +9,7 @@ import { TripFacts } from "@/components/trip-facts";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardHeader } from "@/components/ui/card";
 import { Link } from "@/i18n/navigation";
+import { photoBlurProps } from "@/lib/image-placeholders";
 import type { Trip } from "@/lib/trip-model";
 import { photoPath, tripPath } from "@/lib/trip-paths";
 
@@ -19,6 +20,7 @@ const TripPhoto = ({ trip }: { trip: Trip }) => (
       fill
       sizes="(max-width: 680px) 92vw, (max-width: 960px) 45vw, 400px"
       src={photoPath(trip.image)}
+      {...photoBlurProps(trip.image)}
     />
     <Badge className="activity-label">{trip.activity}</Badge>
   </div>

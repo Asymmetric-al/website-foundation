@@ -2,7 +2,7 @@
 
 import { ArrowUpRight, Check, Globe } from "lucide-react";
 import { useLocale, useTranslations } from "next-intl";
-import NextLink from "next/link";
+import NextLink, { useLinkStatus } from "next/link";
 import { useSearchParams } from "next/navigation";
 import { Suspense, useState } from "react";
 import type { ReactNode } from "react";
@@ -36,6 +36,18 @@ const useCurrentLocale = (): SiteLocale => {
   return isSiteLocale(rawLocale) ? rawLocale : "en";
 };
 
+const LocalePendingHint = () => {
+  const { pending } = useLinkStatus();
+
+  return (
+    <span
+      aria-hidden="true"
+      className="locale-pending-dot"
+      data-pending={pending ? "true" : undefined}
+    />
+  );
+};
+
 const LocaleSwitcherDialog = ({
   availableLocales,
   onNavigate,
@@ -45,8 +57,16 @@ const LocaleSwitcherDialog = ({
   const t = useTranslations("LocaleSwitcher");
   const pathname = usePathname();
   const searchParams = useSearchParams();
-  const [open, setOpen] = useState(false);
+  // The dialog belongs to the route it was opened on: a completed locale or
+  // path change closes it without an effect-driven state update.
+  const routeKey = `${currentLocale}:${pathname}`;
+  const [openRouteKey, setOpenRouteKey] = useState<string | null>(null);
   const [hash, setHash] = useState("");
+  const open = openRouteKey === routeKey;
+
+  const setOpen = (nextOpen: boolean) => {
+    setOpenRouteKey(nextOpen ? routeKey : null);
+  };
 
   const handleOpenChange = (nextOpen: boolean) => {
     if (nextOpen && typeof window !== "undefined") {
@@ -89,7 +109,10 @@ const LocaleSwitcherDialog = ({
                   href={localizedHref}
                   hrefLang={config.hreflang}
                   onNavigate={() => {
-                    setOpen(false);
+                    if (isCurrent) {
+                      setOpen(false);
+                    }
+
                     onNavigate?.();
                   }}
                   prefetch={false}
@@ -109,20 +132,23 @@ const LocaleSwitcherDialog = ({
                       </span>
                     )}
                   </span>
-                  {isCurrent && (
-                    <span className="locale-badge">
-                      <Check aria-hidden="true" size={15} />
-                      {t("current")}
-                    </span>
-                  )}
-                  {!isCurrent && !target.available && (
-                    <ArrowUpRight
-                      aria-hidden="true"
-                      className="text-muted-foreground shrink-0"
-                      data-mirror=""
-                      size={15}
-                    />
-                  )}
+                  <span className="locale-option-tail">
+                    {!isCurrent && <LocalePendingHint />}
+                    {isCurrent && (
+                      <span className="locale-badge">
+                        <Check aria-hidden="true" size={15} />
+                        {t("current")}
+                      </span>
+                    )}
+                    {!isCurrent && !target.available && (
+                      <ArrowUpRight
+                        aria-hidden="true"
+                        className="text-muted-foreground shrink-0"
+                        data-mirror=""
+                        size={15}
+                      />
+                    )}
+                  </span>
                 </NextLink>
               </li>
             );

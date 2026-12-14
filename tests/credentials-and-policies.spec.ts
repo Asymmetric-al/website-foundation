@@ -79,13 +79,17 @@ test("policies page presents complete customer-facing terms, passes accessibilit
   await expect(page).toHaveURL(/\/plan(?:\?|$)/u);
 });
 
-test("team page loads temporary documentary imagery cleanly without misattributing names", async ({
+test("team page loads interactive portrait showcase cleanly without misattributing names", async ({
   page,
+  isMobile,
 }) => {
   await page.goto("/discover/team");
 
-  const teamImages = page.locator("main img");
-  await expect(teamImages).toHaveCount(4);
+  const teamImages = isMobile
+    ? page.locator("main .team-mobile-carousel img")
+    : page.locator("main .team-accordion-row img");
+
+  await expect(teamImages).toHaveCount(5);
 
   const count = await teamImages.count();
 
@@ -102,6 +106,15 @@ test("team page loads temporary documentary imagery cleanly without misattributi
     expect(width).toBeGreaterThan(0);
     expect(alt).not.toMatch(/Phurpu|Jenjen|Dawa Phinjo/iu);
   });
+
+  if (!isMobile) {
+    const secondTrigger = page
+      .locator(".team-accordion-row .team-panel-trigger")
+      .nth(1);
+
+    await secondTrigger.click();
+    await expect(secondTrigger).toHaveAttribute("aria-pressed", "true");
+  }
 
   expect(
     await page.evaluate(() => document.documentElement.scrollWidth)

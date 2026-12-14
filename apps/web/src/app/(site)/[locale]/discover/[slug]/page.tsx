@@ -7,13 +7,16 @@ import { notFound } from "next/navigation";
 import { LandscapeViewer } from "@/components/landscape-viewer";
 import { PageSchema } from "@/components/page-schema";
 import { PageTurn } from "@/components/page-turn";
+import Team from "@/components/shadcn-studio/blocks/team-section-21/team-section-21";
 import { getLocalizedCollateral, getLocalizedStories } from "@/i18n/catalog";
 import { isSiteLocale, siteLocales } from "@/i18n/locales";
 import type { SiteLocale } from "@/i18n/locales";
 import { Link } from "@/i18n/navigation";
 import { stories } from "@/lib/company";
 import { planningBriefPath } from "@/lib/i18n/alternates";
+import { photoBlurProps } from "@/lib/image-placeholders";
 import { routeMetadata } from "@/lib/page-metadata";
+import { buildTeamShowcaseMembers } from "@/lib/team-members";
 import { photoPath } from "@/lib/trip-paths";
 import { trips } from "@/lib/trips";
 
@@ -70,106 +73,102 @@ export default async function StoryPage({ params }: StoryProps) {
     notFound();
   }
 
-  const [{ story, allStories }, t] = await Promise.all([
+  const [{ story, allStories }, t, tNav] = await Promise.all([
     getLocalizedStory(rawLocale, slug),
     getTranslations({ locale: rawLocale, namespace: "Discover" }),
+    getTranslations({ locale: rawLocale, namespace: "Navigation" }),
   ]);
 
-  const guidePortraits = [
-    {
-      src: "/images/guide-lead.webp",
-      alt: t("portraitLeadAlt"),
-      aspect: "portrait" as const,
-    },
-    {
-      src: "/images/guide-mountain.webp",
-      alt: t("portraitMountainAlt"),
-      aspect: "landscape" as const,
-    },
-    {
-      src: "/images/guide-instructor.webp",
-      alt: t("portraitInstructorAlt"),
-      aspect: "landscape" as const,
-    },
-  ];
+  const isTeamStory = story.slug === "team";
+
+  const teamShowcase = isTeamStory
+    ? buildTeamShowcaseMembers({
+        locale: rawLocale,
+        story,
+        corePortraitAlts: [
+          t("portraitLeadAlt"),
+          t("portraitMountainAlt"),
+          t("portraitInstructorAlt"),
+        ],
+      })
+    : null;
+
+  const bodySections =
+    teamShowcase === null ? story.sections : teamShowcase.remainingSections;
 
   return (
     <PageTurn key={story.slug}>
-      <article className="site-width feature-story">
+      <article
+        className={
+          isTeamStory
+            ? "site-width feature-story team-story"
+            : "site-width feature-story"
+        }
+      >
         <PageSchema
           description={story.intro}
           locale={rawLocale}
           name={story.title}
           path={`/discover/${story.slug}`}
         />
-        <header className="story-lead">
-          <div>
-            <h1>{story.title}</h1>
-            <p>{story.intro}</p>
-            <div className="detail-actions">
-              <Link
-                className="cta cta-accent"
-                href={story.href}
-                transitionTypes={["nav-forward"]}
-              >
-                {story.action}
-                <ArrowUpRight aria-hidden="true" data-mirror="" size={18} />
-              </Link>
-              {story.slug === "community" && (
+        {teamShowcase === null ? (
+          <header className="story-lead">
+            <div>
+              <h1>{story.title}</h1>
+              <p>{story.intro}</p>
+              <div className="detail-actions">
                 <Link
-                  className="text-link"
-                  href="/trips"
-                  transitionTypes={["reading"]}
+                  className="cta cta-accent"
+                  href={story.href}
+                  transitionTypes={["nav-forward"]}
                 >
-                  {t("browseAllTrips", { count: trips.length })}{" "}
-                  <ArrowRight aria-hidden="true" data-mirror="" size={18} />
+                  {story.action}
+                  <ArrowUpRight aria-hidden="true" data-mirror="" size={18} />
                 </Link>
-              )}
-            </div>
-          </div>
-          <div className="story-image">
-            <Image
-              alt={story.imageAlt ?? ""}
-              fetchPriority="high"
-              fill
-              preload
-              sizes="(max-width:800px) 96vw, 47vw"
-              src={photoPath(story.image)}
-            />
-            <LandscapeViewer src={photoPath(story.image)} title={story.title} />
-          </div>
-        </header>
-        {story.slug === "team" && (
-          <section
-            aria-label={t("teamPortraitsAria")}
-            className="team-portraits"
-          >
-            {guidePortraits.map((portrait) => (
-              <div
-                className={
-                  portrait.aspect === "portrait"
-                    ? "team-portrait-frame team-portrait-tall"
-                    : "team-portrait-frame"
-                }
-                key={portrait.src}
-              >
-                <Image
-                  alt={portrait.alt}
-                  fill
-                  sizes={
-                    portrait.aspect === "portrait"
-                      ? "(max-width:760px) 92vw, 24vw"
-                      : "(max-width:760px) 92vw, 36vw"
-                  }
-                  src={portrait.src}
-                />
+                {story.slug === "community" && (
+                  <Link
+                    className="text-link"
+                    href="/trips"
+                    transitionTypes={["reading"]}
+                  >
+                    {t("browseAllTrips", { count: trips.length })}{" "}
+                    <ArrowRight aria-hidden="true" data-mirror="" size={18} />
+                  </Link>
+                )}
               </div>
-            ))}
-          </section>
+            </div>
+            <div className="story-image">
+              <Image
+                alt={story.imageAlt ?? ""}
+                fetchPriority="high"
+                fill
+                preload
+                sizes="(max-width:800px) 96vw, 47vw"
+                src={photoPath(story.image)}
+                {...photoBlurProps(story.image)}
+              />
+              <LandscapeViewer
+                sizes="(max-width:800px) 96vw, 47vw"
+                src={photoPath(story.image)}
+                title={story.title}
+              />
+            </div>
+          </header>
+        ) : (
+          <Team
+            action={story.action}
+            actionHref={story.href}
+            carouselAria={t("teamPortraitsAria")}
+            chooseMemberAria={t("teamPortraitsAria")}
+            eyebrow={tNav("ourTeam")}
+            heading={story.title}
+            intro={story.intro}
+            teamMembers={teamShowcase.members}
+          />
         )}
         <div className="story-columns">
           <div>
-            {story.sections.map((section) => (
+            {bodySections.map((section) => (
               <section key={section.title}>
                 <h2>{section.title}</h2>
                 <p>{section.body}</p>

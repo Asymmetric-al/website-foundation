@@ -76,6 +76,15 @@ const searchIndexCache = createLocaleSearchCache(async (locale, signal) => {
   return data;
 });
 
+const searchSkeletonKeys = [
+  "route-1",
+  "route-2",
+  "route-3",
+  "route-4",
+  "route-5",
+  "route-6",
+] as const;
+
 const commandFilter = (
   item: { label: string; keywords?: string[] },
   query: string
@@ -85,6 +94,7 @@ export const RouteSearch = () => {
   const rawLocale = useLocale();
   const locale: SiteLocale = isSiteLocale(rawLocale) ? rawLocale : "en";
   const t = useTranslations("Search");
+  const tError = useTranslations("Error");
   const [open, setOpen] = useState(false);
   const [query, setQuery] = useState("");
 
@@ -134,6 +144,23 @@ export const RouteSearch = () => {
       cancelled = true;
     };
   }, [locale, open]);
+
+  const reloadIndex = async (retryLocale: SiteLocale) => {
+    try {
+      const data = await searchIndexCache.load(retryLocale);
+
+      if (data !== null) {
+        setLoaded({ locale: retryLocale, groups: data });
+      }
+    } catch {
+      setFailedLocale(retryLocale);
+    }
+  };
+
+  const retryLoad = () => {
+    setFailedLocale(null);
+    void reloadIndex(locale);
+  };
 
   const warmCache = () => {
     void searchIndexCache.load(locale).catch(() => {
@@ -207,65 +234,93 @@ export const RouteSearch = () => {
               placeholder={t("placeholder")}
             />
           </label>
-          {groups === null && !loadFailed && (
-            <p className="route-empty">{t("loading")}</p>
-          )}
-          {loadFailed && (
-            <div className="route-empty">
-              <p>{t("loadError")}</p>
-              <Link className="text-link" href={customPlanHref} onClick={close}>
-                {t("planCustom")}{" "}
-                <ArrowUpRight aria-hidden="true" data-mirror="" size={18} />
-              </Link>
-            </div>
-          )}
-          {groups !== null && (
-            <>
-              <CommandEmpty className="route-empty">
-                <p>{t("empty")}</p>
-                <Link
-                  className="text-link"
-                  href={customPlanHref}
-                  onClick={close}
-                >
-                  {t("planCustom")}{" "}
-                  <ArrowUpRight aria-hidden="true" data-mirror="" size={18} />
-                </Link>
-              </CommandEmpty>
-              <CommandList className="route-matches">
-                {groups.map(({ title, items }) => (
-                  <CommandGroup key={title}>
-                    <CommandGroupLabel className="route-group">
-                      {title}
-                    </CommandGroupLabel>
-                    {items.map(({ href, name, note, image, aliases }) => (
-                      <CommandItem
-                        className="route-result"
-                        key={href}
-                        keywords={aliases}
-                        label={name}
-                        render={
-                          <Link
-                            href={href}
-                            onNavigate={close}
-                            prefetch={false}
-                          />
-                        }
-                        value={href}
-                      >
-                        <Image alt="" height={48} src={image} width={64} />
-                        <span>
-                          {name}
-                          <small>{note}</small>
-                        </span>
-                        <ArrowUpRight aria-hidden data-mirror="" size={17} />
-                      </CommandItem>
-                    ))}
-                  </CommandGroup>
-                ))}
-              </CommandList>
-            </>
-          )}
+          <div className="route-search-body">
+            {groups === null && !loadFailed && (
+              <div aria-busy="true" className="route-loading">
+                <output className="route-loading-label">{t("loading")}</output>
+                <ul aria-hidden="true" className="route-skeleton-list">
+                  {searchSkeletonKeys.map((key) => (
+                    <li className="route-skeleton-row" key={key}>
+                      <span className="route-skeleton-thumb" />
+                      <span className="route-skeleton-lines">
+                        <span className="route-skeleton-title" />
+                        <span className="route-skeleton-note" />
+                      </span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            )}
+            {loadFailed && (
+              <div className="route-empty">
+                <p>{t("loadError")}</p>
+                <div className="route-empty-actions">
+                  <button
+                    className="route-retry"
+                    onClick={retryLoad}
+                    type="button"
+                  >
+                    {tError("tryAgain")}
+                  </button>
+                  <Link
+                    className="text-link"
+                    href={customPlanHref}
+                    onClick={close}
+                  >
+                    {t("planCustom")}{" "}
+                    <ArrowUpRight aria-hidden="true" data-mirror="" size={18} />
+                  </Link>
+                </div>
+              </div>
+            )}
+            {groups !== null && (
+              <>
+                <CommandEmpty className="route-empty">
+                  <p>{t("empty")}</p>
+                  <Link
+                    className="text-link"
+                    href={customPlanHref}
+                    onClick={close}
+                  >
+                    {t("planCustom")}{" "}
+                    <ArrowUpRight aria-hidden="true" data-mirror="" size={18} />
+                  </Link>
+                </CommandEmpty>
+                <CommandList className="route-matches">
+                  {groups.map(({ title, items }) => (
+                    <CommandGroup key={title}>
+                      <CommandGroupLabel className="route-group">
+                        {title}
+                      </CommandGroupLabel>
+                      {items.map(({ href, name, note, image, aliases }) => (
+                        <CommandItem
+                          className="route-result"
+                          key={href}
+                          keywords={aliases}
+                          label={name}
+                          render={
+                            <Link
+                              href={href}
+                              onNavigate={close}
+                              prefetch={false}
+                            />
+                          }
+                          value={href}
+                        >
+                          <Image alt="" height={48} src={image} width={64} />
+                          <span>
+                            {name}
+                            <small>{note}</small>
+                          </span>
+                          <ArrowUpRight aria-hidden data-mirror="" size={17} />
+                        </CommandItem>
+                      ))}
+                    </CommandGroup>
+                  ))}
+                </CommandList>
+              </>
+            )}
+          </div>
         </Command>
         <Link className="text-link" href="/trips" onClick={close}>
           {t("browseAll")}{" "}

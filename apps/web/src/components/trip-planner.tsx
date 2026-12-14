@@ -290,14 +290,21 @@ const DraftPreview = () => {
               variant="ghost"
             >
               {copyStatus === "email" ? (
-                <>
-                  <Check aria-hidden="true" size={14} /> {t("copied")}
-                </>
+                <Check aria-hidden="true" size={14} />
               ) : (
-                <>
-                  <Copy aria-hidden="true" size={14} /> {t("copyEmail")}
-                </>
+                <Copy aria-hidden="true" size={14} />
               )}
+              <span className="stable-label">
+                <span>
+                  {copyStatus === "email" ? t("copied") : t("copyEmail")}
+                </span>
+                <span aria-hidden="true" className="stable-label-sizer">
+                  {t("copied")}
+                </span>
+                <span aria-hidden="true" className="stable-label-sizer">
+                  {t("copyEmail")}
+                </span>
+              </span>
             </Button>
           </dd>
         </div>
@@ -314,14 +321,21 @@ const DraftPreview = () => {
               variant="ghost"
             >
               {copyStatus === "subject" ? (
-                <>
-                  <Check aria-hidden="true" size={14} /> {t("copied")}
-                </>
+                <Check aria-hidden="true" size={14} />
               ) : (
-                <>
-                  <Copy aria-hidden="true" size={14} /> {t("copySubject")}
-                </>
+                <Copy aria-hidden="true" size={14} />
               )}
+              <span className="stable-label">
+                <span>
+                  {copyStatus === "subject" ? t("copied") : t("copySubject")}
+                </span>
+                <span aria-hidden="true" className="stable-label-sizer">
+                  {t("copied")}
+                </span>
+                <span aria-hidden="true" className="stable-label-sizer">
+                  {t("copySubject")}
+                </span>
+              </span>
             </Button>
           </dd>
         </div>
@@ -356,14 +370,21 @@ const DraftPreview = () => {
           variant="outline"
         >
           {copyStatus === "body" ? (
-            <>
-              <Check aria-hidden="true" /> {t("copied")}
-            </>
+            <Check aria-hidden="true" />
           ) : (
-            <>
-              <Copy aria-hidden="true" /> {t("copyMessage")}
-            </>
+            <Copy aria-hidden="true" />
           )}
+          <span className="stable-label">
+            <span>
+              {copyStatus === "body" ? t("copied") : t("copyMessage")}
+            </span>
+            <span aria-hidden="true" className="stable-label-sizer">
+              {t("copied")}
+            </span>
+            <span aria-hidden="true" className="stable-label-sizer">
+              {t("copyMessage")}
+            </span>
+          </span>
         </Button>
       </div>
       <div className="webmail-links">
@@ -644,12 +665,13 @@ const EnquiryShell = ({
                 });
               }}
             >
-              <fieldset disabled={!isReady}>
+              <fieldset disabled={!ready}>
                 <FieldGroup>{children}</FieldGroup>
               </fieldset>
               <p>{t("nextStepNote")}</p>
               <Button
                 className="cta cta-accent"
+                data-hydrating={ready && !hydrated ? "true" : undefined}
                 disabled={!isReady}
                 type="submit"
               >

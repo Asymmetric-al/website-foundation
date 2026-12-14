@@ -25,6 +25,7 @@ import { isSiteLocale, siteLocales } from "@/i18n/locales";
 import { Link } from "@/i18n/navigation";
 import { pickMessages } from "@/i18n/pick-messages";
 import { planningBriefPath } from "@/lib/i18n/alternates";
+import { imagePathBlurProps, photoBlurProps } from "@/lib/image-placeholders";
 import { routeMetadata } from "@/lib/page-metadata";
 import { regionAnchor, regionPath } from "@/lib/region-constants";
 import { photoPath } from "@/lib/trip-paths";
@@ -212,8 +213,9 @@ export default async function HomePage({ params }: HomeProps) {
                     <Image
                       alt=""
                       fill
-                      sizes="(max-width:900px) 85vw, 43vw"
+                      sizes="(max-width: 680px) 84vw, (max-width: 960px) 46vw, min(37vw, 560px)"
                       src={photoPath(note.image)}
+                      {...photoBlurProps(note.image)}
                     />
                     <span aria-hidden="true" className="panel-spine">
                       {note.name}
@@ -313,6 +315,7 @@ export default async function HomePage({ params }: HomeProps) {
                   fill
                   sizes="(max-width: 860px) 92vw, 38vw"
                   src="/images/trek-briefing.webp"
+                  {...imagePathBlurProps("/images/trek-briefing.webp")}
                 />
               </div>
             </div>
@@ -325,6 +328,7 @@ export default async function HomePage({ params }: HomeProps) {
               fill
               sizes="(max-width: 720px) 92vw, 50vw"
               src="/images/boudha.webp"
+              {...imagePathBlurProps("/images/boudha.webp")}
             />
           </div>
           <div>

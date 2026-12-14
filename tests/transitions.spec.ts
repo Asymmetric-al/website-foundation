@@ -371,6 +371,97 @@ test("the expanded destination keeps its hit area on press without resizing the 
   await expect(page).toHaveURL("/regions/annapurna");
 });
 
+test("region shelf ignores panel gaps and prevents spine/caption collision during sweeps", async ({
+  page,
+  isMobile,
+}) => {
+  test.skip(isMobile, "Desktop region shelf interaction check.");
+  await page.emulateMedia({ reducedMotion: "no-preference" });
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto("/#regions");
+
+  const shelf = page.locator(".region-shelf");
+  const manaslu = page.locator("#region-manaslu");
+  const everest = page.locator("#region-everest");
+  const annapurna = page.locator("#region-annapurna");
+
+  await shelf.scrollIntoViewIfNeeded();
+  await expect(shelf).toHaveAttribute("data-shelf-ready", "true");
+
+  // Open Manaslu (index 3) and settle.
+  await manaslu.hover();
+  await expect.poll(async () => await manaslu.evaluate(fillsPanel)).toBe(true);
+
+  const box = await shelf.boundingBox();
+
+  expect(box).not.toBeNull();
+
+  if (box === null) {
+    return;
+  }
+
+  // Park the cursor directly in the gutter between Manaslu (tracks 3..5) and
+  // Mustang (track 6): Everest must NOT snap back open and Manaslu stays open.
+  const gapX = box.x + (box.width * 6) / 7 - 2;
+  const midY = box.y + box.height / 2;
+
+  await page.mouse.move(gapX, midY);
+  await page.waitForTimeout(160);
+
+  await expect(manaslu).toHaveAttribute("data-shelf-state", "active");
+  await expect(everest).toHaveAttribute("data-shelf-state", "before");
+  expect(await manaslu.evaluate(fillsPanel)).toBe(true);
+
+  // Sample every animation frame while sweeping across the shelf from Manaslu
+  // to Annapurna and assert zero frames where vertical spine and horizontal
+  // label are visible simultaneously on the same panel.
+  await shelf.evaluate((element) => {
+    let overlaps = 0;
+    let frames = 0;
+
+    element.dataset.overlapDone = "false";
+    element.dataset.overlapCount = "0";
+
+    const sample = () => {
+      const links = element.querySelectorAll<HTMLAnchorElement>(":scope > a");
+
+      for (const link of links) {
+        const spine = link.querySelector<HTMLElement>(".panel-spine");
+        const label = link.querySelector<HTMLElement>(".panel-label");
+
+        if (spine !== null && label !== null) {
+          const spineOpacity = Number(getComputedStyle(spine).opacity);
+          const labelOpacity = Number(getComputedStyle(label).opacity);
+
+          if (spineOpacity > 0.02 && labelOpacity > 0.02) {
+            overlaps += 1;
+          }
+        }
+      }
+
+      frames += 1;
+      element.dataset.overlapCount = String(overlaps);
+
+      if (frames < 35) {
+        requestAnimationFrame(sample);
+      } else {
+        element.dataset.overlapDone = "true";
+      }
+    };
+
+    requestAnimationFrame(sample);
+  });
+
+  // Move to Annapurna's collapsed strip (track 1 when Manaslu is active).
+  await page.mouse.move(box.x + (box.width * 1.5) / 7, midY, { steps: 6 });
+
+  await expect(shelf).toHaveAttribute("data-overlap-done", "true");
+  await expect(shelf).toHaveAttribute("data-overlap-count", "0");
+  await expect
+    .poll(async () => await annapurna.evaluate(fillsPanel))
+    .toBe(true);
+});
+
 test("All regions returns to the guide just read, including one beyond the first screen", async ({
   page,
 }) => {

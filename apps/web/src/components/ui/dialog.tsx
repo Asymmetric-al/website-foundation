@@ -70,8 +70,8 @@ const DialogContent = ({
             render={
               <Button
                 variant="ghost"
-                className="absolute end-2 top-2 min-h-11 min-w-11"
-                size="icon-sm"
+                className="absolute end-2 top-2 size-11 min-h-11 min-w-11"
+                size="icon"
               />
             }
           >
