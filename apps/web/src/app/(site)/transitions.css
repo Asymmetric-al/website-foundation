@@ -157,6 +157,11 @@ body:not(:has(.hero)) .site-header {
 :root[dir="rtl"]::view-transition-new(.guide-caption) {
   object-position: right bottom;
 }
+:root:active-view-transition
+  .region-shelf
+  :is(a, .panel-spine, .panel-label, .panel-caption) {
+  transition: none;
+}
 :root[data-keyboard]::view-transition-group(*),
 :root[data-keyboard]::view-transition-image-pair(*),
 :root[data-keyboard]::view-transition-new(*),
@@ -191,7 +196,9 @@ body:not(:has(.hero)) .site-header {
 .route-search,
 body:has(.route-search) [data-slot="dialog-backdrop"],
 .mobile-drawer[data-closed],
-body:has(.mobile-drawer[data-closed]) [data-slot="dialog-backdrop"] {
+body:has(.mobile-drawer[data-closed]) [data-slot="dialog-backdrop"],
+.locale-switcher-dialog[data-closed],
+body:has(.locale-switcher-dialog[data-closed]) [data-slot="dialog-backdrop"] {
   animation: none;
 }
 :root[data-keyboard] .print-tabs button::after {

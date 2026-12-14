@@ -293,3 +293,77 @@ test("Arabic Dialog, Select, and SavedList rail operate cleanly in RTL", async (
     .poll(async () => Math.abs(await rail.evaluate((el) => el.scrollLeft)))
     .toBeLessThan(8);
 });
+
+test("Arabic policies and credentials isolate USD ranges and legal names while keeping Select checkmarks clear of text", async ({
+  page,
+  isMobile,
+}) => {
+  test.skip(isMobile, "Desktop Arabic bidi and Select geometry check.");
+
+  await page.setViewportSize({ width: 1280, height: 860 });
+  await page.goto("/ar");
+  await page.locator(".finder-trigger").first().click();
+
+  const selectOverlap = await page
+    .locator('[data-slot="select-item"]')
+    .evaluateAll(
+      (items) =>
+        items.filter((item) => {
+          const icon = item.querySelector("svg");
+          const label = item.querySelector("span");
+
+          if (icon === null || label === null) {
+            return false;
+          }
+
+          const iconRect = icon.getBoundingClientRect();
+          const labelRect = label.getBoundingClientRect();
+
+          return (
+            iconRect.width > 0 &&
+            labelRect.left < iconRect.right &&
+            labelRect.right > iconRect.left &&
+            labelRect.top < iconRect.bottom &&
+            labelRect.bottom > iconRect.top
+          );
+        }).length
+    );
+
+  expect(selectOverlap).toBe(0);
+  await page.keyboard.press("Escape");
+
+  await page.goto("/ar/policies");
+
+  const policiesCheck = await page.evaluate(() => {
+    const hasJoinedWaUsd = [
+      ...document.querySelectorAll("p, li, dd, td, th, h3"),
+    ].some((el) => (el.textContent ?? "").includes("وUSD"));
+
+    const usdBdis = [
+      ...document.querySelectorAll<HTMLElement>('bdi[dir="ltr"]'),
+    ].filter((el) => (el.textContent ?? "").includes("USD 150,000"));
+
+    return {
+      hasJoinedWaUsd,
+      usdBdiCount: usdBdis.length,
+      allNowrap: usdBdis.every(
+        (el) => getComputedStyle(el).whiteSpace === "nowrap"
+      ),
+    };
+  });
+
+  expect(policiesCheck).toEqual({
+    hasJoinedWaUsd: false,
+    usdBdiCount: 1,
+    allNowrap: true,
+  });
+
+  await page.goto("/ar/credentials");
+
+  const legalBdiCount = await page
+    .locator('bdi[dir="ltr"]')
+    .filter({ hasText: "Frontier Treks & Expedition Pvt. Ltd." })
+    .count();
+
+  expect(legalBdiCount).toBeGreaterThanOrEqual(4);
+});

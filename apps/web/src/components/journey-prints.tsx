@@ -4,7 +4,7 @@ import Image from "next/image";
 
 import { SharedLandscape } from "@/components/page-turn";
 import { RouteFacts } from "@/components/route-facts";
-import { SaveTrip } from "@/components/saved-trips";
+import { SaveTripButton } from "@/components/saved-trips";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { getLocalizedTrips } from "@/i18n/catalog";
 import { isSiteLocale } from "@/i18n/locales";
@@ -99,7 +99,7 @@ export const JourneyPrints = async ({
                   : t("exploreTrek")}{" "}
                 <ArrowUpRight aria-hidden="true" data-mirror="" size={18} />
               </Link>
-              <SaveTrip name={trip.name} showLabel slug={trip.slug} />
+              <SaveTripButton name={trip.name} slug={trip.slug} />
             </div>
           </div>
         </TabsContent>

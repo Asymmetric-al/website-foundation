@@ -64,14 +64,6 @@ const syncCache = (raw: string) => {
   cachedSlugs = new Set(raw.split(",").filter(Boolean));
 };
 
-const read = () => {
-  if (cachedRaw === null) {
-    syncCache(readFromStorage());
-  }
-
-  return cachedRaw ?? "";
-};
-
 const readSet = () => {
   if (cachedRaw === null) {
     syncCache(readFromStorage());
@@ -113,8 +105,8 @@ const subscribe = (notify: () => void) => {
   };
 };
 
-export const useSavedSnapshot = () =>
-  useSyncExternalStore(subscribe, read, () => null);
+export const useSavedSlugs = (): ReadonlySet<string> | null =>
+  useSyncExternalStore(subscribe, readSet, () => null);
 
 export const useIsTripSaved = (slug: string) =>
   useSyncExternalStore(
@@ -158,17 +150,11 @@ const updateSaved = (slug: string, pressed: boolean) => {
   return next.size;
 };
 
-export const SaveTrip = ({
-  slug,
-  name,
-  onRemove,
-  showLabel = false,
-}: {
-  slug: string;
-  name: string;
-  onRemove?: () => void;
-  showLabel?: boolean;
-}) => {
+const useSaveTripToggle = (
+  slug: string,
+  name: string,
+  onRemove?: () => void
+) => {
   const isSaved = useIsTripSaved(slug);
   const router = useRouter();
   const t = useTranslations("SavedToast");
@@ -203,17 +189,50 @@ export const SaveTrip = ({
     );
   };
 
-  const label = isSaved ? t("savedAria", { name }) : t("saveAria", { name });
+  return { isSaved, t, toggle };
+};
+
+export const SaveTrip = ({
+  slug,
+  name,
+  onRemove,
+}: {
+  slug: string;
+  name: string;
+  onRemove?: () => void;
+}) => {
+  const { isSaved, t, toggle } = useSaveTripToggle(slug, name, onRemove);
 
   return (
     <Toggle
-      aria-label={showLabel ? label : t("saveAria", { name })}
-      className={showLabel ? "save-trip save-trip-labeled" : "save-trip"}
+      aria-label={t("saveAria", { name })}
+      className="save-trip"
       onPressedChange={toggle}
       pressed={isSaved}
     >
       <Heart aria-hidden="true" size={20} />
-      {showLabel && <span>{isSaved ? t("savedButton") : t("saveButton")}</span>}
+    </Toggle>
+  );
+};
+
+export const SaveTripButton = ({
+  slug,
+  name,
+}: {
+  slug: string;
+  name: string;
+}) => {
+  const { isSaved, t, toggle } = useSaveTripToggle(slug, name);
+
+  return (
+    <Toggle
+      aria-label={isSaved ? t("savedAria", { name }) : t("saveAria", { name })}
+      className="save-trip save-trip-labeled"
+      onPressedChange={toggle}
+      pressed={isSaved}
+    >
+      <Heart aria-hidden="true" size={20} />
+      <span>{isSaved ? t("savedButton") : t("saveButton")}</span>
     </Toggle>
   );
 };

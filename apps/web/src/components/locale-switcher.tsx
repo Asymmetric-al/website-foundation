@@ -2,8 +2,10 @@
 
 import { ArrowUpRight, Check, Globe } from "lucide-react";
 import { useLocale, useTranslations } from "next-intl";
+import NextLink from "next/link";
 import { useSearchParams } from "next/navigation";
 import { Suspense, useState } from "react";
+import type { ReactNode } from "react";
 
 import {
   Dialog,
@@ -13,61 +15,33 @@ import {
   DialogTitle,
   DialogTrigger,
 } from "@/components/ui/dialog";
-import { getLocaleConfig, isSiteLocale, siteLocales } from "@/i18n/locales";
+import {
+  getLocaleConfig,
+  isSiteLocale,
+  siteLocales,
+  toLocalePath,
+} from "@/i18n/locales";
 import type { SiteLocale } from "@/i18n/locales";
-import { Link, usePathname } from "@/i18n/navigation";
+import { usePathname } from "@/i18n/navigation";
 import { buildSwitchLocaleTarget } from "@/lib/i18n/switch-url";
 
-interface LocaleSwitcherProps {
+interface LocaleSwitcherBaseProps {
   availableLocales?: readonly SiteLocale[];
-  variant?: "header" | "mobile";
   onNavigate?: () => void;
 }
 
-const LocaleSwitcherFallback = ({
-  variant,
-  currentLocale,
-}: {
-  variant: "header" | "mobile";
-  currentLocale: SiteLocale;
-}) => {
-  const t = useTranslations("LocaleSwitcher");
-  const currentConfig = getLocaleConfig(currentLocale);
+const useCurrentLocale = (): SiteLocale => {
+  const rawLocale = useLocale();
 
-  if (variant === "mobile") {
-    return (
-      <span className="locale-switcher-trigger locale-switcher-trigger-mobile">
-        <span className="inline-flex items-center gap-2">
-          <Globe aria-hidden="true" size={18} />
-          {t("label")}
-        </span>
-        <span dir={currentConfig.dir} lang={currentConfig.bcp47}>
-          {currentConfig.nativeLabel}
-        </span>
-      </span>
-    );
-  }
-
-  return (
-    <button
-      aria-label={t("triggerAria", { language: currentConfig.nativeLabel })}
-      className="icon-link locale-switcher-trigger"
-      disabled
-      type="button"
-    >
-      <Globe aria-hidden="true" size={20} />
-    </button>
-  );
+  return isSiteLocale(rawLocale) ? rawLocale : "en";
 };
 
-const LocaleSwitcherInner = ({
+const LocaleSwitcherDialog = ({
   availableLocales,
-  variant = "header",
   onNavigate,
-}: LocaleSwitcherProps) => {
-  const rawLocale = useLocale();
-  const currentLocale: SiteLocale = isSiteLocale(rawLocale) ? rawLocale : "en";
-  const currentConfig = getLocaleConfig(currentLocale);
+  trigger,
+}: LocaleSwitcherBaseProps & { trigger: ReactNode }) => {
+  const currentLocale = useCurrentLocale();
   const t = useTranslations("LocaleSwitcher");
   const pathname = usePathname();
   const searchParams = useSearchParams();
@@ -84,29 +58,7 @@ const LocaleSwitcherInner = ({
 
   return (
     <Dialog onOpenChange={handleOpenChange} open={open}>
-      {variant === "mobile" ? (
-        <DialogTrigger
-          aria-label={t("triggerAria", { language: currentConfig.nativeLabel })}
-          className="locale-switcher-trigger locale-switcher-trigger-mobile"
-          data-locale-switcher="mobile"
-        >
-          <span className="inline-flex items-center gap-2">
-            <Globe aria-hidden="true" size={18} />
-            {t("label")}
-          </span>
-          <span dir={currentConfig.dir} lang={currentConfig.bcp47}>
-            {currentConfig.nativeLabel}
-          </span>
-        </DialogTrigger>
-      ) : (
-        <DialogTrigger
-          aria-label={t("triggerAria", { language: currentConfig.nativeLabel })}
-          className="icon-link locale-switcher-trigger"
-          data-locale-switcher="header"
-        >
-          <Globe aria-hidden="true" size={20} />
-        </DialogTrigger>
-      )}
+      {trigger}
       <DialogContent className="locale-switcher-dialog">
         <DialogHeader>
           <DialogTitle>{t("dialogTitle")}</DialogTitle>
@@ -125,15 +77,17 @@ const LocaleSwitcherInner = ({
               availableLocales,
             });
 
+            const localizedHref = toLocalePath(target.href, target.locale);
+
             return (
               <li key={code}>
-                <Link
+                <NextLink
                   aria-current={isCurrent ? "true" : undefined}
                   className="locale-option"
                   data-current={isCurrent ? "true" : undefined}
                   data-unavailable={target.available ? undefined : "true"}
-                  href={target.href}
-                  locale={target.locale}
+                  href={localizedHref}
+                  hrefLang={config.hreflang}
                   onNavigate={() => {
                     setOpen(false);
                     onNavigate?.();
@@ -169,7 +123,7 @@ const LocaleSwitcherInner = ({
                       size={15}
                     />
                   )}
-                </Link>
+                </NextLink>
               </li>
             );
           })}
@@ -182,27 +136,84 @@ const LocaleSwitcherInner = ({
   );
 };
 
-export const LocaleSwitcher = ({
+export const HeaderLocaleSwitcher = ({
   availableLocales,
-  variant = "header",
   onNavigate,
-}: LocaleSwitcherProps) => {
-  const rawLocale = useLocale();
-  const currentLocale: SiteLocale = isSiteLocale(rawLocale) ? rawLocale : "en";
+}: LocaleSwitcherBaseProps) => {
+  const currentConfig = getLocaleConfig(useCurrentLocale());
+  const t = useTranslations("LocaleSwitcher");
+  const triggerAria = t("triggerAria", { language: currentConfig.nativeLabel });
 
   return (
     <Suspense
       fallback={
-        <LocaleSwitcherFallback
-          currentLocale={currentLocale}
-          variant={variant}
-        />
+        <button
+          aria-label={triggerAria}
+          className="icon-link locale-switcher-trigger"
+          disabled
+          type="button"
+        >
+          <Globe aria-hidden="true" size={20} />
+        </button>
       }
     >
-      <LocaleSwitcherInner
+      <LocaleSwitcherDialog
         availableLocales={availableLocales}
         onNavigate={onNavigate}
-        variant={variant}
+        trigger={
+          <DialogTrigger
+            aria-label={triggerAria}
+            className="icon-link locale-switcher-trigger"
+            data-locale-switcher="header"
+          >
+            <Globe aria-hidden="true" size={20} />
+          </DialogTrigger>
+        }
+      />
+    </Suspense>
+  );
+};
+
+export const MobileLocaleSwitcher = ({
+  availableLocales,
+  onNavigate,
+}: LocaleSwitcherBaseProps) => {
+  const currentConfig = getLocaleConfig(useCurrentLocale());
+  const t = useTranslations("LocaleSwitcher");
+  const triggerAria = t("triggerAria", { language: currentConfig.nativeLabel });
+
+  const content = (
+    <>
+      <span className="inline-flex items-center gap-2">
+        <Globe aria-hidden="true" size={18} />
+        {t("label")}
+      </span>
+      <span dir={currentConfig.dir} lang={currentConfig.bcp47}>
+        {currentConfig.nativeLabel}
+      </span>
+    </>
+  );
+
+  return (
+    <Suspense
+      fallback={
+        <span className="locale-switcher-trigger locale-switcher-trigger-mobile">
+          {content}
+        </span>
+      }
+    >
+      <LocaleSwitcherDialog
+        availableLocales={availableLocales}
+        onNavigate={onNavigate}
+        trigger={
+          <DialogTrigger
+            aria-label={triggerAria}
+            className="locale-switcher-trigger locale-switcher-trigger-mobile"
+            data-locale-switcher="mobile"
+          >
+            {content}
+          </DialogTrigger>
+        }
       />
     </Suspense>
   );

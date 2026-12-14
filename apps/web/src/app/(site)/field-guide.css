@@ -297,7 +297,7 @@ textarea {
   }
   .panel-spine {
     position: absolute;
-    inset-block-end: 1.6rem;
+    bottom: 1.6rem;
     display: block;
     align-self: center;
     writing-mode: vertical-rl;
@@ -309,16 +309,16 @@ textarea {
     opacity: calc(1 - var(--reveal));
   }
   :lang(zh) .panel-spine {
+    bottom: 1.6rem;
+    top: auto;
     transform: none;
-    inset-block-start: 1.6rem;
-    inset-block-end: auto;
     letter-spacing: 0.08em;
   }
   :lang(ar) .panel-spine {
     writing-mode: horizontal-tb;
     transform: none;
     letter-spacing: 0;
-    inset-block-end: 1.5rem;
+    bottom: 1.5rem;
     max-width: calc(100% - 2 * var(--wing) - 0.8rem);
     text-align: center;
     font-size: 0.96rem;
@@ -906,6 +906,10 @@ textarea {
   }
 }
 @media (max-width: 680px) {
+  .region-cover .landscape-open {
+    inset-block-start: 1rem;
+    inset-block-end: auto;
+  }
   .trail-index a::before {
     content: "↓";
     color: var(--rust);

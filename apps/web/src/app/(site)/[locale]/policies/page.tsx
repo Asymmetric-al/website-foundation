@@ -13,7 +13,7 @@ import { getTranslations } from "next-intl/server";
 import { notFound } from "next/navigation";
 import type { ReactNode } from "react";
 
-import { BdiLtr } from "@/components/bdi-ltr";
+import { BdiLtr, IsolatedLtrTokens } from "@/components/bdi-ltr";
 import { PageSchema } from "@/components/page-schema";
 import { PageTurn } from "@/components/page-turn";
 import { getLocalizedCollateral, getLocalizedPolicies } from "@/i18n/catalog";
@@ -148,8 +148,12 @@ export default async function PoliciesPage({ params }: PoliciesProps) {
                 key={item.href}
               >
                 <span className="policy-tag">{item.topic}</span>
-                <h3>{item.summary}</h3>
-                <p>{item.detail}</p>
+                <h3>
+                  <IsolatedLtrTokens text={item.summary} />
+                </h3>
+                <p>
+                  <IsolatedLtrTokens text={item.detail} />
+                </p>
                 <span className="policy-glance-more">
                   {t("readFullTerms")}{" "}
                   <ArrowRight aria-hidden="true" data-mirror="" size={16} />
@@ -190,7 +194,9 @@ export default async function PoliciesPage({ params }: PoliciesProps) {
               <article className="policy-band-card" key={band.tier}>
                 <span className="policy-tag">{band.category}</span>
                 <h3>{band.tier}</h3>
-                <p className="policy-price">{band.bandUsd}</p>
+                <p className="policy-price">
+                  <IsolatedLtrTokens text={band.bandUsd} />
+                </p>
                 <dl className="policy-dl">
                   <div>
                     <dt>{t("typicalRoutes")}</dt>
@@ -206,7 +212,9 @@ export default async function PoliciesPage({ params }: PoliciesProps) {
                   </div>
                   <div>
                     <dt>{t("keyAssumptions")}</dt>
-                    <dd>{band.assumptions}</dd>
+                    <dd>
+                      <IsolatedLtrTokens text={band.assumptions} />
+                    </dd>
                   </div>
                 </dl>
               </article>
@@ -237,7 +245,9 @@ export default async function PoliciesPage({ params }: PoliciesProps) {
             <p>{trailCashGuide.summary}</p>
             <ul className="policy-callout-list">
               {trailCashGuide.items.map((item) => (
-                <li key={item}>{item}</li>
+                <li key={item}>
+                  <IsolatedLtrTokens text={item} />
+                </li>
               ))}
             </ul>
           </div>
@@ -256,7 +266,9 @@ export default async function PoliciesPage({ params }: PoliciesProps) {
             {confirmationSteps.map((step) => (
               <div className="policy-card" key={step.title}>
                 <h3>{step.title}</h3>
-                <p>{step.body}</p>
+                <p>
+                  <IsolatedLtrTokens text={step.body} />
+                </p>
               </div>
             ))}
           </div>
@@ -277,7 +289,9 @@ export default async function PoliciesPage({ params }: PoliciesProps) {
                   </div>
                   <div>
                     <dt>{t("whyTimingDiffers")}</dt>
-                    <dd>{term.rationale}</dd>
+                    <dd>
+                      <IsolatedLtrTokens text={term.rationale} />
+                    </dd>
                   </div>
                 </dl>
               </div>
@@ -301,7 +315,9 @@ export default async function PoliciesPage({ params }: PoliciesProps) {
                   </div>
                   <div>
                     <dt>{t("importantCheck")}</dt>
-                    <dd>{method.notes}</dd>
+                    <dd>
+                      <IsolatedLtrTokens text={method.notes} />
+                    </dd>
                   </div>
                 </dl>
               </div>
@@ -363,13 +379,19 @@ export default async function PoliciesPage({ params }: PoliciesProps) {
             {workedExamples.map((example) => (
               <div className="policy-card" key={example.title}>
                 <h4>{example.title}</h4>
-                <p>{example.scenario}</p>
+                <p>
+                  <IsolatedLtrTokens text={example.scenario} />
+                </p>
                 <ul className="policy-callout-list">
                   {example.steps.map((step) => (
-                    <li key={step}>{step}</li>
+                    <li key={step}>
+                      <IsolatedLtrTokens text={step} />
+                    </li>
                   ))}
                 </ul>
-                <p className="policy-example-outcome">{example.outcome}</p>
+                <p className="policy-example-outcome">
+                  <IsolatedLtrTokens text={example.outcome} />
+                </p>
               </div>
             ))}
           </div>
@@ -399,7 +421,9 @@ export default async function PoliciesPage({ params }: PoliciesProps) {
             {disruptionClauses.map((clause) => (
               <div className="policy-card" key={clause.title}>
                 <h3>{clause.title}</h3>
-                <p>{clause.body}</p>
+                <p>
+                  <IsolatedLtrTokens text={clause.body} />
+                </p>
               </div>
             ))}
           </div>
@@ -426,11 +450,15 @@ export default async function PoliciesPage({ params }: PoliciesProps) {
                   </div>
                   <div>
                     <dt>{t("medicalCover")}</dt>
-                    <dd>{tier.medicalMinimum}</dd>
+                    <dd>
+                      <IsolatedLtrTokens text={tier.medicalMinimum} />
+                    </dd>
                   </div>
                   <div>
                     <dt>{t("evacuationSar")}</dt>
-                    <dd>{tier.evacuationMinimum}</dd>
+                    <dd>
+                      <IsolatedLtrTokens text={tier.evacuationMinimum} />
+                    </dd>
                   </div>
                   <div>
                     <dt>{t("requiredWording")}</dt>

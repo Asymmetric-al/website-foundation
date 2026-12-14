@@ -19,7 +19,7 @@ import { RouteFacts } from "@/components/route-facts";
 import {
   SaveTrip,
   notifySaved,
-  useSavedSnapshot,
+  useSavedSlugs,
   writeSavedSlugs,
 } from "@/components/saved-trips";
 import { Button } from "@/components/ui/button";
@@ -41,7 +41,7 @@ export const SavedList = ({ catalog }: { catalog: SavedTripSummary[] }) => {
   const tToast = useTranslations("SavedToast");
   const tCommon = useTranslations("Common");
   const rail = useRef<HTMLDivElement>(null);
-  const snapshot = useSavedSnapshot();
+  const localSlugs = useSavedSlugs();
   const searchParams = useSearchParams();
 
   const [shareStatus, setShareStatus] = useState<
@@ -74,7 +74,7 @@ export const SavedList = ({ catalog }: { catalog: SavedTripSummary[] }) => {
     }
   };
 
-  if (snapshot === null) {
+  if (localSlugs === null) {
     return <output>{t("loading")}</output>;
   }
 
@@ -87,7 +87,6 @@ export const SavedList = ({ catalog }: { catalog: SavedTripSummary[] }) => {
   );
 
   const sharedItems = catalog.filter(({ slug }) => sharedSlugs.has(slug));
-  const localSlugs = new Set(snapshot.split(",").filter(Boolean));
   const localItems = catalog.filter(({ slug }) => localSlugs.has(slug));
 
   const viewingShared = sharedItems.length > 0;

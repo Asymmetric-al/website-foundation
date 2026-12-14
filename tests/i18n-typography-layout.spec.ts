@@ -270,3 +270,197 @@ for (const locale of layoutLocales) {
     });
   });
 }
+
+test("desktop collapsed region spines remain inside their visible clip window across LTR, CJK, and RTL", async ({
+  page,
+  isMobile,
+}) => {
+  test.skip(isMobile, "Desktop region shelf spine geometry check.");
+
+  await page.setViewportSize({ width: 1440, height: 900 });
+
+  await Array.fromAsync(["/", "/de", "/zh", "/ar"] as const, async (path) => {
+    await page.goto(path);
+    await page.mouse.move(1, 1);
+    await page.locator("#regions").scrollIntoViewIfNeeded();
+
+    const issues = await page.evaluate(() => {
+      const panels = [
+        ...document.querySelectorAll<HTMLAnchorElement>(".region-shelf a"),
+      ].slice(1);
+
+      const problems: string[] = [];
+
+      for (const panel of panels) {
+        const spine = panel.querySelector<HTMLElement>(".panel-spine");
+
+        if (spine === null) {
+          problems.push(`${panel.id}: missing .panel-spine`);
+          continue;
+        }
+
+        const panelRect = panel.getBoundingClientRect();
+        const spineRect = spine.getBoundingClientRect();
+        const wing = panelRect.width / 3;
+        const visibleLeft = panelRect.left + wing - 2;
+        const visibleRight = panelRect.right - wing + 2;
+
+        if (spineRect.width === 0 || spineRect.height === 0) {
+          problems.push(`${panel.id}: zero-size spine`);
+        }
+
+        if (spineRect.left < visibleLeft || spineRect.right > visibleRight) {
+          problems.push(
+            `${panel.id}: horizontal clip spine=[${Math.round(spineRect.left)},${Math.round(spineRect.right)}] visible=[${Math.round(visibleLeft)},${Math.round(visibleRight)}]`
+          );
+        }
+
+        if (
+          spineRect.top < panelRect.top - 2 ||
+          spineRect.bottom > panelRect.bottom + 2
+        ) {
+          problems.push(
+            `${panel.id}: vertical clip spine=[${Math.round(spineRect.top)},${Math.round(spineRect.bottom)}] panel=[${Math.round(panelRect.top)},${Math.round(panelRect.bottom)}]`
+          );
+        }
+      }
+
+      return problems;
+    });
+
+    expect(issues, path).toEqual([]);
+  });
+});
+
+test("mobile drawer switcher contrast, Russian region cover, and Step 2 planner remain overlap-free and unclipped", async ({
+  page,
+  isMobile,
+}) => {
+  test.skip(isMobile, "Explicit multi-viewport layout regression test.");
+
+  await Array.fromAsync(["/", "/ar"] as const, async (path) => {
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.goto(path);
+    await page.locator(".mobile-trigger").click();
+
+    const drawer = page.locator(".mobile-drawer");
+    await expect(drawer).toBeVisible();
+
+    const drawerMetrics = await drawer.evaluate((el) => {
+      const title = el.querySelector<HTMLElement>('[data-slot="dialog-title"]');
+      const closeBtn = el.querySelector<HTMLElement>(":scope > button");
+
+      const switcher = el.querySelector<HTMLElement>(
+        '[data-locale-switcher="mobile"]'
+      );
+
+      const titleRect = (() => {
+        if (title === null) {
+          return null;
+        }
+
+        const range = document.createRange();
+        range.selectNodeContents(title);
+
+        return range.getBoundingClientRect();
+      })();
+
+      const closeRect = closeBtn?.getBoundingClientRect() ?? null;
+
+      const overlaps =
+        titleRect !== null &&
+        closeRect !== null &&
+        titleRect.left < closeRect.right &&
+        titleRect.right > closeRect.left &&
+        titleRect.top < closeRect.bottom &&
+        titleRect.bottom > closeRect.top;
+
+      const switcherStyle = switcher ? getComputedStyle(switcher) : null;
+
+      return {
+        overlaps,
+        switcherBg: switcherStyle?.backgroundColor ?? "",
+        switcherColor: switcherStyle?.color ?? "",
+      };
+    });
+
+    expect(drawerMetrics.overlaps, `${path} drawer title/close overlap`).toBe(
+      false
+    );
+    expect(drawerMetrics.switcherBg, `${path} drawer switcher bg`).toBe(
+      "rgb(245, 242, 233)"
+    );
+    expect(
+      drawerMetrics.switcherColor,
+      `${path} drawer switcher color`
+    ).not.toBe("rgb(255, 255, 255)");
+
+    await page.keyboard.press("Escape");
+  });
+
+  await page.setViewportSize({ width: 320, height: 844 });
+  await page.goto("/ru/regions/everest");
+
+  const ruCoverOverlap = await page.evaluate(() => {
+    const expand = document
+      .querySelector<HTMLElement>(".region-cover .landscape-open")
+      ?.getBoundingClientRect();
+
+    if (expand === undefined) {
+      return true;
+    }
+
+    const targets = [
+      document
+        .querySelector<HTMLElement>(".region-cover a")
+        ?.getBoundingClientRect(),
+      document
+        .querySelector<HTMLElement>(".region-cover h1")
+        ?.getBoundingClientRect(),
+    ];
+
+    return targets.some(
+      (rect) =>
+        rect !== undefined &&
+        expand.left < rect.right &&
+        expand.right > rect.left &&
+        expand.top < rect.bottom &&
+        expand.bottom > rect.top
+    );
+  });
+
+  expect(ruCoverOverlap).toBe(false);
+
+  await page.setViewportSize({ width: 320, height: 844 });
+  await page.goto("/fi/plan?trip=everest-base-camp");
+  await page.locator('input[name="dates"]').fill("Lokakuu 2027");
+  await page.locator('input[name="name"]').fill("Aino Korhonen");
+  await page.locator('form button[type="submit"]').click();
+  await expect(page.locator("#draft-body")).toBeVisible();
+
+  const fiStep2Overflow = await page.evaluate(
+    () => document.documentElement.scrollWidth - window.innerWidth
+  );
+
+  expect(fiStep2Overflow).toBeLessThanOrEqual(0);
+
+  await page.setViewportSize({ width: 1120, height: 900 });
+  await page.goto("/ru/plan?trip=everest-base-camp");
+  await page.locator('input[name="dates"]').fill("Октябрь 2027");
+  await page.locator('input[name="name"]').fill("Анна Петрова");
+  await page.locator('form button[type="submit"]').click();
+  await expect(page.locator("#draft-body")).toBeVisible();
+
+  const ruToggleClipped = await page
+    .locator(".draft-format-toggle button")
+    .evaluateAll(
+      (buttons) =>
+        buttons.filter(
+          (btn) =>
+            btn.scrollHeight > btn.clientHeight + 2 ||
+            btn.scrollWidth > btn.clientWidth + 2
+        ).length
+    );
+
+  expect(ruToggleClipped).toBe(0);
+});

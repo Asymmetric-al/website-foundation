@@ -17,7 +17,7 @@ import { getTranslations } from "next-intl/server";
 import { notFound } from "next/navigation";
 import type { ReactNode } from "react";
 
-import { BdiLtr } from "@/components/bdi-ltr";
+import { BdiLtr, IsolatedLtrTokens } from "@/components/bdi-ltr";
 import { PageSchema } from "@/components/page-schema";
 import { PageTurn } from "@/components/page-turn";
 import {
@@ -134,12 +134,16 @@ const StatutoryRecordCard = ({
     <div className="cred-card-head">
       <div>
         <p className="cred-kicker">{record.authority}</p>
-        <h3>{record.title}</h3>
+        <h3>
+          <IsolatedLtrTokens text={record.title} />
+        </h3>
       </div>
       <span className={statusClass(record.status)}>{record.statusLabel}</span>
     </div>
     <p className="cred-parent">{record.parentBody}</p>
-    <p className="cred-body">{record.scopeSummary}</p>
+    <p className="cred-body">
+      <IsolatedLtrTokens text={record.scopeSummary} />
+    </p>
     <dl className="cred-meta">
       <div>
         <dt>{labels.legalBasis}</dt>
@@ -163,7 +167,9 @@ const StatutoryRecordCard = ({
         </dd>
       </div>
     </dl>
-    <p className="cred-hint">{record.verificationHint}</p>
+    <p className="cred-hint">
+      <IsolatedLtrTokens text={record.verificationHint} />
+    </p>
     <a
       className="cred-ext-link"
       href={record.authorityUrl}
@@ -230,7 +236,9 @@ export default async function CredentialsPage({ params }: CredentialsProps) {
           <div className="cred-hero-main">
             <p className="eyebrow">{t("heroEyebrow")}</p>
             <h1>{t("metaTitle")}</h1>
-            <p className="cred-lede">{t("heroLede")}</p>
+            <p className="cred-lede">
+              <IsolatedLtrTokens text={t("heroLede")} />
+            </p>
             <div className="detail-actions">
               <Link
                 className="cta cta-accent"
@@ -341,7 +349,9 @@ export default async function CredentialsPage({ params }: CredentialsProps) {
               <p className="eyebrow">{t("profileEyebrow")}</p>
               <h2 id="company-profile-heading">{t("profileHeading")}</h2>
             </div>
-            <p>{t("profileIntro")}</p>
+            <p>
+              <IsolatedLtrTokens text={t("profileIntro")} />
+            </p>
           </div>
 
           <div className="cred-profile-layout">
@@ -427,8 +437,18 @@ export default async function CredentialsPage({ params }: CredentialsProps) {
                   name: companyIdentity.sisterOrganisation.name,
                 })}
               </h3>
-              <p>{companyIdentity.sisterOrganisation.relationshipNote}</p>
-              <p>{companyIdentity.sisterOrganisation.financialBoundaryNote}</p>
+              <p>
+                <IsolatedLtrTokens
+                  text={companyIdentity.sisterOrganisation.relationshipNote}
+                />
+              </p>
+              <p>
+                <IsolatedLtrTokens
+                  text={
+                    companyIdentity.sisterOrganisation.financialBoundaryNote
+                  }
+                />
+              </p>
               <p className="cred-boundary-place">
                 {t("communityBase", {
                   location: companyIdentity.sisterOrganisation.location,
@@ -607,7 +627,9 @@ export default async function CredentialsPage({ params }: CredentialsProps) {
                     </h3>
                   </div>
                   <p className="cred-parent">{slot.issuingBody}</p>
-                  <p className="cred-body">{slot.purposeForReviewers}</p>
+                  <p className="cred-body">
+                    <IsolatedLtrTokens text={slot.purposeForReviewers} />
+                  </p>
                   <p className="cred-vault-format">
                     {t("expectedFormat", { format: slot.expectedFormat })}
                   </p>
@@ -720,7 +742,9 @@ export default async function CredentialsPage({ params }: CredentialsProps) {
               {verificationSteps.map((step) => (
                 <li key={step.title}>
                   <h4>{step.title}</h4>
-                  <p>{step.body}</p>
+                  <p>
+                    <IsolatedLtrTokens text={step.body} />
+                  </p>
                 </li>
               ))}
             </ol>

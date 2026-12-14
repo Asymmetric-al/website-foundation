@@ -6,7 +6,10 @@ import Image from "next/image";
 import type { ReactNode } from "react";
 import { useState } from "react";
 
-import { LocaleSwitcher } from "@/components/locale-switcher";
+import {
+  HeaderLocaleSwitcher,
+  MobileLocaleSwitcher,
+} from "@/components/locale-switcher";
 import {
   Dialog,
   DialogContent,
@@ -274,10 +277,9 @@ const MobileMenu = ({
           >
             {t("planATrip")} <ArrowUpRight aria-hidden="true" data-mirror="" />
           </Link>
-          <LocaleSwitcher
+          <MobileLocaleSwitcher
             availableLocales={availableLocales}
             onNavigate={close}
-            variant="mobile"
           />
           <Link href="/trips" onClick={close}>
             {t("allTripsWithCount", { count: totalTripCount })}{" "}
@@ -334,7 +336,7 @@ export const SiteNavigation = ({
         <DesktopMenu />
         <div className="header-actions">
           {search}
-          <LocaleSwitcher availableLocales={availableLocales} />
+          <HeaderLocaleSwitcher availableLocales={availableLocales} />
           <SavedTripsLink />
           <Link
             className="cta header-cta"

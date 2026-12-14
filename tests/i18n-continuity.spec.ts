@@ -165,3 +165,33 @@ test("soft navigation from an English-only CMS page resets LocaleSwitcher availa
   await expect(germanTripsLink).toHaveAttribute("href", "/de/trips");
   await expect(germanTripsLink).not.toHaveAttribute("data-unavailable", "true");
 });
+
+test("LocaleSwitcher links directly to unprefixed English URLs with zero /en/ redirect", async ({
+  page,
+}) => {
+  const enPrefixResponses: string[] = [];
+
+  page.on("response", (response) => {
+    const { pathname } = new URL(response.url());
+
+    if (pathname === "/en" || pathname.startsWith("/en/")) {
+      enPrefixResponses.push(`${response.status()} ${pathname}`);
+    }
+  });
+
+  await page.goto("/ar/trips?region=everest&view=list");
+  await page.locator('[data-locale-switcher="header"]').click();
+  const dialog = page.getByRole("dialog");
+  await expect(dialog).toBeVisible();
+
+  const englishLink = dialog.getByRole("link", { name: "English" });
+  await expect(englishLink).toHaveAttribute(
+    "href",
+    "/trips?region=everest&view=list"
+  );
+
+  await englishLink.click();
+  await expect(page).toHaveURL(/\/trips\?region=everest&view=list$/u);
+  await expect(page.locator("html")).toHaveAttribute("lang", "en");
+  expect(enPrefixResponses).toEqual([]);
+});

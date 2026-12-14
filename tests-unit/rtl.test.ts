@@ -11,6 +11,7 @@ import {
   isMirrorableIcon,
   isRtlLocale,
 } from "../apps/web/src/lib/i18n/direction.ts";
+import { splitIsolatedLtrTokens } from "../apps/web/src/lib/i18n/ltr-tokens.ts";
 
 const repoRoot = path.resolve(import.meta.dirname, "..");
 const siteCssDir = path.resolve(repoRoot, "apps/web/src/app/(site)");
@@ -322,4 +323,51 @@ await test("UI primitives use logical Tailwind classes, mirror directional icons
     /SelectItemText[^>]*whitespace-nowrap/u,
     "select.tsx allows SelectItemText to wrap without silent clipping"
   );
+});
+
+await test("splitIsolatedLtrTokens isolates USD ranges, amounts, and legal entity tokens without swallowing prose", () => {
+  assert.deepEqual(
+    splitIsolatedLtrTokens("USD 150,000 – 250,000 بحد أدنى موصى به"),
+    [
+      { isolateLtr: true, text: "USD 150,000 – 250,000" },
+      { isolateLtr: false, text: " بحد أدنى موصى به" },
+    ]
+  );
+
+  assert.deepEqual(
+    splitIsolatedLtrTokens(
+      "الدفع البنكي باسم Frontier Treks & Expedition Pvt. Ltd. في كاتماندو."
+    ),
+    [
+      { isolateLtr: false, text: "الدفع البنكي باسم " },
+      { isolateLtr: true, text: "Frontier Treks & Expedition Pvt. Ltd." },
+      { isolateLtr: false, text: " في كاتماندو." },
+    ]
+  );
+
+  assert.deepEqual(splitIsolatedLtrTokens("المتبقي USD 500 من USD 1,400"), [
+    { isolateLtr: false, text: "المتبقي " },
+    { isolateLtr: true, text: "USD 500" },
+    { isolateLtr: false, text: " من " },
+    { isolateLtr: true, text: "USD 1,400" },
+  ]);
+
+  assert.deepEqual(
+    splitIsolatedLtrTokens(
+      "شركة خاصة محدودة (Pvt. Ltd.) مع حد USD 0. وتغطية USD 250,000+"
+    ),
+    [
+      { isolateLtr: false, text: "شركة خاصة محدودة (" },
+      { isolateLtr: true, text: "Pvt. Ltd." },
+      { isolateLtr: false, text: ") مع حد " },
+      { isolateLtr: true, text: "USD 0" },
+      { isolateLtr: false, text: ". وتغطية " },
+      { isolateLtr: true, text: "USD 250,000+" },
+    ]
+  );
+
+  assert.deepEqual(splitIsolatedLtrTokens("USD 500 10 päivältä"), [
+    { isolateLtr: true, text: "USD 500" },
+    { isolateLtr: false, text: " 10 päivältä" },
+  ]);
 });

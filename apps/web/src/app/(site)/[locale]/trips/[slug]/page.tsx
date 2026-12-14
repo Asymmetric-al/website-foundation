@@ -8,7 +8,7 @@ import { LandscapeViewer } from "@/components/landscape-viewer";
 import { PageSchema } from "@/components/page-schema";
 import { PageTurn, SharedLandscape } from "@/components/page-turn";
 import { RouteFacts } from "@/components/route-facts";
-import { SaveTrip } from "@/components/saved-trips";
+import { SaveTripButton } from "@/components/saved-trips";
 import { RelatedTrips } from "@/components/trip-card";
 import { getLocalizedCollateral, getLocalizedTrips } from "@/i18n/catalog";
 import { isSiteLocale, siteLocales } from "@/i18n/locales";
@@ -154,7 +154,7 @@ export default async function TripPage({ params }: TripProps) {
           className="text-link"
           href="/trips"
           prefetch={true}
-          transitionTypes={["nav-back", `trip-${trip.slug}`]}
+          transitionTypes={["nav-back"]}
         >
           <ArrowLeft aria-hidden="true" data-back="" data-mirror="" size={17} />{" "}
           {t("allTrips")}
@@ -182,7 +182,7 @@ export default async function TripPage({ params }: TripProps) {
                 {t("planThisTrip")}{" "}
                 <ArrowUpRight aria-hidden="true" data-mirror="" size={19} />
               </Link>
-              <SaveTrip name={trip.name} showLabel slug={trip.slug} />
+              <SaveTripButton name={trip.name} slug={trip.slug} />
             </div>
             <p className="action-note">{t("actionNote")}</p>
           </div>
