@@ -22,8 +22,7 @@ import { Link } from "@/i18n/navigation";
 import { contact } from "@/lib/contact";
 import { planningBriefPath } from "@/lib/i18n/alternates";
 import { routeMetadata } from "@/lib/page-metadata";
-
-const totalTripCount = 54;
+import { trips } from "@/lib/trips";
 
 const renderFieldVoice = (chunks: ReactNode) => (
   <em className="field-voice">{chunks}</em>
@@ -129,7 +128,7 @@ export default async function PoliciesPage({ params }: PoliciesProps) {
               href="/trips"
               transitionTypes={["reading"]}
             >
-              {t("browseTrips", { count: totalTripCount })}{" "}
+              {t("browseTrips", { count: trips.length })}{" "}
               <ArrowRight aria-hidden="true" data-mirror="" size={18} />
             </Link>
           </div>
@@ -570,7 +569,7 @@ export default async function PoliciesPage({ params }: PoliciesProps) {
             </div>
             <nav aria-label={t("relatedGuidesAria")} className="article-links">
               <Link href="/trips" transitionTypes={["reading"]}>
-                {t("browseTrips", { count: totalTripCount })}
+                {t("browseTrips", { count: trips.length })}
               </Link>
               <Link href="/credentials" transitionTypes={["reading"]}>
                 {t("credentialsLink")}

@@ -14,18 +14,36 @@ import {
 } from "./verify.ts";
 
 const args = process.argv.slice(2);
-const syncManifest = args.includes("--sync-manifest");
-const initScaffold = args.includes("--init-scaffold");
+let syncManifest = false;
+let initScaffold = false;
 let filterLocale: SiteLocale | null = null;
 
 for (let index = 0; index < args.length; index += 1) {
-  if (args[index] === "--locale") {
+  const arg = args[index];
+
+  if (arg === "--sync-manifest") {
+    syncManifest = true;
+  } else if (arg === "--init-scaffold") {
+    initScaffold = true;
+  } else if (arg === "--locale") {
     const candidate = args[index + 1];
 
-    if (candidate !== undefined && isSiteLocale(candidate)) {
-      filterLocale = candidate;
-      index += 1;
+    if (
+      candidate === undefined ||
+      !isSiteLocale(candidate) ||
+      candidate === "en"
+    ) {
+      process.stderr.write(
+        `Invalid --locale "${candidate ?? ""}". Pass a non-English site locale.\n`
+      );
+      process.exit(1);
     }
+
+    filterLocale = candidate;
+    index += 1;
+  } else {
+    process.stderr.write(`Unknown argument "${arg ?? ""}".\n`);
+    process.exit(1);
   }
 }
 

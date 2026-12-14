@@ -1,6 +1,8 @@
 import path from "node:path";
 import process from "node:process";
 
+import { sql } from "@payloadcms/db-sqlite";
+import type { SQLiteAdapter } from "@payloadcms/db-sqlite";
 import { getPayload } from "payload";
 import type { Payload } from "payload";
 
@@ -159,6 +161,11 @@ const findPageForLocale = async (
   return docs.at(0);
 };
 
+const hasDrizzleAdapter = (
+  db: Payload["db"]
+): db is Payload["db"] & Pick<SQLiteAdapter, "drizzle"> =>
+  "drizzle" in db && db.drizzle !== null && db.drizzle !== undefined;
+
 const ensureEnglishHashOnExisting = async (
   payload: Payload,
   existing: Page,
@@ -186,18 +193,19 @@ const ensureEnglishHashOnExisting = async (
       englishDoc?.seo?.description ?? englishOverlay.seoDescription,
   });
 
-  await payload.update({
-    collection: "pages",
-    id: existing.id,
-    locale: defaultLocale,
-    overrideAccess: true,
-    publishAllLocales: false,
-    data: {
-      englishSourceHash: computedHash,
-      syncedEnglishHash: computedHash,
-      _status: englishDoc?._status ?? "published",
-    },
-  });
+  // Backfill NULL hash columns directly so seeding never merges or publishes
+  // an editor's pending _pages_v draft.
+  if (hasDrizzleAdapter(payload.db)) {
+    await payload.db.drizzle.run(
+      sql`UPDATE pages SET english_source_hash = ${computedHash} WHERE id = ${existing.id} AND (english_source_hash IS NULL OR english_source_hash = '')`
+    );
+    await payload.db.drizzle.run(
+      sql`UPDATE pages_locales SET synced_english_hash = ${computedHash} WHERE _parent_id = ${existing.id} AND _locale = ${defaultLocale} AND (synced_english_hash IS NULL OR synced_english_hash = '')`
+    );
+    await payload.db.drizzle.run(
+      sql`UPDATE _pages_v SET version_english_source_hash = ${computedHash} WHERE parent_id = ${existing.id} AND (version_english_source_hash IS NULL OR version_english_source_hash = '')`
+    );
+  }
 
   return computedHash;
 };

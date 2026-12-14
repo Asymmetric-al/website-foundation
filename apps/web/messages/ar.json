@@ -72,7 +72,9 @@
     "close": "إغلاق",
     "previousSlide": "الشريحة السابقة",
     "nextSlide": "الشريحة التالية",
-    "expandImage": "تكبير صورة {title}"
+    "expandImage": "تكبير صورة {title}",
+    "carouselRoleDescription": "عرض شرائح",
+    "slideRoleDescription": "شريحة"
   },
   "Navigation": {
     "homeAria": "الصفحة الرئيسية لـ Frontier Treks",
@@ -120,7 +122,8 @@
     "loadError": "تعذّر تحميل قائمة البحث السريع حالياً. تصفّحوا جميع الرحلات أو أرسلوا فكرتكم إلينا مباشرة.",
     "empty": "لا توجد نتائج مطابقة. جرّبوا كلمة أقصر، أو أخبرونا بما يدور في ذهنكم.",
     "planCustom": "خططوا لرحلة مخصصة",
-    "browseAll": "تصفّحوا جميع الرحلات"
+    "browseAll": "تصفّحوا جميع الرحلات",
+    "resultsAnnouncement": "{count, plural, zero {لا توجد نتائج} one {نتيجة واحدة} two {نتيجتان} few {# نتائج} many {# نتيجة} other {# نتيجة}}"
   },
   "SavedToast": {
     "dismiss": "إغلاق الإشعار",
@@ -131,9 +134,9 @@
     "removedMessage": "تمت إزالة {name}",
     "savedButton": "محفوظة",
     "saveButton": "حفظ",
-    "savedAria": "تم حفظ {name}",
     "saveAria": "حفظ {name}",
-    "clearedMessage": "{count, plural, zero {تم مسح 0 رحلات محفوظة} one {تم مسح رحلة واحدة محفوظة} two {تم مسح رحلتين محفوظتين} few {تم مسح # رحلات محفوظة} many {تم مسح # رحلة محفوظة} other {تم مسح # رحلة محفوظة}}"
+    "clearedMessage": "{count, plural, zero {تم مسح 0 رحلات محفوظة} one {تم مسح رحلة واحدة محفوظة} two {تم مسح رحلتين محفوظتين} few {تم مسح # رحلات محفوظة} many {تم مسح # رحلة محفوظة} other {تم مسح # رحلة محفوظة}}",
+    "regionAria": "إشعارات الرحلات المحفوظة"
   },
   "Layout": {
     "siteDescription": "رحلات جبلية بصحبة مرشدين، وتسلق قمم، وبعثات في الهيمالايا تُخطّط مباشرةً مع فريقنا في بودا، كاتماندو.",

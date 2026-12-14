@@ -72,7 +72,9 @@
     "close": "Luk",
     "previousSlide": "Forrige billede",
     "nextSlide": "Næste billede",
-    "expandImage": "Forstør billede for {title}"
+    "expandImage": "Forstør billede for {title}",
+    "carouselRoleDescription": "karrusel",
+    "slideRoleDescription": "dias"
   },
   "Navigation": {
     "homeAria": "Frontier Treks forside",
@@ -120,7 +122,8 @@
     "loadError": "Kunne ikke indlæse hurtigsøgningen lige nu. Gennemse alle ture, eller send os din idé direkte.",
     "empty": "Ingen resultater. Prøv et kortere søgeord, eller fortæl os, hvad du har i tankerne.",
     "planCustom": "Planlæg en skræddersyet tur",
-    "browseAll": "Se alle ture"
+    "browseAll": "Se alle ture",
+    "resultsAnnouncement": "{count, plural, one {# resultat} other {# resultater}}"
   },
   "SavedToast": {
     "dismiss": "Luk besked",
@@ -131,9 +134,9 @@
     "removedMessage": "Fjernede {name}",
     "savedButton": "Gemt",
     "saveButton": "Gem",
-    "savedAria": "Gemt {name}",
     "saveAria": "Gem {name}",
-    "clearedMessage": "{count, plural, one {Ryddede # gemt tur} other {Ryddede # gemte ture}}"
+    "clearedMessage": "{count, plural, one {Ryddede # gemt tur} other {Ryddede # gemte ture}}",
+    "regionAria": "Notifikationer for gemte rejser"
   },
   "Layout": {
     "siteDescription": "Guidede vandreture, topbestigninger og ekspeditioner i Himalaya planlagt direkte med vores hold i Boudha, Kathmandu.",

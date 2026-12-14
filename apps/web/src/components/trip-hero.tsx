@@ -21,8 +21,6 @@ import { Link } from "@/i18n/navigation";
 import { photoPath, tripPath } from "@/lib/trip-paths";
 import type { HeroSlide } from "@/lib/trip-paths";
 
-const totalTripCount = 54;
-
 const heroCaptionSlugs = new Set([
   "everest-base-camp",
   "annapurna-base-camp",
@@ -36,6 +34,7 @@ type SlideDirection = 1 | -1;
 
 interface HeroShowcaseState {
   slides: HeroSlide[];
+  tripCount: number;
   activeIndex: number;
   previousIndex: number;
   direction: SlideDirection;
@@ -43,13 +42,8 @@ interface HeroShowcaseState {
   hasInteracted: boolean;
 }
 
-interface HeroShowcaseActions {
-  warmSlides: () => void;
-}
-
 interface HeroShowcaseContextValue {
   state: HeroShowcaseState;
-  actions: HeroShowcaseActions;
 }
 
 const HeroShowcaseContext = createContext<HeroShowcaseContextValue | null>(
@@ -114,9 +108,11 @@ const spotlightState = (
 
 const HeroProvider = ({
   slides,
+  tripCount,
   children,
 }: {
   slides: HeroSlide[];
+  tripCount: number;
   children: ReactNode;
 }) => {
   const t = useTranslations("Hero");
@@ -170,22 +166,22 @@ const HeroProvider = ({
     () => ({
       state: {
         slides,
+        tripCount,
         activeIndex,
         previousIndex,
         direction: nav.direction,
         warmSecondary,
         hasInteracted: nav.hasInteracted,
       },
-      actions: { warmSlides },
     }),
     [
       slides,
+      tripCount,
       activeIndex,
       previousIndex,
       nav.direction,
       nav.hasInteracted,
       warmSecondary,
-      warmSlides,
     ]
   );
 
@@ -256,6 +252,10 @@ const HeroScrim = () => <div aria-hidden="true" className="hero-scrim" />;
 const HeroBrandAnchor = () => {
   const t = useTranslations("Hero");
 
+  const {
+    state: { tripCount },
+  } = useHeroShowcase();
+
   return (
     <div className="hero-copy">
       <div className="place">
@@ -280,7 +280,7 @@ const HeroBrandAnchor = () => {
           href="/trips"
           transitionTypes={["nav-forward"]}
         >
-          {t("browseTrips", { count: totalTripCount })}{" "}
+          {t("browseTrips", { count: tripCount })}{" "}
           <ArrowRight aria-hidden="true" data-mirror="" size={19} />
         </Link>
       </div>
@@ -372,15 +372,10 @@ const HeroControls = () => {
 
   const {
     state: { slides },
-    actions: { warmSlides },
   } = useHeroShowcase();
 
   return (
-    <div
-      className="hero-controls"
-      onFocusCapture={warmSlides}
-      onPointerEnter={warmSlides}
-    >
+    <div className="hero-controls">
       <div className="hero-controls-row">
         <CarouselIndicatorGroup
           aria-label={t("filmstripAria")}
@@ -426,16 +421,28 @@ const HeroShowcase = {
   Controls: HeroControls,
 };
 
-export const TripHero = ({ slides }: { slides: HeroSlide[] }) => (
-  <HeroShowcase.Provider slides={slides}>
-    <HeroShowcase.PanoramaTrack />
-    <HeroShowcase.Scrim />
-    <div className="site-width hero-stage">
-      <HeroShowcase.BrandAnchor />
-      <div className="hero-destination-column">
-        <HeroShowcase.Spotlight />
-        <HeroShowcase.Controls />
+export const TripHero = ({
+  slides,
+  tripCount,
+}: {
+  slides: HeroSlide[];
+  tripCount: number;
+}) => {
+  if (slides.length === 0) {
+    return null;
+  }
+
+  return (
+    <HeroShowcase.Provider slides={slides} tripCount={tripCount}>
+      <HeroShowcase.PanoramaTrack />
+      <HeroShowcase.Scrim />
+      <div className="site-width hero-stage">
+        <HeroShowcase.BrandAnchor />
+        <div className="hero-destination-column">
+          <HeroShowcase.Spotlight />
+          <HeroShowcase.Controls />
+        </div>
       </div>
-    </div>
-  </HeroShowcase.Provider>
-);
+    </HeroShowcase.Provider>
+  );
+};

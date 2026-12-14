@@ -72,7 +72,9 @@
     "close": "Schließen",
     "previousSlide": "Vorheriges Bild",
     "nextSlide": "Nächstes Bild",
-    "expandImage": "Bild für {title} vergrößern"
+    "expandImage": "Bild für {title} vergrößern",
+    "carouselRoleDescription": "Karussell",
+    "slideRoleDescription": "Folie"
   },
   "Navigation": {
     "homeAria": "Frontier Treks Startseite",
@@ -120,7 +122,8 @@
     "loadError": "Die Schnellsuche konnte gerade nicht geladen werden. Stöbern Sie in allen Reisen oder senden Sie uns Ihre Idee direkt.",
     "empty": "Keine Treffer. Versuchen Sie einen kürzeren Begriff oder teilen Sie uns Ihren Wunsch mit.",
     "planCustom": "Individuelle Reise planen",
-    "browseAll": "Alle Reisen ansehen"
+    "browseAll": "Alle Reisen ansehen",
+    "resultsAnnouncement": "{count, plural, one {# Ergebnis} other {# Ergebnisse}}"
   },
   "SavedToast": {
     "dismiss": "Hinweis schließen",
@@ -131,9 +134,9 @@
     "removedMessage": "{name} entfernt",
     "savedButton": "Gespeichert",
     "saveButton": "Merken",
-    "savedAria": "{name} gespeichert",
     "saveAria": "{name} merken",
-    "clearedMessage": "{count, plural, one {# gespeicherte Reise entfernt} other {# gespeicherte Reisen entfernt}}"
+    "clearedMessage": "{count, plural, one {# gespeicherte Reise entfernt} other {# gespeicherte Reisen entfernt}}",
+    "regionAria": "Benachrichtigungen zu gespeicherten Reisen"
   },
   "Layout": {
     "siteDescription": "Geführte Trekkings, Gipfelbesteigungen und Himalaya-Expeditionen – direkt geplant mit unserem Team in Boudha, Kathmandu.",

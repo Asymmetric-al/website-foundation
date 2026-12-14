@@ -33,10 +33,21 @@ export const contentDomains = [
   "collateral",
 ] as const;
 
-export const messagesRoot = path.resolve("apps/web/messages");
-export const contentRoot = path.resolve("apps/web/src/i18n/content");
-export const manifestPath = path.resolve("i18n/manifest.json");
-export const glossaryPath = path.resolve("i18n/glossary.json");
+const repoRoot = path.resolve(import.meta.dirname, "..", "..");
+
+export const messagesRoot = path.join(repoRoot, "apps", "web", "messages");
+
+export const contentRoot = path.join(
+  repoRoot,
+  "apps",
+  "web",
+  "src",
+  "i18n",
+  "content"
+);
+
+export const manifestPath = path.join(repoRoot, "i18n", "manifest.json");
+export const glossaryPath = path.join(repoRoot, "i18n", "glossary.json");
 
 const isTranslationNode = (value: unknown): value is TranslationNode => {
   if (
@@ -104,8 +115,21 @@ const parseReviewStatus = (value: string | undefined): ReviewStatus => {
   return "pending-human-review";
 };
 
-const parseLock = (value: string | undefined): TranslationLock =>
-  value === "human-locked" ? "human-locked" : "auto";
+export const parseManifestLock = (
+  value: string | undefined
+): TranslationLock => {
+  if (value === undefined || value === "auto") {
+    return "auto";
+  }
+
+  if (value === "human-locked") {
+    return "human-locked";
+  }
+
+  throw new Error(
+    `Invalid manifest lock value "${value}". Expected "auto" or "human-locked".`
+  );
+};
 
 const parseManifestLocaleState = (
   node: TranslationNode | undefined
@@ -125,7 +149,7 @@ const parseManifestLocaleState = (
   return {
     syncedEnHash,
     reviewStatus: parseReviewStatus(reviewRaw),
-    lock: parseLock(lockRaw),
+    lock: parseManifestLock(lockRaw),
   };
 };
 
@@ -229,6 +253,9 @@ const parseCliArgs = (args: string[]) => {
       index += 1;
     } else if (arg === "--allow-stale-manifest") {
       allowStaleManifest = true;
+    } else {
+      process.stderr.write(`Unknown argument "${arg ?? ""}".\n`);
+      process.exit(1);
     }
   }
 
@@ -338,7 +365,8 @@ const runCli = () => {
 
 if (
   process.argv[1] !== undefined &&
-  path.resolve(process.argv[1]) === path.resolve("scripts/i18n/verify.ts")
+  path.resolve(import.meta.filename).toLowerCase() ===
+    path.resolve(process.argv[1]).toLowerCase()
 ) {
   runCli();
 }

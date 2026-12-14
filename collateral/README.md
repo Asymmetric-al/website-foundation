@@ -9,9 +9,9 @@ Working proposals for operator review. The [identity record](../knowledge/organi
 | Light paper or white background | [Slate wordmark](identity/wordmark-slate.svg) | Transparent SVG |
 | Dark slate or shaded image | [White wordmark](identity/wordmark-white.svg) | Transparent SVG |
 | Small space beside the printed name | [Mountain](identity/mountain.svg) | Transparent SVG |
-| Website link preview | [Share artwork](share.html), `#site` | [1200 × 630 PNG](../apps/web/public/frontier-share.png) |
+| Website link previews (11 locales) | [Share artwork](share.html), `#site` | [1200 × 630 PNGs](../apps/web/public/frontier-share.png) (`frontier-share.png` + `frontier-share-{locale}.png`) |
 | Trip post | [Share artwork](share.html), `#trip` | [1080 × 1350 JPEG](everest-base-camp.jpg) |
-| Group planning | [Planning brief](planning-brief.html) | [One-page A4 PDF](../apps/web/public/planning-brief.pdf) |
+| Group planning sheets (11 locales) | [Planning brief](planning-brief.html) | [One-page A4 PDFs](../apps/web/public/planning-brief.pdf) (`planning-brief.pdf` + `planning-brief-{locale}.pdf`) |
 | First reply | [Plain-text email](enquiry-reply.txt) | Copy into a reply and replace every bracketed prompt. Keep only unanswered questions. |
 | Guide or social caption | [Editorial template and example](editorial.md) | Copy the relevant fields into a draft. Keep the review record internal. |
 
@@ -32,12 +32,12 @@ From the repository root, use the [pinned setup](../README.md#run-locally). The 
 ```sh
 bun install --frozen-lockfile
 bun run test:install
-node collateral/export.mjs
+bun run collateral:export
 bun run check collateral
 ```
 
-The script replaces both social images and the blank PDF. Inspect the actual files for type, contrast, focal point, disclosure and one-page fit. Check the final crop on the destination channel before posting.
+The script regenerates all 11 localized `1200 × 630` link-preview PNGs, all 11 localized one-page A4 planning-brief PDFs, and the English `#trip` JPEG (`collateral/everest-base-camp.jpg`), verifying pixel dimensions and one-page PDF fit automatically. Inspect the actual files for type, contrast, focal point, disclosure and one-page fit. Check the final crop on the destination channel before posting.
 
 ## Rights
 
-Project source and documentation follow the repository [MIT license](../LICENSE). The [shared type stylesheet](type.css) loads DM Sans from `@fontsource-variable/dm-sans` in the installed web workspace. DM Sans is © 2014 The DM Sans Project Authors, SIL Open Font License 1.1. Preserve the package’s `LICENSE` with any redistributed font files. The SVGs contain outlines and the print export embeds only the lettering it uses. Brand approval and permission to publish the generated illustrations remain open. See the [asset inventory](../knowledge/references/asset-and-collateral-inventory.csv).
+Project source and documentation follow the repository [MIT license](../LICENSE). The [shared type stylesheet](type.css) loads self-hosted variable fonts from `@fontsource-variable/dm-sans` (DM Sans, © 2014 The DM Sans Project Authors, SIL Open Font License 1.1), `@fontsource-variable/onest` (Onest, SIL Open Font License 1.1, for Cyrillic), and `@fontsource-variable/noto-sans-arabic` (Noto Sans Arabic, SIL Open Font License 1.1, for Arabic) in the installed web workspace. Preserve each font package’s `LICENSE` with any redistributed font files. The SVGs contain outlines and the print export embeds only the lettering it uses. Brand approval and permission to publish the generated illustrations remain open. See the [asset inventory](../knowledge/references/asset-and-collateral-inventory.csv).

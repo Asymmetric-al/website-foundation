@@ -72,7 +72,9 @@
     "close": "Fermer",
     "previousSlide": "Diapositive précédente",
     "nextSlide": "Diapositive suivante",
-    "expandImage": "Agrandir l’image pour {title}"
+    "expandImage": "Agrandir l’image pour {title}",
+    "carouselRoleDescription": "carrousel",
+    "slideRoleDescription": "diapositive"
   },
   "Navigation": {
     "homeAria": "Accueil Frontier Treks",
@@ -120,7 +122,8 @@
     "loadError": "Impossible de charger la recherche rapide pour le moment. Parcourez tous les voyages ou envoyez-nous directement votre projet.",
     "empty": "Aucun résultat. Essayez un terme plus court ou décrivez-nous votre projet.",
     "planCustom": "Préparer un voyage sur mesure",
-    "browseAll": "Parcourir tous les voyages"
+    "browseAll": "Parcourir tous les voyages",
+    "resultsAnnouncement": "{count, plural, one {# résultat} other {# résultats}}"
   },
   "SavedToast": {
     "dismiss": "Fermer la notification",
@@ -131,9 +134,9 @@
     "removedMessage": "{name} retiré",
     "savedButton": "Enregistré",
     "saveButton": "Enregistrer",
-    "savedAria": "{name} enregistré",
     "saveAria": "Enregistrer {name}",
-    "clearedMessage": "{count, plural, one {# voyage enregistré supprimé} other {# voyages enregistrés supprimés}}"
+    "clearedMessage": "{count, plural, one {# voyage enregistré supprimé} other {# voyages enregistrés supprimés}}",
+    "regionAria": "Notifications des voyages enregistrés"
   },
   "Layout": {
     "siteDescription": "Treks guidés, ascensions de sommets et expéditions en Himalaya organisés directement avec notre équipe à Boudha, Katmandou.",

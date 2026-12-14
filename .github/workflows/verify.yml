@@ -37,6 +37,7 @@ jobs:
       - run: bun run doctor
       - run: bun run i18n:verify
       - run: bun run test:unit
+      - run: node apps/web/src/cms/verify.ts
       - run: bun run setup
       - run: bun run typecheck
       - run: bun run build
@@ -49,7 +50,7 @@ jobs:
           origin="http://127.0.0.1:$audit_port"
           bun run start --port "$audit_port" > /tmp/website-review.log 2>&1 &
           server_pid=$!
-          trap 'kill "$server_pid" 2>/dev/null || true' EXIT
+          trap 'rc=$?; pkill -P "$server_pid" 2>/dev/null || true; kill "$server_pid" 2>/dev/null || true; wait "$server_pid" 2>/dev/null || true; if [ "$rc" -ne 0 ]; then cat /tmp/website-review.log || true; fi' EXIT
           curl --fail --silent --show-error --retry 15 --retry-all-errors --retry-delay 1 --max-time 10 "$origin/pages/foundation" > /dev/null
           CMS_VERIFY_BOOTSTRAP=1 CMS_VERIFY_ORIGIN="$origin" node apps/web/src/cms/verify.ts
           bun run seo:routes "$origin"
@@ -68,7 +69,7 @@ jobs:
           origin="http://127.0.0.1:$index_port"
           bun run start --port "$index_port" > /tmp/website-indexable.log 2>&1 &
           server_pid=$!
-          trap 'kill "$server_pid" 2>/dev/null || true' EXIT
+          trap 'rc=$?; pkill -P "$server_pid" 2>/dev/null || true; kill "$server_pid" 2>/dev/null || true; wait "$server_pid" 2>/dev/null || true; if [ "$rc" -ne 0 ]; then cat /tmp/website-indexable.log || true; fi' EXIT
           curl --fail --silent --show-error --retry 15 --retry-all-errors --retry-delay 1 --max-time 10 "$origin/" > /dev/null
           CMS_VERIFY_BOOTSTRAP=1 CMS_VERIFY_ORIGIN="$origin" CMS_VERIFY_CANONICAL_ORIGIN="$SITE_URL" node apps/web/src/cms/verify.ts
           bun run seo:routes "$origin" "$SITE_URL"

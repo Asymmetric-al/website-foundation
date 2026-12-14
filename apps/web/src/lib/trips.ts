@@ -14,7 +14,7 @@ import type { TripFacet } from "./trip-paths.ts";
 
 export type { RawTrip, Trip } from "./trip-model.ts";
 
-export { photoPath, planPath, tripDuration, tripPath } from "./trip-paths.ts";
+export { photoPath, planPath, tripPath } from "./trip-paths.ts";
 
 export type {
   HeroSlide,

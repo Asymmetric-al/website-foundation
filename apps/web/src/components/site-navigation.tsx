@@ -31,8 +31,6 @@ import { regionPath } from "@/lib/region-constants";
 
 import { useSavedCount } from "./saved-trips";
 
-const totalTripCount = 54;
-
 interface NavOption {
   id: string;
   label: string;
@@ -247,8 +245,10 @@ const DesktopMenu = () => {
 
 const MobileMenu = ({
   availableLocales,
+  tripCount,
 }: {
   availableLocales?: readonly SiteLocale[];
+  tripCount: number;
 }) => {
   const t = useTranslations("Navigation");
   const { menus, links } = useNavMenus();
@@ -282,7 +282,7 @@ const MobileMenu = ({
             onNavigate={close}
           />
           <Link href="/trips" onClick={close}>
-            {t("allTripsWithCount", { count: totalTripCount })}{" "}
+            {t("allTripsWithCount", { count: tripCount })}{" "}
             <ArrowUpRight aria-hidden="true" data-mirror="" size={18} />
           </Link>
           {menus.map((menu) => (
@@ -323,9 +323,11 @@ const SavedTripsLink = () => {
 export const SiteNavigation = ({
   search,
   availableLocales,
+  tripCount,
 }: {
   search: ReactNode;
   availableLocales?: readonly SiteLocale[];
+  tripCount: number;
 }) => {
   const t = useTranslations("Navigation");
 
@@ -346,7 +348,10 @@ export const SiteNavigation = ({
             {t("planATrip")}{" "}
             <ArrowUpRight aria-hidden="true" data-mirror="" size={18} />
           </Link>
-          <MobileMenu availableLocales={availableLocales} />
+          <MobileMenu
+            availableLocales={availableLocales}
+            tripCount={tripCount}
+          />
         </div>
       </div>
     </header>

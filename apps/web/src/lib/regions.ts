@@ -157,12 +157,4 @@ export const regionalNotes: RegionalNote[] = [
   },
 ];
 
-export {
-  activities,
-  durations,
-  isAbroad,
-  locationName,
-  regionAnchor,
-  regionPath,
-  regions,
-} from "./region-constants.ts";
+export { locationName, regionAnchor, regionPath } from "./region-constants.ts";

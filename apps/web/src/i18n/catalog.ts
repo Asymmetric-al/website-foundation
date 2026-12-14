@@ -480,19 +480,6 @@ export const getLocalizedTrips = async (
   );
 };
 
-export const findLocalizedTrip = async (
-  slug: string | undefined,
-  locale: SiteLocale
-): Promise<Trip | undefined> => {
-  if (slug === undefined || slug === "") {
-    return undefined;
-  }
-
-  const localized = await getLocalizedTrips(locale);
-
-  return localized.find((trip) => trip.slug === slug);
-};
-
 const planEnglishRegionCta = (name: string): string =>
   `Plan ${/^[AEIOU]/u.test(name) ? "an" : "a"} ${name} trip`;
 
@@ -512,6 +499,14 @@ export const getLocalizedRegions = async (
 
   return regionalNotes.map((note) => {
     const entry = overlay[note.id];
+
+    if (entry === undefined) {
+      return {
+        ...note,
+        locationLabel: locationName(note.id),
+        planCta: planEnglishRegionCta(note.name),
+      };
+    }
 
     return {
       ...note,

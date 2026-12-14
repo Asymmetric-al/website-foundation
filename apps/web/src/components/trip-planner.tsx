@@ -469,15 +469,20 @@ const EnquiryShell = ({
   const preview = useRef<HTMLHeadingElement>(null);
   const restoreField = useRef(false);
   const copyTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const mounted = useRef(true);
 
-  useEffect(
-    () => () => {
+  useEffect(() => {
+    mounted.current = true;
+
+    return () => {
+      mounted.current = false;
+
       if (copyTimer.current !== null) {
         clearTimeout(copyTimer.current);
+        copyTimer.current = null;
       }
-    },
-    []
-  );
+    };
+  }, []);
 
   useLayoutEffect(() => {
     if (step === "review") {
@@ -501,13 +506,20 @@ const EnquiryShell = ({
 
       try {
         await navigator.clipboard.writeText(value);
+
+        if (!mounted.current) {
+          return;
+        }
+
         setCopyStatus(kind);
         copyTimer.current = setTimeout(() => {
           copyTimer.current = null;
           setCopyStatus(null);
         }, 2500);
       } catch {
-        setCopyStatus("failed");
+        if (mounted.current) {
+          setCopyStatus("failed");
+        }
       }
     },
     [clearCopyTimer]
@@ -866,11 +878,11 @@ export const TripEnquiryForm = ({
         defaultNotes={restored.notes}
         detailsLabel={config.details}
         notesHint={
-          notes !== undefined && notes !== "" ? (
+          restored.notes === "" ? undefined : (
             <FieldDescription className="field-hint">
               {t("notesPreFilledHint")}
             </FieldDescription>
-          ) : undefined
+          )
         }
         placeholder={config.example}
       />

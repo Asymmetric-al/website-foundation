@@ -22,20 +22,41 @@ let localeArg: SiteLocale | null = null;
 let outPath: string | null = null;
 
 for (let index = 0; index < args.length; index += 1) {
-  if (args[index] === "--locale") {
+  const arg = args[index];
+
+  if (arg === "--locale") {
     const candidate = args[index + 1];
 
-    if (candidate !== undefined && isSiteLocale(candidate)) {
-      localeArg = candidate;
-      index += 1;
+    if (
+      candidate === undefined ||
+      !isSiteLocale(candidate) ||
+      candidate === "en"
+    ) {
+      process.stderr.write(
+        `Invalid --locale "${candidate ?? ""}". Pass a non-English site locale.\n`
+      );
+      process.exit(1);
     }
-  } else if (args[index] === "--out") {
-    outPath = args[index + 1] ?? null;
+
+    localeArg = candidate;
     index += 1;
+  } else if (arg === "--out") {
+    const candidate = args[index + 1];
+
+    if (candidate === undefined || candidate.startsWith("--")) {
+      process.stderr.write("Flag --out requires a file path.\n");
+      process.exit(1);
+    }
+
+    outPath = candidate;
+    index += 1;
+  } else {
+    process.stderr.write(`Unknown argument "${arg ?? ""}".\n`);
+    process.exit(1);
   }
 }
 
-if (localeArg === null || localeArg === "en") {
+if (localeArg === null) {
   process.stderr.write(
     "Usage: node scripts/i18n/export-pending.ts --locale <non-en-locale> [--out path.json]\n"
   );

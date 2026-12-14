@@ -15,8 +15,7 @@ import { stories } from "@/lib/company";
 import { planningBriefPath } from "@/lib/i18n/alternates";
 import { routeMetadata } from "@/lib/page-metadata";
 import { photoPath } from "@/lib/trip-paths";
-
-const totalTripCount = 54;
+import { trips } from "@/lib/trips";
 
 interface StoryProps {
   params: Promise<{ locale: string; slug: string }>;
@@ -122,7 +121,7 @@ export default async function StoryPage({ params }: StoryProps) {
                   href="/trips"
                   transitionTypes={["reading"]}
                 >
-                  {t("browseAllTrips", { count: totalTripCount })}{" "}
+                  {t("browseAllTrips", { count: trips.length })}{" "}
                   <ArrowRight aria-hidden="true" data-mirror="" size={18} />
                 </Link>
               )}

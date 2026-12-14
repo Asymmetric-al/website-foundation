@@ -89,6 +89,8 @@ test("non-English Step 2 supports English header + UTF-8 notes, format toggle, a
   await expect(englishToggle).toHaveAttribute("aria-pressed", "true");
   await localToggle.click();
   await expect(localToggle).toHaveAttribute("aria-pressed", "true");
+  await expect(draftBody).not.toHaveValue(/Hello Frontier Treks,/u);
+  await expect(draftBody).toHaveValue(/Frontier Treks 团队您好：/u);
   await expect(draftBody).toHaveValue(/请问十月珠峰大本营需要几天缓冲？/u);
 
   // Long non-Latin draft triggers the UTF-8 mailto length warning.

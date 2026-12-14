@@ -15,6 +15,7 @@ import { NextIntlClientProvider } from "next-intl";
 import { getLocale, getMessages, getTranslations } from "next-intl/server";
 import Image from "next/image";
 import { Suspense, ViewTransition } from "react";
+import type { ReactNode } from "react";
 
 import { hasAltText, illustrationPath } from "@/cms/illustrations";
 import { getRelatedReading } from "@/cms/pages";
@@ -27,12 +28,73 @@ import { pickMessages } from "@/i18n/pick-messages";
 import { planningBriefPath } from "@/lib/i18n/alternates";
 import type { Page } from "@/payload-types";
 
-const isInternalAppLink = (href: string, newTab: boolean | undefined) =>
-  newTab !== true &&
-  href.startsWith("/") &&
-  !href.startsWith("//") &&
-  !href.startsWith("/\\") &&
-  !href.toLowerCase().endsWith(".pdf");
+const nonLocalizedPrefixes = ["/admin", "/api", "/search-index", "/images"];
+
+const isInternalAppLink = (href: string, newTab: boolean | undefined) => {
+  if (
+    newTab === true ||
+    !href.startsWith("/") ||
+    href.startsWith("//") ||
+    href.startsWith("/\\")
+  ) {
+    return false;
+  }
+
+  let pathname: string;
+
+  try {
+    ({ pathname } = new URL(href, "https://example.invalid"));
+  } catch {
+    return false;
+  }
+
+  const lowerPath = pathname.toLowerCase();
+
+  if (lowerPath.endsWith(".pdf")) {
+    return false;
+  }
+
+  if (
+    nonLocalizedPrefixes.some(
+      (prefix) => lowerPath === prefix || lowerPath.startsWith(`${prefix}/`)
+    )
+  ) {
+    return false;
+  }
+
+  const [, firstSegment] = pathname.split("/");
+
+  return !isSiteLocale(firstSegment);
+};
+
+const renderSafeRichTextLink = (
+  rawHref: string | undefined,
+  newTab: boolean | undefined,
+  children: ReactNode
+) => {
+  if (!isSafeLinkUrl(rawHref)) {
+    return <span>{children}</span>;
+  }
+
+  const href = rawHref.trim();
+
+  if (isInternalAppLink(href, newTab)) {
+    return (
+      <Link href={href} prefetch={false}>
+        {children}
+      </Link>
+    );
+  }
+
+  const rel = newTab === true ? "noopener noreferrer" : undefined;
+  const target = newTab === true ? "_blank" : undefined;
+
+  return (
+    <a href={href} rel={rel} target={target}>
+      {children}
+    </a>
+  );
+};
 
 const safeRichTextConverters: JSXConvertersFunction = () => ({
   ...ParagraphJSXConverter,
@@ -43,60 +105,18 @@ const safeRichTextConverters: JSXConvertersFunction = () => ({
   ...HorizontalRuleJSXConverter,
   ...ListJSXConverter,
   ...TabJSXConverter,
-  autolink: ({ node, nodesToJSX }) => {
-    const children = nodesToJSX({ nodes: node.children });
-    const rawHref = node.fields.url;
-
-    if (!isSafeLinkUrl(rawHref)) {
-      return <span>{children}</span>;
-    }
-
-    const href = rawHref.trim();
-
-    if (isInternalAppLink(href, node.fields.newTab)) {
-      return (
-        <Link href={href} prefetch={false}>
-          {children}
-        </Link>
-      );
-    }
-
-    const rel = node.fields.newTab ? "noopener noreferrer" : undefined;
-    const target = node.fields.newTab ? "_blank" : undefined;
-
-    return (
-      <a href={href} rel={rel} target={target}>
-        {children}
-      </a>
-    );
-  },
-  link: ({ node, nodesToJSX }) => {
-    const children = nodesToJSX({ nodes: node.children });
-    const rawHref = node.fields.url;
-
-    if (!isSafeLinkUrl(rawHref)) {
-      return <span>{children}</span>;
-    }
-
-    const href = rawHref.trim();
-
-    if (isInternalAppLink(href, node.fields.newTab)) {
-      return (
-        <Link href={href} prefetch={false}>
-          {children}
-        </Link>
-      );
-    }
-
-    const rel = node.fields.newTab ? "noopener noreferrer" : undefined;
-    const target = node.fields.newTab ? "_blank" : undefined;
-
-    return (
-      <a href={href} rel={rel} target={target}>
-        {children}
-      </a>
-    );
-  },
+  autolink: ({ node, nodesToJSX }) =>
+    renderSafeRichTextLink(
+      node.fields.url,
+      node.fields.newTab,
+      nodesToJSX({ nodes: node.children })
+    ),
+  link: ({ node, nodesToJSX }) =>
+    renderSafeRichTextLink(
+      node.fields.url,
+      node.fields.newTab,
+      nodesToJSX({ nodes: node.children })
+    ),
   upload: () => null,
   unknown: () => null,
 });

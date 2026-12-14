@@ -34,11 +34,19 @@ const SavedToastItem = () => {
 
 const renderSavedToast = () => <SavedToastItem />;
 
-export const SavedFeedback = () => (
-  <ToastRegion className="saved-feedback" toaster={notifySaved}>
-    {renderSavedToast}
-  </ToastRegion>
-);
+export const SavedFeedback = () => {
+  const t = useTranslations("SavedToast");
+
+  return (
+    <ToastRegion
+      aria-label={t("regionAria")}
+      className="saved-feedback"
+      toaster={notifySaved}
+    >
+      {renderSavedToast}
+    </ToastRegion>
+  );
+};
 
 const storageKey = "frontier-treks.saved";
 const listeners = new Set<() => void>();
@@ -226,7 +234,7 @@ export const SaveTripButton = ({
 
   return (
     <Toggle
-      aria-label={isSaved ? t("savedAria", { name }) : t("saveAria", { name })}
+      aria-label={t("saveAria", { name })}
       className="save-trip save-trip-labeled"
       onPressedChange={toggle}
       pressed={isSaved}

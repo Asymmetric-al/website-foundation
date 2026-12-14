@@ -11,6 +11,7 @@ import type {
   LocaleManifest,
   TranslationBundle,
 } from "../scripts/i18n/verify-lib.ts";
+import { parseManifestLock } from "../scripts/i18n/verify.ts";
 
 const sampleGlossary = {
   protectedAcronyms: ["NMA", "TAAN", "USD", "RHC", "NPT"],
@@ -310,4 +311,14 @@ await test("planTranslationImport preserves human-locked entries and detects sta
   assert.equal(frFreshPlan.nextSyncedEnHash, newHash);
   assert.equal(frFreshPlan.nextReviewStatus, "pending-human-review");
   assert.equal(frFreshPlan.nextLock, "auto");
+});
+
+await test("parseManifestLock accepts valid lock states and rejects typos like 'human'", () => {
+  assert.equal(parseManifestLock(undefined), "auto");
+  assert.equal(parseManifestLock("auto"), "auto");
+  assert.equal(parseManifestLock("human-locked"), "human-locked");
+  assert.throws(
+    () => parseManifestLock("human"),
+    /Invalid manifest lock value "human"/u
+  );
 });

@@ -20,7 +20,7 @@ import {
 import { isSiteLocale, siteLocales } from "@/i18n/locales";
 import type { SiteLocale } from "@/i18n/locales";
 import { Link } from "@/i18n/navigation";
-import { isAbroadRegion, normalizeRegionId } from "@/lib/canonical-ids";
+import { isAbroadRegion } from "@/lib/canonical-ids";
 import { routeMetadata } from "@/lib/page-metadata";
 import { regionAnchor, regionPath } from "@/lib/region-constants";
 import { regionalNotes } from "@/lib/regions";
@@ -31,9 +31,8 @@ interface RegionProps {
 }
 
 const getLocalizedRegion = async (locale: SiteLocale, regionParam: string) => {
-  const regionId = normalizeRegionId(regionParam);
   const regions = await getLocalizedRegions(locale);
-  const index = regions.findIndex(({ id }) => id === regionId);
+  const index = regions.findIndex(({ id }) => id === regionParam);
 
   if (index === -1) {
     notFound();

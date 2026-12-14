@@ -5,11 +5,24 @@ import lighthouse from "lighthouse";
 import { chromium } from "playwright-core";
 import { launch } from "puppeteer-core";
 
+const repoRoot = path.resolve(import.meta.dirname, "..");
 const args = process.argv.slice(2);
-const multilingualMode = args.includes("--multilingual");
+let multilingualMode = false;
+let rawTarget = "http://127.0.0.1:3100/";
+let seenTarget = false;
 
-const rawTarget =
-  args.find((arg) => !arg.startsWith("--")) ?? "http://127.0.0.1:3100/";
+for (const arg of args) {
+  if (arg === "--multilingual") {
+    multilingualMode = true;
+  } else if (arg.startsWith("--")) {
+    throw new Error(`Unknown flag "${arg}". Supported flags: --multilingual`);
+  } else if (seenTarget) {
+    throw new Error(`Unexpected extra argument "${arg}".`);
+  } else {
+    rawTarget = arg;
+    seenTarget = true;
+  }
+}
 
 const target = new URL(rawTarget);
 
@@ -58,7 +71,7 @@ try {
     const report = result.lhr;
 
     if (key === "target" || key === "en-home") {
-      const reportPath = "artifacts/lighthouse.json";
+      const reportPath = path.join(repoRoot, "artifacts", "lighthouse.json");
       mkdirSync(path.dirname(reportPath), { recursive: true });
       writeFileSync(reportPath, JSON.stringify(report, null, 2));
     }
@@ -99,7 +112,12 @@ try {
   });
 
   if (multilingualMode) {
-    const multiPath = "artifacts/lighthouse-multilingual.json";
+    const multiPath = path.join(
+      repoRoot,
+      "artifacts",
+      "lighthouse-multilingual.json"
+    );
+
     mkdirSync(path.dirname(multiPath), { recursive: true });
     writeFileSync(multiPath, JSON.stringify(summary, null, 2));
     process.stdout.write(`Multilingual report: ${multiPath}\n`);

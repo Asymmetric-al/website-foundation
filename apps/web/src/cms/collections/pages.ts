@@ -80,6 +80,7 @@ const defaultMissingRestLocale: CollectionBeforeOperationHook = ({
 
 const syncTranslationFreshness: CollectionBeforeChangeHook<Page> = async ({
   data,
+  draft,
   originalDoc,
   req,
 }) => {
@@ -90,6 +91,19 @@ const syncTranslationFreshness: CollectionBeforeChangeHook<Page> = async ({
   }
 
   if (activeLocale === defaultLocale) {
+    const effectiveStatus = data._status ?? originalDoc?._status;
+
+    const isPublishingEnglish =
+      draft !== true && effectiveStatus === "published";
+
+    if (!isPublishingEnglish) {
+      const preservedHash = originalDoc?.englishSourceHash;
+
+      return isNonEmptyString(preservedHash)
+        ? { ...data, englishSourceHash: preservedHash }
+        : data;
+    }
+
     const hash = await computeCmsEnglishHash(
       extractTranslatableSource(data, originalDoc)
     );

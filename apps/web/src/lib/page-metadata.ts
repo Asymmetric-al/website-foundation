@@ -15,13 +15,6 @@ export const pagePath = (slug: string) => `/pages/${encodeURIComponent(slug)}`;
 
 export const noIndexMetadata = { index: false, follow: false };
 
-export const socialImage = {
-  url: "/frontier-share.png",
-  width: 1200,
-  height: 630,
-  alt: "Frontier Treks",
-};
-
 export const getSocialImage = (
   locale: SiteLocale = "en",
   alt = "Frontier Treks"

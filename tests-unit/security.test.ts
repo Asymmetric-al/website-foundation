@@ -1,10 +1,18 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 
-import { isPageSlug, slugifyPageSlug } from "../apps/web/src/cms/page-slug.ts";
+import {
+  isAnonymousReadBlocked,
+  isPageSlug,
+  slugifyPageSlug,
+} from "../apps/web/src/cms/page-slug.ts";
 import { isSafeLinkUrl } from "../apps/web/src/cms/safe-url.ts";
+import {
+  stripLocalePrefix,
+  toLocalePath,
+} from "../apps/web/src/i18n/locales.ts";
 
-await test("isSafeLinkUrl allows safe schemes and blocks executable or local URI schemes", () => {
+await test("isSafeLinkUrl allows safe schemes and blocks executable, control-char, or local URI schemes", () => {
   const allowed = [
     "https://frontiertreks.com/trips",
     "http://example.com",
@@ -26,6 +34,8 @@ await test("isSafeLinkUrl allows safe schemes and blocks executable or local URI
     "vbscript:msgbox(1)",
     "//evil.example/phish",
     "/\\evil.example/phish",
+    "/\t/evil.example/phish",
+    "/\n/evil.example/phish",
     "",
     "   ",
     null,
@@ -35,6 +45,25 @@ await test("isSafeLinkUrl allows safe schemes and blocks executable or local URI
   for (const url of blocked) {
     assert.equal(isSafeLinkUrl(url), false, String(url));
   }
+
+  assert.equal(
+    isAnonymousReadBlocked({ query: { draft: { "0": true } } }),
+    true
+  );
+  assert.equal(
+    isAnonymousReadBlocked({ query: { flattenLocales: { "0": false } } }),
+    true
+  );
+  assert.equal(
+    isAnonymousReadBlocked({ query: { draft: ["false", { nested: true }] } }),
+    true
+  );
+
+  assert.equal(
+    stripLocalePrefix("//evil.example/trips").pathname,
+    "/evil.example/trips"
+  );
+  assert.equal(toLocalePath("//evil.example", "en"), "/evil.example");
 
   assert.equal(
     slugifyPageSlug("Everest & Makalu — 2026!"),
