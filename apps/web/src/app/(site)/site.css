@@ -207,6 +207,7 @@
   gap: 0.65rem;
   min-height: 44px;
   letter-spacing: -0.02em;
+  transition: color 150ms ease;
 }
 @media (hover: hover) and (pointer: fine) {
   .text-link:hover {
@@ -242,6 +243,7 @@ body:has(.hero) .site-header {
 .wordmark {
   direction: ltr;
   unicode-bidi: isolate;
+  min-height: 44px;
   gap: 0.67rem;
   font-size: 1.65rem;
   font-weight: 800;
@@ -264,6 +266,7 @@ body:has(.hero) .site-header {
   justify-content: center;
   width: 44px;
   height: 44px;
+  transition: color 150ms ease;
 }
 .icon-link > span {
   display: grid;
@@ -388,6 +391,7 @@ body:has(.hero) .header-cta {
 .mobile-drawer {
   max-height: calc(100dvh - 2rem);
   overflow-y: auto;
+  overscroll-behavior: contain;
   padding: 1.5rem;
   gap: 1rem;
   font-size: 1rem;
@@ -972,13 +976,17 @@ body:has(.hero) .wordmark:focus-visible,
 }
 .query input {
   background: white;
-  padding: 0;
-  min-height: 0;
+  padding: 0.35rem 0;
+  min-height: 2.75rem;
   border: 0;
   border-radius: 0;
   border-bottom: 1px solid #7a8a8f;
   font-size: 1rem;
+  text-overflow: ellipsis;
   outline-offset: 3px;
+}
+.query input::placeholder {
+  text-overflow: ellipsis;
 }
 .query input:focus-visible {
   outline: 2px solid var(--ring);
@@ -990,15 +998,19 @@ body:has(.hero) .wordmark:focus-visible,
 .query + .finder-trigger {
   border-inline-start: 1px solid var(--border);
 }
-@media (min-width: 961px) {
+@media (min-width: 1141px) {
   .catalog .finder {
-    grid-template-columns: minmax(0, 1fr) repeat(3, minmax(0, 1.1fr)) auto;
+    grid-template-columns: minmax(13.5rem, 1.35fr) repeat(
+        3,
+        minmax(0, 1fr)
+      ) auto;
+    align-items: center;
   }
   .catalog .finder-trigger {
     padding-inline: 1.25rem;
   }
 }
-@media (max-width: 960px) {
+@media (max-width: 1140px) {
   .catalog .finder .query {
     grid-column: 1/-1;
     grid-template-columns: auto minmax(0, 1fr);
@@ -1032,6 +1044,26 @@ body:has(.hero) .wordmark:focus-visible,
 }
 .empty-state {
   padding: 3rem 0;
+}
+.saved-loading {
+  padding: 3rem 0;
+  min-height: 15.5rem;
+  color: var(--muted-foreground);
+}
+.stable-label {
+  display: inline-grid;
+  align-items: center;
+  justify-items: center;
+}
+.stable-label > * {
+  grid-area: 1 / 1;
+  width: 100%;
+  text-align: center;
+}
+.stable-label-sizer {
+  visibility: hidden;
+  pointer-events: none;
+  user-select: none;
 }
 .planner,
 .detail-intro,
@@ -1199,8 +1231,14 @@ body:has(.hero) .wordmark:focus-visible,
   border-radius: 0.55rem;
   background: var(--background);
 }
+.planner-panel input {
+  text-overflow: ellipsis;
+}
 .planner-panel :is(input, textarea)::placeholder {
   color: #59696f;
+}
+.planner-panel input::placeholder {
+  text-overflow: ellipsis;
 }
 .planner-panel [data-slot="field"] {
   min-width: 0;
@@ -1969,17 +2007,35 @@ body:has(.hero) .wordmark:focus-visible,
 @media (prefers-reduced-motion: no-preference) {
   .hero-controls button,
   .save-trip,
-  .finder-submit {
+  .finder-submit,
+  .icon-link,
+  .landscape-open,
+  .locale-switcher-trigger,
+  .locale-option,
+  .catalogue-views a {
     transition:
       background-color 150ms ease,
+      border-color 150ms ease,
       color 150ms ease,
-      transform 125ms var(--quick-out);
+      transform 130ms var(--quick-out);
   }
-  :is(.hero-controls button, .save-trip, .finder-submit):active:not(
-      :focus-visible
-    ) {
+  :is(
+      .hero-controls button,
+      .save-trip,
+      .finder-submit,
+      .icon-link,
+      .landscape-open,
+      .locale-switcher-trigger,
+      .locale-option,
+      .catalogue-views a
+    ):active:not(:focus-visible):not(:disabled) {
     transform: scale(0.97);
   }
+}
+/* Header controls invert between hero and interior routes instantly, like
+   .header-cta: keep only the press scale, never a colour fade. */
+.site-header :is(.icon-link, .locale-switcher-trigger) {
+  transition: transform 130ms var(--quick-out);
 }
 .directory nav,
 .directory-heading {
@@ -1995,6 +2051,7 @@ body:has(.hero) .wordmark:focus-visible,
   font-weight: 600;
   min-height: 44px;
   border-bottom: 1px solid var(--border);
+  transition: border-color 150ms ease;
 }
 @media (hover: hover) and (pointer: fine) {
   .directory nav a:hover {
@@ -2010,7 +2067,6 @@ body:has(.hero) .wordmark:focus-visible,
 }
 .directory section {
   padding-top: 3rem;
-  scroll-margin-top: 1rem;
 }
 .directory section + section {
   margin-top: 2rem;
@@ -2163,9 +2219,14 @@ body:has(.hero) .wordmark:focus-visible,
     background-color 150ms ease,
     border-color 150ms ease;
 }
+.site-header .header-actions > .locale-switcher-trigger {
+  border-color: transparent;
+  background: transparent;
+  padding-inline: 0;
+}
 body:has(.hero) .site-header .header-actions > .locale-switcher-trigger {
-  border-color: #ffffff5c;
-  background: #071b2754;
+  border-color: transparent;
+  background: transparent;
   color: white;
 }
 .locale-switcher-trigger:focus-visible {
@@ -2206,6 +2267,7 @@ body:has(.hero)
   max-width: none;
   max-height: 90dvh;
   overflow-y: auto;
+  overscroll-behavior: contain;
   padding: 1.5rem;
   gap: 1rem;
   background: var(--background);
@@ -2238,7 +2300,7 @@ body:has(.hero)
   justify-content: space-between;
   gap: 0.65rem;
   width: 100%;
-  min-height: 44px;
+  min-height: 2.85rem;
   padding: 0.62rem 0.9rem;
   border-radius: 0.7rem;
   border: 1px solid var(--border);
@@ -2252,6 +2314,41 @@ body:has(.hero)
     background-color 140ms ease,
     border-color 140ms ease,
     color 140ms ease;
+}
+.locale-option-tail {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  flex-shrink: 0;
+}
+.locale-pending-dot {
+  width: 0.45rem;
+  height: 0.45rem;
+  border-radius: 999px;
+  background: var(--orange);
+  opacity: 0;
+  flex-shrink: 0;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .locale-pending-dot[data-pending="true"] {
+    animation: locale-pending-pulse 900ms ease-in-out 150ms infinite;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .locale-pending-dot[data-pending="true"] {
+    opacity: 1;
+  }
+}
+@keyframes locale-pending-pulse {
+  0%,
+  100% {
+    opacity: 0.35;
+    transform: scale(0.85);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.1);
+  }
 }
 .locale-option small {
   display: block;
@@ -2322,11 +2419,6 @@ body:has(.hero)
 @media (max-width: 420px) {
   .site-header .site-width {
     width: 94%;
-  }
-  .site-header .header-actions > .locale-switcher-trigger {
-    padding-inline: 0.4rem;
-    gap: 0.25rem;
-    font-size: 0.78rem;
   }
 }
 @media (max-width: 360px) {

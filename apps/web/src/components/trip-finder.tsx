@@ -5,6 +5,7 @@ import { useLocale, useTranslations } from "next-intl";
 import Form from "next/form";
 import { useState } from "react";
 import type { ReactNode } from "react";
+import { useFormStatus } from "react-dom";
 
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -177,11 +178,44 @@ const TripFinderShell = ({
           </Select>
         );
       })}
-      <Button className="cta finder-submit" type="submit">
-        <Search aria-hidden="true" size={20} />
-        {submitLabel}
-      </Button>
+      <FinderSubmitButton
+        searchTripsLabel={t("searchTrips")}
+        showCountSizer={t("showCount", { count: 88 })}
+        submitLabel={submitLabel}
+      />
     </Form>
+  );
+};
+
+const FinderSubmitButton = ({
+  submitLabel,
+  searchTripsLabel,
+  showCountSizer,
+}: {
+  submitLabel: string;
+  searchTripsLabel: string;
+  showCountSizer: string;
+}) => {
+  const { pending } = useFormStatus();
+
+  return (
+    <Button
+      aria-busy={pending || undefined}
+      className="cta finder-submit"
+      data-pending={pending ? "true" : undefined}
+      type="submit"
+    >
+      <Search aria-hidden="true" size={20} />
+      <span className="stable-label">
+        <span>{submitLabel}</span>
+        <span aria-hidden="true" className="stable-label-sizer">
+          {searchTripsLabel}
+        </span>
+        <span aria-hidden="true" className="stable-label-sizer">
+          {showCountSizer}
+        </span>
+      </span>
+    </Button>
   );
 };
 

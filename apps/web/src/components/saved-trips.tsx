@@ -240,7 +240,15 @@ export const SaveTripButton = ({
       pressed={isSaved}
     >
       <Heart aria-hidden="true" size={20} />
-      <span>{isSaved ? t("savedButton") : t("saveButton")}</span>
+      <span className="stable-label">
+        <span>{isSaved ? t("savedButton") : t("saveButton")}</span>
+        <span aria-hidden="true" className="stable-label-sizer">
+          {t("saveButton")}
+        </span>
+        <span aria-hidden="true" className="stable-label-sizer">
+          {t("savedButton")}
+        </span>
+      </span>
     </Toggle>
   );
 };

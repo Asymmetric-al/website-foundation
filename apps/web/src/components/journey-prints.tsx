@@ -10,6 +10,7 @@ import { getLocalizedTrips } from "@/i18n/catalog";
 import { isSiteLocale } from "@/i18n/locales";
 import type { SiteLocale } from "@/i18n/locales";
 import { Link } from "@/i18n/navigation";
+import { photoBlurProps } from "@/lib/image-placeholders";
 import { photoPath, tripPath } from "@/lib/trip-paths";
 
 const printConfigs = [
@@ -61,49 +62,52 @@ export const JourneyPrints = async ({
           </TabsTrigger>
         ))}
       </TabsList>
-      {prints.map(({ trip, title }) => (
-        <TabsContent
-          className="print-panel"
-          keepMounted
-          key={trip.slug}
-          value={trip.slug}
-        >
-          <figure>
-            <div>
-              <SharedLandscape name={`trip-${trip.slug}`}>
-                <Image
-                  alt=""
-                  fill
-                  sizes="(max-width: 800px) 90vw, 46vw"
-                  src={photoPath(trip.image)}
-                />
-              </SharedLandscape>
+      <div className="print-panels">
+        {prints.map(({ trip, title }) => (
+          <TabsContent
+            className="print-panel"
+            keepMounted
+            key={trip.slug}
+            value={trip.slug}
+          >
+            <figure>
+              <div>
+                <SharedLandscape name={`trip-${trip.slug}`}>
+                  <Image
+                    alt=""
+                    fill
+                    sizes="(max-width: 800px) 90vw, 46vw"
+                    src={photoPath(trip.image)}
+                    {...photoBlurProps(trip.image)}
+                  />
+                </SharedLandscape>
+              </div>
+              <figcaption>
+                {tCommon(`regionLocations.${trip.regionId}`)}
+              </figcaption>
+            </figure>
+            <div className="print-brief">
+              <p className="field-voice">{title}</p>
+              <h3>{trip.name}</h3>
+              <p>{trip.summary}</p>
+              <RouteFacts trip={trip} />
+              <div className="detail-actions">
+                <Link
+                  className="cta"
+                  href={tripPath(trip)}
+                  transitionTypes={["nav-forward", `trip-${trip.slug}`]}
+                >
+                  {trip.activityId === "expedition"
+                    ? t("exploreExpedition")
+                    : t("exploreTrek")}{" "}
+                  <ArrowUpRight aria-hidden="true" data-mirror="" size={18} />
+                </Link>
+                <SaveTripButton name={trip.name} slug={trip.slug} />
+              </div>
             </div>
-            <figcaption>
-              {tCommon(`regionLocations.${trip.regionId}`)}
-            </figcaption>
-          </figure>
-          <div className="print-brief">
-            <p className="field-voice">{title}</p>
-            <h3>{trip.name}</h3>
-            <p>{trip.summary}</p>
-            <RouteFacts trip={trip} />
-            <div className="detail-actions">
-              <Link
-                className="cta"
-                href={tripPath(trip)}
-                transitionTypes={["nav-forward", `trip-${trip.slug}`]}
-              >
-                {trip.activityId === "expedition"
-                  ? t("exploreExpedition")
-                  : t("exploreTrek")}{" "}
-                <ArrowUpRight aria-hidden="true" data-mirror="" size={18} />
-              </Link>
-              <SaveTripButton name={trip.name} slug={trip.slug} />
-            </div>
-          </div>
-        </TabsContent>
-      ))}
+          </TabsContent>
+        ))}
+      </div>
     </Tabs>
   );
 };

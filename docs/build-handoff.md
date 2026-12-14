@@ -25,7 +25,8 @@ Before public launch, Kathmandu leadership must review and sign off on the check
 
 ### 1. Photography, likeness consent & testimonials (`docs/media-register.md`)
 
-- [ ] **Replace 5 temporary photorealistic stand-in images** (`guide-lead.webp`, `guide-mountain.webp`, `guide-instructor.webp`, `trek-trail-group.webp`, `trek-briefing.webp`) with genuine, consent-cleared Kathmandu/Nepal originals using the specs in [media-register.md](media-register.md#4-kathmandu-replacement-guide-pre-launch-photo-brief). Until replaced, none of these images may be captioned or attributed to named staff or real past clients.
+- [ ] **Replace 7 temporary photorealistic stand-in images** (`guide-lead.webp`, `guide-mountain.webp`, `guide-instructor.webp`, `guide-trekking.webp`, `guide-operations.webp`, `trek-trail-group.webp`, `trek-briefing.webp`) with genuine, consent-cleared Kathmandu/Nepal originals using the specs in [media-register.md](media-register.md#4-kathmandu-replacement-guide-pre-launch-photo-brief). Until replaced, none of these images may be captioned or attributed to named staff or real past clients.
+- [ ] **Replace the two placeholder team profiles** on `/discover/team` (Pemba Sherpa and Tshering Lama in [`team-members.ts`](../apps/web/src/lib/team-members.ts)) with confirmed staff, or remove them. They are filler copy shown with stand-in portraits, and the showcase also places stand-in portraits beside the named staff profiles (see [media-register.md](media-register.md#1-strict-truthfulness-attribution--replacement-rules)).
 - [ ] **Review the 25 atmospheric regional illustrations** and replace progressively with authentic Frontier Treks trail photography as originals become available.
 - [ ] **Testimonials (currently 0 published):** Keep testimonials omitted until genuine, dated, attributable client reviews with written web-publication consent are collected and logged (legacy testimonials archive is excluded due to corrupted/third-party entries).
 

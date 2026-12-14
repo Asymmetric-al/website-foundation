@@ -66,6 +66,8 @@
     .policy-tag,
     .policy-dl dt,
     .policy-table thead th,
+    .team-eyebrow,
+    .team-bio-role,
     .mobile-drawer nav > div > span
   ) {
   text-transform: none;
@@ -145,6 +147,8 @@
     .policy-tag,
     .policy-dl dt,
     .policy-table thead th,
+    .team-eyebrow,
+    .team-bio-role,
     .mobile-drawer nav > div > span
   ) {
   text-transform: none;
@@ -202,7 +206,11 @@
     .policy-card h3,
     .cred-card h3,
     .policy-band-card h3,
-    .policy-glance-card h3
+    .policy-glance-card h3,
+    .policy-table th,
+    .policy-table td,
+    .team-bio-name,
+    .team-collapsed-name
   ) {
   hyphens: auto;
   overflow-wrap: break-word;

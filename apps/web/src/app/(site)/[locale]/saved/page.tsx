@@ -16,7 +16,21 @@ const savedClientNamespaces = ["Common", "SavedPage", "SavedToast"] as const;
 
 interface SavedProps {
   params: Promise<{ locale: string }>;
+  searchParams?: Promise<{ trips?: string | string[] }>;
 }
+
+const parseSharedTripSlugs = (raw: string | string[] | undefined): string[] => {
+  if (raw === undefined) {
+    return [];
+  }
+
+  const values = Array.isArray(raw) ? raw : [raw];
+
+  return values
+    .flatMap((value) => value.split(","))
+    .map((slug) => slug.trim())
+    .filter(Boolean);
+};
 
 export const generateMetadata = async ({
   params,
@@ -38,12 +52,17 @@ export const generateMetadata = async ({
   };
 };
 
-export default async function SavedPage({ params }: SavedProps) {
-  const { locale: rawLocale } = await params;
+export default async function SavedPage({ params, searchParams }: SavedProps) {
+  const [{ locale: rawLocale }, resolvedSearchParams] = await Promise.all([
+    params,
+    searchParams ?? Promise.resolve<{ trips?: string | string[] }>({}),
+  ]);
 
   if (!isSiteLocale(rawLocale)) {
     notFound();
   }
+
+  const initialSharedSlugs = parseSharedTripSlugs(resolvedSearchParams.trips);
 
   const [localizedTrips, messages, t] = await Promise.all([
     getLocalizedTrips(rawLocale),
@@ -97,8 +116,17 @@ export default async function SavedPage({ params }: SavedProps) {
           locale={rawLocale}
           messages={pickMessages(messages, savedClientNamespaces)}
         >
-          <Suspense fallback={<output>{t("loading")}</output>}>
-            <SavedList catalog={catalog} />
+          <Suspense
+            fallback={
+              <div className="saved-loading">
+                <output>{t("loading")}</output>
+              </div>
+            }
+          >
+            <SavedList
+              catalog={catalog}
+              initialSharedSlugs={initialSharedSlugs}
+            />
           </Suspense>
         </NextIntlClientProvider>
       </section>

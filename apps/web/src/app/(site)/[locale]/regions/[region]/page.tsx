@@ -21,6 +21,7 @@ import { isSiteLocale, siteLocales } from "@/i18n/locales";
 import type { SiteLocale } from "@/i18n/locales";
 import { Link } from "@/i18n/navigation";
 import { isAbroadRegion } from "@/lib/canonical-ids";
+import { photoBlurProps } from "@/lib/image-placeholders";
 import { routeMetadata } from "@/lib/page-metadata";
 import { regionAnchor, regionPath } from "@/lib/region-constants";
 import { regionalNotes } from "@/lib/regions";
@@ -132,8 +133,9 @@ export default async function RegionPage({ params }: RegionProps) {
               fetchPriority="high"
               fill
               preload
-              sizes="90vw"
+              sizes="(max-width: 1150px) 90vw, min(86vw, 1296px)"
               src={photoPath(note.image)}
+              {...photoBlurProps(note.image)}
             />
             <RegionCaption region={note.id}>
               <div>

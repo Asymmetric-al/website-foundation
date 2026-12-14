@@ -291,9 +291,18 @@ textarea {
     justify-self: center;
     transform: translateX(calc(var(--shift) * var(--dir)));
     clip-path: inset(0 var(--wing) round 0.75rem);
+    backface-visibility: hidden;
   }
   .region-shelf a:focus-visible {
     outline-offset: -4px;
+  }
+  .region-shelf img {
+    transform: scale(1.032);
+  }
+  .region-shelf a[data-shelf-state="active"] img,
+  .region-shelf:not([data-shelf-ready]):not(:focus-within) a:first-child img,
+  .region-shelf:not([data-shelf-ready]) a:focus img {
+    transform: scale(1);
   }
   .panel-spine {
     position: absolute;
@@ -307,6 +316,7 @@ textarea {
     font-weight: 640;
     letter-spacing: -0.035em;
     opacity: calc(1 - var(--reveal));
+    pointer-events: none;
   }
   :lang(zh) .panel-spine {
     bottom: 1.6rem;
@@ -329,42 +339,45 @@ textarea {
   .panel-caption {
     opacity: var(--reveal);
   }
-  .region-shelf a:has(~ a:focus) {
+  /* Stateful desktop shelf positions (O(1) selectors, zero gap-drop resets) */
+  .region-shelf a[data-shelf-state="before"] {
     --shift: calc(-1 * var(--wing));
+    --reveal: 0;
+    clip-path: inset(0 var(--wing) round 0.75rem);
   }
-  .region-shelf:not(:focus-within) a:first-child,
-  .region-shelf a:focus {
-    --shift: 0px;
-    --reveal: 1;
-    clip-path: inset(0 0 round 0.75rem);
-  }
-}
-@media (min-width: 961px) and (hover: hover) and (pointer: fine) {
-  .region-shelf:not(:has(a:focus-visible)) a:hover ~ a {
+  .region-shelf a[data-shelf-state="after"] {
     --shift: var(--wing);
     --reveal: 0;
     clip-path: inset(0 var(--wing) round 0.75rem);
   }
-  .region-shelf:not(:has(a:focus-visible)) a:has(~ a:hover) {
-    --shift: calc(-1 * var(--wing));
-    --reveal: 0;
-    clip-path: inset(0 var(--wing) round 0.75rem);
+  .region-shelf a[data-shelf-state="active"] {
+    --shift: 0px;
+    --reveal: 1;
+    clip-path: inset(0 0 round 0.75rem);
+    z-index: 1;
   }
-  .region-shelf:not(:has(a:focus-visible)) a:hover {
+  /* SSR / zero-JS baseline before hydration marks data-shelf-ready */
+  .region-shelf:not([data-shelf-ready]) a:has(~ a:focus) {
+    --shift: calc(-1 * var(--wing));
+  }
+  .region-shelf:not([data-shelf-ready]):not(:focus-within) a:first-child,
+  .region-shelf:not([data-shelf-ready]) a:focus {
     --shift: 0px;
     --reveal: 1;
     clip-path: inset(0 0 round 0.75rem);
   }
 }
 @media (min-width: 961px) and (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
-  .region-shelf:not(:has(a:focus-visible)) a {
-    transition:
-      transform 250ms var(--quick-out),
-      clip-path 250ms var(--quick-out);
+  .region-shelf .panel-label svg {
+    transition: translate 180ms var(--quick-out);
   }
-  .region-shelf:not(:has(a:focus-visible))
-    :is(.panel-spine, .panel-label, .panel-caption) {
-    transition: opacity 150ms ease;
+  .region-shelf a[data-shelf-state="active"]:hover .panel-label svg {
+    translate: calc(2px * var(--dir)) -2px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .region-shelf img {
+    transform: none;
   }
 }
 @media (max-width: 960px), (hover: none) {
@@ -389,6 +402,7 @@ textarea {
   .region-shelf {
     display: flex;
     overflow-x: auto;
+    overscroll-behavior-x: contain;
     scroll-snap-type: x mandatory;
     gap: 0.8rem;
     padding: 0.5rem 0.4rem 1rem;
@@ -577,6 +591,7 @@ textarea {
     inset-block-start: calc(50% - 2.225rem);
     opacity: 0;
     border-radius: 0.46rem;
+    background: #d1d8d6;
     pointer-events: none;
   }
   .directory-list a:focus-visible .row-scene {
@@ -595,7 +610,7 @@ textarea {
       opacity 150ms ease,
       transform 200ms var(--quick-out);
   }
-  .directory-list a:hover .row-scene {
+  .directory-list a:is(:hover, :focus-visible) .row-scene {
     transform: translateY(0) rotate(calc(-3deg * var(--dir)));
   }
 }
@@ -731,6 +746,7 @@ textarea {
   border: 0;
   padding: 0;
   overflow: auto;
+  overscroll-behavior: contain;
   gap: 0;
 }
 .landscape-dialog h2 {
@@ -863,6 +879,22 @@ textarea {
     opacity: 0;
     transform: translateY(6px);
   }
+}
+.planner-photo {
+  background: #d1d8d6;
+}
+/* The planner renders disabled until hydration so the no-JS page falls back
+   to its mailto address. With scripting that state lasts a moment: draw it as
+   the enabled form so hydration does not flash. */
+@media (scripting: enabled) {
+  .planner-panel [data-hydrating="true"]:disabled,
+  .planner-panel fieldset[data-hydrating="true"] :disabled {
+    opacity: 1;
+    cursor: auto;
+  }
+}
+.review-enquiry h2 {
+  scroll-margin-top: 2rem;
 }
 @media (max-width: 960px) {
   .planner-photo {

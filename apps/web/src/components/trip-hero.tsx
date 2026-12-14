@@ -18,6 +18,7 @@ import {
   CarouselPrevious,
 } from "@/components/ui/carousel";
 import { Link } from "@/i18n/navigation";
+import { photoBlurProps } from "@/lib/image-placeholders";
 import { photoPath, tripPath } from "@/lib/trip-paths";
 import type { HeroSlide } from "@/lib/trip-paths";
 
@@ -42,8 +43,13 @@ interface HeroShowcaseState {
   hasInteracted: boolean;
 }
 
+interface HeroShowcaseActions {
+  warmSlides: () => void;
+}
+
 interface HeroShowcaseContextValue {
   state: HeroShowcaseState;
+  actions: HeroShowcaseActions;
 }
 
 const HeroShowcaseContext = createContext<HeroShowcaseContextValue | null>(
@@ -173,6 +179,9 @@ const HeroProvider = ({
         warmSecondary,
         hasInteracted: nav.hasInteracted,
       },
+      actions: {
+        warmSlides,
+      },
     }),
     [
       slides,
@@ -182,6 +191,7 @@ const HeroProvider = ({
       nav.direction,
       nav.hasInteracted,
       warmSecondary,
+      warmSlides,
     ]
   );
 
@@ -192,14 +202,86 @@ const HeroProvider = ({
         className="hero"
         defaultPage={1}
         loop
-        onFocus={warmSlides}
         onPageChange={handlePageChange}
-        onPointerEnter={warmSlides}
         onTouchStart={warmSlides}
       >
         {children}
       </Carousel>
     </HeroShowcaseContext>
+  );
+};
+
+const HeroSlidePane = ({
+  first,
+  warmSecondary,
+  trip,
+}: {
+  first: boolean;
+  warmSecondary: boolean;
+  trip: HeroSlide;
+}) => {
+  const [loaded, setLoaded] = useState(first);
+  const [previewMounted, setPreviewMounted] = useState(!first);
+
+  const imageRef = useCallback((node: HTMLImageElement | null) => {
+    if (node !== null && node.complete && node.naturalWidth > 0) {
+      setLoaded(true);
+      setPreviewMounted(false);
+    }
+  }, []);
+
+  const markLoaded = useCallback(() => {
+    setLoaded(true);
+  }, []);
+
+  const dismissPreview = useCallback(() => {
+    if (loaded) {
+      setPreviewMounted(false);
+    }
+  }, [loaded]);
+
+  const heroKey = trip.heroImage ?? trip.image;
+
+  return (
+    <>
+      {!first && previewMounted && (
+        <div aria-hidden="true" className="hero-slide-preview">
+          <Image
+            alt=""
+            className={`scene-${trip.image}`}
+            fetchPriority="low"
+            fill
+            loading="lazy"
+            sizes="70px"
+            src={photoPath(trip.image)}
+          />
+        </div>
+      )}
+      <picture className="landscape">
+        {trip.image === "khumbu" && (
+          <source
+            media="(max-width: 740px)"
+            srcSet="/images/khumbu-mobile.avif"
+            type="image/avif"
+          />
+        )}
+        <Image
+          alt=""
+          className={`scene-${trip.image}${first ? "" : " hero-slide-full"}`}
+          data-loaded={first || loaded ? "true" : "false"}
+          fetchPriority={first ? "high" : "low"}
+          fill
+          loading={first || warmSecondary ? "eager" : "lazy"}
+          onError={markLoaded}
+          onLoad={markLoaded}
+          onTransitionEnd={dismissPreview}
+          ref={imageRef}
+          sizes="100vw"
+          src={photoPath(heroKey)}
+          {...(first ? photoBlurProps(heroKey) : {})}
+        />
+      </picture>
+    </>
   );
 };
 
@@ -222,24 +304,11 @@ const HeroPanoramaTrack = () => {
             className="hero-slide"
             key={trip.slug}
           >
-            <picture className="landscape">
-              {trip.image === "khumbu" && (
-                <source
-                  media="(max-width: 740px)"
-                  srcSet="/images/khumbu-mobile.avif"
-                  type="image/avif"
-                />
-              )}
-              <Image
-                alt=""
-                className={`scene-${trip.image}`}
-                fetchPriority={first ? "high" : "low"}
-                fill
-                loading={first || warmSecondary ? "eager" : "lazy"}
-                sizes="100vw"
-                src={photoPath(trip.heroImage ?? trip.image)}
-              />
-            </picture>
+            <HeroSlidePane
+              first={first}
+              trip={trip}
+              warmSecondary={warmSecondary}
+            />
           </CarouselItem>
         );
       })}
@@ -372,10 +441,15 @@ const HeroControls = () => {
 
   const {
     state: { slides },
+    actions: { warmSlides },
   } = useHeroShowcase();
 
   return (
-    <div className="hero-controls">
+    <div
+      className="hero-controls"
+      onFocus={warmSlides}
+      onPointerEnter={warmSlides}
+    >
       <div className="hero-controls-row">
         <CarouselIndicatorGroup
           aria-label={t("filmstripAria")}
@@ -389,10 +463,12 @@ const HeroControls = () => {
             >
               <Image
                 alt=""
+                fetchPriority="low"
                 fill
                 loading="eager"
                 sizes="70px"
                 src={photoPath(slide.image)}
+                {...photoBlurProps(slide.image)}
               />
               <span aria-hidden className="film-label">
                 {slide.name}

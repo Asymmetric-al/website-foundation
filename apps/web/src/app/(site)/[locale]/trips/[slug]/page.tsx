@@ -15,6 +15,7 @@ import { isSiteLocale, siteLocales } from "@/i18n/locales";
 import type { SiteLocale } from "@/i18n/locales";
 import { Link } from "@/i18n/navigation";
 import { planningBriefPath } from "@/lib/i18n/alternates";
+import { photoBlurProps } from "@/lib/image-placeholders";
 import { routeMetadata } from "@/lib/page-metadata";
 import { locationName, regionPath } from "@/lib/region-constants";
 import type { Trip } from "@/lib/trip-model";
@@ -196,6 +197,7 @@ export default async function TripPage({ params }: TripProps) {
                 preload
                 sizes="(max-width: 960px) 92vw, 50vw"
                 src={photoPath(trip.image)}
+                {...photoBlurProps(trip.image)}
               />
               <LandscapeViewer src={photoPath(trip.image)} title={trip.name} />
             </div>

@@ -26,6 +26,7 @@ import type { SiteLocale } from "@/i18n/locales";
 import { Link } from "@/i18n/navigation";
 import { pickMessages } from "@/i18n/pick-messages";
 import { planningBriefPath } from "@/lib/i18n/alternates";
+import { imagePathBlurProps } from "@/lib/image-placeholders";
 import type { Page } from "@/payload-types";
 
 const nonLocalizedPrefixes = ["/admin", "/api", "/search-index", "/images"];
@@ -190,6 +191,7 @@ export const PageArticle = async ({
             preload
             sizes="(max-width: 960px) 90vw, 860px"
             src={image}
+            {...imagePathBlurProps(image)}
           />
         </div>
       )}

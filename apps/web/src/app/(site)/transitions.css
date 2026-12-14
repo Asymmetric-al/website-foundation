@@ -179,8 +179,14 @@ body:not(:has(.hero)) .site-header {
     .saved-message,
     .region-shelf a,
     .region-shelf span,
+    .team-panel,
+    .team-panel-photo,
+    .team-mobile-dot,
+    .row-scene,
     .hero-spotlight-item,
     .hero-slide .landscape,
+    .hero-slide .hero-slide-preview,
+    .hero-slide .hero-slide-full,
     .hero-progress-fill,
     .options,
     .nav-list button svg
@@ -189,7 +195,8 @@ body:not(:has(.hero)) .site-header {
   transition: none;
   scroll-behavior: auto;
 }
-:root[data-keyboard] .hero-slide .landscape {
+:root[data-keyboard] .hero-slide .landscape,
+:root[data-keyboard] .hero-slide .hero-slide-preview {
   transform: none;
 }
 :root[data-keyboard] :is([role="dialog"], [data-slot="dialog-backdrop"]),

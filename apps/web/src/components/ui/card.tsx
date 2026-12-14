@@ -17,4 +17,12 @@ const CardHeader = ({ className, ...props }: React.ComponentProps<"div">) => (
   />
 );
 
-export { Card, CardHeader };
+const CardContent = ({ className, ...props }: React.ComponentProps<"div">) => (
+  <div
+    data-slot="card-content"
+    className={cn("group/card-content", className)}
+    {...props}
+  />
+);
+
+export { Card, CardContent, CardHeader };
