@@ -233,10 +233,19 @@ const parseFlagValue = (
   return next;
 };
 
+const cliUsage =
+  "Usage: node scripts/cms-backup.ts <create|backup [--source path] [--out path] | restore --in path [--target dbPath]>";
+
 const runCli = (): void => {
   const [command, ...rest] = process.argv.slice(2);
 
-  if (command === "backup") {
+  if (command === "--help" || command === "-h") {
+    process.stdout.write(`${cliUsage}\n`);
+
+    return;
+  }
+
+  if (command === "create" || command === "backup") {
     const sourcePath =
       parseFlagValue(rest, "--source") ?? resolveDefaultDatabasePath();
 
@@ -277,9 +286,7 @@ const runCli = (): void => {
     return;
   }
 
-  throw new Error(
-    "Usage: node scripts/cms-backup.ts <backup [--source path] [--out path] | restore --in path [--target dbPath]>"
-  );
+  throw new Error(cliUsage);
 };
 
 const [, invokedFile] = process.argv;

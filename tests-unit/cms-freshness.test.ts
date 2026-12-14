@@ -1,7 +1,9 @@
 import assert from "node:assert/strict";
-import { mkdtempSync, rmSync, writeFileSync } from "node:fs";
+import { execFileSync } from "node:child_process";
+import { mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import os from "node:os";
 import path from "node:path";
+import process from "node:process";
 import { DatabaseSync } from "node:sqlite";
 import { test } from "node:test";
 
@@ -439,6 +441,61 @@ await test("cms-backup performs verified VACUUM INTO hot backup, rejects tampere
     } finally {
       verifyDb.close();
     }
+  } finally {
+    rmSync(tempDir, { recursive: true, force: true });
+  }
+});
+
+await test("cms-backup CLI supports the documented create subcommand and --help, and public CMS reads enforce overrideAccess: false", () => {
+  const repoRoot = path.resolve(import.meta.dirname, "..");
+
+  const pagesSource = readFileSync(
+    path.resolve(repoRoot, "apps/web/src/cms/pages.ts"),
+    "utf-8"
+  );
+
+  assert.doesNotMatch(
+    pagesSource,
+    /overrideAccess\s*:\s*true/u,
+    "apps/web/src/cms/pages.ts must enforce access control on all public reads"
+  );
+  assert.doesNotMatch(
+    pagesSource,
+    /locale\s*:\s*["']all["']/u,
+    "apps/web/src/cms/pages.ts must enumerate locales through per-locale access-enforced queries"
+  );
+
+  const scriptPath = path.resolve(repoRoot, "scripts/cms-backup.ts");
+
+  const helpOut = execFileSync(process.execPath, [scriptPath, "--help"], {
+    encoding: "utf-8",
+  });
+
+  assert.match(helpOut, /create\|backup/u);
+
+  const tempDir = mkdtempSync(path.join(os.tmpdir(), "cms-backup-cli-"));
+
+  try {
+    const dbPath = path.join(tempDir, "payload.sqlite");
+    const backupPath = path.join(tempDir, "backups", "cli-snapshot.sqlite");
+    const db = new DatabaseSync(dbPath);
+
+    try {
+      db.exec(
+        "CREATE TABLE items (id INTEGER PRIMARY KEY); INSERT INTO items VALUES (1);"
+      );
+    } finally {
+      db.close();
+    }
+
+    const createOut = execFileSync(
+      process.execPath,
+      [scriptPath, "create", "--source", dbPath, "--out", backupPath],
+      { encoding: "utf-8" }
+    );
+
+    assert.match(createOut, /Backup created:/u);
+    assert.ok(verifyBackupChecksum(backupPath).sha256.length === 64);
   } finally {
     rmSync(tempDir, { recursive: true, force: true });
   }

@@ -68,8 +68,9 @@ export interface LocaleManifest {
 }
 
 export interface ImportDecision {
-  action: "skip-locked" | "update";
+  action: "skip-locked" | "skip-stale-source" | "update";
   stale: boolean;
+  nextSyncedEnHash: string;
   nextReviewStatus: ReviewStatus;
   nextLock: TranslationLock;
 }
@@ -720,12 +721,14 @@ export const planTranslationImport = ({
   entryKey,
   locale,
   currentEnHash,
+  batchEnHash,
   force,
 }: {
   manifest: LocaleManifest;
   entryKey: string;
   locale: SiteLocale;
   currentEnHash: string;
+  batchEnHash?: string;
   force: boolean;
 }): ImportDecision => {
   const entry = manifest.entries[entryKey];
@@ -738,14 +741,31 @@ export const planTranslationImport = ({
     return {
       action: "skip-locked",
       stale,
+      nextSyncedEnHash: localeState.syncedEnHash,
       nextReviewStatus: localeState.reviewStatus,
       nextLock: "human-locked",
     };
   }
 
+  const batchMatchesCurrent =
+    batchEnHash !== undefined && batchEnHash === currentEnHash;
+
+  if (!batchMatchesCurrent && !force) {
+    return {
+      action: "skip-stale-source",
+      stale: true,
+      nextSyncedEnHash: localeState?.syncedEnHash ?? batchEnHash ?? "",
+      nextReviewStatus: localeState?.reviewStatus ?? "pending-human-review",
+      nextLock: localeState?.lock ?? "auto",
+    };
+  }
+
   return {
     action: "update",
-    stale,
+    stale: !batchMatchesCurrent,
+    nextSyncedEnHash: batchMatchesCurrent
+      ? currentEnHash
+      : (batchEnHash ?? localeState?.syncedEnHash ?? ""),
     nextReviewStatus: "pending-human-review",
     nextLock: "auto",
   };

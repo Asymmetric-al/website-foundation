@@ -12,6 +12,7 @@ import {
 
 interface ExportedPendingBundle {
   locale: SiteLocale;
+  sourceHashes: Record<string, string>;
   messages: TranslationObject;
   content: TranslationObject;
 }
@@ -47,6 +48,7 @@ const manifest = loadManifest();
 
 const pending: ExportedPendingBundle = {
   locale: localeArg,
+  sourceHashes: {},
   messages: {},
   content: {},
 };
@@ -69,6 +71,7 @@ for (const [entryKey, enHash] of enHashes) {
 
   if (kind === "messages" && name !== undefined && name in enBundle.messages) {
     pending.messages[name] = enBundle.messages[name];
+    pending.sourceHashes[entryKey] = enHash;
     pendingCount += 1;
   } else if (
     kind === "content" &&
@@ -76,6 +79,7 @@ for (const [entryKey, enHash] of enHashes) {
     name in enBundle.content
   ) {
     pending.content[name] = enBundle.content[name];
+    pending.sourceHashes[entryKey] = enHash;
     pendingCount += 1;
   }
 }

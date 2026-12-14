@@ -10,7 +10,6 @@ import {
   isCmsTranslationStale as isFreshnessStale,
   isNonEmptyString,
   isPageSlug,
-  readAllLocaleString,
 } from "./page-slug";
 
 export { computeCmsEnglishHash } from "./page-slug";
@@ -137,33 +136,44 @@ export const getPagePublishedLocales = cache(
     const payload = await getPayload({ config });
     const indexableOnly = canIndexSite();
 
-    const { docs } = await payload.find({
-      collection: "pages",
-      depth: 0,
-      draft: false,
-      fallbackLocale: false,
-      limit: 1,
-      locale: "all",
-      overrideAccess: true,
-      where: indexableOnly
-        ? {
-            and: [{ slug: { equals: slug } }, { isFixture: { equals: false } }],
-          }
-        : { slug: { equals: slug } },
-    });
+    const matches = await Promise.all(
+      siteLocales.map(async (locale) => {
+        const { docs } = await payload.find({
+          collection: "pages",
+          depth: 0,
+          draft: false,
+          fallbackLocale: false,
+          limit: 1,
+          locale,
+          overrideAccess: false,
+          select: { isFixture: true, title: true },
+          where: indexableOnly
+            ? {
+                and: [
+                  { slug: { equals: slug } },
+                  { _status: { equals: "published" } },
+                  { isFixture: { equals: false } },
+                ],
+              }
+            : {
+                and: [
+                  { slug: { equals: slug } },
+                  { _status: { equals: "published" } },
+                ],
+              },
+        });
 
-    const doc = docs.at(0);
+        const doc = docs.at(0);
 
-    if (doc === undefined || (doc.isFixture && indexableOnly)) {
-      return [];
-    }
+        return doc !== undefined &&
+          isNonEmptyString(doc.title?.trim()) &&
+          !(doc.isFixture && indexableOnly)
+          ? locale
+          : null;
+      })
+    );
 
-    return siteLocales.filter((locale) => {
-      const status = readAllLocaleString(doc, "_status", locale);
-      const title = readAllLocaleString(doc, "title", locale);
-
-      return status === "published" && isNonEmptyString(title?.trim());
-    });
+    return matches.filter((locale): locale is SiteLocale => locale !== null);
   }
 );
 
@@ -173,47 +183,70 @@ export const listPublicPagesByLocale = async (): Promise<
   const payload = await getPayload({ config });
   const indexableOnly = canIndexSite();
 
-  const { docs } = await payload.find({
-    collection: "pages",
-    depth: 0,
-    draft: false,
-    fallbackLocale: false,
-    locale: "all",
-    overrideAccess: true,
-    pagination: false,
-    sort: "slug",
-    where: indexableOnly ? { isFixture: { equals: false } } : {},
-  });
-
-  const entries: PublishedCmsPageEntry[] = [];
-
-  for (const doc of docs) {
-    if (!isPageSlug(doc.slug) || (doc.isFixture && indexableOnly)) {
-      continue;
-    }
-
-    for (const locale of siteLocales) {
-      const status = readAllLocaleString(doc, "_status", locale);
-      const title = readAllLocaleString(doc, "title", locale)?.trim() ?? "";
-
-      if (status !== "published" || title === "") {
-        continue;
-      }
-
-      const summary = readAllLocaleString(doc, "summary", locale)?.trim() ?? "";
-
-      entries.push({
-        slug: doc.slug,
+  const perLocale = await Promise.all(
+    siteLocales.map(async (locale) => {
+      const { docs } = await payload.find({
+        collection: "pages",
+        depth: 0,
+        draft: false,
+        fallbackLocale: false,
         locale,
-        title,
-        summary,
-        updatedAt: doc.updatedAt,
-        isFixture: doc.isFixture,
+        overrideAccess: false,
+        pagination: false,
+        select: {
+          isFixture: true,
+          slug: true,
+          summary: true,
+          title: true,
+          updatedAt: true,
+        },
+        sort: "slug",
+        where: indexableOnly
+          ? {
+              and: [
+                { _status: { equals: "published" } },
+                { isFixture: { equals: false } },
+              ],
+            }
+          : { _status: { equals: "published" } },
       });
-    }
-  }
 
-  return entries;
+      return docs.flatMap((doc): PublishedCmsPageEntry[] => {
+        const title = doc.title?.trim() ?? "";
+
+        if (
+          !isPageSlug(doc.slug) ||
+          title === "" ||
+          (doc.isFixture && indexableOnly)
+        ) {
+          return [];
+        }
+
+        return [
+          {
+            slug: doc.slug,
+            locale,
+            title,
+            summary: doc.summary?.trim() ?? "",
+            updatedAt: doc.updatedAt,
+            isFixture: doc.isFixture,
+          },
+        ];
+      });
+    })
+  );
+
+  const localeRank = new Map(
+    siteLocales.map((locale, index) => [locale, index])
+  );
+
+  return perLocale
+    .flat()
+    .toSorted(
+      (a, b) =>
+        a.slug.localeCompare(b.slug) ||
+        (localeRank.get(a.locale) ?? 0) - (localeRank.get(b.locale) ?? 0)
+    );
 };
 
 export const listPublishedCmsSlugsForLocale = async (

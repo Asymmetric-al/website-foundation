@@ -5,6 +5,7 @@ import { isSiteLocale } from "../../apps/web/src/i18n/locales.ts";
 import type { SiteLocale } from "../../apps/web/src/i18n/locales.ts";
 import {
   isPlainTranslationObject,
+  isStringNode,
   planTranslationImport,
   validateLocaleBundle,
 } from "./verify-lib.ts";
@@ -60,6 +61,20 @@ const payloadContent: TranslationObject = isPlainTranslationObject(
   ? rawPayload.content
   : {};
 
+const payloadSourceHashes: TranslationObject = isPlainTranslationObject(
+  rawPayload.sourceHashes
+)
+  ? rawPayload.sourceHashes
+  : {};
+
+const readBatchEnHash = (entryKey: string): string | undefined => {
+  const candidate = payloadSourceHashes[entryKey];
+
+  return isStringNode(candidate) && candidate.trim() !== ""
+    ? candidate.trim()
+    : undefined;
+};
+
 const enBundle = loadLocaleBundle("en");
 const enHashes = computeEntryHashes(enBundle);
 const glossary = loadGlossary();
@@ -68,6 +83,7 @@ const currentBundle = loadLocaleBundle(localeArg);
 
 let updated = 0;
 let skippedLocked = 0;
+const staleRejected: string[] = [];
 
 const nextMessages: TranslationObject = { ...currentBundle.messages };
 const nextContent: TranslationObject = { ...currentBundle.content };
@@ -85,11 +101,17 @@ for (const [namespace, value] of Object.entries(payloadMessages)) {
     entryKey,
     locale: localeArg,
     currentEnHash,
+    batchEnHash: readBatchEnHash(entryKey),
     force,
   });
 
   if (decision.action === "skip-locked") {
     skippedLocked += 1;
+    continue;
+  }
+
+  if (decision.action === "skip-stale-source") {
+    staleRejected.push(entryKey);
     continue;
   }
 
@@ -102,7 +124,7 @@ for (const [namespace, value] of Object.entries(payloadMessages)) {
 
   entry.enHash = currentEnHash;
   entry.locales[localeArg] = {
-    syncedEnHash: currentEnHash,
+    syncedEnHash: decision.nextSyncedEnHash,
     reviewStatus: decision.nextReviewStatus,
     lock: decision.nextLock,
   };
@@ -123,11 +145,17 @@ for (const [domain, value] of Object.entries(payloadContent)) {
     entryKey,
     locale: localeArg,
     currentEnHash,
+    batchEnHash: readBatchEnHash(entryKey),
     force,
   });
 
   if (decision.action === "skip-locked") {
     skippedLocked += 1;
+    continue;
+  }
+
+  if (decision.action === "skip-stale-source") {
+    staleRejected.push(entryKey);
     continue;
   }
 
@@ -140,12 +168,19 @@ for (const [domain, value] of Object.entries(payloadContent)) {
 
   entry.enHash = currentEnHash;
   entry.locales[localeArg] = {
-    syncedEnHash: currentEnHash,
+    syncedEnHash: decision.nextSyncedEnHash,
     reviewStatus: decision.nextReviewStatus,
     lock: decision.nextLock,
   };
   manifest.entries[entryKey] = entry;
   updated += 1;
+}
+
+if (staleRejected.length > 0) {
+  process.stderr.write(
+    `Import aborted: ${staleRejected.length} entry/entries have missing or outdated sourceHashes (${staleRejected.join(", ")}). Re-export with bun run i18n:export-pending or pass --force to import while retaining stale status.\n`
+  );
+  process.exit(1);
 }
 
 const issues = validateLocaleBundle({

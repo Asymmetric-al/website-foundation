@@ -258,7 +258,7 @@ await test("planTranslationImport preserves human-locked entries and detects sta
   assert.equal(dePlan.action, "skip-locked");
   assert.equal(dePlan.stale, true);
 
-  const frPlan = planTranslationImport({
+  const frMissingHashPlan = planTranslationImport({
     manifest,
     entryKey: "messages:Layout.planATrip",
     locale: "fr",
@@ -266,7 +266,48 @@ await test("planTranslationImport preserves human-locked entries and detects sta
     force: false,
   });
 
-  assert.equal(frPlan.action, "update");
-  assert.equal(frPlan.nextReviewStatus, "pending-human-review");
-  assert.equal(frPlan.nextLock, "auto");
+  assert.equal(frMissingHashPlan.action, "skip-stale-source");
+  assert.equal(frMissingHashPlan.stale, true);
+  assert.equal(frMissingHashPlan.nextSyncedEnHash, oldHash);
+
+  const frStaleBatchPlan = planTranslationImport({
+    manifest,
+    entryKey: "messages:Layout.planATrip",
+    locale: "fr",
+    currentEnHash: newHash,
+    batchEnHash: oldHash,
+    force: false,
+  });
+
+  assert.equal(frStaleBatchPlan.action, "skip-stale-source");
+  assert.equal(frStaleBatchPlan.stale, true);
+  assert.equal(frStaleBatchPlan.nextSyncedEnHash, oldHash);
+
+  const frForcedStalePlan = planTranslationImport({
+    manifest,
+    entryKey: "messages:Layout.planATrip",
+    locale: "fr",
+    currentEnHash: newHash,
+    batchEnHash: oldHash,
+    force: true,
+  });
+
+  assert.equal(frForcedStalePlan.action, "update");
+  assert.equal(frForcedStalePlan.stale, true);
+  assert.equal(frForcedStalePlan.nextSyncedEnHash, oldHash);
+
+  const frFreshPlan = planTranslationImport({
+    manifest,
+    entryKey: "messages:Layout.planATrip",
+    locale: "fr",
+    currentEnHash: newHash,
+    batchEnHash: newHash,
+    force: false,
+  });
+
+  assert.equal(frFreshPlan.action, "update");
+  assert.equal(frFreshPlan.stale, false);
+  assert.equal(frFreshPlan.nextSyncedEnHash, newHash);
+  assert.equal(frFreshPlan.nextReviewStatus, "pending-human-review");
+  assert.equal(frFreshPlan.nextLock, "auto");
 });
