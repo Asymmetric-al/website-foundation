@@ -52,5 +52,5 @@
 
 - **CLDR Plurals (`da`):** Every `{count, plural, ...}` block MUST include both `one` and `other` categories (e.g. `"{count, plural, one {# dag} other {# dage}}"`).
 - **Placeholders & rich tags:** Preserve all `{placeholder}` variable names and `<em>`/`<strong>` tag pairs verbatim.
-- **One-page PDF (`collateral.json`):** Keep `planningBrief` copy concise and scannable so the Danish group planning sheet fits cleanly on a single A4 page.
+- **Enquiry forms** — Translate the instructions and link labels. Keep the language and page count explicit for both English originals.
 - **Search (`search.json`):** Align core alias slots with English indices (preserving protected acronyms) and include rich Danish aliases (`basecamp`, `akklimatisering`, `tilladelser`, `guider`, `bærere`, `priser`, `afbestilling`, `forsikring`, `evakuering`, `licenser`, `sæsoner`, `Katmandu`) alongside `EBC` and `ABC`.

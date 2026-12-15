@@ -44,7 +44,8 @@ English uses unprefixed paths. The other languages use `/zh`, `/de`, `/fr`, `/es
 | About, travel guide and other articles | Open [Pages in Payload](http://127.0.0.1:3000/admin/collections/pages), select a language, save a draft and use Preview. Publish the reviewed language and check its public URL. See the [CMS runbook](docs/cms.md). |
 | Interface text and privacy notice | [Message files](apps/web/messages) hold labels, validation messages and the `Privacy` section in each language. |
 | Layout, components and motion | Follow the [design guide](docs/design.md). Use [UI SDK-backed shadcn components](apps/web/src/components/ui) and the shared [Tailwind tokens](<apps/web/src/app/(site)/site.css>). |
-| Images, social cards and planning sheets | Check the [media register](docs/media-register.md), edit the [collateral sources](collateral/README.md) and regenerate exports with `bun run collateral:export`. |
+| Images and social cards | Check the [media register](docs/media-register.md), edit the [collateral sources](collateral/README.md) and regenerate exports with `bun run collateral:export`. |
+| Enquiry PDFs | The [two original English forms](collateral/README.md#enquiry-forms) are served unchanged. Translate the labels and instructions in the site messages. |
 | URLs and redirects | Keep the [source URL map](docs/source-routes.csv), [redirects](apps/web/src/lib/redirects.ts) and [sitemap](apps/web/src/app/sitemap.ts) aligned. Trip slugs also appear in saved lists and shared links. |
 
 ### Translate a change

@@ -75,7 +75,9 @@
     "expandImage": "Expand image for {title}",
     "carouselRoleDescription": "carousel",
     "slideRoleDescription": "slide",
-    "privacy": "Privacy"
+    "privacy": "Privacy",
+    "quickEnquiryPdf": "Quick enquiry (PDF, 1 page)",
+    "tripEnquiryPdf": "Detailed trip enquiry (PDF, 4 pages)"
   },
   "Navigation": {
     "homeAria": "Frontier Treks home",
@@ -157,8 +159,8 @@
     "navCommunity": "Community work",
     "navBeyondNepal": "Beyond Nepal",
     "navCustomItineraries": "Custom itineraries",
-    "navPlanningSheet": "Group planning sheet (PDF)",
-    "navPartnerships": "Travel partnerships"
+    "navPartnerships": "Travel partnerships",
+    "navEnquiryForms": "Enquiry forms (PDF)"
   },
   "Hero": {
     "carouselAria": "Himalayan journeys",
@@ -237,7 +239,6 @@
     "commitment4": "No online payment or account needed to ask questions or request a quote",
     "planATrip": "Plan a trip",
     "pricingPolicies": "Pricing & policies",
-    "downloadPlanningSheetLong": "Download group planning sheet (PDF, 1 page)",
     "briefingPhotoAlt": "A Nepali mountain guide and two trekkers seated around a weathered wooden teahouse terrace table with mugs of tea, reviewing a folded topographic map with terraced foothills and distant Himalayan peaks behind",
     "boudhaPhotoAlt": "The white dome and prayer flags of Boudhanath in Kathmandu",
     "baseStoryEyebrow": "Your guides in Boudha",
@@ -251,9 +252,8 @@
     "partnerWithUs": "Partner with us",
     "guidePromoEyebrow": "Still comparing options?",
     "guidePromoHeading": "Prepare before you <em>set out</em>",
-    "guidePromoBody": "Read practical advice on seasons, Lukla weather buffers and route grades, or download a one-page sheet to align your group’s dates and questions.",
-    "readTravelGuide": "Read the travel guide",
-    "planningSheetPdf": "Group planning sheet (PDF)"
+    "guidePromoBody": "Read about seasons, weather delays at Lukla and route grades. If you’re still weighing two routes, send us both on one page.",
+    "readTravelGuide": "Read the travel guide"
   },
   "GradeGuide": {
     "trigger": "How to read activities & grades",
@@ -320,7 +320,6 @@
     "policiesLink": "Indicative pricing & booking policies",
     "credentialsLink": "Credentials & licences",
     "travelGuideLink": "Nepal travel guide",
-    "planningSheetPdf": "Group planning sheet (PDF)",
     "relatedHeading": "Similar routes to compare"
   },
   "Region": {
@@ -341,7 +340,6 @@
     "portraitMountainAlt": "Nepali mountain guide in an olive-and-charcoal weather shell and daypack paused beside a dry-stacked stone trail wall overlooking terraced Himalayan hillsides and distant snow peaks",
     "portraitInstructorAlt": "Nepali alpine guide in a dark slate softshell jacket with glacier sunglasses clipped to the strap, standing beside a granite boulder on a high-altitude Himalayan moraine above a deep mountain valley",
     "credentialsLink": "Credentials & licences",
-    "planningSheetPdf": "Group planning sheet (PDF, 1 page)",
     "furtherReadingAria": "Further reading",
     "moreFromFrontier": "More from Frontier Treks",
     "aboutUs": "About us",
@@ -493,7 +491,6 @@
     "nextHeading": "Ask our Kathmandu team for a written proposal",
     "nextBody": "Share your rough dates, group size and experience—we reply with a day-by-day plan, sleeping elevations, inclusions, exclusions and confirmed payment terms before you book a flight.",
     "planATrip": "Plan a trip",
-    "planningSheetPdf": "Group planning sheet (PDF)",
     "relatedGuidesAria": "Related guides",
     "credentialsLink": "Credentials & operational standards",
     "travelGuideLink": "Nepal travel guide",
@@ -513,7 +510,6 @@
     "step2": "<strong>Receive a direct Kathmandu reply</strong> within two Kathmandu business days (Sunday–Friday, NPT) with day-by-day route options, realistic pacing and a line-by-line quote.",
     "step3": "<strong>Refine at your own pace</strong>—adjust rest days, lodges or extensions until everything fits before committing.",
     "defaultNext": "Helpful to ask: start and finish points, longest walking days, sleeping elevations, exact inclusions and how many buffer days to leave for domestic flights.",
-    "worksheetPdf": "Group planning sheet (PDF, 1 page)",
     "policiesLink": "Pricing, booking & safety policies",
     "credentialsLink": "Credentials & licences",
     "customPreferencesPrompt": "Could you suggest a route around these preferences? {choices}",
@@ -540,7 +536,12 @@
         "intro": "Start with a region, a rough idea or simply how many days you have in Nepal or beyond. We’ll propose a practical route and itemised written quote around your group.",
         "next": "Helpful to mention: total days available (including buffer days), walking pace, lodge or camping preferences and an indicative budget range."
       }
-    }
+    },
+    "formsLink": "Prefer a PDF?",
+    "formsHeading": "Nepal enquiry forms",
+    "quickGuide": "Still choosing a route? Tell us what interests you, which trips you’re comparing and roughly when you can travel.",
+    "tripGuide": "Page 1 is enough to start. Use pages 2 and 3 for your group’s pace, support and costs. Page 4 is for climbs and expeditions.",
+    "sendPdf": "Choose one fillable form. Save a copy, check your answers and attach it to an email to"
   },
   "Planner": {
     "stepsAria": "Enquiry steps",
@@ -656,7 +657,6 @@
     "nextStepSr": "Next step",
     "planThisTrip": "Plan this trip",
     "findAnotherTrip": "Find another trip",
-    "planningSheetPdf": "Group planning sheet (PDF, 1 page)",
     "emptyTitle": "Your shortlist is empty",
     "emptyBody": "Select the heart on any trip to save it here and compare routes side by side.",
     "exploreTrips": "Explore trips"
@@ -677,7 +677,6 @@
     "policiesFull": "Pricing, booking & safety policies",
     "customTripsStays": "Custom trips and stays",
     "beyondNepal": "Beyond Nepal",
-    "planningSheetPdf": "Group planning sheet (PDF)",
     "planATrip": "Plan a trip"
   },
   "PublishingGuide": {

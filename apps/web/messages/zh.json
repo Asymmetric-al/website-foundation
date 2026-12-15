@@ -75,7 +75,9 @@
     "expandImage": "放大查看 {title} 的图片",
     "carouselRoleDescription": "轮播",
     "slideRoleDescription": "幻灯片",
-    "privacy": "隐私说明"
+    "privacy": "隐私说明",
+    "quickEnquiryPdf": "简短咨询（英文 PDF，1 页）",
+    "tripEnquiryPdf": "详细行程咨询（英文 PDF，4 页）"
   },
   "Navigation": {
     "homeAria": "Frontier Treks 首页",
@@ -157,8 +159,8 @@
     "navCommunity": "社区公益",
     "navBeyondNepal": "尼泊尔以外",
     "navCustomItineraries": "定制行程",
-    "navPlanningSheet": "团队行程规划表（PDF）",
-    "navPartnerships": "旅行合作"
+    "navPartnerships": "旅行合作",
+    "navEnquiryForms": "咨询表格（PDF）"
   },
   "Hero": {
     "carouselAria": "喜马拉雅山脉行程",
@@ -237,7 +239,6 @@
     "commitment4": "咨询或索取报价无需注册账号，也无需线上付款",
     "planATrip": "规划行程",
     "pricingPolicies": "价格与政策",
-    "downloadPlanningSheetLong": "下载团队行程规划表（PDF，1 页）",
     "briefingPhotoAlt": "一位尼泊尔高山向导与两位徒步者围坐在饱经风霜的木质茶屋露台桌旁喝茶，桌面上摊开着折叠地形图，身后是层叠梯田山麓与远处的喜马拉雅雪峰",
     "boudhaPhotoAlt": "加德满都博达哈大佛塔洁白的塔身与随风飘扬的经幡",
     "baseStoryEyebrow": "博达哈的在地向导",
@@ -251,9 +252,8 @@
     "partnerWithUs": "与我们合作",
     "guidePromoEyebrow": "还在比较不同路线？",
     "guidePromoHeading": "出发前的<em>充分准备</em>",
-    "guidePromoBody": "阅读关于季节选择、卢克拉航班天气缓冲与路线难度分级的实用建议，或下载一页式规划表，方便与同行伙伴统一日期和问题。",
-    "readTravelGuide": "阅读出行指南",
-    "planningSheetPdf": "团队行程规划表（PDF）"
+    "guidePromoBody": "了解旅行季节、卢卡拉天气延误和路线难度。如果正在两条路线之间犹豫，可以把它们填在同一页发给我们。",
+    "readTravelGuide": "阅读出行指南"
   },
   "GradeGuide": {
     "trigger": "如何看懂活动类型与难度等级",
@@ -320,7 +320,6 @@
     "policiesLink": "参考价格与预订政策",
     "credentialsLink": "资质与牌照",
     "travelGuideLink": "尼泊尔出行指南",
-    "planningSheetPdf": "团队行程规划表（PDF）",
     "relatedHeading": "可一并对比的相似路线"
   },
   "Region": {
@@ -341,7 +340,6 @@
     "portraitMountainAlt": "一位尼泊尔高山向导身穿橄榄绿配炭灰色防风外套、背负日间背包，驻足于干砌石墙步道旁，俯瞰层叠的喜马拉雅梯田山坡与远处雪峰",
     "portraitInstructorAlt": "一位尼泊尔阿尔卑斯式攀登向导身穿深板岩色软壳外套，背带上夹着冰川护目镜，站在高海拔喜马拉雅冰碛巨石旁，脚下是深邃山谷",
     "credentialsLink": "资质与牌照",
-    "planningSheetPdf": "团队行程规划表（PDF，1 页）",
     "furtherReadingAria": "延伸阅读",
     "moreFromFrontier": "进一步了解 Frontier Treks",
     "aboutUs": "关于我们",
@@ -493,7 +491,6 @@
     "nextHeading": "向加德满都团队索取书面方案",
     "nextBody": "分享您的大致日期、团队人数与户外经验——在您订购机票前，我们会回复逐日日程、宿营海拔、包含与不含项，以及经确认的付款条款。",
     "planATrip": "规划行程",
-    "planningSheetPdf": "团队行程规划表（PDF）",
     "relatedGuidesAria": "相关指南",
     "credentialsLink": "资质牌照与运营标准",
     "travelGuideLink": "尼泊尔出行指南",
@@ -513,7 +510,6 @@
     "step2": "<strong>收到加德满都直复</strong>：在两个加德满都工作日内（周日至周五，NPT）收到逐日路线建议、务实节奏安排及逐项报价。",
     "step3": "<strong>按自己的节奏微调</strong>：增减休整日、调整住宿或延伸行程，直到每个细节都令人安心后再确认预订。",
     "defaultNext": "建议一并询问：起止地点、最长步行日时长、每日宿营海拔、具体费用包含项，以及境内航班建议预留几天天气机动日。",
-    "worksheetPdf": "团队行程规划表（PDF，1 页）",
     "policiesLink": "价格、预订与安全政策",
     "credentialsLink": "资质与牌照",
     "customPreferencesPrompt": "能否根据以下偏好为我们推荐一条路线？{choices}",
@@ -540,7 +536,12 @@
         "intro": "无论您心中已有一个目标地区、一个初步灵感，还是仅知道在尼泊尔及周边可停留的天数，我们都会围绕您的团队构思切实可行的路线与明细书面报价。",
         "next": "建议提及：可用总天数（含机动缓冲日）、步行节奏偏好、茶屋或露营倾向以及大致预算区间。"
       }
-    }
+    },
+    "formsLink": "想用 PDF 填写？",
+    "formsHeading": "尼泊尔行程咨询表",
+    "quickGuide": "还在选路线？告诉我们您想体验什么、正在比较哪些行程，以及大致的出行时间。",
+    "tripGuide": "只填第 1 页就能开始咨询。第 2 和第 3 页可补充团队步速、所需支持和费用要求。第 4 页专供攀登和远征团队填写。",
+    "sendPdf": "任选一份表格填写，保存副本并核对答案，然后将 PDF 作为邮件附件发送至"
   },
   "Planner": {
     "stepsAria": "咨询步骤",
@@ -656,7 +657,6 @@
     "nextStepSr": "下一步",
     "planThisTrip": "规划此行程",
     "findAnotherTrip": "查找其他行程",
-    "planningSheetPdf": "团队行程规划表（PDF，1 页）",
     "emptyTitle": "您的备选清单还是空的",
     "emptyBody": "点击任意行程上的心形图标即可收藏至此，方便并排对比路线。",
     "exploreTrips": "探索行程"
@@ -677,7 +677,6 @@
     "policiesFull": "价格、预订与安全政策",
     "customTripsStays": "定制行程与在地停留",
     "beyondNepal": "尼泊尔以外",
-    "planningSheetPdf": "团队行程规划表（PDF）",
     "planATrip": "规划行程"
   },
   "PublishingGuide": {

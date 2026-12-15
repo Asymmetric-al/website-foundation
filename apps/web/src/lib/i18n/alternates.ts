@@ -10,9 +10,6 @@ export interface LocalizedAlternates {
   languages: Record<string, string>;
 }
 
-export const planningBriefPath = (locale: SiteLocale): string =>
-  locale === "en" ? "/planning-brief.pdf" : `/planning-brief-${locale}.pdf`;
-
 export const socialShareImagePath = (locale: SiteLocale): string =>
   locale === "en" ? "/frontier-share.png" : `/frontier-share-${locale}.png`;
 

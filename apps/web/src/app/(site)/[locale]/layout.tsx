@@ -16,7 +16,6 @@ import { Link } from "@/i18n/navigation";
 import { pickMessages } from "@/i18n/pick-messages";
 import { routing } from "@/i18n/routing";
 import { contact } from "@/lib/contact";
-import { planningBriefPath } from "@/lib/i18n/alternates";
 import {
   getReviewMetadataBase,
   getSocialImage,
@@ -207,9 +206,12 @@ export default async function SiteLayout({
                   >
                     {t("navCustomItineraries")}
                   </Link>
-                  <a download href={planningBriefPath(locale)}>
-                    {t("navPlanningSheet")}
-                  </a>
+                  <Link
+                    href="/plan#enquiry-forms"
+                    transitionTypes={["reading"]}
+                  >
+                    {t("navEnquiryForms")}
+                  </Link>
                   <a href={`mailto:${contact.email}`}>
                     <BdiLtr>{contact.email}</BdiLtr>
                   </a>

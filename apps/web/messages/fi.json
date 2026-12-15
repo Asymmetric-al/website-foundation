@@ -75,7 +75,9 @@
     "expandImage": "Suurenna kuva: {title}",
     "carouselRoleDescription": "karuselli",
     "slideRoleDescription": "dia",
-    "privacy": "Tietosuoja"
+    "privacy": "Tietosuoja",
+    "quickEnquiryPdf": "Lyhyt tiedustelu (englanninkielinen PDF, 1 sivu)",
+    "tripEnquiryPdf": "Tarkka matkatiedustelu (englanninkielinen PDF, 4 sivua)"
   },
   "Navigation": {
     "homeAria": "Frontier Treks etusivu",
@@ -157,8 +159,8 @@
     "navCommunity": "Yhteisötyö",
     "navBeyondNepal": "Nepalin ulkopuolella",
     "navCustomItineraries": "Räätälöidyt matkat",
-    "navPlanningSheet": "Ryhmän suunnittelulomake (PDF)",
-    "navPartnerships": "Matkakumppanuudet"
+    "navPartnerships": "Matkakumppanuudet",
+    "navEnquiryForms": "Tiedustelulomakkeet (PDF)"
   },
   "Hero": {
     "carouselAria": "Himalajan matkat",
@@ -237,7 +239,6 @@
     "commitment4": "Ei verkkomaksua eikä käyttäjätiliä kysymyksiin tai tarjouspyyntöön",
     "planATrip": "Suunnittele matka",
     "pricingPolicies": "Hinnat ja ehdot",
-    "downloadPlanningSheetLong": "Lataa ryhmän suunnittelulomake (PDF, 1 sivu)",
     "briefingPhotoAlt": "Nepalilainen vuoristo-opas ja kaksi vaeltajaa istumassa kuluneen puisen teehuoneterassin pöydän ääressä teemukien kanssa tutkimassa taiteltua topografista karttaa; taustalla pengerviljelmiä ja kaukaisia Himalajan huippuja",
     "boudhaPhotoAlt": "Boudhanathin valkoinen stupa ja rukousliput Katmandussa",
     "baseStoryEyebrow": "Oppaasi Boudhassa",
@@ -251,9 +252,8 @@
     "partnerWithUs": "Kumppaniksi meille",
     "guidePromoEyebrow": "Vertailetko vielä vaihtoehtoja?",
     "guidePromoHeading": "Valmistaudu ennen <em>lähtöä</em>",
-    "guidePromoBody": "Lue käytännön neuvoja vuodenajoista, Luklan sääpuskureista ja reittien vaativuudesta tai lataa yhden sivun lomake ryhmäsi päivien ja kysymysten kokoamiseen.",
-    "readTravelGuide": "Lue matkaopas",
-    "planningSheetPdf": "Ryhmän suunnittelulomake (PDF)"
+    "guidePromoBody": "Lue vuodenajoista, sään aiheuttamista viiveistä Luklassa ja reittien vaativuudesta. Jos harkitset kahta reittiä, voit lähettää molemmat samalla sivulla.",
+    "readTravelGuide": "Lue matkaopas"
   },
   "GradeGuide": {
     "trigger": "Näin luet lajeja ja vaativuutta",
@@ -320,7 +320,6 @@
     "policiesLink": "Suuntaa-antavat hinnat ja varausehdot",
     "credentialsLink": "Tiedot ja luvat",
     "travelGuideLink": "Nepalin matkaopas",
-    "planningSheetPdf": "Ryhmän suunnittelulomake (PDF)",
     "relatedHeading": "Vastaavia reittejä vertailuun"
   },
   "Region": {
@@ -341,7 +340,6 @@
     "portraitMountainAlt": "Nepalilainen vuoristo-opas oliivinvihreässä ja tummanharmaassa kuoritakissa päiväreppu selässä pysähtyneenä kivimuurin vierelle, taustalla pengerviljelmiä ja kaukaisia lumihuippuja",
     "portraitInstructorAlt": "Nepalilainen alppiopas tummanharmaassa softshell-takissa, jäätikkölasit olkaimessa, seisomassa graniittilohkareen vieressä korkealla Himalajan moreenilla syvän laakson yläpuolella",
     "credentialsLink": "Tiedot ja luvat",
-    "planningSheetPdf": "Ryhmän suunnittelulomake (PDF, 1 sivu)",
     "furtherReadingAria": "Lue lisää",
     "moreFromFrontier": "Lisää Frontier Treksistä",
     "aboutUs": "Meistä",
@@ -493,7 +491,6 @@
     "nextHeading": "Pyydä kirjallinen ehdotus Katmandun tiimiltämme",
     "nextBody": "Kerro alustavat päivämäärät, ryhmäkoko ja kokemuksesi – vastaamme päiväkohtaisella suunnitelmalla, yöpymiskorkeuksilla, sisällöillä, poissuljetuilla kuluilla ja vahvistetuilla maksuehdoilla ennen lentojen varaamista.",
     "planATrip": "Suunnittele matka",
-    "planningSheetPdf": "Ryhmän suunnittelulomake (PDF)",
     "relatedGuidesAria": "Aiheeseen liittyvät oppaat",
     "credentialsLink": "Tiedot ja toimintastandardit",
     "travelGuideLink": "Nepalin matkaopas",
@@ -513,7 +510,6 @@
     "step2": "<strong>Saat suoran vastauksen Katmandusta</strong> kahden Katmandun arkipäivän kuluessa (su–pe, NPT): päiväkohtaiset reittivaihtoehdot, realistisen tahdin ja eritellyn tarjouksen.",
     "step3": "<strong>Hio suunnitelmaa rauhassa</strong> – säädä lepopäiviä, majataloja tai lisäosia, kunnes kaikki sopii ennen sitoutumista.",
     "defaultNext": "Hyödyllistä kysyä: lähtö- ja päätepisteet, pisimmät kävelypäivät, yöpymiskorkeudet, tarkat sisällöt ja kuinka monta puskuripäivää maan sisäisille lennoille kannattaa varata.",
-    "worksheetPdf": "Ryhmän suunnittelulomake (PDF, 1 sivu)",
     "policiesLink": "Hinnat, varausehdot ja turvallisuus",
     "credentialsLink": "Tiedot ja luvat",
     "customPreferencesPrompt": "Voisitteko ehdottaa reittiä näiden toiveiden pohjalta? {choices}",
@@ -540,7 +536,12 @@
         "intro": "Aloita alueesta, alustavasta ideasta tai yksinkertaisesti siitä, kuinka monta päivää sinulla on Nepalissa tai sen ulkopuolella. Ehdotamme toimivaa reittiä ja eriteltyä kirjallista tarjousta ryhmällesi.",
         "next": "Hyödyllistä mainita: käytettävissä olevat päivät yhteensä (puskuripäivät mukaan lukien), kävelytahti, majatalo- tai telttatoiveet sekä suuntaa-antava budjetti."
       }
-    }
+    },
+    "formsLink": "Haluatko mieluummin PDF-lomakkeen?",
+    "formsHeading": "Nepalin matkojen tiedustelulomakkeet",
+    "quickGuide": "Vieläkö valitset reittiä? Kerro, mikä sinua kiinnostaa, mitä matkoja vertailet ja milloin voisit suunnilleen matkustaa.",
+    "tripGuide": "Alkuun riittää sivu 1. Sivuilla 2 ja 3 voit kertoa ryhmäsi tahdista, tuen tarpeesta ja budjetista. Sivu 4 on kiipeilyä ja retkikuntia varten.",
+    "sendPdf": "Täytä yksi lomake, tallenna kopio, tarkista vastaukset ja lähetä kopio sähköpostin liitteenä osoitteeseen"
   },
   "Planner": {
     "stepsAria": "Tiedustelun vaiheet",
@@ -656,7 +657,6 @@
     "nextStepSr": "Seuraava askel",
     "planThisTrip": "Suunnittele tämä matka",
     "findAnotherTrip": "Etsi toinen matka",
-    "planningSheetPdf": "Ryhmän suunnittelulomake (PDF, 1 sivu)",
     "emptyTitle": "Muistilistasi on tyhjä",
     "emptyBody": "Valitse minkä tahansa matkan sydänkuvake tallentaaksesi sen tänne rinnakkaisvertailua varten.",
     "exploreTrips": "Tutustu matkoihin"
@@ -677,7 +677,6 @@
     "policiesFull": "Hinnat, varausehdot ja turvallisuus",
     "customTripsStays": "Räätälöidyt matkat ja majoitukset",
     "beyondNepal": "Nepalin ulkopuolella",
-    "planningSheetPdf": "Ryhmän suunnittelulomake (PDF)",
     "planATrip": "Suunnittele matka"
   },
   "PublishingGuide": {

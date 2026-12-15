@@ -1821,9 +1821,54 @@ body:has(.hero) .wordmark:focus-visible,
     text-decoration: underline;
   }
 }
-.worksheet {
-  margin-top: 1.2rem;
+.pdf-jump {
+  margin-top: 0.55rem;
+}
+.enquiry-forms {
+  grid-column: 1 / -1;
+  margin-block-start: clamp(1rem, 5vw, 4rem);
+  padding-block-start: clamp(1.75rem, 3vw, 2.5rem);
+  border-block-start: 1px solid var(--border);
+  scroll-margin-block-start: 6rem;
+}
+.enquiry-forms h2 {
+  font-size: clamp(1.65rem, 3vw, 2.45rem);
+  text-wrap: balance;
+}
+.enquiry-options {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.25rem 7%;
+  margin-block: 1.4rem 1.65rem;
+}
+.enquiry-options .text-link {
+  font-size: 1.08rem;
+}
+.enquiry-options svg {
+  color: var(--rust);
+}
+.enquiry-options p {
+  max-width: 54ch;
+  margin-block-start: 0.4rem;
+  color: var(--muted-foreground);
+  line-height: 1.6;
+}
+.enquiry-forms > p {
+  font-size: 0.95rem;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+a[download][type="application/pdf"] {
   white-space: normal;
+  overflow-wrap: anywhere;
+}
+a[download][type="application/pdf"] svg {
+  flex-shrink: 0;
+}
+@media (max-width: 760px) {
+  .enquiry-options {
+    grid-template-columns: 1fr;
+  }
 }
 .shortlist-head {
   display: flex;

@@ -1,9 +1,10 @@
-import { ArrowLeft, ArrowUpRight, FileDown, MapPin } from "lucide-react";
+import { ArrowLeft, ArrowUpRight, MapPin } from "lucide-react";
 import type { Metadata, ResolvingMetadata } from "next";
 import { getTranslations } from "next-intl/server";
 import Image from "next/image";
 import { notFound } from "next/navigation";
 
+import { EnquiryDownload } from "@/components/enquiry-download";
 import { LandscapeViewer } from "@/components/landscape-viewer";
 import { PageSchema } from "@/components/page-schema";
 import { PageTurn, SharedLandscape } from "@/components/page-turn";
@@ -14,7 +15,7 @@ import { getLocalizedCollateral, getLocalizedTrips } from "@/i18n/catalog";
 import { isSiteLocale, siteLocales } from "@/i18n/locales";
 import type { SiteLocale } from "@/i18n/locales";
 import { Link } from "@/i18n/navigation";
-import { planningBriefPath } from "@/lib/i18n/alternates";
+import { fitsNepalEnquiry } from "@/lib/enquiry-pdfs";
 import { photoBlurProps } from "@/lib/image-placeholders";
 import { routeMetadata } from "@/lib/page-metadata";
 import { locationName, regionPath } from "@/lib/region-constants";
@@ -324,13 +325,7 @@ export default async function TripPage({ params }: TripProps) {
               {t("travelGuideLink")}{" "}
               <ArrowUpRight aria-hidden="true" data-mirror="" size={18} />
             </Link>
-            <a
-              className="text-link"
-              download
-              href={planningBriefPath(rawLocale)}
-            >
-              <FileDown aria-hidden="true" size={18} /> {t("planningSheetPdf")}
-            </a>
+            {fitsNepalEnquiry(trip) && <EnquiryDownload form="trip" />}
           </aside>
         </div>
         <section>

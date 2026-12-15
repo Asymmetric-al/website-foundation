@@ -3,7 +3,7 @@
 ## 1. Variedade linguística e registro
 
 - **Variedade:** Português brasileiro sóbrio, claro e de leitura confortável em todo o espaço lusófono (pan-lusófono), evitando gírias regionais marcadas (_a gente_, _bacana_, _legal_, _cara_, _trem_) e evitando também construções excessivamente restritas a Portugal (_autocarro_, _telemóvel_, _pequeno-almoço_, _vós_).
-- **Tratamento:** Trato direto, acolhedor e respeitoso de **você / vocês** (_Conte à nossa equipe_, _Planeje sua viagem_, _seu grupo_), coerente em toda a interface, nos artigos editoriais e nos materiais em PDF.
+- **Tratamento:** Trato direto, acolhedor e respeitoso de **você / vocês** (_Conte à nossa equipe_, _Planeje sua viagem_, _seu grupo_), coerente em toda a interface, nos artigos editoriais e nas instruções para os PDFs.
 - **Voz editorial:** Honesta, direta, prática e confiável — fiel ao estilo de guia de campo do escritório de Boudha, Katmandu. Sem hipérboles comerciais, sem promessas de cume ou garantias de resgate.
 
 ## 2. Terminologia de montanha e produto
@@ -22,7 +22,7 @@
 | Buffer days | Dias de margem | — |
 | Crampons / ice axe / fixed lines / harness | Crampons / piolet / cordas fixas / arnês | Vocabulário técnico consolidado de alpinismo em língua portuguesa. |
 | Shortlist / saved trips | Seleção / roteiros salvos | Usar _roteiro(s)_ para itens do catálogo e _viagem_ para a jornada do cliente (_Planejar uma viagem_). |
-| Group planning sheet (PDF) | Ficha de planejamento em grupo (PDF) | Manter concisa e escaneável para caber em 1 página A4. |
+| Enquiry forms (PDF) | Formulários de consulta (PDF) | Consulta rápida (PDF em inglês, 1 página) / Consulta detalhada (PDF em inglês, 4 páginas) |
 
 ## 3. Termos protegidos, exônimos e fidelidade factual
 

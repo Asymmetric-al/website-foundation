@@ -23,7 +23,7 @@
 | Buffer days | Días de margen | — |
 | Fixed lines / crampons / ice axe | Cuerdas fijas / crampones / piolet | — |
 | Shortlist / saved trips | Selección / viajes guardados | — |
-| Group planning sheet | Hoja de planificación grupal | Mantener el texto conciso para encajar en 1 página A4. |
+| Enquiry forms (PDF) | Formularios de consulta (PDF) | Consulta rápida (PDF en inglés, 1 página) / Consulta detallada (PDF en inglés, 4 páginas) |
 
 ## 3. Términos protegidos, exónimos y precisión factual
 

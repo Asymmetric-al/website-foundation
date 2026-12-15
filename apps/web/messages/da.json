@@ -75,7 +75,9 @@
     "expandImage": "Forstør billede for {title}",
     "carouselRoleDescription": "karrusel",
     "slideRoleDescription": "dias",
-    "privacy": "Privatliv"
+    "privacy": "Privatliv",
+    "quickEnquiryPdf": "Kort forespørgsel (PDF på engelsk, 1 side)",
+    "tripEnquiryPdf": "Detaljeret rejseforespørgsel (PDF på engelsk, 4 sider)"
   },
   "Navigation": {
     "homeAria": "Frontier Treks forside",
@@ -157,8 +159,8 @@
     "navCommunity": "Lokalsamfund",
     "navBeyondNepal": "Uden for Nepal",
     "navCustomItineraries": "Skræddersyede ruter",
-    "navPlanningSheet": "Planlægningsark til grupper (PDF)",
-    "navPartnerships": "Rejsesamarbejder"
+    "navPartnerships": "Rejsesamarbejder",
+    "navEnquiryForms": "Forespørgsler (PDF)"
   },
   "Hero": {
     "carouselAria": "Rejser i Himalaya",
@@ -237,7 +239,6 @@
     "commitment4": "Ingen onlinebetaling eller brugerkonto for at stille spørgsmål eller bede om tilbud",
     "planATrip": "Planlæg en rejse",
     "pricingPolicies": "Priser & vilkår",
-    "downloadPlanningSheetLong": "Hent planlægningsark til grupper (PDF, 1 side)",
     "briefingPhotoAlt": "En nepalesisk bjergguide og to trekkere sidder ved et vejrbidt træbord på en tehusterrasse med krus med te og gennemgår et foldet topografisk kort med terrasserede forbjerge og fjerne snedækkede Himalayatoppe i baggrunden",
     "boudhaPhotoAlt": "Den hvide kuppel og bedeflagene ved Boudhanath i Kathmandu",
     "baseStoryEyebrow": "Jeres guider i Boudha",
@@ -251,9 +252,8 @@
     "partnerWithUs": "Samarbejd med os",
     "guidePromoEyebrow": "Sammenligner du stadig muligheder?",
     "guidePromoHeading": "Forbered dig, før du <em>tager af sted</em>",
-    "guidePromoBody": "Læs praktiske råd om sæsoner, vejr-bufferdage ved Lukla og sværhedsgrader, eller hent et enkeltsides ark til at afstemme gruppens datoer og spørgsmål.",
-    "readTravelGuide": "Læs rejseguiden",
-    "planningSheetPdf": "Planlægningsark til grupper (PDF)"
+    "guidePromoBody": "Læs om årstider, vejrforsinkelser i Lukla og sværhedsgrader. Er du i tvivl om to ruter, så send os begge på én side.",
+    "readTravelGuide": "Læs rejseguiden"
   },
   "GradeGuide": {
     "trigger": "Sådan læser du aktiviteter & sværhedsgrader",
@@ -320,7 +320,6 @@
     "policiesLink": "Vejledende priser & bookingvilkår",
     "credentialsLink": "Godkendelser & licenser",
     "travelGuideLink": "Rejseguide til Nepal",
-    "planningSheetPdf": "Planlægningsark til grupper (PDF)",
     "relatedHeading": "Lignende ruter at sammenligne"
   },
   "Region": {
@@ -341,7 +340,6 @@
     "portraitMountainAlt": "Nepalesisk bjergguide i oliven- og koksgrå skaljakke med dagtursrygsæk ved en tørstablet stenmur langs stien med udsigt over terrasserede bjergskråninger i Himalaya og fjerne sneklædte toppe",
     "portraitInstructorAlt": "Nepalesisk bjergguide i mørk skifergrå softshelljakke med gletsjerbriller klikket fast på remmen stående ved en granitblok på en højtliggende moræne i Himalaya over en dyb bjergdal",
     "credentialsLink": "Godkendelser & licenser",
-    "planningSheetPdf": "Planlægningsark til grupper (PDF, 1 side)",
     "furtherReadingAria": "Videre læsning",
     "moreFromFrontier": "Mere fra Frontier Treks",
     "aboutUs": "Om os",
@@ -493,7 +491,6 @@
     "nextHeading": "Bed vores hold i Kathmandu om et skriftligt tilbud",
     "nextBody": "Del jeres omtrentlige datoer, gruppestørrelse og erfaring – vi svarer med dagsplan, overnatningshøjder, inklusioner, undtagelser og bekræftede betalingsvilkår, før I booker fly.",
     "planATrip": "Planlæg en rejse",
-    "planningSheetPdf": "Planlægningsark til grupper (PDF)",
     "relatedGuidesAria": "Relaterede guider",
     "credentialsLink": "Godkendelser & driftsstandarder",
     "travelGuideLink": "Rejseguide til Nepal",
@@ -513,7 +510,6 @@
     "step2": "<strong>Få direkte svar fra Kathmandu</strong> inden for to hverdage i Kathmandu (søndag–fredag, NPT) med dag-for-dag-forslag, realistisk tempo og et udspecificeret tilbud.",
     "step3": "<strong>Tilpas i dit eget tempo</strong> – juster hviledage, tehuse eller afstikkere, indtil alt passer, før I binder jer.",
     "defaultNext": "Nyttigt at spørge om: start- og slutpunkter, længste vandredage, overnatningshøjder, nøjagtige inklusioner og hvor mange bufferdage der bør afsættes til indenrigsfly.",
-    "worksheetPdf": "Planlægningsark til grupper (PDF, 1 side)",
     "policiesLink": "Priser, booking & sikkerhedspolitik",
     "credentialsLink": "Godkendelser & licenser",
     "customPreferencesPrompt": "Kan I foreslå en rute ud fra disse ønsker? {choices}",
@@ -540,7 +536,12 @@
         "intro": "Start med en region, en løs idé eller blot hvor mange dage I har i Nepal eller nabolandene. Vi foreslår en praktisk rute og et udspecificeret skriftligt tilbud tilpasset jeres gruppe.",
         "next": "Nyttigt at nævne: samlet antal dage til rådighed (inkl. bufferdage), vandretempo, præference for tehus eller telt samt et vejledende budget."
       }
-    }
+    },
+    "formsLink": "Foretrækker du en PDF?",
+    "formsHeading": "Forespørgsler om rejser i Nepal",
+    "quickGuide": "Er du stadig ved at vælge rute? Fortæl, hvad du gerne vil opleve, hvilke ture du sammenligner, og hvornår du cirka kan rejse.",
+    "tripGuide": "Side 1 er nok til at begynde med. På side 2 og 3 kan du beskrive gruppens tempo, støttebehov og budget. Side 4 er til bestigninger og ekspeditioner.",
+    "sendPdf": "Udfyld én formular, gem en kopi, tjek svarene og send den som vedhæftet fil til"
   },
   "Planner": {
     "stepsAria": "Trin i forespørgslen",
@@ -656,7 +657,6 @@
     "nextStepSr": "Næste trin",
     "planThisTrip": "Planlæg denne tur",
     "findAnotherTrip": "Find en anden tur",
-    "planningSheetPdf": "Planlægningsark til grupper (PDF, 1 side)",
     "emptyTitle": "Din liste er tom",
     "emptyBody": "Klik på hjertet på enhver tur for at gemme den her og sammenligne ruter side om side.",
     "exploreTrips": "Udforsk ture"
@@ -677,7 +677,6 @@
     "policiesFull": "Priser, booking & sikkerhedspolitik",
     "customTripsStays": "Skræddersyede ture og ophold",
     "beyondNepal": "Uden for Nepal",
-    "planningSheetPdf": "Planlægningsark til grupper (PDF)",
     "planATrip": "Planlæg en rejse"
   },
   "PublishingGuide": {

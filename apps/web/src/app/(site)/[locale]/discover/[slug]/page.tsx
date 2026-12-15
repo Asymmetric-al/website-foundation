@@ -1,9 +1,10 @@
-import { ArrowRight, ArrowUpRight, FileDown } from "lucide-react";
+import { ArrowRight, ArrowUpRight } from "lucide-react";
 import type { Metadata, ResolvingMetadata } from "next";
 import { getTranslations } from "next-intl/server";
 import Image from "next/image";
 import { notFound } from "next/navigation";
 
+import { EnquiryDownload } from "@/components/enquiry-download";
 import { LandscapeViewer } from "@/components/landscape-viewer";
 import { PageSchema } from "@/components/page-schema";
 import { PageTurn } from "@/components/page-turn";
@@ -13,7 +14,6 @@ import { isSiteLocale, siteLocales } from "@/i18n/locales";
 import type { SiteLocale } from "@/i18n/locales";
 import { Link } from "@/i18n/navigation";
 import { stories } from "@/lib/company";
-import { planningBriefPath } from "@/lib/i18n/alternates";
 import { photoBlurProps } from "@/lib/image-placeholders";
 import { routeMetadata } from "@/lib/page-metadata";
 import { getSiteOrigin } from "@/lib/site";
@@ -196,16 +196,8 @@ export default async function StoryPage({ params }: StoryProps) {
                   <ArrowRight aria-hidden="true" data-mirror="" size={18} />
                 </Link>
               )}
-              {(story.slug === "partnerships" ||
-                story.slug === "planning-notes") && (
-                <a
-                  className="text-link"
-                  download
-                  href={planningBriefPath(rawLocale)}
-                >
-                  <FileDown aria-hidden="true" size={18} />{" "}
-                  {t("planningSheetPdf")}
-                </a>
+              {story.slug === "planning-notes" && (
+                <EnquiryDownload form="trip" />
               )}
             </div>
           </div>

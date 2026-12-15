@@ -1,6 +1,6 @@
 # Frontier Treks collateral
 
-Working proposals for operator review. The [identity record](../knowledge/organization/identity-and-wording.md) and [asset register](../knowledge/organization/brand-and-assets.md) explain the open approvals. Confirm wording, current trip details, rights, channel and recipient before distribution. Record approval against the reviewed revision.
+The enquiry forms are supplied originals. Other materials are working proposals for operator review. The [identity record](../knowledge/organization/identity-and-wording.md) and [asset register](../knowledge/organization/brand-and-assets.md) explain the open approvals. Confirm wording, current trip details, rights, channel and recipient before distribution. Record approval against the reviewed revision.
 
 ## Choose a file
 
@@ -11,11 +11,18 @@ Working proposals for operator review. The [identity record](../knowledge/organi
 | Small space beside the printed name | [Mountain](identity/mountain.svg) | Transparent SVG |
 | Website link previews (11 locales) | [Share artwork](share.html), `#site` | [1200 × 630 PNGs](../apps/web/public/frontier-share.png) (`frontier-share.png` + `frontier-share-{locale}.png`) |
 | Trip post | [Share artwork](share.html), `#trip` | [1080 × 1350 JPEG](everest-base-camp.jpg) |
-| Group planning sheets (11 locales) | [Planning brief](planning-brief.html) | [One-page A4 PDFs](../apps/web/public/planning-brief.pdf) (`planning-brief.pdf` + `planning-brief-{locale}.pdf`) |
+| First contact or route comparison | Supplied English form | [Quick enquiry, 1 page](../apps/web/public/Frontier_Treks_Quick_Enquiry.pdf) |
+| Route, group or climbing details | Supplied English form | [Trip enquiry, 4 pages](../apps/web/public/Frontier_Treks_Trip_Enquiry.pdf) |
 | First reply | [Plain-text email](enquiry-reply.txt) | Copy into a reply and replace every bracketed prompt. Keep only unanswered questions. |
 | Guide or social caption | [Editorial template and example](editorial.md) | Copy the relevant fields into a draft. Keep the review record internal. |
 
-Print the PDF for handwriting. To type first, open the HTML in the installed checkout, keep answers short and print to PDF at A4, 100%, with browser headers and footers off. Check that each answer fits its line. The HTML has no submit or save action. Store completed copies outside the repository.
+## Enquiry forms
+
+Use **one** PDF or the web planner. The Quick Enquiry accepts rough dates and alternative routes. The Trip Enquiry can start with page 1 alone. Pages 2 and 3 cover group pace, support and costs. Page 4 is for climbs and expeditions. The planner offers both at `/plan#enquiry-forms` for Nepal trips. Partnership, community, overseas and helicopter enquiries have their own email prompts.
+
+Both originals are fillable in English. Download, fill in a PDF reader, save a copy and reopen it to check the answers. Attach that copy to an email to the Kathmandu office. The site receives no form answers through a download. An enquiry makes no reservation. Keep completed copies outside the repository and omit passport, payment and medical records.
+
+No authoring templates were supplied. Preserve the blank files and filenames when exporting artwork. For a replacement, check the contact information against the site, test filling and saving a copy, then run the [download tests](../tests/enquiry-pdfs.spec.ts). The original Quick and Trip forms have 19 and 79 fields respectively. Update the page counts and instructions in every language if the forms change.
 
 ## Adapt the artwork
 
@@ -36,8 +43,8 @@ bun run collateral:export
 bun run check collateral
 ```
 
-The script regenerates all 11 localized `1200 × 630` link-preview PNGs, all 11 localized one-page A4 planning-brief PDFs, and the English `#trip` JPEG (`collateral/everest-base-camp.jpg`), verifying pixel dimensions and one-page PDF fit automatically. Inspect the actual files for type, contrast, focal point, disclosure and one-page fit. Check the final crop on the destination channel before posting.
+The script regenerates all 11 localized `1200 × 630` link-preview PNGs and the English `#trip` JPEG (`collateral/everest-base-camp.jpg`), verifying pixel dimensions automatically. Inspect the actual files for type, contrast, focal point and disclosure. Check the final crop on the destination channel before posting.
 
 ## Rights
 
-Project source and documentation follow the repository [MIT license](../LICENSE). The [shared type stylesheet](type.css) loads self-hosted variable fonts from `@fontsource-variable/dm-sans` (DM Sans, © 2014 The DM Sans Project Authors, SIL Open Font License 1.1), `@fontsource-variable/onest` (Onest, SIL Open Font License 1.1, for Cyrillic), and `@fontsource-variable/noto-sans-arabic` (Noto Sans Arabic, SIL Open Font License 1.1, for Arabic) in the installed web workspace. Preserve each font package’s `LICENSE` with any redistributed font files. The SVGs contain outlines and the print export embeds only the lettering it uses. Brand approval and permission to publish the generated illustrations remain open. See the [asset inventory](../knowledge/references/asset-and-collateral-inventory.csv).
+Project source and documentation follow the repository [MIT license](../LICENSE). The [shared type stylesheet](type.css) loads self-hosted variable fonts from `@fontsource-variable/dm-sans` (DM Sans, © 2014 The DM Sans Project Authors, SIL Open Font License 1.1), `@fontsource-variable/onest` (Onest, SIL Open Font License 1.1, for Cyrillic), and `@fontsource-variable/noto-sans-arabic` (Noto Sans Arabic, SIL Open Font License 1.1, for Arabic) in the installed web workspace. Preserve each font package’s `LICENSE` with any redistributed font files. The SVGs contain outlines. The enquiry PDFs were supplied for this website. No separate redistribution rights were documented. Brand approval and permission to publish the generated illustrations remain open. See the [asset inventory](../knowledge/references/asset-and-collateral-inventory.csv).

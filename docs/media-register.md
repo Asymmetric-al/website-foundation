@@ -2,7 +2,7 @@
 
 This internal register tracks all 32 visual assets currently stored in `apps/web/public/images/`, separates existing atmospheric illustrations from temporary photorealistic stand-in photography, sets strict truthfulness and captioning guardrails, and documents the pre-launch replacement checklist for Frontier Treks & Expedition Pvt. Ltd. (Boudha-6, Kathmandu, Nepal).
 
-> **Cross-references:** Brand and evidentiary guardrails live in [brand-and-messaging.md](brand-and-messaging.md), layout and visual system rules in [design.md](design.md), and source-level asset intake status in [knowledge/organization/brand-and-assets.md](../knowledge/organization/brand-and-assets.md). Decorative SVGs (`apps/web/public/contours.svg`, `apps/web/public/kathmandu-stamp.svg`) and the downloadable PDF (`apps/web/public/planning-brief.pdf`) are tracked separately in `knowledge/references/asset-and-collateral-inventory.csv`.
+> **Cross-references:** Brand and evidentiary guardrails live in [brand-and-messaging.md](brand-and-messaging.md), layout and visual system rules in [design.md](design.md), and source-level asset intake status in [knowledge/organization/brand-and-assets.md](../knowledge/organization/brand-and-assets.md). Decorative SVGs (`apps/web/public/contours.svg`, `apps/web/public/kathmandu-stamp.svg`) and the [two supplied enquiry forms](../collateral/README.md#enquiry-forms) are tracked separately in `knowledge/references/asset-and-collateral-inventory.csv`.
 
 ---
 
