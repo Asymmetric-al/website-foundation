@@ -21,7 +21,7 @@ Print the PDF for handwriting. To type first, open the HTML in the installed che
 
 The [website wordmark](../apps/web/src/components/site-navigation.tsx) supplies the mountain geometry. The SVGs have separate editable paths for the mountain, sun and outlined lettering. Use slate `#142e37` or white with sun `#ff723c`. Leave at least one sun diameter clear on each side, preserve proportions and keep the mark off busy ridgelines. To reset lettering, use DM Sans at 800 for Frontier and 430 for Treks, with tracking of −0.062 em. See the [design guide](../docs/design.md).
 
-Both graphics use the existing [Khumbu illustration](../apps/web/public/images/khumbu.webp). Keep the AI disclosure visible in the final crop and caption. The scene is illustrative. It cannot establish current conditions, a precise location or anyone’s identity. Suggested link preview alt text is “Frontier Treks. Treks, climbs and expeditions in Nepal. AI illustration of a trekker facing a sunlit mountain.”
+Both graphics use the [Khumbu illustration](../apps/web/public/images/khumbu.webp). The Nepal link preview keeps its generation credit in the template caption outside the exported `#site` image. Retain that provenance in the source and keep the separate trip post’s credit and caption together. The scene cannot establish current conditions, a precise location or anyone’s identity.
 
 For a different trip, check the [catalogue](../apps/web/src/lib/trips.ts) and [source register](../knowledge/references/source-coverage.csv). Change the picture, alt text, heading, footer and focal position in `#trip`, then change the JPEG filename in [the exporter](export.mjs). Verify the route link, caption and image description together. Use the approved public origin for links.
 

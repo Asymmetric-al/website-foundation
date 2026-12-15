@@ -57,12 +57,12 @@
         left: var(--inset);
         max-width: calc(100% - 2 * var(--inset));
       }
-      small {
-        position: absolute;
-        right: var(--inset);
-        bottom: 34px;
-        font-size: 19px;
-        font-weight: 500;
+      figure {
+        margin: 0;
+      }
+      figcaption {
+        padding: 1rem;
+        color: #142e37;
       }
       #site {
         --inset: 62px;
@@ -159,30 +159,34 @@
         font-size: 34px;
       }
       #trip small {
-        position: static;
         font-size: 24px;
+        font-weight: 500;
         letter-spacing: 0;
       }
     </style>
   </head>
   <body>
-    <article id="site">
-      <img
-        class="landscape"
-        src="../apps/web/public/images/khumbu.webp"
-        alt="A trekker in orange looks towards a snow peak."
-      />
-      <img
-        class="identity"
-        src="identity/wordmark-white.svg"
-        alt="Frontier Treks"
-      />
-      <header>
-        <h1 data-slot="siteHeading">Nepal</h1>
-        <p data-slot="siteSubtitle">Treks, climbs &amp; expeditions</p>
-      </header>
-      <small data-slot="illustrationCredit">AI-generated illustration</small>
-    </article>
+    <figure>
+      <article id="site">
+        <img
+          class="landscape"
+          src="../apps/web/public/images/khumbu.webp"
+          alt="A trekker in orange looks towards a snow peak."
+        />
+        <img
+          class="identity"
+          src="identity/wordmark-white.svg"
+          alt="Frontier Treks"
+        />
+        <header>
+          <h1 data-slot="siteHeading">Nepal</h1>
+          <p data-slot="siteSubtitle">Treks, climbs &amp; expeditions</p>
+        </header>
+      </article>
+      <figcaption data-slot="illustrationCredit">
+        AI-generated illustration
+      </figcaption>
+    </figure>
 
     <article id="trip">
       <img

@@ -1,65 +1,74 @@
 # Frontier Treks
 
-Multilingual website and embedded CMS for **Frontier Treks & Expedition Pvt. Ltd.** (Boudha, Kathmandu), built with `next-intl` across **11 languages** — English as the unprefixed default plus Simplified Chinese (`/zh`, `zh-Hans`), German (`/de`), French (`/fr`), Spanish (`/es`), Danish (`/da`), Swedish (`/sv`), Finnish (`/fi`), Brazilian Portuguese (`/pt`, `pt-BR`), Russian (`/ru`), and Modern Standard Arabic (`/ar`, full RTL with Western numerals). Visitors can explore [54 Himalayan treks, 6,000 m peak climbs, expeditions and helicopter flights](docs/catalogue.md) across 12 regional guides, filter and search routes in their chosen language, save and share a side-by-side comparison shortlist, review company verification slots and proposed commercial policies, download localized 1-page planning briefs, and build editable email enquiries directly on their device.
+This is the website for **Frontier Treks & Expedition Pvt. Ltd.** in Boudha, Kathmandu. Travellers can explore 54 treks, climbs, expeditions and helicopter tours, read 12 regional guides and compare itineraries in 11 languages.
 
-See the [build handoff](docs/build-handoff.md) for the Kathmandu pre-launch sign-off checklist covering native-speaker translation review, stand-in photography replacements, company registration and licence IDs, proposed pricing and policy terms, and seasonal cross-border permits.
+[Run locally](#run-locally) · [Edit content](#edit-content) · [Verify](#verify) · [Review for launch](#review-for-launch)
 
-Read the [visitor privacy runbook](docs/privacy.md) before connecting a host or inbox. The localized `/privacy` notice covers saved trips and enquiries.
+![Frontier Treks — A trekker in an orange jacket looks towards a sunlit Himalayan peak.](apps/web/public/frontier-share.png)
 
-## Architecture & stack
-
-| Layer | Implementation |
-| --- | --- |
-| Framework & i18n | Next.js 16.5.1 (App Router, Turbopack, `next/root-params`), React 19.3.1 (native `<ViewTransition>` and `<Activity>`), `next-intl` 4.17.2 (`localePrefix: "as-needed"`, `localeDetection: false`, `localeCookie: false`, `alternateLinks: false`) |
-| UI, RTL & typography | Tailwind CSS 4.3.5, `ui-sdk-nova` shadcn wrappers built on `@ui-sdk/react` 0.1.0-beta.25 (zero Radix, zero Base UI), logical CSS & script-isolated self-hosted `@fontsource-variable/*` subsets (`DM Sans`, `Newsreader`, `Onest`, `Lora`, `Noto Sans Arabic`, `Noto Naskh Arabic`; zero webfonts on `zh`) |
-| CMS & database | Payload 4.0.0-beta.14 with 11-locale field & status localization (`fallback: false`), SQLite (`@payloadcms/db-sqlite`), Lexical rich text with strict converter/URL allowlists, live CMS English-source hash freshness, and `VACUUM INTO` hot backups (`bun run cms:backup`) |
-| Quality gates | Ultracite (Oxlint + Oxfmt + anti-slop), TSRS + TypeScript 7.1, native Node 24 unit tests (`bun run test:unit`), `bun run i18n:verify`, Playwright + axe-core, 5-archetype multilingual Lighthouse, OKF bundle validator |
-| Security & SEO | Route-scoped CSP (`font-src 'self'`) and security headers, Payload CSRF/cookie/draft-oracle/cross-locale-query guards, 218 permanent redirects, 861 static/SSG routes and 869 reciprocal `hreflang` sitemap URLs under `SITE_INDEXABLE=true` |
-
-## Supported locales & URL contract
-
-- **English (`en`)** remains the default at `/` and all existing unprefixed public URLs. Browser `Accept-Language`, IP/geolocation, and cookies never silently redirect English URLs.
-- **10 prefixed locales** share canonical ASCII slugs under `/{locale}/...`: `/zh` (`zh-Hans`, `og:locale=zh_CN`), `/de`, `/fr`, `/es`, `/da`, `/sv`, `/fi`, `/pt` (`<html lang="pt-BR">`, un-regioned `hreflang="pt"`, `og:locale=pt_BR`), `/ru`, and `/ar` (`dir="rtl"`, forced Western digits via `ar-u-nu-latn`). Explicit `/en/...` redirects cleanly to unprefixed equivalents.
-- **Content ownership:** UI strings live in `apps/web/messages/{locale}.json`; factual catalogue/region/policy/credential models stay canonical in `apps/web/src/lib/*` with localized copy projected from `apps/web/src/i18n/content/{locale}/*.json`; editorial articles (`about`, `travel-guide`) live in Payload with independent per-locale draft/publish state. All stored translations are pre-built (zero visitor-time AI translation).
-
-## Key routes
-
-| Route | Purpose |
-| --- | --- |
-| `/` & `/{locale}` | Homepage with decoupled destination hero showcase, trip finder, regional guides and illustrated journey prints |
-| `/trips` & `/trips/[slug]` (+ `/{locale}/...`) | Filterable 54-trip catalogue (Highlights and List views) and route detail pages with sourced elevations and quote guidance |
-| `/regions/[region]` (+ `/{locale}/...`) | Twelve regional field guides across Nepal and cross-border Himalayan destinations |
-| `/discover/[slug]` (+ `/{locale}/...`) | Team, community work, travel partnerships, custom planning notes and Beyond Nepal guides |
-| `/saved` (+ `/{locale}/saved`) | Device-local shortlist comparison rail (canonical slugs shared across languages) with shareable `?trips=` links, keyboard navigation and Undo |
-| `/privacy` (+ `/{locale}/privacy`) | Data use, storage limits, managing saved trips and contacting the controller |
-| `/plan` (+ `/{locale}/plan`) | Client-side email draft builder with RAM-only draft retention across language switches (zero PII in browser storage/cookies), optional English-header or local-language draft mode, and UTF-8 `mailto:` or recipient-only webmail links |
-| `/credentials` (+ `/{locale}/credentials`) | Structured statutory registrations, government licences, industry affiliations, document slots and guide credentials |
-| `/policies` (+ `/{locale}/policies`) | Complete proposed pricing bands, deposits, cancellations, weather disruptions, insurance and evacuation policies |
-| `/pages/[slug]`, `/preview/[slug]` (+ `/{locale}/...`), `/admin` | Payload-managed 11-locale editorial articles (`/pages/about`, `/pages/travel-guide`), editor-only per-locale draft previews and local CMS admin |
-| `/search-index.json`, `/search-index/{locale}.json`, `/planning-brief*.pdf`, `/frontier-share*.png`, `/sitemap.xml`, `/robots.txt` | Per-locale lazy search indexes, 11 localized 1-page planning briefs and 1200×630 share images, and `SITE_INDEXABLE`-gated multilingual sitemap/robots endpoints |
+> [!NOTE]
+> **Pre-launch review.** The planner prepares an enquiry in the browser. Travellers send it from their own email account. The site takes no payments and makes no reservations. See the [build handoff](docs/build-handoff.md) for items awaiting operator approval.
 
 ## Run locally
 
-Use Node `24.22.3` (`.node-version`) and Bun `1.4.5` (`.bun-version`). Check with `node --version`, `bun --version` and `bun --revision`.
+Use [Node.js 24.22.3](.node-version) and [Bun 1.4.5](.bun-version). Bun installs the workspace and runs scripts. Node runs Next.js, Payload and the test tools.
 
 ```sh
+git clone https://github.com/Asymmetric-al/website-foundation.git
+cd website-foundation
 bun install --frozen-lockfile
 bun run setup
 bun run dev
 ```
 
-Open the [homepage](http://127.0.0.1:3000), [Arabic RTL homepage](http://127.0.0.1:3000/ar), [Chinese homepage](http://127.0.0.1:3000/zh), [trip finder](http://127.0.0.1:3000/trips), [planner](http://127.0.0.1:3000/plan), [credentials](http://127.0.0.1:3000/credentials), [policies](http://127.0.0.1:3000/policies) or [local CMS](http://127.0.0.1:3000/admin). First use of `/admin` prompts for a local editor account. `bun run setup` generates `.env.local` if missing, runs Payload SQLite migrations (`bun run cms:migrate`), and seeds the 11-locale About and Travel guide articles plus the isolated English `foundation` fixture (`bun run cms:seed`) without overwriting existing revisions.
+If you already have a checkout, skip the first two lines. Run all commands from the repository root. Open [Frontier Treks](http://127.0.0.1:3000/) or [Payload admin](http://127.0.0.1:3000/admin). On a fresh database, Payload prompts you to create the first local editor.
 
-For a production-mode local review (retaining default preview `noindex` protection):
+`bun run setup` creates `apps/web/.env.local` from [the example](apps/web/.env.example) with a random CMS secret, applies SQLite migrations and seeds missing pages. It preserves an existing environment file and edited pages. The default database is `apps/web/.data/payload.sqlite`. Keep both files local.
+
+### Try a traveller’s journey
+
+1. Open the [Everest guide](http://127.0.0.1:3000/regions/everest) and follow a route to its itinerary. Check the duration, grade and elevation before opening the planning question.
+2. [Compare Everest Base Camp and Poon Hill](http://127.0.0.1:3000/saved?trips=everest-base-camp,poon-hill). Save the list to this browser, switch languages and reopen [saved trips](http://127.0.0.1:3000/saved).
+3. Try the [custom trip planner](http://127.0.0.1:3000/plan?purpose=custom). Preview the email with sample details. Stop before sending. [Partner enquiries](http://127.0.0.1:3000/plan?purpose=partner) and [community questions](http://127.0.0.1:3000/plan?purpose=community) use different prompts.
+
+English uses unprefixed paths. The other languages use `/zh`, `/de`, `/fr`, `/es`, `/da`, `/sv`, `/fi`, `/pt` and `/ar` with the same slugs. Try the [Chinese catalogue](http://127.0.0.1:3000/zh/trips) or [Arabic homepage](http://127.0.0.1:3000/ar) to review typography and right-to-left navigation.
+
+## Edit content
+
+**Edit trips in Git and articles in Payload.** The [catalogue register](docs/catalogue.md) and [knowledge index](knowledge/index.md) give the sources behind the copy.
+
+| What you want to change | Where to start |
+| --- | --- |
+| Trip facts, route stages and enquiry prompts | [Treks](apps/web/src/lib/treks.ts), [climbs and helicopter tours](apps/web/src/lib/climbs.ts) and [expeditions](apps/web/src/lib/expeditions.ts) feed the [catalogue](apps/web/src/lib/trips.ts). Check the [elevation record](docs/elevations.md) before changing a height. |
+| Destinations and company information | [Regional guides](apps/web/src/lib/regions.ts), [discovery stories](apps/web/src/lib/company.ts), [credentials](apps/web/src/lib/credentials.ts) and [proposed policies](apps/web/src/lib/policies.ts) |
+| About, travel guide and other articles | Open [Pages in Payload](http://127.0.0.1:3000/admin/collections/pages), select a language, save a draft and use Preview. Publish the reviewed language and check its public URL. See the [CMS runbook](docs/cms.md). |
+| Interface text and privacy notice | [Message files](apps/web/messages) hold labels, validation messages and the `Privacy` section in each language. |
+| Layout, components and motion | Follow the [design guide](docs/design.md). Use [UI SDK-backed shadcn components](apps/web/src/components/ui) and the shared [Tailwind tokens](<apps/web/src/app/(site)/site.css>). |
+| Images, social cards and planning sheets | Check the [media register](docs/media-register.md), edit the [collateral sources](collateral/README.md) and regenerate exports with `bun run collateral:export`. |
+| URLs and redirects | Keep the [source URL map](docs/source-routes.csv), [redirects](apps/web/src/lib/redirects.ts) and [sitemap](apps/web/src/app/sitemap.ts) aligned. Trip slugs also appear in saved lists and shared links. |
+
+### Translate a change
+
+After editing an English catalogue source, run `bun run i18n:extract` to regenerate the [English content files](apps/web/src/i18n/content/en). For interface copy, edit [English messages](apps/web/messages/en.json) directly. Run `bun run i18n:status` to see which translations need attention.
+
+To update German, export the pending entries.
 
 ```sh
-bun run build
-bun run start --port 3100
+bun run i18n:export-pending --locale de --out artifacts/de.json
 ```
+
+Translate the values in `artifacts/de.json`. Keep the keys, placeholders and source hashes intact. Import the completed translation and check it.
+
+```sh
+bun run i18n:import --locale de --in artifacts/de.json
+bun run i18n:verify
+```
+
+Review the [translated content](apps/web/src/i18n/content), messages and [manifest](i18n/manifest.json) together. The importer protects human-locked entries. Payload articles have their own per-language publication and review process.
 
 ## Verify
 
-Run checks from the repository root:
+Run these commands from the repository root after setup. Leave port **3100** free for Playwright. It starts a production server with a disposable database and runs desktop and mobile Chromium tests.
 
 ```sh
 bun run check
@@ -67,30 +76,46 @@ bun run check:enforcement
 bun run doctor
 bun run i18n:verify
 bun run test:unit
+node apps/web/src/cms/verify.ts
 bun run typecheck
 bun run build
 bun run test:install
 bun run test
-python -m pip install -r scripts/knowledge/requirements.txt
-python -B scripts/knowledge/check.py
 ```
 
-- **Translation workflow & collateral:** Run `bun run i18n:extract` after editing English source files, `bun run i18n:status` to inspect freshness and review status (`i18n/manifest.json`), `bun run i18n:export-pending` / `bun run i18n:import` for safe human-locked batch updates, `bun run i18n:verify` for strict key/ICU/CLDR-plural/fact validation across all 10 target languages, and `bun run collateral:export` to regenerate all 11 localized PDFs and OG share cards.
-- **CMS backup & recovery:** Run `bun run cms:backup create --out <path.sqlite>` for a live `VACUUM INTO` hot backup with SHA-256 checksum verification and `bun run cms:backup restore --in <path.sqlite>` to restore multilingual revisions atomically.
-- **Playwright & cross-browser motion:** On Linux CI, install browsers with `bun run test:install --with-deps`. `bun run test` boots a production server against a fresh local SQLite database and runs desktop and mobile Chromium checks (including WCAG 2.2 AA axe scans, Arabic RTL, script font isolation, payload transfer budgets, language switching, search/enquiry continuity, and security headers). To verify view transitions across Chromium, Firefox, WebKit and iPhone 13 profiles, install those browsers and run `MOTION_BROWSERS=all npx playwright test tests/transitions.spec.ts`.
-- **Route crawl, multilingual Lighthouse & CMS workflow:** With a production build serving on `http://127.0.0.1:3101`, run `bun run seo:routes http://127.0.0.1:3101` (crawling all 869 localized public routes, 11 PDFs/OGs/search indexes, 218 redirects, English-default lock, and no-JS fallback), `bun run seo:audit -- --multilingual http://127.0.0.1:3101/` (5 script archetypes), and `node apps/web/src/cms/verify.ts` (isolated migration up/down, 11-locale seed, draft/unpublish, REST hardening, live freshness, and hot backup/restore). Set `SITE_INDEXABLE=true` and `SITE_URL=https://...` against a disposable SQLite DB to verify 861 SSG routes, 869 reciprocal `hreflang` sitemap URLs, HSTS, `Secure` cookies, CSRF enforcement, and live HTTP REST hardening as run in [`.github/workflows/verify.yml`](.github/workflows/verify.yml).
-- **Pinned agent skills:** Inspect or verify optional upstream skill packages under `.agents/skills/` with `python scripts/skills/import.py list` and `python scripts/skills/import.py verify`.
+- `check` runs Ultracite with Oxlint and Oxfmt. The enforcement probe deliberately prints errors for a temporary file. A successful probe exits with code 0.
+- `typecheck` generates Next.js route types and checks the project with TSRS and TypeScript.
+- For the knowledge checks, use Python 3.10 or newer and follow the [isolated setup instructions](docs/knowledge.md). With that environment active, run `python -B scripts/knowledge/check.py`.
+- On Linux, `bun run test:install --with-deps` also installs Chromium’s system dependencies. See the [verification record](docs/verification.md) for additional motion and browser checks.
 
-## Documentation & registers
+### Review a production build
 
-- **Handoff & verification:** [Build handoff](docs/build-handoff.md) · [Verification record](docs/verification.md) · [Earlier two-pass delivery](docs/pass-2.md#delivery-evidence)
-- **Brand, content & research:** [Brand and messaging guide](docs/brand-and-messaging.md) · [Independent research archive](docs/research/README.md) · [Media register](docs/media-register.md) · [Elevation audit](docs/elevations.md) · [Catalogue register](docs/catalogue.md) · [Source route map](docs/source-routes.csv) · [Collateral templates](collateral/README.md)
-- **Engineering & operations:** [Design guidance](docs/design.md) · [CMS runbook](docs/cms.md) · [SEO and migration](docs/seo.md) · [Stack and compatibility](docs/stack.md) · [Operations](docs/operations.md) · [Skills and tools](docs/skills-and-tools.md) · [Knowledge bundle](knowledge/index.md)
+After `bun run build`, start a local preview backed by your development database.
 
-## Contributing
+```sh
+bun run start --port 3101
+```
 
-Open a GitHub issue for proposals or reproducible bugs. For code changes, include the affected verification checks in your pull request. Keep example content marked as fixtures and remove credentials or private data from submissions. See [SECURITY.md](SECURITY.md) for private security reporting.
+Open [the preview](http://127.0.0.1:3101/). In a second terminal, run the route and Lighthouse audits against that server.
 
-## License
+```sh
+bun run seo:routes http://127.0.0.1:3101
+bun run seo:audit -- --multilingual http://127.0.0.1:3101/
+```
 
-Project source and documentation are available under the [MIT License](LICENSE). The [shadcn components](apps/web/src/components/ui/LICENSE.md), [vendored OKF tools](scripts/knowledge/vendor/okf/LICENSE.md) and pinned upstream skill packages in `.agents/skills/` retain their upstream notices. Reference websites and external materials have their own terms.
+An empty sitemap and `noindex` are expected in local review. [GitHub Actions](.github/workflows/verify.yml) also builds an indexable site against a disposable database and test domain. See the [SEO runbook](docs/seo.md) for the checks that depend on a live domain.
+
+## Review for launch
+
+- **Operator approval.** Use the [launch checklist](docs/build-handoff.md#kathmandu-review-checklist-pre-launch-approval) for photographs, staff profiles, credentials, commercial terms, permits and translation review. Follow the [brand and messaging guide](docs/brand-and-messaging.md) when revising claims.
+- **Privacy.** Saved trips expire 90 days after the last change. Drafts stay in the current tab until reload or close. Follow the [privacy runbook](docs/privacy.md) to configure log and inbox retention and confirm the applicable legal requirements.
+- **Hosting and recovery.** Keep the CMS admin on loopback while the [editor dependency advisory](docs/operations.md#maintenance) remains open. SQLite requires persistent storage. Rehearse [backup and recovery](docs/cms.md#hot-backup-and-recovery) before migrating a database with editorial changes.
+- **Publication.** Leave `SITE_URL` empty and `SITE_INDEXABLE=false` for local work. Set the approved HTTPS origin and enable indexing only for an authorized release. Merging to `main` runs verification without deploying the site.
+
+## Contribute
+
+The [web workspace](apps/web/package.json) runs React and Payload together in the Next.js App Router. [Turborepo](turbo.json) coordinates builds and type checks. [Routing](apps/web/src/i18n/routing.ts) and [message loading](apps/web/src/i18n/request.ts) use `next-intl`. See the [stack record](docs/stack.md) for version and compatibility decisions.
+
+Read the [repository instructions](AGENTS.md) and [web workspace guidance](apps/web/AGENTS.md) before editing. The [skill catalog](docs/skills-and-tools.md) lists optional tools. Include the affected routes, languages and check results in a pull request. Report security issues [privately](SECURITY.md).
+
+Source code and documentation use the [MIT License](LICENSE). The [UI components](apps/web/src/components/ui/LICENSE.md), [OKF tools](scripts/knowledge/vendor/okf/LICENSE.md) and imported skills retain their upstream notices. Check rights and permissions separately for branding, imagery and third-party material.
