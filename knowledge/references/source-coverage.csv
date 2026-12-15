@@ -26,3 +26,5 @@ Route enquiry questions and group comparison,linked,Original editorial prompts,a
 Full English catalog,linked,Public listings and comparison,docs/source-routes.csv,Verify current itinerary terms and source paths
 Company and partner services,linked,Public operator material,docs/purpose-evidence.md,Confirm leadership support claims and permissions
 Community work,linked,Operator account of RHC,https://frontiertreks.com/social-services.html,Confirm current projects and financial reporting
+Quick Enquiry PDF,linked,User-supplied English original for Nepal trip comparisons,apps/web/public/Frontier_Treks_Quick_Enquiry.pdf,Keep the blank file unchanged
+Trip Enquiry PDF,linked,User-supplied English original for Nepal groups and climbing teams,apps/web/public/Frontier_Treks_Trip_Enquiry.pdf,Keep the blank file unchanged

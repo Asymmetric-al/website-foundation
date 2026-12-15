@@ -75,7 +75,9 @@
     "expandImage": "Agrandir l’image pour {title}",
     "carouselRoleDescription": "carrousel",
     "slideRoleDescription": "diapositive",
-    "privacy": "Confidentialité"
+    "privacy": "Confidentialité",
+    "quickEnquiryPdf": "Demande rapide (PDF en anglais, 1 page)",
+    "tripEnquiryPdf": "Demande détaillée (PDF en anglais, 4 pages)"
   },
   "Navigation": {
     "homeAria": "Accueil Frontier Treks",
@@ -157,8 +159,8 @@
     "navCommunity": "Action communautaire",
     "navBeyondNepal": "Au-delà du Népal",
     "navCustomItineraries": "Itinéraires sur mesure",
-    "navPlanningSheet": "Fiche de préparation en groupe (PDF)",
-    "navPartnerships": "Partenariats voyage"
+    "navPartnerships": "Partenariats voyage",
+    "navEnquiryForms": "Formulaires de demande (PDF)"
   },
   "Hero": {
     "carouselAria": "Voyages en Himalaya",
@@ -237,7 +239,6 @@
     "commitment4": "Aucun paiement en ligne ni compte requis pour poser vos questions ou demander un devis",
     "planATrip": "Préparer un voyage",
     "pricingPolicies": "Tarifs et conditions",
-    "downloadPlanningSheetLong": "Télécharger la fiche de préparation en groupe (PDF, 1 page)",
     "briefingPhotoAlt": "Un guide de montagne népalais et deux trekkeurs assis autour d’une table en bois patiné sur la terrasse d’un lodge avec des tasses de thé, étudiant une carte topographique dépliée devant des collines en terrasses et des sommets himalayens au loin",
     "boudhaPhotoAlt": "Le dôme blanc et les drapeaux de prières de Boudhanath à Katmandou",
     "baseStoryEyebrow": "Vos guides à Boudha",
@@ -251,9 +252,8 @@
     "partnerWithUs": "Devenir partenaire",
     "guidePromoEyebrow": "Vous comparez encore vos options ?",
     "guidePromoHeading": "Préparez-vous avant de <em>partir</em>",
-    "guidePromoBody": "Consultez nos conseils pratiques sur les saisons, les jours tampons pour Lukla et les niveaux de difficulté, ou téléchargez une fiche d’une page pour harmoniser les dates et questions de votre groupe.",
-    "readTravelGuide": "Lire le guide de voyage",
-    "planningSheetPdf": "Fiche de préparation en groupe (PDF)"
+    "guidePromoBody": "Consultez les conseils sur les saisons, les retards météo à Lukla et les niveaux de difficulté. Vous hésitez entre deux itinéraires ? Envoyez-nous les deux sur une seule page.",
+    "readTravelGuide": "Lire le guide de voyage"
   },
   "GradeGuide": {
     "trigger": "Comprendre les activités et niveaux",
@@ -320,7 +320,6 @@
     "policiesLink": "Tarifs indicatifs et conditions de réservation",
     "credentialsLink": "Accréditations et licences",
     "travelGuideLink": "Guide de voyage au Népal",
-    "planningSheetPdf": "Fiche de préparation en groupe (PDF)",
     "relatedHeading": "Itinéraires proches à comparer"
   },
   "Region": {
@@ -341,7 +340,6 @@
     "portraitMountainAlt": "Guide de montagne népalais en veste technique olive et anthracite avec sac à dos de journée, faisant halte près d’un muret en pierre sèche dominant des versants himalayens en terrasses et des sommets enneigés",
     "portraitInstructorAlt": "Guide alpin népalais en veste softshell ardoise avec lunettes de glacier accrochées à la bretelle, debout près d’un bloc de granit sur une moraine himalayenne d’altitude au-dessus d’une vallée encaissée",
     "credentialsLink": "Accréditations et licences",
-    "planningSheetPdf": "Fiche de préparation en groupe (PDF, 1 page)",
     "furtherReadingAria": "Pour aller plus loin",
     "moreFromFrontier": "En savoir plus sur Frontier Treks",
     "aboutUs": "À propos",
@@ -493,7 +491,6 @@
     "nextHeading": "Demandez une proposition écrite à notre équipe de Katmandou",
     "nextBody": "Partagez vos dates approximatives, la taille de votre groupe et votre expérience — nous répondons avec un programme jour par jour, les altitudes des nuits, les prestations incluses et exclues ainsi que les modalités de paiement confirmées avant toute réservation de vol.",
     "planATrip": "Préparer un voyage",
-    "planningSheetPdf": "Fiche de préparation en groupe (PDF)",
     "relatedGuidesAria": "Guides associés",
     "credentialsLink": "Accréditations et normes opérationnelles",
     "travelGuideLink": "Guide de voyage au Népal",
@@ -513,7 +510,6 @@
     "step2": "<strong>Recevez une réponse directe de Katmandou</strong> sous deux jours ouvrés népalais (du dimanche au vendredi, NPT) avec des propositions jour par jour, un rythme réaliste et un devis ligne par ligne.",
     "step3": "<strong>Affinez à votre rythme</strong> — ajustez les jours de repos, les lodges ou les extensions jusqu’à ce que tout convienne avant de vous engager.",
     "defaultNext": "Points utiles à demander : lieux de départ et d’arrivée, journées de marche les plus longues, altitudes des nuits, prestations exactes incluses et nombre de jours tampons à prévoir pour les vols intérieurs.",
-    "worksheetPdf": "Fiche de préparation en groupe (PDF, 1 page)",
     "policiesLink": "Tarifs, réservation et politiques de sécurité",
     "credentialsLink": "Accréditations et licences",
     "customPreferencesPrompt": "Pourriez-vous suggérer un itinéraire autour de ces critères ? {choices}",
@@ -540,7 +536,12 @@
         "intro": "Partez d’une région, d’une première idée ou simplement du nombre de jours dont vous disposez au Népal ou au-delà. Nous vous proposerons un itinéraire réaliste et un devis écrit détaillé adapté à votre groupe.",
         "next": "Utile à préciser : nombre total de jours disponibles (jours tampons compris), rythme de marche, préférence pour les lodges ou le campement et fourchette budgétaire indicative."
       }
-    }
+    },
+    "formsLink": "Vous préférez un PDF ?",
+    "formsHeading": "Préparer un voyage au Népal",
+    "quickGuide": "Vous cherchez encore votre itinéraire ? Indiquez vos envies, les parcours à comparer et vos dates approximatives.",
+    "tripGuide": "La première page suffit pour commencer. Les pages 2 et 3 précisent le rythme du groupe, l’accompagnement et les coûts. La page 4 concerne les ascensions et les expéditions.",
+    "sendPdf": "Remplissez un seul formulaire, enregistrez une copie, vérifiez vos réponses et envoyez le PDF en pièce jointe à"
   },
   "Planner": {
     "stepsAria": "Étapes de la demande",
@@ -656,7 +657,6 @@
     "nextStepSr": "Étape suivante",
     "planThisTrip": "Préparer ce voyage",
     "findAnotherTrip": "Trouver un autre voyage",
-    "planningSheetPdf": "Fiche de préparation en groupe (PDF, 1 page)",
     "emptyTitle": "Votre sélection est vide",
     "emptyBody": "Cliquez sur le cœur d’un voyage pour l’enregistrer ici et comparer plusieurs itinéraires côte à côte.",
     "exploreTrips": "Explorer les voyages"
@@ -677,7 +677,6 @@
     "policiesFull": "Tarifs, réservation et politiques de sécurité",
     "customTripsStays": "Voyages et séjours sur mesure",
     "beyondNepal": "Au-delà du Népal",
-    "planningSheetPdf": "Fiche de préparation en groupe (PDF)",
     "planATrip": "Préparer un voyage"
   },
   "PublishingGuide": {

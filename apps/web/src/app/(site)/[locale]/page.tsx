@@ -1,4 +1,4 @@
-import { ArrowRight, ArrowUpRight, Check, FileDown } from "lucide-react";
+import { ArrowRight, ArrowUpRight, Check } from "lucide-react";
 import type { Metadata, ResolvingMetadata } from "next";
 import { NextIntlClientProvider } from "next-intl";
 import { getMessages, getTranslations } from "next-intl/server";
@@ -6,6 +6,7 @@ import Image from "next/image";
 import { notFound } from "next/navigation";
 import type { ReactNode } from "react";
 
+import { EnquiryDownload } from "@/components/enquiry-download";
 import { JourneyPrints } from "@/components/journey-prints";
 import { PageSchema } from "@/components/page-schema";
 import {
@@ -24,7 +25,6 @@ import {
 import { isSiteLocale, siteLocales } from "@/i18n/locales";
 import { Link } from "@/i18n/navigation";
 import { pickMessages } from "@/i18n/pick-messages";
-import { planningBriefPath } from "@/lib/i18n/alternates";
 import { imagePathBlurProps, photoBlurProps } from "@/lib/image-placeholders";
 import { routeMetadata } from "@/lib/page-metadata";
 import { regionAnchor, regionPath } from "@/lib/region-constants";
@@ -141,8 +141,6 @@ export default async function HomePage({ params }: HomeProps) {
     t("commitment3"),
     t("commitment4"),
   ];
-
-  const briefPdf = planningBriefPath(rawLocale);
 
   return (
     <PageTurn>
@@ -303,10 +301,7 @@ export default async function HomePage({ params }: HomeProps) {
                     {t("pricingPolicies")}{" "}
                     <ArrowRight aria-hidden="true" data-mirror="" size={18} />
                   </Link>
-                  <a className="text-link" download href={briefPdf}>
-                    <FileDown aria-hidden="true" size={19} />{" "}
-                    {t("downloadPlanningSheetLong")}
-                  </a>
+                  <EnquiryDownload form="trip" />
                 </div>
               </div>
               <div className="process-photo">
@@ -386,10 +381,7 @@ export default async function HomePage({ params }: HomeProps) {
                 {t("readTravelGuide")}{" "}
                 <ArrowRight aria-hidden="true" data-mirror="" size={20} />
               </Link>
-              <a className="cta cta-outline" download href={briefPdf}>
-                <FileDown aria-hidden="true" size={19} />{" "}
-                {t("planningSheetPdf")}
-              </a>
+              <EnquiryDownload className="cta cta-outline" form="quick" />
             </div>
           </div>
         </section>

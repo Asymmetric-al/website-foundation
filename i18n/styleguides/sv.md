@@ -55,5 +55,5 @@
 
 - **CLDR Plurals (`sv`):** Every `{count, plural, ...}` block MUST include both `one` and `other` categories (e.g., `"{count, plural, one {# dag} other {# dagar}}"`).
 - **Placeholders & rich tags:** Preserve all `{placeholder}` names and `<em>`/`<strong>` tag pairs identically to `apps/web/messages/en.json`.
-- **One-page PDF (`collateral.json`):** Keep `planningBrief` concise and scannable so Swedish fits cleanly on one A4 page.
+- **Enquiry forms** — Translate the instructions and link labels. Keep the language and page count explicit for both English originals.
 - **Search (`search.json`):** Align core aliases and protected acronyms with English source indices and append natural Swedish discovery terms (`basläger`, `EBC`, `ABC`, `acklimatisering`, `höjdsjuka`, `tillstånd`, `guider`, `bärare`, `priser`, `avbokning`, `försäkring`, `evakuering`, `licenser`, `säsonger`, `Katmandu`, `vandring`, `toppbestigning`).

@@ -8,17 +8,6 @@ import { getLocaleConfig, siteLocales } from "../apps/web/src/i18n/locales.ts";
 
 const repoRoot = path.resolve(import.meta.dirname, "..");
 
-/**
- * Count explicit PDF page objects emitted by Chromium (`pdf()`).
- * @param {Buffer} pdfBuffer Raw PDF output buffer.
- */
-const countPdfPages = (pdfBuffer) => {
-  const latin = pdfBuffer.toString("latin1");
-  const matches = latin.match(/\/Type\s*\/Page\b(?!s)/gu);
-
-  return matches === null ? 0 : matches.length;
-};
-
 const browser = await chromium.launch();
 
 try {
@@ -100,14 +89,6 @@ try {
       locale === "en" ? "frontier-share.png" : `frontier-share-${locale}.png`
     );
 
-    const pdfPath = path.join(
-      repoRoot,
-      "apps",
-      "web",
-      "public",
-      locale === "en" ? "planning-brief.pdf" : `planning-brief-${locale}.pdf`
-    );
-
     await renderArtwork(
       "share.html",
       { bcp47: config.bcp47, dir: config.dir, locale },
@@ -128,30 +109,7 @@ try {
       });
     }
 
-    await renderArtwork(
-      "planning-brief.html",
-      { bcp47: config.bcp47, dir: config.dir, locale },
-      Object.entries(overlay.planningBrief)
-    );
-
-    const pdfBuffer = await page.pdf({
-      path: pdfPath,
-      preferCSSPageSize: true,
-      printBackground: true,
-      tagged: true,
-    });
-
-    const pageCount = countPdfPages(pdfBuffer);
-
-    assert.equal(
-      pageCount,
-      1,
-      `Expected ${pdfPath} (${locale}) to fit on 1 A4 page, got ${pageCount} pages`
-    );
-
-    process.stdout.write(
-      `Exported ${locale}: ${sharePath} (1200x630), ${pdfPath} (1 A4 page, ${pdfBuffer.length} bytes)\n`
-    );
+    process.stdout.write(`Exported ${locale}: ${sharePath} (1200x630)\n`);
   });
 } finally {
   await browser.close();

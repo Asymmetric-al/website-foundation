@@ -75,7 +75,9 @@
     "expandImage": "Ampliar imagen de {title}",
     "carouselRoleDescription": "carrusel",
     "slideRoleDescription": "diapositiva",
-    "privacy": "Privacidad"
+    "privacy": "Privacidad",
+    "quickEnquiryPdf": "Consulta rápida (PDF en inglés, 1 página)",
+    "tripEnquiryPdf": "Consulta detallada (PDF en inglés, 4 páginas)"
   },
   "Navigation": {
     "homeAria": "Inicio de Frontier Treks",
@@ -157,8 +159,8 @@
     "navCommunity": "Labor comunitaria",
     "navBeyondNepal": "Más allá de Nepal",
     "navCustomItineraries": "Itinerarios a medida",
-    "navPlanningSheet": "Hoja de planificación grupal (PDF)",
-    "navPartnerships": "Alianzas de viaje"
+    "navPartnerships": "Alianzas de viaje",
+    "navEnquiryForms": "Formularios de consulta (PDF)"
   },
   "Hero": {
     "carouselAria": "Viajes por el Himalaya",
@@ -237,7 +239,6 @@
     "commitment4": "Sin pagos en línea ni cuentas necesarias para preguntar o pedir presupuesto",
     "planATrip": "Planificar un viaje",
     "pricingPolicies": "Precios y políticas",
-    "downloadPlanningSheetLong": "Descargar hoja de planificación grupal (PDF, 1 página)",
     "briefingPhotoAlt": "Un guía de montaña nepalí y dos senderistas sentados alrededor de una mesa de madera desgastada en la terraza de un lodge con tazas de té, revisando un mapa topográfico desplegado con colinas en terrazas y picos lejanos del Himalaya al fondo",
     "boudhaPhotoAlt": "La cúpula blanca y las banderas de oración de Boudhanath en Katmandú",
     "baseStoryEyebrow": "Tus guías en Boudha",
@@ -251,9 +252,8 @@
     "partnerWithUs": "Colabora con nosotros",
     "guidePromoEyebrow": "¿Todavía comparando opciones?",
     "guidePromoHeading": "Prepárate antes de <em>partir</em>",
-    "guidePromoBody": "Consulta consejos prácticos sobre temporadas, márgenes meteorológicos en Lukla y niveles de ruta, o descarga una hoja de una página para alinear las fechas y dudas de tu grupo.",
-    "readTravelGuide": "Leer la guía de viaje",
-    "planningSheetPdf": "Hoja de planificación grupal (PDF)"
+    "guidePromoBody": "Consulta las temporadas, los retrasos por el clima en Lukla y los niveles de dificultad. Si dudas entre dos rutas, envíanos ambas en una sola página.",
+    "readTravelGuide": "Leer la guía de viaje"
   },
   "GradeGuide": {
     "trigger": "Cómo leer actividades y niveles",
@@ -320,7 +320,6 @@
     "policiesLink": "Precios orientativos y políticas de reserva",
     "credentialsLink": "Credenciales y licencias",
     "travelGuideLink": "Guía de viaje de Nepal",
-    "planningSheetPdf": "Hoja de planificación grupal (PDF)",
     "relatedHeading": "Rutas similares para comparar"
   },
   "Region": {
@@ -341,7 +340,6 @@
     "portraitMountainAlt": "Guía de montaña nepalí con chaqueta impermeable verde oliva y gris carbón y mochila de día detenido junto a un muro de piedra seca con vistas a laderas en terrazas del Himalaya y picos nevados lejanos",
     "portraitInstructorAlt": "Guía alpino nepalí con chaqueta softshell gris pizarra y gafas de glaciar enganchadas a la correa, de pie junto a un bloque de granito en una morrena de gran altitud del Himalaya sobre un valle profundo",
     "credentialsLink": "Credenciales y licencias",
-    "planningSheetPdf": "Hoja de planificación grupal (PDF, 1 página)",
     "furtherReadingAria": "Lecturas relacionadas",
     "moreFromFrontier": "Más sobre Frontier Treks",
     "aboutUs": "Nosotros",
@@ -493,7 +491,6 @@
     "nextHeading": "Pide una propuesta por escrito a nuestro equipo en Katmandú",
     "nextBody": "Comparte tus fechas aproximadas, tamaño de grupo y experiencia: te responderemos con un plan día a día, altitudes de pernocta, inclusiones, exclusiones y condiciones de pago confirmadas antes de que reserves un vuelo.",
     "planATrip": "Planificar un viaje",
-    "planningSheetPdf": "Hoja de planificación grupal (PDF)",
     "relatedGuidesAria": "Guías relacionadas",
     "credentialsLink": "Credenciales y estándares operativos",
     "travelGuideLink": "Guía de viaje de Nepal",
@@ -513,7 +510,6 @@
     "step2": "<strong>Recibe una respuesta directa de Katmandú</strong> en un plazo de dos días laborables de Katmandú (domingo a viernes, NPT) con opciones día a día, ritmo realista y presupuesto línea por línea.",
     "step3": "<strong>Ajusta el plan a tu ritmo</strong>: modifica días de descanso, lodges o extensiones hasta que todo encaje antes de confirmar.",
     "defaultNext": "Conviene preguntar: puntos de inicio y fin, jornadas de caminata más largas, altitudes de pernocta, inclusiones exactas y cuántos días de margen dejar para los vuelos internos.",
-    "worksheetPdf": "Hoja de planificación grupal (PDF, 1 página)",
     "policiesLink": "Políticas de precios, reservas y seguridad",
     "credentialsLink": "Credenciales y licencias",
     "customPreferencesPrompt": "¿Podrían sugerir una ruta en torno a estas preferencias? {choices}",
@@ -540,7 +536,12 @@
         "intro": "Empieza con una región, una idea aproximada o simplemente con los días de los que dispones en Nepal o más allá. Te propondremos una ruta práctica y un presupuesto desglosado por escrito para tu grupo.",
         "next": "Conviene mencionar: días totales disponibles (incluyendo días de margen), ritmo de caminata, preferencia de lodges o campamento y un rango de presupuesto orientativo."
       }
-    }
+    },
+    "formsLink": "¿Prefieres un PDF?",
+    "formsHeading": "Consultas para viajar a Nepal",
+    "quickGuide": "¿Sigues eligiendo ruta? Cuéntanos qué te interesa, qué recorridos comparas y en qué fechas aproximadas puedes viajar.",
+    "tripGuide": "Para empezar basta la página 1. Usa las páginas 2 y 3 para el ritmo del grupo, el apoyo y los costes. La página 4 es para ascensiones y expediciones.",
+    "sendPdf": "Rellena uno de los formularios, guarda una copia, revisa tus respuestas y envíala por correo como archivo adjunto a"
   },
   "Planner": {
     "stepsAria": "Pasos de la consulta",
@@ -656,7 +657,6 @@
     "nextStepSr": "Siguiente paso",
     "planThisTrip": "Planificar este viaje",
     "findAnotherTrip": "Buscar otro viaje",
-    "planningSheetPdf": "Hoja de planificación grupal (PDF, 1 página)",
     "emptyTitle": "Tu selección está vacía",
     "emptyBody": "Marca el corazón en cualquier viaje para guardarlo aquí y comparar rutas lado a lado.",
     "exploreTrips": "Explorar viajes"
@@ -677,7 +677,6 @@
     "policiesFull": "Políticas de precios, reservas y seguridad",
     "customTripsStays": "Viajes a medida y estancias",
     "beyondNepal": "Más allá de Nepal",
-    "planningSheetPdf": "Hoja de planificación grupal (PDF)",
     "planATrip": "Planificar un viaje"
   },
   "PublishingGuide": {

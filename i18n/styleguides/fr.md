@@ -24,7 +24,7 @@
 | Moderate / Difficult / By air | Modéré / Difficile / Par les airs | Toujours contextualiser dans la catégorie d’activité |
 | Viewpoint / Temple stop | Belvédère / Sanctuaire | Pour les types de points culminants |
 | Field guide | Guide régional | `Guides régionaux` au pluriel |
-| Group planning sheet (PDF) | Fiche de préparation en groupe (PDF) | Doit tenir confortablement sur 1 page A4 |
+| Enquiry forms (PDF) | Formulaires de demande (PDF) | Préciser la langue et le nombre de pages. |
 
 ## 3. Nombres, unités et typographie française
 
@@ -50,7 +50,7 @@
 - **Langue du bureau :** préciser systématiquement que le bureau de Boudha, à Katmandou, répond en anglais, et que les langues parlées par chaque guide restent en attente de confirmation.
 - **Allégations interdites :** ne jamais mentionner de pourcentage de revenus reversé (`30%`), de sécurité absolue (`100%`) ni de garantie de sommet.
 
-## 6. Recherche et document PDF une page
+## 6. Recherche et formulaires PDF
 
 - **`search.json` :** préserver les indices de sigles protégés et enrichir les alias avec les termes recherchés par un public francophone (`camp de base`, `acclimatation`, `permis`, `guides`, `porteurs`, `tarifs`, `annulation`, `assurance`, `évacuation`, `licences`, `saisons`, `Katmandou`, `lodges`, `devis détaillé`) aux côtés de `EBC` et `ABC`.
-- **`collateral.json` (`planningBrief`) :** garder des intitulés brefs et scannables pour tenir proprement sur une seule page A4 sans débordement.
+- **Formulaires en anglais** — Demande rapide (PDF en anglais, 1 page) et Demande détaillée (PDF en anglais, 4 pages).

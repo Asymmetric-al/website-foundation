@@ -4,7 +4,6 @@ import test from "node:test";
 import {
   buildAlternates,
   getOgLocales,
-  planningBriefPath,
   socialShareImagePath,
 } from "../apps/web/src/lib/i18n/alternates.ts";
 
@@ -49,13 +48,11 @@ await test("buildAlternates omits unpublished locales and omits x-default when E
   assert.equal(noEnglish.languages["x-default"], undefined);
 });
 
-await test("getOgLocales, planningBriefPath, and socialShareImagePath map locale assets cleanly", () => {
+await test("getOgLocales and socialShareImagePath map localized sharing assets", () => {
   const ptOg = getOgLocales("pt", ["en", "pt", "zh"]);
 
   assert.equal(ptOg.locale, "pt_BR");
   assert.deepEqual(ptOg.alternateLocale, ["en_GB", "zh_CN"]);
-  assert.equal(planningBriefPath("en"), "/planning-brief.pdf");
-  assert.equal(planningBriefPath("ar"), "/planning-brief-ar.pdf");
   assert.equal(socialShareImagePath("en"), "/frontier-share.png");
   assert.equal(socialShareImagePath("zh"), "/frontier-share-zh.png");
 });

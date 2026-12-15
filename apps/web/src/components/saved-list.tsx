@@ -5,7 +5,6 @@ import {
   ArrowRight,
   ArrowUpRight,
   Check,
-  FileDown,
   Link2,
   Trash2,
 } from "lucide-react";
@@ -14,6 +13,7 @@ import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 import type { RefObject } from "react";
 
+import { EnquiryDownload } from "@/components/enquiry-download";
 import { SharedLandscape } from "@/components/page-turn";
 import { RouteFacts } from "@/components/route-facts";
 import {
@@ -27,7 +27,7 @@ import { Empty, EmptyHeader } from "@/components/ui/empty";
 import { isSiteLocale, toLocalePath } from "@/i18n/locales";
 import type { SiteLocale } from "@/i18n/locales";
 import { Link } from "@/i18n/navigation";
-import { planningBriefPath } from "@/lib/i18n/alternates";
+import { fitsNepalEnquiry } from "@/lib/enquiry-pdfs";
 import { computeRailScrollDelta } from "@/lib/i18n/direction";
 import { photoBlurProps } from "@/lib/image-placeholders";
 import { photoPath, planPath, tripPath } from "@/lib/trip-paths";
@@ -188,9 +188,12 @@ export const SavedList = ({
   const sharedItems = catalog.filter(({ slug }) => sharedSlugs.has(slug));
   const viewingShared = sharedItems.length > 0;
 
-  const visibleCount = viewingShared
-    ? sharedItems.length
-    : (localSlugs?.size ?? 0);
+  const localItems =
+    localSlugs === null
+      ? []
+      : catalog.filter(({ slug }) => localSlugs.has(slug));
+
+  const items = viewingShared ? sharedItems : localItems;
 
   useEffect(() => {
     mounted.current = true;
@@ -205,7 +208,7 @@ export const SavedList = ({
     };
   }, []);
 
-  const railBounds = useRailBounds(rail, visibleCount);
+  const railBounds = useRailBounds(rail, items.length);
 
   const showTransientStatus = (status: "copied" | "failed" | "saved") => {
     if (!mounted.current) {
@@ -233,13 +236,6 @@ export const SavedList = ({
       </div>
     );
   }
-
-  const localItems =
-    localSlugs === null
-      ? []
-      : catalog.filter(({ slug }) => localSlugs.has(slug));
-
-  const items = viewingShared ? sharedItems : localItems;
 
   const move = (direction: -1 | 1) => {
     const columns = rail.current?.querySelectorAll("li");
@@ -505,9 +501,7 @@ export const SavedList = ({
           {t("findAnotherTrip")}{" "}
           <ArrowRight aria-hidden="true" data-mirror="" size={18} />
         </Link>
-        <a className="text-link" download href={planningBriefPath(locale)}>
-          <FileDown aria-hidden="true" size={18} /> {t("planningSheetPdf")}
-        </a>
+        {items.some(fitsNepalEnquiry) && <EnquiryDownload form="quick" />}
       </div>
     </>
   ) : (

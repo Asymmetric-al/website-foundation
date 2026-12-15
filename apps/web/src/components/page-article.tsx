@@ -10,7 +10,7 @@ import {
   TextJSXConverter,
 } from "@payloadcms/richtext-lexical/react";
 import type { JSXConvertersFunction } from "@payloadcms/richtext-lexical/react";
-import { ArrowUpRight, FileDown } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
 import { NextIntlClientProvider } from "next-intl";
 import { getLocale, getMessages, getTranslations } from "next-intl/server";
 import Image from "next/image";
@@ -20,12 +20,12 @@ import type { ReactNode } from "react";
 import { hasAltText, illustrationPath } from "@/cms/illustrations";
 import { getRelatedReading } from "@/cms/pages";
 import { isSafeLinkUrl } from "@/cms/safe-url";
+import { EnquiryDownload } from "@/components/enquiry-download";
 import { PublishingGuide } from "@/components/publishing-guide";
 import { isSiteLocale } from "@/i18n/locales";
 import type { SiteLocale } from "@/i18n/locales";
 import { Link } from "@/i18n/navigation";
 import { pickMessages } from "@/i18n/pick-messages";
-import { planningBriefPath } from "@/lib/i18n/alternates";
 import { imagePathBlurProps } from "@/lib/image-placeholders";
 import type { Page } from "@/payload-types";
 
@@ -233,9 +233,7 @@ export const PageArticle = async ({
           <Link href="/discover/beyond-nepal" transitionTypes={["reading"]}>
             {t("beyondNepal")}
           </Link>
-          <a download href={planningBriefPath(locale)}>
-            <FileDown aria-hidden="true" size={17} /> {t("planningSheetPdf")}
-          </a>
+          <EnquiryDownload form="quick" />
         </nav>
       )}
       {Number.isSafeInteger(page.relatedReading) && (

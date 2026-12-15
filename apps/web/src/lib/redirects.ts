@@ -1,3 +1,4 @@
+import { siteLocales, toLocalePath } from "../i18n/locales.ts";
 import { trips } from "./trips.ts";
 
 const formerTrips = trips.map((trip) => [
@@ -6,6 +7,11 @@ const formerTrips = trips.map((trip) => [
 ]);
 
 export const redirects = [
+  ...siteLocales.map((locale) => ({
+    source:
+      locale === "en" ? "/planning-brief.pdf" : `/planning-brief-${locale}.pdf`,
+    destination: toLocalePath("/plan#enquiry-forms", locale),
+  })),
   ...formerTrips.flatMap(([from, to]) => [
     { source: `/${from}.html`, destination: `/trips/${to}` },
     { source: `/inquiry/${from}.html`, destination: `/plan?trip=${to}` },

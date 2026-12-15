@@ -50,5 +50,5 @@
 
 - **CLDR Plurals (`de`):** Every `{count, plural, ...}` block MUST provide both `one` and `other` categories (e.g. `"{count, plural, one {# Tag} other {# Tage}}"`).
 - **Placeholders & rich tags:** Preserve all `{variable}` names and `<em>`/`<strong>` tag pairs verbatim.
-- **PDF planning brief (`collateral.json`):** Keep phrasing crisp and scannable so the German group planning sheet fits cleanly on one A4 page.
+- **Enquiry forms** — Translate the instructions and link labels. Keep the language and page count explicit for both English originals.
 - **Search (`search.json`):** Align core aliases (including protected acronyms) with source indices and append German discovery terms (`Basislager`, `Akklimatisierung`, `Höhenkrankheit`, `Bergführer`, `Träger`, `Genehmigungen`, `Stornierung`, `Versicherung`, `Lizenzen`, `Preise`, `Reisezeit`) alongside `EBC`/`ABC`.

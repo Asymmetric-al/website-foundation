@@ -1,3 +1,4 @@
 * text=auto eol=lf
+*.pdf binary
 apps/web/src/cms/migrations/*.ts whitespace=-space-before-tab
 scripts/knowledge/vendor/okf/LICENSE.md whitespace=-blank-at-eof

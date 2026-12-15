@@ -2,7 +2,6 @@ import {
   ArrowRight,
   ArrowUpRight,
   Clock,
-  FileDown,
   Mail,
   MapPin,
   Phone,
@@ -14,13 +13,13 @@ import { notFound } from "next/navigation";
 import type { ReactNode } from "react";
 
 import { BdiLtr, IsolatedLtrTokens } from "@/components/bdi-ltr";
+import { EnquiryDownload } from "@/components/enquiry-download";
 import { PageSchema } from "@/components/page-schema";
 import { PageTurn } from "@/components/page-turn";
 import { getLocalizedCollateral, getLocalizedPolicies } from "@/i18n/catalog";
 import { isSiteLocale, siteLocales } from "@/i18n/locales";
 import { Link } from "@/i18n/navigation";
 import { contact } from "@/lib/contact";
-import { planningBriefPath } from "@/lib/i18n/alternates";
 import { routeMetadata } from "@/lib/page-metadata";
 import { trips } from "@/lib/trips";
 
@@ -558,14 +557,7 @@ export default async function PoliciesPage({ params }: PoliciesProps) {
                 {t("planATrip")}{" "}
                 <ArrowUpRight aria-hidden="true" data-mirror="" size={18} />
               </Link>
-              <a
-                className="cta cta-outline"
-                download
-                href={planningBriefPath(rawLocale)}
-              >
-                <FileDown aria-hidden="true" size={18} />{" "}
-                {t("planningSheetPdf")}
-              </a>
+              <EnquiryDownload className="cta cta-outline" form="trip" />
             </div>
             <nav aria-label={t("relatedGuidesAria")} className="article-links">
               <Link href="/trips" transitionTypes={["reading"]}>

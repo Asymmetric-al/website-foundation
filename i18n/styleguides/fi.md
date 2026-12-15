@@ -51,5 +51,5 @@
 
 - **CLDR Plurals (`fi`):** Every `{count, plural, ...}` block MUST include both `one` and `other` categories (e.g. `"{count, plural, one {# päivä} other {# päivää}}"`).
 - **Placeholders & rich tags:** Preserve every `{variable}` placeholder name and every `<em>`/`<strong>` tag pair identically to `en.json`.
-- **One-page PDF (`collateral.json`):** Keep `planningBrief` fields concise and scannable so the Finnish group planning sheet fits cleanly on a single A4 page.
+- **Enquiry forms** — Translate the instructions and link labels. Keep the language and page count explicit for both English originals.
 - **Search (`search.json`):** Keep core aliases aligned with English source indices (preserving protected acronyms at matching positions) and append rich Finnish search aliases (`perusleiri`, `akklimatisaatio`, `sopeutuminen`, `luvat`, `oppaat`, `kantajat`, `hinnat`, `peruutus`, `vakuutus`, `evakuointi`, `lisenssit`, `kaudet`, `Katmandu`, `Kathmandu`) alongside `EBC`/`ABC`.

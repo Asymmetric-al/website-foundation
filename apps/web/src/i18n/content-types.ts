@@ -211,31 +211,6 @@ export interface CmsLocaleOverlay {
 }
 
 export interface CollateralLocaleOverlay {
-  planningBrief: {
-    documentTitle: string;
-    headerTagline: string;
-    heading: string;
-    intro: string;
-    sectionCompare: string;
-    firstChoice: string;
-    anotherOption: string;
-    mostLikeToSee: string;
-    sectionDays: string;
-    earliestArrival: string;
-    latestDeparture: string;
-    daysForRoute: string;
-    daysBuffer: string;
-    sectionGroup: string;
-    yourName: string;
-    travellerCount: string;
-    recentWalks: string;
-    paceAndSupport: string;
-    sectionDecide: string;
-    questionsPrompt: string;
-    asideHeading: string;
-    asideBody: string;
-    replyLanguageNote: string;
-  };
   shareCard: {
     siteHeading: string;
     siteSubtitle: string;

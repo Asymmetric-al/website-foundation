@@ -9,9 +9,9 @@ import {
   toLocalePath,
 } from "../apps/web/src/i18n/locales.ts";
 import { stories } from "../apps/web/src/lib/company.ts";
+import { enquiryPdfs } from "../apps/web/src/lib/enquiry-pdfs.ts";
 import {
   buildAlternates,
-  planningBriefPath,
   socialShareImagePath,
   toAbsoluteCanonicalUrl,
 } from "../apps/web/src/lib/i18n/alternates.ts";
@@ -436,7 +436,17 @@ const verifyPerLocaleAuxiliaryEndpoints = async () => {
     assert.ok(Array.isArray(searchJson), `${searchPath} array`);
     assert.equal(searchJson.length, 3, `${searchPath} 3 groups`);
 
-    const pdfPath = planningBriefPath(locale);
+    const sharePath = socialShareImagePath(locale);
+    const shareRes = await fetch(new URL(sharePath, origin));
+    assert.equal(shareRes.status, 200, sharePath);
+    assert.match(
+      shareRes.headers.get("content-type") ?? "",
+      /^image\/png/iu,
+      sharePath
+    );
+  });
+
+  await Array.fromAsync(Object.values(enquiryPdfs), async (pdfPath) => {
     const pdfRes = await fetch(new URL(pdfPath, origin));
     assert.equal(pdfRes.status, 200, pdfPath);
     assert.match(
@@ -445,15 +455,17 @@ const verifyPerLocaleAuxiliaryEndpoints = async () => {
       pdfPath
     );
     const pdfBuf = Buffer.from(await pdfRes.arrayBuffer());
-    assert.equal(countPdfPages(pdfBuf), 1, `${pdfPath} must be 1 A4 page`);
-
-    const sharePath = socialShareImagePath(locale);
-    const shareRes = await fetch(new URL(sharePath, origin));
-    assert.equal(shareRes.status, 200, sharePath);
-    assert.match(
-      shareRes.headers.get("content-type") ?? "",
-      /^image\/png/iu,
-      sharePath
+    assert.equal(
+      countPdfPages(pdfBuf),
+      pdfPath === enquiryPdfs.quick ? 1 : 4,
+      pdfPath
+    );
+    assert.ok(pdfBuf.includes("/AcroForm"), `${pdfPath} must stay fillable`);
+    assert.ok(
+      pdfBuf.equals(
+        readFileSync(new URL(`../apps/web/public${pdfPath}`, import.meta.url))
+      ),
+      `Server returned different PDF bytes for ${pdfPath}`
     );
   });
 
@@ -637,5 +649,5 @@ await verifyLegacyRedirectsAndNotFound();
 const verifiedImages = await verifyNoJsBrowserTier();
 
 process.stdout.write(
-  `Verified ${allLocalizedPublicRoutes.length} localized public routes across ${siteLocales.length} locales, ${sitemapCount} sitemap entries, 11 PDFs/OGs/search indexes, ${verifiedImages} images, and ${redirects.length} redirects.\n`
+  `Verified ${allLocalizedPublicRoutes.length} localized public routes across ${siteLocales.length} locales, ${sitemapCount} sitemap entries, 2 fillable PDFs, 11 OGs/search indexes, ${verifiedImages} images, and ${redirects.length} redirects.\n`
 );

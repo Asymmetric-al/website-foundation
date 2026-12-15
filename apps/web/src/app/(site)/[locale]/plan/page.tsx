@@ -1,4 +1,4 @@
-import { ArrowRight, FileDown, Mail, MapPin, Phone } from "lucide-react";
+import { ArrowDown, ArrowRight, Mail, MapPin, Phone } from "lucide-react";
 import type { Metadata, ResolvingMetadata } from "next";
 import { NextIntlClientProvider } from "next-intl";
 import { getMessages, getTranslations } from "next-intl/server";
@@ -7,6 +7,7 @@ import { notFound } from "next/navigation";
 import type { ReactNode } from "react";
 
 import { BdiLtr } from "@/components/bdi-ltr";
+import { EnquiryDownload } from "@/components/enquiry-download";
 import { PageSchema } from "@/components/page-schema";
 import { PageTurn } from "@/components/page-turn";
 import {
@@ -28,13 +29,14 @@ import { pickMessages } from "@/i18n/pick-messages";
 import {
   englishActivityLabels,
   englishRegionLabels,
+  isAbroadRegion,
   normalizeActivityId,
   normalizeCustomTopicId,
   normalizeDurationId,
   normalizeRegionId,
 } from "@/lib/canonical-ids";
 import { contact } from "@/lib/contact";
-import { planningBriefPath } from "@/lib/i18n/alternates";
+import { fitsNepalEnquiry } from "@/lib/enquiry-pdfs";
 import { imagePathBlurProps } from "@/lib/image-placeholders";
 import { routeMetadata } from "@/lib/page-metadata";
 import { customDraftKey } from "@/lib/planner-draft-memory";
@@ -81,6 +83,36 @@ interface ResolvedPlan {
 
 const firstParam = (value: string | string[] | undefined): string | undefined =>
   Array.isArray(value) ? value[0] : value;
+
+const offerNepalForms = (
+  query: PlanQuery,
+  trips: Awaited<ReturnType<typeof getLocalizedTrips>>
+) => {
+  const trip = trips.find(({ slug }) => slug === firstParam(query.trip));
+
+  if (trip) {
+    return fitsNepalEnquiry(trip);
+  }
+
+  const purpose = firstParam(query.purpose);
+  const region = normalizeRegionId(firstParam(query.region));
+
+  const topic = normalizeCustomTopicId(
+    firstParam(query.topic) ?? firstParam(query.idea)
+  );
+
+  const selected = extractSharedSlugs(query.trips);
+
+  return (
+    purpose !== "partner" &&
+    purpose !== "community" &&
+    topic !== "beyond-nepal" &&
+    !(region && isAbroadRegion(region)) &&
+    normalizeActivityId(firstParam(query.activity)) !== "helicopter-tour" &&
+    (selected.size === 0 ||
+      trips.some((item) => selected.has(item.slug) && fitsNepalEnquiry(item)))
+  );
+};
 
 const extractSharedSlugs = (
   value: string | string[] | undefined
@@ -339,7 +371,7 @@ export default async function Plan({ params, searchParams }: PlanProps) {
   const schemaDescription =
     resolved.purposeKey === undefined ? t("metaDescription") : pageIntro;
 
-  const showWorksheet = resolved.purposeKey !== "community";
+  const showForms = offerNepalForms(query, localizedTrips);
   const formInstanceKey = `${rawLocale}:${resolved.draftKey}`;
 
   const renderPlanner = () => {
@@ -406,6 +438,12 @@ export default async function Plan({ params, searchParams }: PlanProps) {
           {rawLocale !== "en" && (
             <p className="planner-reassurance">{t("replyLanguageNotice")}</p>
           )}
+          {showForms && (
+            <a className="text-link pdf-jump" href="#enquiry-forms">
+              {t("formsLink")}
+              <ArrowDown aria-hidden="true" size={17} />
+            </a>
+          )}
           <Image
             alt={t("photoAlt")}
             className="planner-photo"
@@ -438,15 +476,6 @@ export default async function Plan({ params, searchParams }: PlanProps) {
             <li>{t.rich("step3", { strong: renderStrong })}</li>
           </ol>
           <p>{pageNext}</p>
-          {showWorksheet && (
-            <a
-              className="text-link worksheet"
-              download
-              href={planningBriefPath(rawLocale)}
-            >
-              <FileDown aria-hidden="true" size={20} /> {t("worksheetPdf")}
-            </a>
-          )}
           <div className="article-links">
             <Link href="/policies" transitionTypes={["reading"]}>
               {t("policiesLink")}{" "}
@@ -464,6 +493,32 @@ export default async function Plan({ params, searchParams }: PlanProps) {
         >
           {renderPlanner()}
         </NextIntlClientProvider>
+        {showForms && (
+          <section
+            aria-labelledby="enquiry-forms-title"
+            className="enquiry-forms"
+            id="enquiry-forms"
+            tabIndex={-1}
+          >
+            <h2 id="enquiry-forms-title">{t("formsHeading")}</h2>
+            <div className="enquiry-options">
+              <div>
+                <EnquiryDownload form="quick" />
+                <p>{t("quickGuide")}</p>
+              </div>
+              <div>
+                <EnquiryDownload form="trip" />
+                <p>{t("tripGuide")}</p>
+              </div>
+            </div>
+            <p>
+              {t("sendPdf")}{" "}
+              <a className="privacy-link" href={`mailto:${contact.email}`}>
+                <BdiLtr>{contact.email}</BdiLtr>
+              </a>
+            </p>
+          </section>
+        )}
       </section>
     </PageTurn>
   );

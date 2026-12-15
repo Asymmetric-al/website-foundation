@@ -53,5 +53,5 @@
   - `"{count, plural, one {# день} few {# дня} many {# дней} other {# дней}}"`
   - `"{count, plural, one {# маршрут} few {# маршрута} many {# маршрутов} other {# маршрутов}}"`
 - **Placeholders & rich tags:** Preserve all `{variable}` names and `<em>`/`<strong>` tag pairs identically to `en.json`.
-- **One-page PDF (`collateral.json`):** Keep `planningBrief` concise and scannable so the Russian group planning sheet fits cleanly on one A4 page.
+- **Enquiry forms** — Translate the instructions and link labels. Keep the language and page count explicit for both English originals.
 - **Search (`search.json`):** Preserve route `href` values untouched, keep protected acronyms aligned by array index, and provide rich Russian search aliases (`Эверест`, `базовый лагерь`, `Аннапурна`, `Манаслу`, `Мустанг`, `Лангтанг`, `Мера-Пик`, `акклиматизация`, `пермиты`, `разрешения`, `гиды`, `портеры`, `цены`, `отмена`, `страховка`, `эвакуация`, `лицензии`, `сезоны`, `Катманду`) alongside `EBC`/`ABC`.
