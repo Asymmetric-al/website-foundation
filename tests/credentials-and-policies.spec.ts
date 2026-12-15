@@ -84,6 +84,9 @@ test("team page loads interactive portrait showcase cleanly without misattributi
   isMobile,
 }) => {
   await page.goto("/discover/team");
+  await expect(
+    page.getByText(/All portraits are illustrations.*fictional profiles/u)
+  ).toBeVisible();
 
   const teamImages = isMobile
     ? page.locator("main .team-mobile-carousel img")
@@ -122,6 +125,13 @@ test("team page loads interactive portrait showcase cleanly without misattributi
 
   const audit = await new AxeBuilder({ page }).withTags(wcagTags).analyze();
   expect(audit.violations).toEqual([]);
+
+  if (isMobile) {
+    await page.setViewportSize({ width: 844, height: 390 });
+    const portrait = page.locator(".team-mobile-photo-wrap").first();
+    await expect(portrait).toBeVisible();
+    expect(await portrait.evaluate((el) => el.clientHeight)).toBeLessThan(390);
+  }
 });
 
 test("credentials and policies pages have zero horizontal overflow at 320px", async ({

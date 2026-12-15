@@ -499,6 +499,8 @@ const verifyDraftUnpublishAndRestHardening = async (): Promise<number> => {
   assert.ok(previewDe !== null);
   assert.equal(previewDe.title, draftDeTitle);
   assert.equal(anonPreviewDe, null);
+  assert.equal(await getPreviewPage("foundation", authHeaders, "de"), null);
+  assert.ok(await getPreviewPage("foundation", authHeaders, "en"));
 
   // 2. Explicitly unpublishing German removes ONLY German while keeping English published.
   await payload.update({
@@ -736,6 +738,38 @@ const verifyLiveCmsFreshness = async (
   );
   assert.equal(isCmsTranslationStale(enAfterDraft), false);
   assert.equal(isCmsTranslationStale(deAfterDraft), false);
+
+  // Publishing all languages from a translated tab can publish a pending
+  // English draft without an English edit in the current request.
+  const pendingSummary = `${enBefore.summary} Bulk publication.`;
+
+  await payload.update({
+    collection: "pages",
+    id: aboutId,
+    locale: "en",
+    draft: true,
+    overrideAccess: true,
+    publishAllLocales: false,
+    data: { summary: pendingSummary, _status: "draft" },
+  });
+  await payload.update({
+    collection: "pages",
+    id: aboutId,
+    locale: "de",
+    draft: false,
+    overrideAccess: true,
+    publishAllLocales: true,
+    data: { title: deAfterDraft.title, _status: "published" },
+  });
+
+  const bulkEn = await getPublicPage("about", "en");
+  const bulkDe = await getPublicPage("about", "de");
+
+  assert.ok(bulkEn !== null && bulkDe !== null);
+  assert.equal(bulkEn.summary, pendingSummary);
+  assert.notEqual(bulkEn.englishSourceHash, enBefore.englishSourceHash);
+  assert.equal(isCmsTranslationStale(bulkEn), false);
+  assert.equal(isCmsTranslationStale(bulkDe), true);
 
   // Update English about -> englishSourceHash changes -> German immediately becomes stale.
   await payload.update({

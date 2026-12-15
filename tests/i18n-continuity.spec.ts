@@ -208,3 +208,21 @@ test("LocaleSwitcher links directly to unprefixed English URLs with zero /en/ re
   await expect(page.locator("html")).toHaveAttribute("lang", "en");
   expect(enPrefixResponses).toEqual([]);
 });
+
+test("shared trips are readable without hydration or browser storage", async ({
+  browser,
+  baseURL,
+}) => {
+  const page = await browser.newPage({ baseURL, javaScriptEnabled: false });
+
+  try {
+    await page.goto("/de/saved?trips=poon-hill&trips=mera-peak,poon-hill");
+    await expect(page.locator(".shortlist > li")).toHaveCount(2);
+    await expect(
+      page.locator(".shortlist a[href='/de/trips/poon-hill']")
+    ).toBeVisible();
+    await expect(page.locator(".saved-loading")).toHaveCount(0);
+  } finally {
+    await page.close();
+  }
+});

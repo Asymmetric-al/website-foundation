@@ -18,7 +18,7 @@ test("find a route directly, recover from no results and reopen search", async (
   await expect(dialog.getByText(/No matches/u)).toBeVisible();
   await expect(
     dialog.getByRole("link", { name: "Plan a custom trip" })
-  ).toHaveAttribute("href", "/plan?purpose=custom&idea=xyz-no-trip");
+  ).toHaveAttribute("href", "/plan?purpose=custom");
   await search.fill("EBC");
   await expect(
     dialog.getByRole("option", {

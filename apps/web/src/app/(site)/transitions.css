@@ -211,8 +211,12 @@ body:has(.locale-switcher-dialog[data-closed]) [data-slot="dialog-backdrop"] {
 :root[data-keyboard] .print-tabs button::after {
   transition: none;
 }
-.reading-pending {
-  min-height: 6rem;
+.reading-pending,
+.related-reading {
+  min-block-size: 5.75rem;
+  margin-block-end: 2rem;
+  border-block-start: 1px solid var(--border);
+  padding-block-start: 1.5rem;
 }
 @media (prefers-reduced-motion: reduce) {
   ::view-transition-image-pair(*),

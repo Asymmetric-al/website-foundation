@@ -74,7 +74,8 @@
     "nextSlide": "Nästa bild",
     "expandImage": "Förstora bild för {title}",
     "carouselRoleDescription": "karusell",
-    "slideRoleDescription": "bild"
+    "slideRoleDescription": "bild",
+    "privacy": "Integritet"
   },
   "Navigation": {
     "homeAria": "Frontier Treks startsida",
@@ -546,10 +547,10 @@
     "step1": "1. Skapa ditt utkast",
     "step2": "2. Granska och öppna i mejl",
     "noscript": "Mejla eller ring kontoret i Boudha ovan. Utkastsverktyget kräver JavaScript.",
-    "nextStepNote": "Nästa steg öppnar en redigerbar förhandsgranskning här – inget skickas från den här webbplatsen.",
+    "nextStepNote": "Förhandsgranska utkastet här. Utelämna pass-, betalnings- och hälsouppgifter.",
     "previewButton": "Förhandsgranska mejlutkast",
     "reviewHeading": "Ditt mejlutkast",
-    "reviewIntro": "Redigera valfri text nedan och öppna sedan utkastet i din mejlapp, i webbmejl eller kopiera in det i ett nytt meddelande.",
+    "reviewIntro": "Läs igenom meddelandet innan du öppnar din e-postapp eller kopierar det.",
     "draftFormatLabel": "Format för mejlutkast",
     "formatEnglishHeader": "Engelsk rubrik till Katmandu + dina anteckningar",
     "formatLocalDraft": "Utkast på {language}",
@@ -562,7 +563,7 @@
     "bodyLabel": "Mejlmeddelande (redigerbart)",
     "mailtoTooLong": "Det här utkastet är längre än vissa mejlappar klarar i en enda länk. Om din app klipper de nedersta raderna använder du Kopiera meddelande nedan.",
     "openEmailApp": "Öppna mejlapp",
-    "composeInBrowser": "Eller skriv i webbläsaren:",
+    "composeInBrowser": "Använder du webbmejl? Kopiera först ämne och meddelande. Länkarna fyller bara i vår adress.",
     "openGmail": "Öppna i Gmail",
     "openOutlook": "Öppna i Outlook Web",
     "statusBodyCopied": "Meddelandet kopierades. Klistra in det i ett nytt mejl för att skicka.",
@@ -642,7 +643,7 @@
     "copyShareLink": "Kopiera delningslänk",
     "clearList": "Rensa lista",
     "statusCopied": "Delningslänken kopierades. Skicka den till dina reskamrater så ser de samma rutter.",
-    "statusSaved": "Sparade dessa resor i webbläsaren så att du enkelt hittar tillbaka.",
+    "statusSaved": "Resorna sparas i den här webbläsaren i 90 dagar.",
     "statusFailed": "Det gick inte att kopiera länken. Kopiera adressen direkt från webbläsarens adressfält i stället.",
     "compareCount": "{count, plural, one {Jämför # resa} other {Jämför # resor}}",
     "showPrevious": "Visa föregående resor",
@@ -695,5 +696,19 @@
     "tryAgain": "Försök igen",
     "exploreTrips": "Utforska alla resor",
     "returnHome": "Tillbaka till startsidan"
+  },
+  "Privacy": {
+    "intro": "Du kan utforska webbplatsen utan konto. Vi använder inga besökskakor, analysverktyg eller reklamspårare.",
+    "savedTitle": "Sparade resor",
+    "saved": "När du sparar en resa lagrar den här webbläsaren rutternas id och ett utgångsdatum till nästa besök. Vi rensar listan vid ditt första besök minst 90 dagar efter den senaste ändringen. Du kan rensa den tidigare. Alla som har en delad länk kan se rutterna i den.",
+    "manage": "Hantera sparade resor",
+    "enquiryTitle": "Förfrågningar",
+    "draft": "Utkastet ligger i flikens minne tills du laddar om eller stänger fliken. När du öppnar din e-postapp överförs utkastet till den. Länkarna till Gmail och Outlook fyller bara i vår adress. Vi får meddelandet först när du skickar det.",
+    "enquiry": "Vårt team i Katmandu behandlar din e-postadress och ditt meddelande i Nepal via Googles Gmail. Inför en bokning vidtar vi åtgärder som du begär, till exempel att ta fram en offert. För övriga frågor har vi ett berättigat intresse av att hantera korrespondens. Det är frivilligt att kontakta oss, men vi behöver en kontaktväg för att svara. Vi raderar förfrågningar utan bokning inom sex månader efter sista kontakten om lagen inte kräver längre lagring.",
+    "requestsTitle": "Besök på webbplatsen",
+    "requests": "Vårt webbhotell behandlar din IP-adress, webbläsaruppgifter och begärd URL utifrån vårt berättigade intresse att tillhandahålla och skydda webbplatsen. Katalogsökningar och filter syns i webbadressen. Undvik personuppgifter där. Vi sparar åtkomstloggar i högst sju dagar. Vid säkerhetsincidenter kan berörda poster sparas tills ärendet är löst.",
+    "rightsTitle": "Dina rättigheter",
+    "rights": "Mejla oss för att begära tillgång, rättelse, radering, begränsning eller, där det är tillämpligt, dataportabilitet. Du kan invända mot behandling som grundar sig på berättigat intresse och lämna klagomål till din dataskyddsmyndighet.",
+    "controller": "Personuppgiftsansvarig"
   }
 }

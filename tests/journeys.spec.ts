@@ -39,6 +39,16 @@ test("navigate the homepage and choose a featured route", async ({
   await page.keyboard.press("Escape");
   await expect(nav).toBeFocused();
   const viewport = page.locator(".hero-viewport");
+  await viewport.focus();
+  await expect(viewport).toBeFocused();
+  await page.keyboard.press("ArrowRight");
+  await expect(
+    page.getByRole("tab", { name: "Show Annapurna Base Camp" })
+  ).toHaveAttribute("aria-selected", "true");
+  await page.keyboard.press("ArrowLeft");
+  await expect(
+    page.getByRole("tab", { name: "Show Everest Base Camp" })
+  ).toHaveAttribute("aria-selected", "true");
   const next = page.getByRole("button", { name: "Next trip" });
   await next.press("Enter");
   await expect(
@@ -130,6 +140,13 @@ test("search, shortlist and prepare a trip enquiry", async ({ page }) => {
   await expect(
     page.getByRole("heading", { name: "Your email draft" })
   ).toBeFocused();
+
+  const recipient = page
+    .locator(".draft-headers")
+    .getByText("frontiertreks4@gmail.com", { exact: true });
+
+  await expect(recipient).toBeVisible();
+  expect(await recipient.evaluate((el) => el.getClientRects().length)).toBe(1);
   await expect(
     page.getByRole("link", { name: "Open email app" })
   ).toHaveAttribute(
@@ -267,6 +284,7 @@ for (const start of [0, 9, 18, 27, 36, 45]) {
         path
       ).toBeLessThanOrEqual(320);
       await question.click();
+      await page.waitForURL(`/plan?trip=${path.slice("/trips/".length)}`);
       await expect(page.getByLabel("Questions or trip notes")).toHaveValue(
         prompt
       );

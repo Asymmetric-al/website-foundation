@@ -11,6 +11,7 @@ import type {
   FieldAccess,
 } from "payload";
 
+import type { SiteLocale } from "../../i18n/locales";
 import { defaultLocale } from "../../i18n/locales";
 import { canIndexSite } from "../../lib/site";
 import type { Page } from "../../payload-types";
@@ -78,12 +79,55 @@ const defaultMissingRestLocale: CollectionBeforeOperationHook = ({
   return args;
 };
 
-const syncTranslationFreshness: CollectionBeforeChangeHook<Page> = async ({
+// Payload 4 passes the previous status for every locale to beforeChange
+// on publish-all. Ordinary writes receive a single locale's status.
+const includesEnglish = (
+  status: Page["_status"] | Partial<Record<SiteLocale, Page["_status"]>>
+): boolean =>
+  status !== undefined &&
+  status !== null &&
+  status !== "draft" &&
+  status !== "published" &&
+  isNonEmptyString(status[defaultLocale]);
+
+const publishedSourceForTranslation = async ({
   data,
   draft,
   originalDoc,
   req,
-}) => {
+}: Parameters<CollectionBeforeChangeHook<Page>>[0]) => {
+  if (
+    draft === true ||
+    data._status !== "published" ||
+    !originalDoc ||
+    !includesEnglish(originalDoc._status)
+  ) {
+    return originalDoc?.englishSourceHash;
+  }
+
+  // Publishing from another locale can promote an English draft.
+  const english = await req.payload.findByID({
+    collection: "pages",
+    id: originalDoc.id,
+    locale: defaultLocale,
+    fallbackLocale: false,
+    depth: 0,
+    draft: true,
+    // The write has passed access checks. Only hash the same page inside
+    // this transaction, without returning its draft to the caller.
+    overrideAccess: true,
+    req: { ...req, locale: defaultLocale },
+  });
+
+  return isNonEmptyString(english.title)
+    ? await computeCmsEnglishHash(extractDocTranslatableSource(english))
+    : originalDoc.englishSourceHash;
+};
+
+const syncTranslationFreshness: CollectionBeforeChangeHook<Page> = async (
+  args
+) => {
+  const { data, draft, originalDoc, req } = args;
   const activeLocale = req.locale ?? defaultLocale;
 
   if (activeLocale === "all") {
@@ -96,17 +140,19 @@ const syncTranslationFreshness: CollectionBeforeChangeHook<Page> = async ({
     const isPublishingEnglish =
       draft !== true && effectiveStatus === "published";
 
-    if (!isPublishingEnglish) {
-      const preservedHash = originalDoc?.englishSourceHash;
-
-      return isNonEmptyString(preservedHash)
-        ? { ...data, englishSourceHash: preservedHash }
-        : data;
-    }
-
     const hash = await computeCmsEnglishHash(
       extractTranslatableSource(data, originalDoc)
     );
+
+    if (!isPublishingEnglish) {
+      // The draft carries its own localized fingerprint. Other locales still
+      // compare against the last published English revision.
+      return {
+        ...data,
+        englishSourceHash: originalDoc?.englishSourceHash,
+        syncedEnglishHash: hash,
+      };
+    }
 
     return {
       ...data,
@@ -116,7 +162,7 @@ const syncTranslationFreshness: CollectionBeforeChangeHook<Page> = async ({
   }
 
   const nextData: Partial<Page> = { ...data };
-  const currentEnglishHash = originalDoc?.englishSourceHash;
+  const currentEnglishHash = await publishedSourceForTranslation(args);
 
   if (isNonEmptyString(currentEnglishHash)) {
     nextData.englishSourceHash = currentEnglishHash;

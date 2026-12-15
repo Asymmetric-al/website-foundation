@@ -561,7 +561,6 @@ const Team = ({
               aria-label={carouselAria}
               className="team-mobile-carousel"
               defaultPage={1}
-              loop
             >
               <CarouselContent className="team-mobile-track">
                 {teamMembers.map((member, index) => (

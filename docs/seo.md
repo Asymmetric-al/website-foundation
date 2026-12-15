@@ -2,9 +2,9 @@
 
 The site serves visitors comparing Himalayan routes across **11 languages** — English as the unprefixed default plus Simplified Chinese (`/zh`, `zh-Hans`), German (`/de`), French (`/fr`), Spanish (`/es`), Danish (`/da`), Swedish (`/sv`), Finnish (`/fi`), Brazilian Portuguese (`/pt`, `pt-BR`), Russian (`/ru`), and Modern Standard Arabic (`/ar`, RTL). The operator’s public site informed fact-checking. Production domain authority, field data, conversion tracking, native-speaker publication sign-off, and a verified live domain cutover remain pending. [Frontier Treks](https://frontiertreks.com/)
 
-## Starting inventory (11 locales · 858 eligible public URLs)
+## Starting inventory (11 locales · 869 eligible public URLs)
 
-Every indexable public route below is served unprefixed for English and under `/{locale}/...` with shared canonical ASCII slugs for the 10 additional languages (`78 unprefixed routes × 11 locales = 858 URLs`):
+The 79 public routes share canonical ASCII slugs. English has no prefix. Each of the ten other languages uses `/{locale}/...`, giving 869 URLs with the seeded articles.
 
 | Route | Purpose and eligible audience | Search treatment |
 | --- | --- | --- |
@@ -12,6 +12,7 @@ Every indexable public route below is served unprefixed for English and under `/
 | `/trips` & `/trips/[slug]` (+ `/{locale}/...`) | Find and compare 54 routes, then review one route | Self-canonical with reciprocal `hreflang`. Search/filter queries canonicalize to the catalogue; trip pages emit `TouristTrip` `mainEntity` JSON-LD. |
 | `/discover/[slug]` (+ `/{locale}/...`) | Guide profiles, partnerships, community work, Beyond Nepal and custom planning | Self-canonical with `WebPage` JSON-LD and reciprocal `hreflang` |
 | `/regions/[region]` (+ `/{locale}/...`) | Choose between twelve destinations and reach matching routes | Self-canonical with regional introduction, planning question and reciprocal `hreflang` |
+| `/privacy` (+ `/{locale}/privacy`) | Visitor storage, contact, retention and rights | Self-canonical with `WebPage` and reciprocal language links |
 | `/credentials` & `/policies` (+ `/{locale}/...`) | Company verification register and proposed commercial/safety policies | Self-canonical with `WebPage` JSON-LD and reciprocal `hreflang` |
 | `/plan` (+ `/{locale}/plan`) | Prepare an email enquiry or reach the office directly | Self-canonical `ContactPage` JSON-LD; query parameters canonicalize to the planner |
 | `/saved` (+ `/{locale}/saved`) | Browser-local route comparison | `noindex`, excluded from sitemap |
@@ -20,7 +21,7 @@ Every indexable public route below is served unprefixed for English and under `/
 | `/preview/[slug]` (+ `/{locale}/preview/[slug]`) | Signed-in editor reviews a saved locale draft | Authenticated, `noindex`, absent from sitemap; anonymous request returns `404` |
 | `/admin`, `/api` | Editor interface and content API | `noindex`. Payload enforces access and blocks cross-locale anonymous probes. |
 | `/en` & `/en/...` | Redundant English prefix | Temporary redirect (`307`) to unprefixed English URL, stripping internal `_rsc` |
-| `/robots.txt`, `/sitemap.xml` | Crawler discovery | Preview allows crawlers to see `noindex` with an empty sitemap. Production emits 858 URLs with `xhtml:link` alternates matching HTML `hreflang`. |
+| `/robots.txt`, `/sitemap.xml` | Crawler discovery | Preview allows crawlers to see `noindex` with an empty sitemap. Production emits 869 URLs with `xhtml:link` alternates matching HTML `hreflang`. |
 
 ## Multilingual SEO & indexing rules
 
@@ -28,12 +29,12 @@ Every indexable public route below is served unprefixed for English and under `/
 - **Standard tags:** `hreflang` uses `en`, `zh-Hans` (for `/zh`), `de`, `fr`, `es`, `da`, `sv`, `fi`, un-regioned `pt` (for `/pt`, while `<html lang="pt-BR">` and `og:locale="pt_BR"` identify Brazilian Portuguese), `ru`, `ar`, and `x-default` pointing to the unprefixed English URL (omitted if English is unpublished on a CMS slug).
 - **Exact URL parity:** `toAbsoluteCanonicalUrl` normalizes root URLs to `origin` (matching Next.js 16 `trailingSlash: false`) across HTML `<link rel="canonical">`, HTML `<link rel="alternate" hrefLang>`, `sitemap.xml` `<loc>` / `<xhtml:link>`, `og:url`, and JSON-LD `url`.
 - **Single-brand titles & localized social assets:** Homepage titles use `{ absolute: title }` so the `"Frontier Treks"` brand suffix never duplicates. Each locale serves its own `1200×630` social share image (`/frontier-share.png`, `/frontier-share-{locale}.png`) with localized `og:image:alt` and `og:locale`/`og:locale:alternate`.
-- **Indexing gate:** Explicit `SITE_INDEXABLE=true` plus a valid HTTPS `SITE_URL` enables public indexing and full SSG prerendering (850 static routes). Vercel preview or development disables eligibility even when inherited. Keep `SITE_INDEXABLE` unset until native-speaker and Kathmandu launch gates in [build-handoff.md](build-handoff.md) are signed off.
+- **Indexing gate:** Explicit `SITE_INDEXABLE=true` plus a valid HTTPS `SITE_URL` enables public indexing and full SSG prerendering (861 static routes). Vercel preview or development disables eligibility even when inherited. Keep `SITE_INDEXABLE` unset until native-speaker and Kathmandu launch gates in [build-handoff.md](build-handoff.md) are signed off.
 - **Structured data:** Home pages emit `TravelAgency` (`inLanguage` set to each locale's BCP 47 tag); `/plan` emits `ContactPage`; `/trips/[slug]` emits `WebPage` with `TouristTrip` `mainEntity`; all other eligible routes emit `WebPage`. JSON-LD is omitted in preview mode.
 
 ## Local audit
 
-Run `bun run build && bun run test` after setup and Chromium installation. Use the [two-tier route sweep](../scripts/check-routes.mjs) on a clean seed with `bun run seo:routes http://127.0.0.1:3101`. For an index-enabled loopback build, supply both the local HTTP URL and the configured HTTPS canonical origin (`bun run seo:routes http://127.0.0.1:3102 https://website.example.test`). The crawler checks all **858 localized public routes** (status, `<html lang>`, `dir`, distinct single-brand titles, `og:image`, `og:locale`, canonical, reciprocal `hreflang`, and `inLanguage` JSON-LD), all **11 `/saved` routes**, all **11 search indexes**, all **11 1-page PDFs and OG PNGs**, the **English-default `Accept-Language` lock**, **218 permanent redirects**, and a **5-locale no-JS Playwright tier** (`/`, `/zh`, `/de`, `/ru`, `/ar`).
+Run `bun run build && bun run test` after setup and Chromium installation. Use the [two-tier route sweep](../scripts/check-routes.mjs) on a clean seed with `bun run seo:routes http://127.0.0.1:3101`. For an index-enabled loopback build, supply both the local HTTP URL and the configured HTTPS canonical origin (`bun run seo:routes http://127.0.0.1:3102 https://website.example.test`). The crawler checks all **869 localized public routes** (status, `<html lang>`, `dir`, distinct single-brand titles, `og:image`, `og:locale`, canonical, reciprocal `hreflang`, and `inLanguage` JSON-LD), all **11 `/saved` routes**, all **11 search indexes**, all **11 1-page PDFs and OG PNGs**, the **English-default `Accept-Language` lock**, **218 permanent redirects**, and a **5-locale no-JS Playwright tier** (`/`, `/zh`, `/de`, `/ru`, `/ar`).
 
 Start the production build on `http://127.0.0.1:3101` and run `bun run seo:audit -- --multilingual http://127.0.0.1:3101/` to audit five script archetypes (`en` homepage, `de` directory, `zh` trip detail, `ru` policies, `ar` RTL homepage) and write `artifacts/lighthouse-multilingual.json`. The intentional preview `noindex` affects only the SEO crawlability audit. [Lighthouse overview](https://developer.chrome.com/docs/lighthouse/overview)
 

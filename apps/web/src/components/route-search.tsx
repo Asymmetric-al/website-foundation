@@ -184,13 +184,6 @@ export const RouteSearch = () => {
       : t("empty");
   };
 
-  const trimmedQuery = query.trim();
-
-  const customPlanHref =
-    trimmedQuery === ""
-      ? "/plan?purpose=custom"
-      : `/plan?purpose=custom&idea=${encodeURIComponent(trimmedQuery)}`;
-
   const close = () => {
     setOpen(false);
   };
@@ -264,7 +257,7 @@ export const RouteSearch = () => {
                   </button>
                   <Link
                     className="text-link"
-                    href={customPlanHref}
+                    href="/plan?purpose=custom"
                     onClick={close}
                   >
                     {t("planCustom")}{" "}
@@ -279,7 +272,7 @@ export const RouteSearch = () => {
                   <p>{t("empty")}</p>
                   <Link
                     className="text-link"
-                    href={customPlanHref}
+                    href="/plan?purpose=custom"
                     onClick={close}
                   >
                     {t("planCustom")}{" "}

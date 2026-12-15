@@ -107,7 +107,6 @@ export default async function Trips({ params, searchParams }: TripsProps) {
     region,
     activity,
     duration,
-    idea: term,
   })) {
     if (value) {
       request.set(key, value);

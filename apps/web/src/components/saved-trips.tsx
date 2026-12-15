@@ -49,18 +49,55 @@ export const SavedFeedback = () => {
 };
 
 const storageKey = "frontier-treks.saved";
+const savedLifetimeMs = 90 * 24 * 60 * 60 * 1000;
 const listeners = new Set<() => void>();
 
 let fallback: string | undefined;
 let cachedRaw: string | null = null;
 let cachedSlugs = new Set<string>();
 
-const readFromStorage = () => {
-  try {
-    return fallback ?? localStorage.getItem(storageKey) ?? "";
-  } catch {
-    return fallback ?? "";
+const persist = (value: string) => {
+  if (value === "") {
+    localStorage.removeItem(storageKey);
+  } else {
+    localStorage.setItem(
+      storageKey,
+      `${Date.now() + savedLifetimeMs}:${value}`
+    );
   }
+};
+
+const readFromStorage = () => {
+  if (fallback !== undefined) {
+    return fallback;
+  }
+
+  try {
+    const stored = localStorage.getItem(storageKey);
+
+    if (stored === null) {
+      return "";
+    }
+
+    const split = stored.indexOf(":");
+
+    // Lists saved before the retention policy contained only comma-separated slugs.
+    if (split === -1) {
+      persist(stored);
+
+      return stored;
+    }
+
+    if (Number(stored.slice(0, split)) > Date.now()) {
+      return stored.slice(split + 1);
+    }
+
+    localStorage.removeItem(storageKey);
+  } catch {
+    // A browser may block storage entirely. Saving can still work in this tab.
+  }
+
+  return "";
 };
 
 const syncCache = (raw: string) => {
@@ -72,13 +109,7 @@ const syncCache = (raw: string) => {
   cachedSlugs = new Set(raw.split(",").filter(Boolean));
 };
 
-const readSet = () => {
-  if (cachedRaw === null) {
-    syncCache(readFromStorage());
-  }
-
-  return cachedSlugs;
-};
+const readSet = () => cachedSlugs;
 
 const emitChange = () => {
   for (const listener of listeners) {
@@ -99,6 +130,7 @@ const handleStorage = (event: StorageEvent) => {
 const subscribe = (notify: () => void) => {
   if (listeners.size === 0) {
     window.addEventListener("storage", handleStorage);
+    syncCache(readFromStorage());
   }
 
   listeners.add(notify);
@@ -108,7 +140,6 @@ const subscribe = (notify: () => void) => {
 
     if (listeners.size === 0) {
       window.removeEventListener("storage", handleStorage);
-      cachedRaw = null;
     }
   };
 };
@@ -134,7 +165,7 @@ export const writeSavedSlugs = (slugs: string[]) => {
   const value = [...new Set(slugs.filter(Boolean))].join(",");
 
   try {
-    localStorage.setItem(storageKey, value);
+    persist(value);
     fallback = undefined;
   } catch {
     fallback = value;

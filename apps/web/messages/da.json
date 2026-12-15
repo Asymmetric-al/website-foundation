@@ -74,7 +74,8 @@
     "nextSlide": "Næste billede",
     "expandImage": "Forstør billede for {title}",
     "carouselRoleDescription": "karrusel",
-    "slideRoleDescription": "dias"
+    "slideRoleDescription": "dias",
+    "privacy": "Privatliv"
   },
   "Navigation": {
     "homeAria": "Frontier Treks forside",
@@ -546,10 +547,10 @@
     "step1": "1. Udfyld dit udkast",
     "step2": "2. Tjek & åbn i mail",
     "noscript": "Send venligst en e-mail eller ring til kontoret i Boudha ovenfor. Udkastværktøjet kræver JavaScript.",
-    "nextStepNote": "Næste trin åbner en redigerbar forhåndsvisning her – intet sendes fra dette website.",
+    "nextStepNote": "Se kladden her. Undlad pas-, betalings- og helbredsoplysninger.",
     "previewButton": "Forhåndsvis mailudkast",
     "reviewHeading": "Dit mailudkast",
-    "reviewIntro": "Rediger teksten nedenfor efter behov, og åbn den derefter i dit mailprogram, i webmail eller kopiér den ind i en ny besked.",
+    "reviewIntro": "Tjek beskeden, før du åbner dit mailprogram eller kopierer den.",
     "draftFormatLabel": "Format på mailudkast",
     "formatEnglishHeader": "Engelske overskrifter til Kathmandu + dine noter",
     "formatLocalDraft": "Udkast på {language}",
@@ -562,7 +563,7 @@
     "bodyLabel": "E-mailbesked (kan redigeres)",
     "mailtoTooLong": "Dette udkast er længere, end nogle mailprogrammer accepterer i et enkelt link. Hvis dit program klipper de nederste linjer af, så brug Kopiér besked nedenfor.",
     "openEmailApp": "Åbn mailprogram",
-    "composeInBrowser": "Eller skriv i browseren:",
+    "composeInBrowser": "Bruger du webmail? Kopiér først emnet og beskeden. Linkene udfylder kun vores adresse.",
     "openGmail": "Åbn i Gmail",
     "openOutlook": "Åbn i Outlook Web",
     "statusBodyCopied": "Besked kopieret. Sæt den ind i en ny e-mail for at sende den.",
@@ -642,7 +643,7 @@
     "copyShareLink": "Kopiér delelink",
     "clearList": "Ryd liste",
     "statusCopied": "Link til listen er kopieret. Send det til dine rejsefæller, så de ser de samme ruter.",
-    "statusSaved": "Disse ture er gemt i denne browser, så du altid kan vende tilbage til dem.",
+    "statusSaved": "Rejserne er gemt i denne browser i 90 dage.",
     "statusFailed": "Kunne ikke kopiere linket. Kopiér i stedet adressen fra browserens adressefelt.",
     "compareCount": "{count, plural, one {Sammenlign # tur} other {Sammenlign # ture}}",
     "showPrevious": "Vis forrige ture",
@@ -695,5 +696,19 @@
     "tryAgain": "Prøv igen",
     "exploreTrips": "Udforsk alle ture",
     "returnHome": "Gå til forsiden"
+  },
+  "Privacy": {
+    "intro": "Du kan gå på opdagelse uden en konto. Vi bruger ingen cookies til besøgende, analyseværktøjer eller reklamesporing.",
+    "savedTitle": "Gemte rejser",
+    "saved": "Når du gemmer en rejse, gemmer browseren rute-id’er og en udløbsdato til dit næste besøg. Vi sletter listen ved dit første besøg mindst 90 dage efter sidste ændring. Du kan selv slette den før. Alle med et delt link kan se de ruter, det indeholder.",
+    "manage": "Administrer gemte rejser",
+    "enquiryTitle": "Forespørgsler",
+    "draft": "Din kladde ligger i fanens hukommelse, indtil du genindlæser eller lukker fanen. Når du åbner dit mailprogram, får det kladden. Linkene til Gmail og Outlook udfylder kun vores adresse. Vi modtager først beskeden, når du sender den.",
+    "enquiry": "Vores team i Kathmandu behandler din mailadresse og besked i Nepal via Googles Gmail. Før booking gør vi det, du beder om, f.eks. udarbejder et tilbud. Vi besvarer andre spørgsmål ud fra vores legitime interesse i at håndtere korrespondance. Det er frivilligt at kontakte os, men vi skal kunne svare dig. Vi sletter forespørgsler uden booking senest seks måneder efter sidste kontakt, medmindre loven kræver længere opbevaring.",
+    "requestsTitle": "Besøg på siden",
+    "requests": "Vores webhost behandler din IP-adresse, browseroplysninger og den ønskede URL ud fra vores legitime interesse i at levere og beskytte siden. Søgninger i kataloget og filtre vises i URL’er. Undgå personoplysninger i dem. Vi gemmer adgangslogge i højst syv dage. Ved sikkerhedshændelser kan relevante poster gemmes, indtil sagen er afsluttet.",
+    "rightsTitle": "Dine rettigheder",
+    "rights": "Skriv til os for at anmode om indsigt, rettelse, sletning, begrænsning eller, når det er relevant, dataportabilitet. Du kan gøre indsigelse mod behandling baseret på legitime interesser og klage til din databeskyttelsesmyndighed.",
+    "controller": "Dataansvarlig"
   }
 }

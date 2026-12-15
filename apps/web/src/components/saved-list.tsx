@@ -11,7 +11,6 @@ import {
 } from "lucide-react";
 import { useLocale, useTranslations } from "next-intl";
 import Image from "next/image";
-import { useSearchParams } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import type { RefObject } from "react";
 
@@ -35,21 +34,6 @@ import { photoPath, planPath, tripPath } from "@/lib/trip-paths";
 import type { SavedTripSummary } from "@/lib/trip-paths";
 
 const emptySharedSlugs: readonly string[] = [];
-
-const resolveSharedSlugs = (
-  queryTripParams: string[],
-  initialSharedSlugs: readonly string[]
-): Set<string> => {
-  const rawShared =
-    queryTripParams.length > 0 ? queryTripParams : initialSharedSlugs;
-
-  return new Set(
-    rawShared
-      .flatMap((value) => value.split(","))
-      .map((slug) => slug.trim())
-      .filter(Boolean)
-  );
-};
 
 const StableButtonLabel = ({
   active,
@@ -191,7 +175,6 @@ export const SavedList = ({
   const tCommon = useTranslations("Common");
   const rail = useRef<HTMLDivElement>(null);
   const localSlugs = useSavedSlugs();
-  const searchParams = useSearchParams();
 
   const [shareStatus, setShareStatus] = useState<
     "copied" | "failed" | "saved" | null
@@ -200,10 +183,7 @@ export const SavedList = ({
   const resetTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const mounted = useRef(true);
 
-  const sharedSlugs = resolveSharedSlugs(
-    searchParams.getAll("trips"),
-    initialSharedSlugs
-  );
+  const sharedSlugs = new Set(initialSharedSlugs);
 
   const sharedItems = catalog.filter(({ slug }) => sharedSlugs.has(slug));
   const viewingShared = sharedItems.length > 0;
@@ -351,7 +331,16 @@ export const SavedList = ({
         </div>
       )}
       <div className="shortlist-head">
-        <p className="saved-note">{getShortlistNote()}</p>
+        <p className="saved-note">
+          {getShortlistNote()}{" "}
+          <Link
+            className="privacy-link"
+            href="/privacy"
+            transitionTypes={["reading"]}
+          >
+            {tCommon("privacy")}
+          </Link>
+        </p>
         <div className="shortlist-actions">
           <Link
             className="cta cta-accent"

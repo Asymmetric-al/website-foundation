@@ -74,7 +74,8 @@
     "nextSlide": "Próximo slide",
     "expandImage": "Ampliar imagem de {title}",
     "carouselRoleDescription": "carrossel",
-    "slideRoleDescription": "diapositivo"
+    "slideRoleDescription": "diapositivo",
+    "privacy": "Privacidade"
   },
   "Navigation": {
     "homeAria": "Página inicial da Frontier Treks",
@@ -546,10 +547,10 @@
     "step1": "1. Monte seu rascunho",
     "step2": "2. Revise e abra no e-mail",
     "noscript": "Envie um e-mail ou ligue para o escritório de Boudha acima. O montador de rascunho precisa de JavaScript.",
-    "nextStepNote": "A próxima etapa abre uma prévia editável aqui mesmo — nada é enviado por este site.",
+    "nextStepNote": "Confira o rascunho aqui. Não inclua dados de passaporte, pagamento ou saúde.",
     "previewButton": "Visualizar rascunho de e-mail",
     "reviewHeading": "Seu rascunho de e-mail",
-    "reviewIntro": "Edite qualquer trecho abaixo e depois abra no seu aplicativo de e-mail, abra no webmail ou copie para uma nova mensagem.",
+    "reviewIntro": "Confira a mensagem antes de abrir o aplicativo de e-mail ou copiá-la.",
     "draftFormatLabel": "Formato do rascunho de e-mail",
     "formatEnglishHeader": "Cabeçalho em inglês para Katmandu + suas anotações",
     "formatLocalDraft": "Rascunho em {language}",
@@ -562,7 +563,7 @@
     "bodyLabel": "Mensagem de e-mail (editável)",
     "mailtoTooLong": "Este rascunho é maior do que alguns aplicativos de e-mail de computador aceitam em um único link. Se o seu aplicativo cortar as linhas finais, use Copiar mensagem abaixo.",
     "openEmailApp": "Abrir aplicativo de e-mail",
-    "composeInBrowser": "Ou redigir no navegador:",
+    "composeInBrowser": "Usa webmail? Copie primeiro o assunto e a mensagem. Os links preenchem apenas o nosso endereço.",
     "openGmail": "Abrir no Gmail",
     "openOutlook": "Abrir no Outlook Web",
     "statusBodyCopied": "Mensagem copiada. Cole em um novo e-mail para enviar.",
@@ -642,7 +643,7 @@
     "copyShareLink": "Copiar link de compartilhamento",
     "clearList": "Limpar lista",
     "statusCopied": "Link da seleção copiado. Envie para seus companheiros de viagem para que vejam as mesmas rotas.",
-    "statusSaved": "Roteiros salvos neste navegador para você consultar quando quiser.",
+    "statusSaved": "Viagens salvas neste navegador por 90 dias.",
     "statusFailed": "Não foi possível copiar o link. Copie o endereço diretamente da barra do navegador.",
     "compareCount": "{count, plural, one {Comparar # roteiro} other {Comparar # roteiros}}",
     "showPrevious": "Mostrar roteiros anteriores",
@@ -695,5 +696,19 @@
     "tryAgain": "Tentar novamente",
     "exploreTrips": "Explorar todos os roteiros",
     "returnHome": "Voltar ao início"
+  },
+  "Privacy": {
+    "intro": "Você pode explorar o site sem criar uma conta. Não usamos cookies de visitantes, ferramentas de análise nem rastreadores de publicidade.",
+    "savedTitle": "Viagens salvas",
+    "saved": "Ao salvar uma viagem, este navegador guarda os identificadores das rotas e uma data de validade para sua próxima visita. Limpamos a lista na primeira visita após 90 dias da última alteração. Você pode apagá-la antes. Qualquer pessoa com um link compartilhado pode ver as rotas incluídas nele.",
+    "manage": "Gerenciar viagens salvas",
+    "enquiryTitle": "Consultas",
+    "draft": "O rascunho fica na memória desta aba até você recarregá-la ou fechá-la. Ao abrir o aplicativo de e-mail, você envia o rascunho para ele. Os links do Gmail e do Outlook preenchem apenas nosso endereço. Só recebemos a mensagem se você a enviar.",
+    "enquiry": "Nossa equipe em Katmandu usa seu endereço de e-mail e sua mensagem no Nepal pelo Gmail do Google. Antes da reserva, tomamos as medidas que você solicita, como preparar um orçamento. Respondemos às demais perguntas com base no nosso interesse legítimo em gerenciar a correspondência. O contato é opcional, mas precisamos de um meio para responder. Excluímos as consultas sem reserva em até seis meses após o último contato, salvo se a lei exigir um prazo maior.",
+    "requestsTitle": "Visitas ao site",
+    "requests": "Nosso provedor de hospedagem trata seu endereço IP, dados do navegador e a URL solicitada com base no nosso interesse legítimo em manter o site disponível e protegido. As buscas no catálogo e os filtros aparecem nas URLs. Evite inserir dados pessoais. Guardamos registros de acesso por até sete dias. Em caso de incidente de segurança, podemos manter as entradas relevantes até a resolução.",
+    "rightsTitle": "Seus direitos",
+    "rights": "Envie um e-mail para solicitar acesso, correção, exclusão, restrição ou, quando aplicável, portabilidade dos dados. Você pode se opor ao tratamento baseado em interesse legítimo e recorrer à autoridade de proteção de dados da sua região.",
+    "controller": "Controlador de dados"
   }
 }

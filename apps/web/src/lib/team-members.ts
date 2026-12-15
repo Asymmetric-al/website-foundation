@@ -34,6 +34,21 @@ interface FillerMemberCopy {
   alt: string;
 }
 
+// The local design preview pairs these disclosures with the sample roster.
+export const teamPreviewNotice: Record<SiteLocale, string> = {
+  en: "Preview only. All portraits are illustrations. Pemba Sherpa and Tshering Lama are fictional profiles.",
+  de: "Nur Vorschau. Alle Porträts sind Illustrationen. Die Profile von Pemba Sherpa und Tshering Lama sind frei erfunden.",
+  fr: "Aperçu uniquement. Les portraits sont des illustrations. Les profils de Pemba Sherpa et Tshering Lama sont fictifs.",
+  es: "Vista previa. Los retratos son ilustraciones. Los perfiles de Pemba Sherpa y Tshering Lama son ficticios.",
+  da: "Forhåndsvisning. Alle portrætter er illustrationer. Profilerne for Pemba Sherpa og Tshering Lama er fiktive.",
+  sv: "Förhandsvisning. Alla porträtt är illustrationer. Profilerna för Pemba Sherpa och Tshering Lama är fiktiva.",
+  fi: "Esikatselu. Kaikki muotokuvat ovat kuvituksia. Pemba Sherpan ja Tshering Laman profiilit ovat kuvitteellisia.",
+  pt: "Prévia. Todos os retratos são ilustrações. Os perfis de Pemba Sherpa e Tshering Lama são fictícios.",
+  ru: "Предпросмотр. Все портреты — иллюстрации. Профили Pemba Sherpa и Tshering Lama вымышлены.",
+  zh: "仅供预览。所有肖像均为插图，Pemba Sherpa 和 Tshering Lama 的个人资料均为虚构。",
+  ar: "للمعاينة فقط. جميع الصور الشخصية توضيحية، والملفان التعريفيان لـ Pemba Sherpa وTshering Lama خياليان.",
+};
+
 const fillerStaffByLocale: Record<
   SiteLocale,
   readonly [FillerMemberCopy, FillerMemberCopy]

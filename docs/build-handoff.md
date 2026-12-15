@@ -19,14 +19,16 @@ Use Node 24.22.3 and Bun 1.4.5. Run `bun install --frozen-lockfile`, `bun run se
 
 ## Kathmandu review checklist (pre-launch approval)
 
-Everything on the local preview is complete and structurally launch-ready, with four categories strictly separated internally: **verified organizational facts** (legal entity name `Frontier Treks & Expedition Pvt. Ltd.`, Boudha-6 Kathmandu address, office email/phone, 1989 founder guiding roots, named team accounts for Phurpu AB, Jenjen Lama and Dawa Phinjo Bhote, separation from Reaching Himalayas Center in Bhotkhola, and 54-route scope), **temporary stand-in photography**, **unfilled company/guide records**, and **proposed business commitments** written for Kathmandu approval.
+- [ ] Complete the [privacy checks](privacy.md) for hosting, mailbox retention and any EU representative or transfer obligations. The notice is a policy for this build. External account settings and legal coverage need verification before publication.
+
+The local preview distinguishes four categories of material, subject to the launch checks below — **verified organizational facts** (legal entity name `Frontier Treks & Expedition Pvt. Ltd.`, Boudha-6 Kathmandu address, office email/phone, 1989 founder guiding roots, named team accounts for Phurpu AB, Jenjen Lama and Dawa Phinjo Bhote, separation from Reaching Himalayas Center in Bhotkhola, and 54-route scope), **temporary stand-in photography**, **unfilled company/guide records**, and **proposed business commitments** written for Kathmandu approval.
 
 Before public launch, Kathmandu leadership must review and sign off on the checklist below:
 
 ### 1. Photography, likeness consent & testimonials (`docs/media-register.md`)
 
 - [ ] **Replace 7 temporary photorealistic stand-in images** (`guide-lead.webp`, `guide-mountain.webp`, `guide-instructor.webp`, `guide-trekking.webp`, `guide-operations.webp`, `trek-trail-group.webp`, `trek-briefing.webp`) with genuine, consent-cleared Kathmandu/Nepal originals using the specs in [media-register.md](media-register.md#4-kathmandu-replacement-guide-pre-launch-photo-brief). Until replaced, none of these images may be captioned or attributed to named staff or real past clients.
-- [ ] **Replace the two placeholder team profiles** on `/discover/team` (Pemba Sherpa and Tshering Lama in [`team-members.ts`](../apps/web/src/lib/team-members.ts)) with confirmed staff, or remove them. They are filler copy shown with stand-in portraits, and the showcase also places stand-in portraits beside the named staff profiles (see [media-register.md](media-register.md#1-strict-truthfulness-attribution--replacement-rules)).
+- [ ] **Replace the two placeholder team profiles** on `/discover/team` (Pemba Sherpa and Tshering Lama in [`team-members.ts`](../apps/web/src/lib/team-members.ts)) with confirmed staff, or remove them. The preview labels the two fictional profiles and illustrative portraits. A configured SITE_URL switches the team page to the sourced article without any portrait stand-ins (see [media-register.md](media-register.md#1-strict-truthfulness-attribution--replacement-rules)).
 - [ ] **Review the 25 atmospheric regional illustrations** and replace progressively with authentic Frontier Treks trail photography as originals become available.
 - [ ] **Testimonials (currently 0 published):** Keep testimonials omitted until genuine, dated, attributable client reviews with written web-publication consent are collected and logged (legacy testimonials archive is excluded due to corrupted/third-party entries).
 
