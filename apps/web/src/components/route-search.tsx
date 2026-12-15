@@ -15,6 +15,7 @@ import Image from "next/image";
 import { useEffect, useState } from "react";
 import type { ComponentProps } from "react";
 
+import { CustomTripLink } from "@/components/custom-trip-link";
 import {
   Dialog,
   DialogContent,
@@ -255,14 +256,10 @@ export const RouteSearch = () => {
                   >
                     {tError("tryAgain")}
                   </button>
-                  <Link
-                    className="text-link"
-                    href="/plan?purpose=custom"
-                    onClick={close}
-                  >
+                  <CustomTripLink onNavigate={close} search={query}>
                     {t("planCustom")}{" "}
                     <ArrowUpRight aria-hidden="true" data-mirror="" size={18} />
-                  </Link>
+                  </CustomTripLink>
                 </div>
               </div>
             )}
@@ -270,14 +267,10 @@ export const RouteSearch = () => {
               <>
                 <CommandEmpty className="route-empty">
                   <p>{t("empty")}</p>
-                  <Link
-                    className="text-link"
-                    href="/plan?purpose=custom"
-                    onClick={close}
-                  >
+                  <CustomTripLink onNavigate={close} search={query}>
                     {t("planCustom")}{" "}
                     <ArrowUpRight aria-hidden="true" data-mirror="" size={18} />
-                  </Link>
+                  </CustomTripLink>
                 </CommandEmpty>
                 <CommandList className="route-matches">
                   {groups.map(({ title, items }) => (

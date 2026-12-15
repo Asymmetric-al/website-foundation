@@ -37,6 +37,7 @@ import { contact } from "@/lib/contact";
 import { planningBriefPath } from "@/lib/i18n/alternates";
 import { imagePathBlurProps } from "@/lib/image-placeholders";
 import { routeMetadata } from "@/lib/page-metadata";
+import { customDraftKey } from "@/lib/planner-draft-memory";
 import { describeShortlist } from "@/lib/trip-paths";
 import type { PlannerTrip } from "@/lib/trip-paths";
 
@@ -154,7 +155,7 @@ const resolveCustomPlan = ({
     initial: matchedRegion?.name ?? activityLabel,
     canonicalInitial,
     notes: choices ? t("customPreferencesPrompt", { choices }) : undefined,
-    draftKey: `purpose:custom:${regionId || topicId || activityId || "open"}`,
+    draftKey: customDraftKey(regionId || topicId || activityId),
   };
 };
 

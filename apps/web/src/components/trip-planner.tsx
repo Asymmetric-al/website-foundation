@@ -790,7 +790,7 @@ const resolveTripDraftDefaults = (
     name: editedFields.has("name") ? (savedDraft?.fields.name ?? "") : "",
     notes: editedFields.has("notes")
       ? (savedDraft?.fields.notes ?? "")
-      : (notes ?? ""),
+      : [notes, savedDraft?.fields.searchIdea].filter(Boolean).join("\n"),
   };
 };
 
