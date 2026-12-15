@@ -534,6 +534,7 @@ const verifyNoJsBrowserTier = async () => {
       "/plan",
       "/credentials",
       "/policies",
+      "/privacy",
       "/pages/about",
       "/pages/travel-guide",
     ];
@@ -598,6 +599,7 @@ const unprefixedPublicPaths = [
   "/plan",
   "/credentials",
   "/policies",
+  "/privacy",
   "/pages/about",
   "/pages/travel-guide",
   ...stories.map((story) => `/discover/${story.slug}`),

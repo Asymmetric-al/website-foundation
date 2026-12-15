@@ -18,7 +18,7 @@ test("find a route directly, recover from no results and reopen search", async (
   await expect(dialog.getByText(/No matches/u)).toBeVisible();
   await expect(
     dialog.getByRole("link", { name: "Plan a custom trip" })
-  ).toHaveAttribute("href", "/plan?purpose=custom&idea=xyz-no-trip");
+  ).toHaveAttribute("href", "/plan?purpose=custom");
   await search.fill("EBC");
   await expect(
     dialog.getByRole("option", {
@@ -116,6 +116,11 @@ test("use the save notification to compare and restore a removed trip", async ({
 test("use a search with no match to start a custom enquiry", async ({
   page,
 }) => {
+  const requests: string[] = [];
+
+  page.on("request", (request) => {
+    requests.push(request.url(), request.postData() ?? "");
+  });
   await page.goto("/trips");
   await page.getByRole("button", { name: "Search Frontier Treks" }).click();
   await page
@@ -125,9 +130,36 @@ test("use a search with no match to start a custom enquiry", async ({
     .getByRole("dialog")
     .getByRole("link", { name: "Plan a custom trip" })
     .click();
+  await expect(page).toHaveURL(/\/plan\?purpose=custom$/u);
   await expect(page.getByLabel("Questions or trip notes")).toHaveValue(
     /Orchid walks/u
   );
+  expect(requests.join(" ")).not.toContain("Orchid");
+  expect(
+    await page.evaluate(() => [
+      localStorage.length,
+      sessionStorage.length,
+      document.cookie,
+    ])
+  ).toEqual([0, 0, ""]);
+  await page.reload();
+  await expect(page.getByLabel("Questions or trip notes")).toHaveValue("");
+});
+
+test("catalogue handoff keeps filters and respects edited enquiry notes", async ({
+  page,
+}) => {
+  await page.goto("/trips?region=everest&q=OrchidWalks");
+  await page.getByRole("link", { name: "Plan a custom trip" }).click();
+  await expect(page).toHaveURL(/\/plan\?purpose=custom&region=everest$/u);
+
+  const notes = page.getByLabel("Questions or trip notes");
+
+  await expect(notes).toHaveValue(/OrchidWalks/u);
+  await notes.fill("Keep my question");
+  await page.goBack();
+  await page.getByRole("link", { name: "Plan a custom trip" }).click();
+  await expect(notes).toHaveValue("Keep my question");
 });
 
 test("move through a long shortlist with a keyboard", async ({ page }) => {

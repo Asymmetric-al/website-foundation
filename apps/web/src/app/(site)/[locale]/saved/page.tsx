@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import { NextIntlClientProvider } from "next-intl";
 import { getMessages, getTranslations } from "next-intl/server";
 import { notFound } from "next/navigation";
-import { Suspense } from "react";
 
 import { PageTurn } from "@/components/page-turn";
 import { SavedList } from "@/components/saved-list";
@@ -116,18 +115,10 @@ export default async function SavedPage({ params, searchParams }: SavedProps) {
           locale={rawLocale}
           messages={pickMessages(messages, savedClientNamespaces)}
         >
-          <Suspense
-            fallback={
-              <div className="saved-loading">
-                <output>{t("loading")}</output>
-              </div>
-            }
-          >
-            <SavedList
-              catalog={catalog}
-              initialSharedSlugs={initialSharedSlugs}
-            />
-          </Suspense>
+          <SavedList
+            catalog={catalog}
+            initialSharedSlugs={initialSharedSlugs}
+          />
         </NextIntlClientProvider>
       </section>
     </PageTurn>

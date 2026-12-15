@@ -153,7 +153,7 @@ export default function GlobalError({
   const homeHref = toLocalePath("/", locale);
 
   return (
-    <html dir={config.dir} lang={config.bcp47}>
+    <html dir={config.dir} lang={config.bcp47} suppressHydrationWarning>
       <body
         style={{
           margin: 0,

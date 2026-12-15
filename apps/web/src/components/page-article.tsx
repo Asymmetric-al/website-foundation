@@ -139,7 +139,7 @@ const RelatedReading = async ({
 
   return (
     <ViewTransition default="none" enter="slide-up">
-      <aside className="mb-8 border-t pt-6">
+      <aside className="related-reading">
         <p className="eyebrow">{heading}</p>
         <Link
           className="text-link"

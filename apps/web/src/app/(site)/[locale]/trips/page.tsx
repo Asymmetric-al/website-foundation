@@ -7,6 +7,7 @@ import { ViewTransition } from "react";
 import type { ReactNode } from "react";
 
 import { CatalogueViews } from "@/components/catalogue-views";
+import { CustomTripLink } from "@/components/custom-trip-link";
 import { GradeGuide } from "@/components/grade-guide";
 import { PageSchema } from "@/components/page-schema";
 import { PageTurn } from "@/components/page-turn";
@@ -107,7 +108,6 @@ export default async function Trips({ params, searchParams }: TripsProps) {
     region,
     activity,
     duration,
-    idea: term,
   })) {
     if (value) {
       request.set(key, value);
@@ -219,14 +219,14 @@ export default async function Trips({ params, searchParams }: TripsProps) {
                   <EmptyHeader>
                     <h3>{t("emptyTitle")}</h3>
                     <p>{t("emptyBody")}</p>
-                    <Link
-                      className="text-link"
+                    <CustomTripLink
                       href={`/plan?${request.toString()}`}
-                      transitionTypes={["nav-forward"]}
+                      scope={region || activity}
+                      search={term}
                     >
                       {t("planCustomTrip")}{" "}
                       <ArrowRight aria-hidden="true" data-mirror="" size={18} />
-                    </Link>
+                    </CustomTripLink>
                   </EmptyHeader>
                 </Empty>
               )}

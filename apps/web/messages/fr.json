@@ -74,7 +74,8 @@
     "nextSlide": "Diapositive suivante",
     "expandImage": "Agrandir l’image pour {title}",
     "carouselRoleDescription": "carrousel",
-    "slideRoleDescription": "diapositive"
+    "slideRoleDescription": "diapositive",
+    "privacy": "Confidentialité"
   },
   "Navigation": {
     "homeAria": "Accueil Frontier Treks",
@@ -546,10 +547,10 @@
     "step1": "1. Préparer votre brouillon",
     "step2": "2. Relire et ouvrir dans l’e-mail",
     "noscript": "Veuillez écrire par e-mail ou appeler le bureau de Boudha ci-dessus. Le générateur de brouillon nécessite JavaScript.",
-    "nextStepNote": "L’étape suivante ouvre un aperçu modifiable ici — rien n’est envoyé depuis ce site.",
+    "nextStepNote": "Vérifiez votre brouillon ici. Ne précisez ni données de santé, ni coordonnées bancaires, ni numéro de passeport.",
     "previewButton": "Aperçu du brouillon",
     "reviewHeading": "Votre brouillon d’e-mail",
-    "reviewIntro": "Modifiez librement le texte ci-dessous, puis ouvrez-le dans votre logiciel de messagerie, votre webmail ou copiez-le dans un nouveau message.",
+    "reviewIntro": "Relisez le message avant de le copier ou d’ouvrir votre messagerie.",
     "draftFormatLabel": "Format du brouillon d’e-mail",
     "formatEnglishHeader": "En-tête en anglais pour Katmandou + vos notes",
     "formatLocalDraft": "Brouillon en {language}",
@@ -562,7 +563,7 @@
     "bodyLabel": "Corps de l’e-mail (modifiable)",
     "mailtoTooLong": "Ce brouillon dépasse la longueur acceptée en un seul lien par certains logiciels de messagerie. Si les dernières lignes sont tronquées, utilisez « Copier le message » ci-dessous.",
     "openEmailApp": "Ouvrir la messagerie",
-    "composeInBrowser": "Ou rédiger dans le navigateur :",
+    "composeInBrowser": "Messagerie en ligne ? Copiez d’abord l’objet et le message. Ces liens ne remplissent que notre adresse.",
     "openGmail": "Ouvrir dans Gmail",
     "openOutlook": "Ouvrir dans Outlook Web",
     "statusBodyCopied": "Message copié. Collez-le dans un nouvel e-mail pour l’envoyer.",
@@ -642,7 +643,7 @@
     "copyShareLink": "Copier le lien de partage",
     "clearList": "Vider la liste",
     "statusCopied": "Lien de sélection copié. Envoyez-le à vos compagnons de voyage pour qu’ils consultent les mêmes itinéraires.",
-    "statusSaved": "Ces voyages ont été enregistrés dans ce navigateur afin que vous puissiez les retrouver à tout moment.",
+    "statusSaved": "Voyages enregistrés pour 90 jours dans ce navigateur.",
     "statusFailed": "Impossible de copier le lien. Copiez l’adresse directement depuis la barre de votre navigateur.",
     "compareCount": "{count, plural, one {Comparer # voyage} other {Comparer # voyages}}",
     "showPrevious": "Afficher les voyages précédents",
@@ -695,5 +696,19 @@
     "tryAgain": "Réessayer",
     "exploreTrips": "Explorer tous les voyages",
     "returnHome": "Retour à l’accueil"
+  },
+  "Privacy": {
+    "intro": "Vous pouvez explorer le site sans compte. Nous n’utilisons ni cookies visiteurs, ni outils d’analyse, ni traceurs publicitaires.",
+    "savedTitle": "Voyages enregistrés",
+    "saved": "Quand vous enregistrez un voyage, ce navigateur conserve les identifiants des itinéraires et une date d’expiration pour votre prochaine visite. Nous effaçons la liste à la première visite au moins 90 jours après sa dernière modification. Vous pouvez la supprimer avant. Toute personne disposant d’un lien partagé voit les itinéraires qu’il contient.",
+    "manage": "Gérer mes voyages",
+    "enquiryTitle": "Demandes",
+    "draft": "Le brouillon reste en mémoire dans cet onglet jusqu’à sa fermeture ou son actualisation. Ouvrir votre application de messagerie lui transmet le brouillon. Les liens Gmail et Outlook ne remplissent que notre adresse. Nous recevons votre message uniquement si vous l’envoyez.",
+    "enquiry": "Notre équipe à Katmandou traite votre adresse et votre message au Népal via Gmail de Google. Avant une réservation, nous effectuons les démarches que vous demandez, par exemple établir un devis. Répondre aux autres questions relève de notre intérêt légitime à gérer la correspondance. Le contact est facultatif, mais nous avons besoin d’un moyen de vous répondre. Sans réservation, nous effaçons les demandes dans les six mois suivant le dernier échange, sauf obligation légale de conservation plus longue.",
+    "requestsTitle": "Visite du site",
+    "requests": "Notre hébergeur traite votre adresse IP, les informations du navigateur et l’URL demandée dans notre intérêt légitime à fournir et protéger le site. Les recherches du catalogue et les filtres figurent dans les URL. Évitez d’y saisir des données personnelles. Nous conservons les journaux d’accès sept jours au maximum, et les entrées liées à un incident de sécurité jusqu’à sa résolution.",
+    "rightsTitle": "Vos droits",
+    "rights": "Écrivez-nous pour demander l’accès à vos données, leur rectification, leur effacement, la limitation du traitement ou, le cas échéant, la portabilité. Vous pouvez vous opposer au traitement fondé sur un intérêt légitime et saisir votre autorité de protection des données.",
+    "controller": "Responsable du traitement"
   }
 }

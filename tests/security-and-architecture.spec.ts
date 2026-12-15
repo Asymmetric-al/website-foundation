@@ -15,9 +15,7 @@ test("HTTP security headers, search index cache policy, and draft-oracle protect
 
       const headers = response.headers();
       expect(headers["x-content-type-options"], path).toBe("nosniff");
-      expect(headers["referrer-policy"], path).toBe(
-        "strict-origin-when-cross-origin"
-      );
+      expect(headers["referrer-policy"], path).toBe("no-referrer");
       expect(headers["permissions-policy"], path).toContain("camera=()");
       expect(headers["x-frame-options"], path).toBe("DENY");
       expect(headers["content-security-policy"], path).toContain(
@@ -62,38 +60,42 @@ test("HTTP security headers, search index cache policy, and draft-oracle protect
   expect(missingHtml).toContain("noindex");
 });
 
-test("CSP permits core site pages with zero console or page errors", async ({
-  page,
-  isMobile,
-}) => {
-  test.skip(isMobile, "CSP error check runs once on desktop profile.");
+for (const path of [
+  "/",
+  "/trips/everest-base-camp",
+  "/discover/team",
+  "/regions/everest",
+  "/pages/travel-guide",
+  "/plan",
+  "/saved",
+  "/credentials",
+  "/policies",
+  "/privacy",
+]) {
+  test(`${path} hydrates without browser warnings or errors`, async ({
+    page,
+  }) => {
+    const errors: string[] = [];
+    page.on("pageerror", (error) => {
+      errors.push(error.message);
+    });
+    page.on("console", (message) => {
+      if (message.type() === "error" || message.type() === "warning") {
+        errors.push(message.text());
+      }
+    });
 
-  const errors: string[] = [];
-  page.on("pageerror", (error) => {
-    errors.push(error.message);
+    const response = await page.goto(path);
+    expect(response?.status()).toBe(200);
+    await page
+      .getByRole("button", { name: "Search Frontier Treks" })
+      .press("Enter");
+    await expect(
+      page.getByRole("combobox", { name: "Search trips, regions and guides" })
+    ).toBeFocused();
+    expect(errors).toEqual([]);
   });
-  page.on("console", (message) => {
-    if (message.type() === "error") {
-      errors.push(message.text());
-    }
-  });
-
-  await Array.fromAsync(
-    [
-      "/",
-      "/trips/everest-base-camp",
-      "/plan",
-      "/saved",
-      "/credentials",
-      "/policies",
-    ],
-    async (path) => {
-      await page.goto(path, { waitUntil: "networkidle" });
-    }
-  );
-
-  expect(errors).toEqual([]);
-});
+}
 
 test("shared shortlist link previews trips and saves cleanly into browser storage", async ({
   page,

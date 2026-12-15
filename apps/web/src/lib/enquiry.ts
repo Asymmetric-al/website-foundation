@@ -65,7 +65,6 @@ export interface EmailHandoffLinks {
   gmailHref: string;
   outlookHref: string;
   mailtoTooLong: boolean;
-  webmailTooLong: boolean;
 }
 
 const englishTemplates: DraftTemplates = {
@@ -118,8 +117,8 @@ export const buildEmailLinks = (
 
   const mailtoHref = `mailto:${to}?subject=${encodedSubject}&body=${encodedBody}`;
   const blankMailtoHref = `mailto:${to}?subject=${encodedSubject}`;
-  const gmailHref = `https://mail.google.com/mail/?view=cm&fs=1&to=${encodedTo}&su=${encodedSubject}&body=${encodedBody}`;
-  const outlookHref = `https://outlook.live.com/mail/0/deeplink/compose?to=${encodedTo}&subject=${encodedSubject}&body=${encodedBody}`;
+  const gmailHref = `https://mail.google.com/mail/?view=cm&fs=1&to=${encodedTo}`;
+  const outlookHref = `https://outlook.live.com/mail/0/deeplink/compose?to=${encodedTo}`;
 
   return {
     mailtoHref,
@@ -127,7 +126,6 @@ export const buildEmailLinks = (
     gmailHref,
     outlookHref,
     mailtoTooLong: mailtoHref.length > 1800,
-    webmailTooLong: gmailHref.length > 2000 || outlookHref.length > 2000,
   };
 };
 
@@ -153,6 +151,12 @@ export interface BuildEnquiryDraftOptions {
   localTemplates?: DraftTemplates;
 }
 
+const optionalLine = (value: string, format: (text: string) => string) => {
+  const text = value.trim();
+
+  return text ? [format(text)] : [];
+};
+
 export const buildEnquiryDraft = ({
   input,
   locale,
@@ -176,8 +180,8 @@ export const buildEnquiryDraft = ({
       templates.greeting,
       "",
       templates.organisationLine(organisation),
-      templates.roleLine(input.role.trim()),
-      templates.countryLine(input.country.trim()),
+      ...optionalLine(input.role, templates.roleLine),
+      ...optionalLine(input.country, templates.countryLine),
       templates.partnerRequestLine,
     ];
 
@@ -193,7 +197,7 @@ export const buildEnquiryDraft = ({
 
     return {
       subject: `${tagPrefix}${baseSubject}`.replaceAll(/[\r\n]+/gu, " "),
-      body: lines.join("\n"),
+      body: lines.join("\n").trimEnd(),
     };
   }
 
@@ -219,7 +223,7 @@ export const buildEnquiryDraft = ({
 
     return {
       subject: `${tagPrefix}${baseSubject}`.replaceAll(/[\r\n]+/gu, " "),
-      body: lines.join("\n"),
+      body: lines.join("\n").trimEnd(),
     };
   }
 
@@ -262,6 +266,6 @@ export const buildEnquiryDraft = ({
 
   return {
     subject: `${tagPrefix}${baseSubject}`.replaceAll(/[\r\n]+/gu, " "),
-    body: lines.join("\n"),
+    body: lines.join("\n").trimEnd(),
   };
 };

@@ -89,7 +89,15 @@ export const getPreviewPage = async (
     where: { slug: { equals: slug } },
   });
 
-  return docs[0] ?? null;
+  const page = docs.at(0);
+
+  // With locale fallback off, Payload can still return the shared document
+  // when none of the requested locale's editable fields exist yet.
+  if (!page || !(page.title || page.summary || page.body?.root !== undefined)) {
+    return null;
+  }
+
+  return page;
 };
 
 export const getRelatedReading = async (

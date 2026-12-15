@@ -15,6 +15,7 @@ import Image from "next/image";
 import { useEffect, useState } from "react";
 import type { ComponentProps } from "react";
 
+import { CustomTripLink } from "@/components/custom-trip-link";
 import {
   Dialog,
   DialogContent,
@@ -184,13 +185,6 @@ export const RouteSearch = () => {
       : t("empty");
   };
 
-  const trimmedQuery = query.trim();
-
-  const customPlanHref =
-    trimmedQuery === ""
-      ? "/plan?purpose=custom"
-      : `/plan?purpose=custom&idea=${encodeURIComponent(trimmedQuery)}`;
-
   const close = () => {
     setOpen(false);
   };
@@ -262,14 +256,10 @@ export const RouteSearch = () => {
                   >
                     {tError("tryAgain")}
                   </button>
-                  <Link
-                    className="text-link"
-                    href={customPlanHref}
-                    onClick={close}
-                  >
+                  <CustomTripLink onNavigate={close} search={query}>
                     {t("planCustom")}{" "}
                     <ArrowUpRight aria-hidden="true" data-mirror="" size={18} />
-                  </Link>
+                  </CustomTripLink>
                 </div>
               </div>
             )}
@@ -277,14 +267,10 @@ export const RouteSearch = () => {
               <>
                 <CommandEmpty className="route-empty">
                   <p>{t("empty")}</p>
-                  <Link
-                    className="text-link"
-                    href={customPlanHref}
-                    onClick={close}
-                  >
+                  <CustomTripLink onNavigate={close} search={query}>
                     {t("planCustom")}{" "}
                     <ArrowUpRight aria-hidden="true" data-mirror="" size={18} />
-                  </Link>
+                  </CustomTripLink>
                 </CommandEmpty>
                 <CommandList className="route-matches">
                   {groups.map(({ title, items }) => (

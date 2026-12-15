@@ -8,6 +8,9 @@ export interface PlannerDraftSnapshot {
 // soft Next.js locale transitions and vanishes on full page reload or tab close.
 const memoryDrafts = new Map<string, PlannerDraftSnapshot>();
 
+export const customDraftKey = (scope: string) =>
+  `purpose:custom:${scope || "open"}`;
+
 export const readPlannerDraft = (
   key: string
 ): PlannerDraftSnapshot | undefined => {

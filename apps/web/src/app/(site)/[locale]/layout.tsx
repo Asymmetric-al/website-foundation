@@ -104,18 +104,22 @@ export default async function SiteLayout({
 
   const localeConfig = getLocaleConfig(locale);
 
-  const [messages, t] = await Promise.all([
+  const [messages, t, common] = await Promise.all([
     getMessages({ locale }),
     getTranslations({ locale, namespace: "Layout" }),
+    getTranslations({ locale, namespace: "Common" }),
   ]);
 
   const clientMessages = pickMessages(messages, shellNamespaces);
 
+  // Scribe adds a recorder attribute to <html> before hydration. Keep the
+  // exception on this element so React still checks the body and its children.
   return (
     <html
       className={getLocaleFontClassName(locale)}
       dir={localeConfig.dir}
       lang={localeConfig.bcp47}
+      suppressHydrationWarning
     >
       <MotionBody>
         <NextIntlClientProvider locale={locale} messages={clientMessages}>
@@ -218,6 +222,9 @@ export default async function SiteLayout({
                 <span>
                   <BdiLtr>© Frontier Treks</BdiLtr>
                 </span>
+                <Link href="/privacy" transitionTypes={["reading"]}>
+                  {common("privacy")}
+                </Link>
                 <Link
                   href="/discover/partnerships"
                   transitionTypes={["reading"]}

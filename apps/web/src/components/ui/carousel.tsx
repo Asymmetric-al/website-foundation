@@ -37,7 +37,7 @@ const CarouselContent = ({
   className,
   ...props
 }: React.ComponentProps<typeof CarouselPrimitive.CarouselContent>) => (
-  <CarouselPrimitive.CarouselViewport className="hero-viewport">
+  <CarouselPrimitive.CarouselViewport className="hero-viewport" tabIndex={0}>
     <CarouselPrimitive.CarouselContent
       className={cn("flex", className)}
       {...props}

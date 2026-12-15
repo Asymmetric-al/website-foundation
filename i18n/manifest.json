@@ -2,55 +2,55 @@
   "version": 1,
   "entries": {
     "messages:Common": {
-      "enHash": "200dc578b1e48a99",
+      "enHash": "093609bdaed595d5",
       "locales": {
         "zh": {
-          "syncedEnHash": "200dc578b1e48a99",
+          "syncedEnHash": "093609bdaed595d5",
           "reviewStatus": "pending-human-review",
           "lock": "auto"
         },
         "de": {
-          "syncedEnHash": "200dc578b1e48a99",
+          "syncedEnHash": "093609bdaed595d5",
           "reviewStatus": "pending-human-review",
           "lock": "auto"
         },
         "fr": {
-          "syncedEnHash": "200dc578b1e48a99",
+          "syncedEnHash": "093609bdaed595d5",
           "reviewStatus": "pending-human-review",
           "lock": "auto"
         },
         "es": {
-          "syncedEnHash": "200dc578b1e48a99",
+          "syncedEnHash": "093609bdaed595d5",
           "reviewStatus": "pending-human-review",
           "lock": "auto"
         },
         "da": {
-          "syncedEnHash": "200dc578b1e48a99",
+          "syncedEnHash": "093609bdaed595d5",
           "reviewStatus": "pending-human-review",
           "lock": "auto"
         },
         "sv": {
-          "syncedEnHash": "200dc578b1e48a99",
+          "syncedEnHash": "093609bdaed595d5",
           "reviewStatus": "pending-human-review",
           "lock": "auto"
         },
         "fi": {
-          "syncedEnHash": "200dc578b1e48a99",
+          "syncedEnHash": "093609bdaed595d5",
           "reviewStatus": "pending-human-review",
           "lock": "auto"
         },
         "pt": {
-          "syncedEnHash": "200dc578b1e48a99",
+          "syncedEnHash": "093609bdaed595d5",
           "reviewStatus": "pending-human-review",
           "lock": "auto"
         },
         "ru": {
-          "syncedEnHash": "200dc578b1e48a99",
+          "syncedEnHash": "093609bdaed595d5",
           "reviewStatus": "pending-human-review",
           "lock": "auto"
         },
         "ar": {
-          "syncedEnHash": "200dc578b1e48a99",
+          "syncedEnHash": "093609bdaed595d5",
           "reviewStatus": "pending-human-review",
           "lock": "auto"
         }
@@ -937,110 +937,110 @@
       }
     },
     "messages:Planner": {
-      "enHash": "1cf1091482565cc8",
+      "enHash": "729ef730e504768a",
       "locales": {
         "zh": {
-          "syncedEnHash": "1cf1091482565cc8",
+          "syncedEnHash": "729ef730e504768a",
           "reviewStatus": "pending-human-review",
           "lock": "auto"
         },
         "de": {
-          "syncedEnHash": "1cf1091482565cc8",
+          "syncedEnHash": "729ef730e504768a",
           "reviewStatus": "pending-human-review",
           "lock": "auto"
         },
         "fr": {
-          "syncedEnHash": "1cf1091482565cc8",
+          "syncedEnHash": "729ef730e504768a",
           "reviewStatus": "pending-human-review",
           "lock": "auto"
         },
         "es": {
-          "syncedEnHash": "1cf1091482565cc8",
+          "syncedEnHash": "729ef730e504768a",
           "reviewStatus": "pending-human-review",
           "lock": "auto"
         },
         "da": {
-          "syncedEnHash": "1cf1091482565cc8",
+          "syncedEnHash": "729ef730e504768a",
           "reviewStatus": "pending-human-review",
           "lock": "auto"
         },
         "sv": {
-          "syncedEnHash": "1cf1091482565cc8",
+          "syncedEnHash": "729ef730e504768a",
           "reviewStatus": "pending-human-review",
           "lock": "auto"
         },
         "fi": {
-          "syncedEnHash": "1cf1091482565cc8",
+          "syncedEnHash": "729ef730e504768a",
           "reviewStatus": "pending-human-review",
           "lock": "auto"
         },
         "pt": {
-          "syncedEnHash": "1cf1091482565cc8",
+          "syncedEnHash": "729ef730e504768a",
           "reviewStatus": "pending-human-review",
           "lock": "auto"
         },
         "ru": {
-          "syncedEnHash": "1cf1091482565cc8",
+          "syncedEnHash": "729ef730e504768a",
           "reviewStatus": "pending-human-review",
           "lock": "auto"
         },
         "ar": {
-          "syncedEnHash": "1cf1091482565cc8",
+          "syncedEnHash": "729ef730e504768a",
           "reviewStatus": "pending-human-review",
           "lock": "auto"
         }
       }
     },
     "messages:SavedPage": {
-      "enHash": "a5e7cd84ea76bea8",
+      "enHash": "e8650cf93419d1a5",
       "locales": {
         "zh": {
-          "syncedEnHash": "a5e7cd84ea76bea8",
+          "syncedEnHash": "e8650cf93419d1a5",
           "reviewStatus": "pending-human-review",
           "lock": "auto"
         },
         "de": {
-          "syncedEnHash": "a5e7cd84ea76bea8",
+          "syncedEnHash": "e8650cf93419d1a5",
           "reviewStatus": "pending-human-review",
           "lock": "auto"
         },
         "fr": {
-          "syncedEnHash": "a5e7cd84ea76bea8",
+          "syncedEnHash": "e8650cf93419d1a5",
           "reviewStatus": "pending-human-review",
           "lock": "auto"
         },
         "es": {
-          "syncedEnHash": "a5e7cd84ea76bea8",
+          "syncedEnHash": "e8650cf93419d1a5",
           "reviewStatus": "pending-human-review",
           "lock": "auto"
         },
         "da": {
-          "syncedEnHash": "a5e7cd84ea76bea8",
+          "syncedEnHash": "e8650cf93419d1a5",
           "reviewStatus": "pending-human-review",
           "lock": "auto"
         },
         "sv": {
-          "syncedEnHash": "a5e7cd84ea76bea8",
+          "syncedEnHash": "e8650cf93419d1a5",
           "reviewStatus": "pending-human-review",
           "lock": "auto"
         },
         "fi": {
-          "syncedEnHash": "a5e7cd84ea76bea8",
+          "syncedEnHash": "e8650cf93419d1a5",
           "reviewStatus": "pending-human-review",
           "lock": "auto"
         },
         "pt": {
-          "syncedEnHash": "a5e7cd84ea76bea8",
+          "syncedEnHash": "e8650cf93419d1a5",
           "reviewStatus": "pending-human-review",
           "lock": "auto"
         },
         "ru": {
-          "syncedEnHash": "a5e7cd84ea76bea8",
+          "syncedEnHash": "e8650cf93419d1a5",
           "reviewStatus": "pending-human-review",
           "lock": "auto"
         },
         "ar": {
-          "syncedEnHash": "a5e7cd84ea76bea8",
+          "syncedEnHash": "e8650cf93419d1a5",
           "reviewStatus": "pending-human-review",
           "lock": "auto"
         }
@@ -1701,6 +1701,61 @@
         },
         "ar": {
           "syncedEnHash": "085230c890d5f226",
+          "reviewStatus": "pending-human-review",
+          "lock": "auto"
+        }
+      }
+    },
+    "messages:Privacy": {
+      "enHash": "265e13fd20bd0474",
+      "locales": {
+        "zh": {
+          "syncedEnHash": "265e13fd20bd0474",
+          "reviewStatus": "pending-human-review",
+          "lock": "auto"
+        },
+        "de": {
+          "syncedEnHash": "265e13fd20bd0474",
+          "reviewStatus": "pending-human-review",
+          "lock": "auto"
+        },
+        "fr": {
+          "syncedEnHash": "265e13fd20bd0474",
+          "reviewStatus": "pending-human-review",
+          "lock": "auto"
+        },
+        "es": {
+          "syncedEnHash": "265e13fd20bd0474",
+          "reviewStatus": "pending-human-review",
+          "lock": "auto"
+        },
+        "da": {
+          "syncedEnHash": "265e13fd20bd0474",
+          "reviewStatus": "pending-human-review",
+          "lock": "auto"
+        },
+        "sv": {
+          "syncedEnHash": "265e13fd20bd0474",
+          "reviewStatus": "pending-human-review",
+          "lock": "auto"
+        },
+        "fi": {
+          "syncedEnHash": "265e13fd20bd0474",
+          "reviewStatus": "pending-human-review",
+          "lock": "auto"
+        },
+        "pt": {
+          "syncedEnHash": "265e13fd20bd0474",
+          "reviewStatus": "pending-human-review",
+          "lock": "auto"
+        },
+        "ru": {
+          "syncedEnHash": "265e13fd20bd0474",
+          "reviewStatus": "pending-human-review",
+          "lock": "auto"
+        },
+        "ar": {
+          "syncedEnHash": "265e13fd20bd0474",
           "reviewStatus": "pending-human-review",
           "lock": "auto"
         }

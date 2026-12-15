@@ -74,7 +74,8 @@
     "nextSlide": "下一张",
     "expandImage": "放大查看 {title} 的图片",
     "carouselRoleDescription": "轮播",
-    "slideRoleDescription": "幻灯片"
+    "slideRoleDescription": "幻灯片",
+    "privacy": "隐私说明"
   },
   "Navigation": {
     "homeAria": "Frontier Treks 首页",
@@ -546,10 +547,10 @@
     "step1": "1. 生成草稿",
     "step2": "2. 检查并用邮箱发送",
     "noscript": "请直接发送邮件或致电上方显示的博达哈办公室。草稿生成器需要启用 JavaScript。",
-    "nextStepNote": "下一步将在此处打开可编辑预览——本网站不会自动发送任何邮件。",
+    "nextStepNote": "在这里预览草稿。请勿填写护照、支付或健康信息。",
     "previewButton": "预览邮件草稿",
     "reviewHeading": "您的邮件草稿",
-    "reviewIntro": "您可直接在下方修改任何措辞，然后一键在邮件客户端或网页邮箱中打开，或复制粘贴到新邮件中发送。",
+    "reviewIntro": "打开邮件应用或复制之前，请先检查邮件内容。",
     "draftFormatLabel": "邮件草稿格式",
     "formatEnglishHeader": "加德满都英语抬头 + 您的原始备注",
     "formatLocalDraft": "{language}草稿",
@@ -562,7 +563,7 @@
     "bodyLabel": "邮件正文（可编辑）",
     "mailtoTooLong": "这份草稿略长，部分桌面邮件客户端在单条链接中可能截断末尾内容。如发现底部被裁切，请使用下方“复制正文”按钮。",
     "openEmailApp": "打开邮件客户端",
-    "composeInBrowser": "或在浏览器中撰写：",
+    "composeInBrowser": "使用网页版邮箱？请先复制主题和正文。以下链接只会填入我们的邮箱地址。",
     "openGmail": "在 Gmail 中打开",
     "openOutlook": "在 Outlook 网页版中打开",
     "statusBodyCopied": "已复制正文。请粘贴至新邮件中发送。",
@@ -642,7 +643,7 @@
     "copyShareLink": "复制分享链接",
     "clearList": "清空清单",
     "statusCopied": "备选清单链接已复制。发给同行伙伴后，大家即可看到相同的路线列表。",
-    "statusSaved": "已将这些行程保存到当前浏览器，方便随时回来查看。",
+    "statusSaved": "行程已保存在此浏览器中，有效期为 90 天。",
     "statusFailed": "无法自动复制链接。请直接从浏览器地址栏复制网址。",
     "compareCount": "{count, plural, other {对比 # 条行程}}",
     "showPrevious": "查看上一组行程",
@@ -695,5 +696,19 @@
     "tryAgain": "重试",
     "exploreTrips": "探索全部行程",
     "returnHome": "返回首页"
+  },
+  "Privacy": {
+    "intro": "无需注册即可浏览。我们不使用访客 Cookie、流量分析工具或广告追踪器。",
+    "savedTitle": "收藏的行程",
+    "saved": "您主动收藏行程后，浏览器会保存路线编号和到期时间，方便下次查看。自上次修改满 90 天后，您首次回访时我们会清空列表。您也可以提前清空。任何获得分享链接的人都能看到链接中列出的路线。",
+    "manage": "管理收藏的行程",
+    "enquiryTitle": "行程咨询",
+    "draft": "草稿只保留在当前标签页的内存中，刷新或关闭后即清除。打开邮件应用时，草稿会交给该应用。Gmail 和 Outlook 链接仅填入我们的邮箱地址。只有您发送邮件后，我们才会收到消息。",
+    "enquiry": "我们在尼泊尔加德满都的团队通过 Google 的 Gmail 处理您的邮箱地址和邮件内容。预订前，我们会按您的要求提供报价等服务。对于其他问题，我们基于处理往来信件的合法利益予以回复。是否联系完全自愿，但我们需要联系方式才能回复。未形成预订的咨询将在最后一次通信后六个月内删除，法律要求保留更长时间的情况除外。",
+    "requestsTitle": "访问网站",
+    "requests": "为维护网站运行和安全这一合法利益，托管服务商会处理您的 IP 地址、浏览器信息和所请求的网址。行程目录的搜索词和筛选条件会出现在网址中，请勿填写个人信息。常规访问日志最多保留七天。涉及安全事件的记录可保留至事件解决。",
+    "rightsTitle": "您的权利",
+    "rights": "您可以发邮件要求访问、更正、删除个人数据，限制处理，或在适用时获取可携带的数据副本。您有权反对基于合法利益的数据处理，也可以向当地数据保护机构投诉。",
+    "controller": "数据控制者"
   }
 }

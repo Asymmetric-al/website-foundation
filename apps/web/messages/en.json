@@ -74,7 +74,8 @@
     "nextSlide": "Next slide",
     "expandImage": "Expand image for {title}",
     "carouselRoleDescription": "carousel",
-    "slideRoleDescription": "slide"
+    "slideRoleDescription": "slide",
+    "privacy": "Privacy"
   },
   "Navigation": {
     "homeAria": "Frontier Treks home",
@@ -546,10 +547,10 @@
     "step1": "1. Build your draft",
     "step2": "2. Check & open in email",
     "noscript": "Please email or call the Boudha office above. The draft builder needs JavaScript.",
-    "nextStepNote": "Next step opens an editable preview here—nothing is sent from this website.",
+    "nextStepNote": "Preview your draft here. Leave out passport, payment and health details.",
     "previewButton": "Preview email draft",
     "reviewHeading": "Your email draft",
-    "reviewIntro": "Edit any wording below, then open it in your email app, open in webmail or copy it into a new message.",
+    "reviewIntro": "Check your message before opening your email app or copying it.",
     "draftFormatLabel": "Email draft format",
     "formatEnglishHeader": "English header for Kathmandu + your notes",
     "formatLocalDraft": "Draft in {language}",
@@ -562,7 +563,7 @@
     "bodyLabel": "Email message (editable)",
     "mailtoTooLong": "This draft is longer than some desktop email apps accept in a single link. If your app clips the bottom lines, use Copy message below.",
     "openEmailApp": "Open email app",
-    "composeInBrowser": "Or compose in browser:",
+    "composeInBrowser": "Using webmail? Copy the subject and message first. These links fill in only our address.",
     "openGmail": "Open in Gmail",
     "openOutlook": "Open in Outlook Web",
     "statusBodyCopied": "Message copied. Paste it into a new email to send it.",
@@ -642,7 +643,7 @@
     "copyShareLink": "Copy share link",
     "clearList": "Clear list",
     "statusCopied": "Shortlist link copied. Send it to travel companions so they see the same routes.",
-    "statusSaved": "Saved these trips to this browser so you can return to them anytime.",
+    "statusSaved": "Saved these trips to this browser for 90 days.",
     "statusFailed": "Couldn’t copy the link. Copy the address from your browser bar instead.",
     "compareCount": "{count, plural, one {Compare # trip} other {Compare # trips}}",
     "showPrevious": "Show previous trips",
@@ -695,5 +696,19 @@
     "tryAgain": "Try again",
     "exploreTrips": "Explore all trips",
     "returnHome": "Return home"
+  },
+  "Privacy": {
+    "intro": "You can explore without an account. We use no visitor cookies, analytics or advertising trackers.",
+    "savedTitle": "Saved trips",
+    "saved": "When you save a trip, this browser keeps the route IDs and an expiry date so you can return. Your list expires 90 days after your last change and clears on your next visit. You can clear it sooner. Anyone with a shared link can see the routes it lists.",
+    "manage": "Manage saved trips",
+    "enquiryTitle": "Enquiries",
+    "draft": "Your draft stays in this tab’s memory until you reload or close it. Opening your email app hands it the draft. The Gmail and Outlook links fill in only our address. We receive your message only if you send it.",
+    "enquiry": "Our team in Kathmandu, Nepal uses Gmail from Google to read your email and reply. We use your address and message to take steps you request before booking, such as preparing a quote. For other questions, we rely on our legitimate interest in answering correspondence. Contact is optional, but we need a way to reply. If you don’t book, we delete your enquiry within six months of our last exchange unless the law requires longer retention.",
+    "requestsTitle": "Visiting the site",
+    "requests": "Our host processes your IP address, browser details and requested URL because we have a legitimate interest in running and protecting the site. Catalogue searches and filters appear in URLs. Keep personal details out of them. We keep routine access logs for up to seven days. We may retain relevant entries until a security incident is resolved.",
+    "rightsTitle": "Your rights",
+    "rights": "Email us to request access, correction, deletion, restriction or a portable copy of your data where applicable. You can object to processing based on legitimate interests and complain to your local data protection authority.",
+    "controller": "Data controller"
   }
 }

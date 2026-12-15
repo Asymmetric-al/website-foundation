@@ -74,7 +74,8 @@
     "nextSlide": "Nächstes Bild",
     "expandImage": "Bild für {title} vergrößern",
     "carouselRoleDescription": "Karussell",
-    "slideRoleDescription": "Folie"
+    "slideRoleDescription": "Folie",
+    "privacy": "Datenschutz"
   },
   "Navigation": {
     "homeAria": "Frontier Treks Startseite",
@@ -546,10 +547,10 @@
     "step1": "1. Entwurf erstellen",
     "step2": "2. Prüfen & im Mailprogramm öffnen",
     "noscript": "Bitte senden Sie eine E-Mail oder rufen Sie unser Büro in Boudha über die obigen Kontaktdaten an. Der Entwurfsassistent benötigt JavaScript.",
-    "nextStepNote": "Im nächsten Schritt öffnet sich hier eine bearbeitbare Vorschau – über diese Website wird nichts gesendet.",
+    "nextStepNote": "Hier sehen Sie Ihren Entwurf vorab. Bitte keine Pass-, Zahlungs- oder Gesundheitsdaten angeben.",
     "previewButton": "E-Mail-Entwurf anzeigen",
     "reviewHeading": "Ihr E-Mail-Entwurf",
-    "reviewIntro": "Passen Sie den Text unten beliebig an und öffnen Sie ihn anschließend in Ihrem E-Mail-Programm, im Webmail oder kopieren Sie ihn in eine neue Nachricht.",
+    "reviewIntro": "Prüfen Sie die Nachricht, bevor Sie Ihre E-Mail-App öffnen oder den Text kopieren.",
     "draftFormatLabel": "Format des E-Mail-Entwurfs",
     "formatEnglishHeader": "Englischer Kopf für Kathmandu + Ihre Notizen",
     "formatLocalDraft": "Entwurf auf {language}",
@@ -562,7 +563,7 @@
     "bodyLabel": "E-Mail-Nachricht (bearbeitbar)",
     "mailtoTooLong": "Dieser Entwurf ist länger, als manche Desktop-Mailprogramme in einem Link übernehmen. Falls am Ende Zeilen abgeschnitten werden, nutzen Sie unten „Nachricht kopieren“.",
     "openEmailApp": "E-Mail-Programm öffnen",
-    "composeInBrowser": "Oder im Browser verfassen:",
+    "composeInBrowser": "Webmail? Kopieren Sie zuerst Betreff und Nachricht. Die Links tragen nur unsere Adresse ein.",
     "openGmail": "In Gmail öffnen",
     "openOutlook": "In Outlook Web öffnen",
     "statusBodyCopied": "Nachricht kopiert. Fügen Sie sie in eine neue E-Mail ein, um sie zu senden.",
@@ -642,7 +643,7 @@
     "copyShareLink": "Link teilen",
     "clearList": "Liste leeren",
     "statusCopied": "Link zur Merkliste kopiert. Senden Sie ihn an Mitreisende, damit alle dieselben Routen sehen.",
-    "statusSaved": "Diese Reisen wurden in diesem Browser gespeichert, sodass Sie jederzeit darauf zurückgreifen können.",
+    "statusSaved": "Reisen für 90 Tage in diesem Browser gespeichert.",
     "statusFailed": "Link konnte nicht kopiert werden. Kopieren Sie stattdessen die Adresse aus der Browserzeile.",
     "compareCount": "{count, plural, one {# Reise vergleichen} other {# Reisen vergleichen}}",
     "showPrevious": "Vorherige Reisen anzeigen",
@@ -695,5 +696,19 @@
     "tryAgain": "Erneut versuchen",
     "exploreTrips": "Alle Reisen entdecken",
     "returnHome": "Zur Startseite"
+  },
+  "Privacy": {
+    "intro": "Sie können die Website ohne Konto nutzen. Wir verwenden keine Besucher-Cookies, Analysewerkzeuge oder Werbetracker.",
+    "savedTitle": "Gespeicherte Reisen",
+    "saved": "Wenn Sie eine Reise speichern, merkt sich dieser Browser die Routen-IDs und ein Ablaufdatum für Ihren nächsten Besuch. Wir löschen die Liste beim ersten Besuch ab 90 Tagen nach der letzten Änderung. Sie können sie jederzeit selbst löschen. Wer einen geteilten Link hat, sieht die darin aufgeführten Routen.",
+    "manage": "Gespeicherte Reisen verwalten",
+    "enquiryTitle": "Anfragen",
+    "draft": "Ihr Entwurf bleibt bis zum Neuladen oder Schließen dieses Tabs im Arbeitsspeicher. Beim Öffnen Ihrer E-Mail-App wird der Entwurf an sie übergeben. Die Links zu Gmail und Outlook tragen nur unsere Adresse ein. Wir erhalten Ihre Nachricht erst, wenn Sie sie senden.",
+    "enquiry": "Unser Team in Kathmandu verarbeitet Ihre E-Mail-Adresse und Nachricht in Nepal über Gmail von Google. Vor einer Buchung führen wir auf Ihre Anfrage hin Schritte wie die Erstellung eines Angebots aus. Andere Fragen beantworten wir aus berechtigtem Interesse an der Bearbeitung unserer Korrespondenz. Der Kontakt ist freiwillig. Für eine Antwort brauchen wir einen Kontaktweg. Anfragen ohne Buchung löschen wir innerhalb von sechs Monaten nach dem letzten Austausch, sofern gesetzlich keine längere Aufbewahrung vorgeschrieben ist.",
+    "requestsTitle": "Websitebesuch",
+    "requests": "Unser Hostinganbieter verarbeitet Ihre IP-Adresse, Browserangaben und die aufgerufene URL in unserem berechtigten Interesse, die Website bereitzustellen und zu schützen. Katalogsuchen und Filter erscheinen in URLs. Bitte geben Sie dort keine persönlichen Daten ein. Zugriffsprotokolle speichern wir bis zu sieben Tage, bei Sicherheitsvorfällen relevante Einträge bis zur Klärung.",
+    "rightsTitle": "Ihre Rechte",
+    "rights": "Per E-Mail können Sie Auskunft, Berichtigung, Löschung, Einschränkung oder gegebenenfalls Datenübertragbarkeit verlangen. Sie können einer Verarbeitung auf Grundlage berechtigter Interessen widersprechen und sich bei Ihrer Datenschutzbehörde beschweren.",
+    "controller": "Verantwortlicher"
   }
 }

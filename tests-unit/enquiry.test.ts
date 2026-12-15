@@ -49,7 +49,7 @@ await test("normalizeMailtoText preserves UTF-8 CJK, Arabic, Cyrillic, and Latin
   assert.equal(normalized.includes("Привет"), true);
 });
 
-await test("buildEmailLinks preserves UTF-8 in mailto, Gmail, and Outlook links and flags UTF-8 byte length overflow", () => {
+await test("email app supports UTF-8 while webmail URLs exclude draft text and subjects", () => {
   const shortLinks = buildEmailLinks(
     "frontiertreks4@gmail.com",
     "[ZH] Trip enquiry: Everest Base Camp",
@@ -63,17 +63,19 @@ await test("buildEmailLinks preserves UTF-8 in mailto, Gmail, and Outlook links 
     ),
     true
   );
-  assert.equal(
-    decodeURIComponent(shortLinks.gmailHref).includes(
-      "我想在十月去珠峰大本营徒步。"
-    ),
-    true
+  assert.deepEqual(
+    Object.fromEntries(new URL(shortLinks.gmailHref).searchParams),
+    {
+      view: "cm",
+      fs: "1",
+      to: "frontiertreks4@gmail.com",
+    }
   );
-  assert.equal(
-    decodeURIComponent(shortLinks.outlookHref).includes(
-      "我想在十月去珠峰大本营徒步。"
-    ),
-    true
+  assert.deepEqual(
+    Object.fromEntries(new URL(shortLinks.outlookHref).searchParams),
+    {
+      to: "frontiertreks4@gmail.com",
+    }
   );
   assert.equal(
     shortLinks.blankMailtoHref.startsWith(

@@ -16,7 +16,11 @@ import { stories } from "@/lib/company";
 import { planningBriefPath } from "@/lib/i18n/alternates";
 import { photoBlurProps } from "@/lib/image-placeholders";
 import { routeMetadata } from "@/lib/page-metadata";
-import { buildTeamShowcaseMembers } from "@/lib/team-members";
+import { getSiteOrigin } from "@/lib/site";
+import {
+  buildTeamShowcaseMembers,
+  teamPreviewNotice,
+} from "@/lib/team-members";
 import { photoPath } from "@/lib/trip-paths";
 import { trips } from "@/lib/trips";
 
@@ -79,7 +83,7 @@ export default async function StoryPage({ params }: StoryProps) {
     getTranslations({ locale: rawLocale, namespace: "Navigation" }),
   ]);
 
-  const isTeamStory = story.slug === "team";
+  const isTeamStory = story.slug === "team" && getSiteOrigin() === null;
 
   const teamShowcase = isTeamStory
     ? buildTeamShowcaseMembers({
@@ -161,7 +165,7 @@ export default async function StoryPage({ params }: StoryProps) {
             chooseMemberAria={t("teamPortraitsAria")}
             eyebrow={tNav("ourTeam")}
             heading={story.title}
-            intro={story.intro}
+            intro={`${story.intro} ${teamPreviewNotice[rawLocale]}`}
             teamMembers={teamShowcase.members}
           />
         )}

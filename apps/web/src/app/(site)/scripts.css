@@ -81,6 +81,14 @@
 :lang(zh) body {
   line-height: 1.78;
 }
+:lang(zh) .home h2 em {
+  display: inline-block;
+  max-inline-size: 100%;
+  text-wrap: balance;
+}
+:lang(zh) .home p {
+  text-wrap: pretty;
+}
 :lang(zh)
   :is(
     h1,

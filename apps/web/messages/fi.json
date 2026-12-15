@@ -74,7 +74,8 @@
     "nextSlide": "Seuraava kuva",
     "expandImage": "Suurenna kuva: {title}",
     "carouselRoleDescription": "karuselli",
-    "slideRoleDescription": "dia"
+    "slideRoleDescription": "dia",
+    "privacy": "Tietosuoja"
   },
   "Navigation": {
     "homeAria": "Frontier Treks etusivu",
@@ -546,10 +547,10 @@
     "step1": "1. Rakenna luonnos",
     "step2": "2. Tarkista ja avaa sähköpostissa",
     "noscript": "Lähetä sähköpostia tai soita yllä olevaan Boudhan toimistoon. Luonnostyökalu vaatii JavaScriptin.",
-    "nextStepNote": "Seuraava vaihe avaa muokattavan esikatselun tässä – sivustolta ei lähetetä mitään.",
+    "nextStepNote": "Esikatsele luonnosta tässä. Jätä passi-, maksu- ja terveystiedot pois.",
     "previewButton": "Esikatsele sähköpostiluonnos",
     "reviewHeading": "Sähköpostiluonnoksesi",
-    "reviewIntro": "Muokkaa tekstiä alla, ja avaa se sitten sähköpostisovelluksessa, webmailissa tai kopioi uuteen viestiin.",
+    "reviewIntro": "Tarkista viesti ennen kuin avaat sähköpostisovelluksen tai kopioit sen.",
     "draftFormatLabel": "Sähköpostiluonnoksen muoto",
     "formatEnglishHeader": "Englanninkielinen otsake Katmanduun + omat lisätietosi",
     "formatLocalDraft": "Luonnos kielellä {language}",
@@ -562,7 +563,7 @@
     "bodyLabel": "Sähköpostiviesti (muokattavissa)",
     "mailtoTooLong": "Tämä luonnos on pidempi kuin osa työpöytäsähköposteista hyväksyy yhdessä linkissä. Jos loppurivit leikkautuvat, käytä Kopioi viesti -painiketta alla.",
     "openEmailApp": "Avaa sähköpostisovellus",
-    "composeInBrowser": "Tai kirjoita selaimessa:",
+    "composeInBrowser": "Käytätkö verkkopostia? Kopioi ensin aihe ja viesti. Linkit täyttävät vain osoitteemme.",
     "openGmail": "Avaa Gmailissa",
     "openOutlook": "Avaa Outlook Webissä",
     "statusBodyCopied": "Viesti kopioitu. Liitä se uuteen sähköpostiin lähettääksesi.",
@@ -642,7 +643,7 @@
     "copyShareLink": "Kopioi jakolinkki",
     "clearList": "Tyhjennä lista",
     "statusCopied": "Muistilistan linkki kopioitu. Lähetä se matkakumppaneillesi, jotta he näkevät samat reitit.",
-    "statusSaved": "Nämä matkat on tallennettu tähän selaimeen, joten voit palata niihin milloin tahansa.",
+    "statusSaved": "Matkat on tallennettu tähän selaimeen 90 päiväksi.",
     "statusFailed": "Linkin kopiointi ei onnistunut. Kopioi osoite selaimen osoiteriviltä.",
     "compareCount": "{count, plural, one {Vertaa # matkaa} other {Vertaa # matkaa}}",
     "showPrevious": "Näytä edelliset matkat",
@@ -695,5 +696,19 @@
     "tryAgain": "Yritä uudelleen",
     "exploreTrips": "Tutustu kaikkiin matkoihin",
     "returnHome": "Palaa etusivulle"
+  },
+  "Privacy": {
+    "intro": "Voit selata sivustoa ilman tiliä. Emme käytä kävijäevästeitä, analytiikkaa tai mainosseurantaa.",
+    "savedTitle": "Tallennetut matkat",
+    "saved": "Kun tallennat matkan, selain säilyttää reittitunnukset ja vanhenemispäivän seuraavaa käyntiä varten. Tyhjennämme listan ensimmäisellä käynnillä, kun viimeisestä muutoksesta on kulunut vähintään 90 päivää. Voit tyhjentää sen aiemmin. Jokainen jaetun linkin saanut näkee sen sisältämät reitit.",
+    "manage": "Hallitse tallennettuja matkoja",
+    "enquiryTitle": "Tiedustelut",
+    "draft": "Luonnos säilyy välilehden muistissa, kunnes lataat sivun uudelleen tai suljet välilehden. Kun avaat sähköpostisovelluksen, luonnos siirtyy siihen. Gmail- ja Outlook-linkit täyttävät vain osoitteemme. Saamme viestisi vasta, kun lähetät sen.",
+    "enquiry": "Katmandun tiimimme käsittelee sähköpostiosoitettasi ja viestiäsi Nepalissa Googlen Gmail-palvelussa. Ennen varausta teemme pyytämäsi toimet, kuten tarjouksen laatimisen. Muihin kysymyksiin vastaaminen perustuu oikeutettuun etuumme hoitaa kirjeenvaihtoa. Yhteydenotto on vapaaehtoista, mutta tarvitsemme yhteystiedon vastataksemme. Poistamme varaukseen johtamattomat tiedustelut kuuden kuukauden kuluessa viimeisestä yhteydenotosta, ellei laki edellytä pidempää säilytystä.",
+    "requestsTitle": "Sivuston käyttö",
+    "requests": "Palveluntarjoajamme käsittelee IP-osoitettasi, selaintietoja ja pyydettyä verkko-osoitetta oikeutetun etumme perusteella sivuston ylläpitämiseksi ja suojaamiseksi. Matkahaun hakusanat ja suodattimet näkyvät verkko-osoitteissa. Vältä niissä henkilötietoja. Säilytämme käyttölokeja enintään seitsemän päivää. Tietoturvahäiriöön liittyviä merkintöjä voidaan säilyttää asian selvittämiseen asti.",
+    "rightsTitle": "Oikeutesi",
+    "rights": "Voit pyytää sähköpostitse pääsyä tietoihisi, niiden oikaisua, poistamista, käsittelyn rajoittamista tai soveltuvin osin tietojen siirtoa. Voit vastustaa oikeutettuun etuun perustuvaa käsittelyä ja tehdä valituksen tietosuojaviranomaiselle.",
+    "controller": "Rekisterinpitäjä"
   }
 }

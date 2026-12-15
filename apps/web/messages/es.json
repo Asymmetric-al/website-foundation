@@ -74,7 +74,8 @@
     "nextSlide": "Diapositiva siguiente",
     "expandImage": "Ampliar imagen de {title}",
     "carouselRoleDescription": "carrusel",
-    "slideRoleDescription": "diapositiva"
+    "slideRoleDescription": "diapositiva",
+    "privacy": "Privacidad"
   },
   "Navigation": {
     "homeAria": "Inicio de Frontier Treks",
@@ -546,10 +547,10 @@
     "step1": "1. Prepara tu borrador",
     "step2": "2. Revisa y abre en tu correo",
     "noscript": "Por favor, escribe por correo o llama a la oficina de Boudha indicada arriba. El generador de borrador requiere JavaScript.",
-    "nextStepNote": "El siguiente paso abre aquí una vista previa editable; no se envía nada desde este sitio web.",
+    "nextStepNote": "Revisa aquí tu borrador. Omite los datos de pasaporte, pago y salud.",
     "previewButton": "Ver borrador de correo",
     "reviewHeading": "Tu borrador de correo",
-    "reviewIntro": "Edita cualquier texto debajo y luego ábrelo en tu aplicación de correo, en tu correo web o cópialo en un mensaje nuevo.",
+    "reviewIntro": "Revisa el mensaje antes de abrir tu aplicación de correo o copiarlo.",
     "draftFormatLabel": "Formato del borrador de correo",
     "formatEnglishHeader": "Encabezado en inglés para Katmandú + tus notas",
     "formatLocalDraft": "Borrador en {language}",
@@ -562,7 +563,7 @@
     "bodyLabel": "Mensaje de correo (editable)",
     "mailtoTooLong": "Este borrador supera el límite que algunas aplicaciones de correo de escritorio aceptan en un solo enlace. Si tu aplicación recorta las últimas líneas, usa Copiar mensaje debajo.",
     "openEmailApp": "Abrir aplicación de correo",
-    "composeInBrowser": "O redactar en el navegador:",
+    "composeInBrowser": "¿Usas correo web? Copia primero el asunto y el mensaje. Estos enlaces solo rellenan nuestra dirección.",
     "openGmail": "Abrir en Gmail",
     "openOutlook": "Abrir en Outlook Web",
     "statusBodyCopied": "Mensaje copiado. Pégalo en un correo nuevo para enviarlo.",
@@ -642,7 +643,7 @@
     "copyShareLink": "Copiar enlace para compartir",
     "clearList": "Vaciar lista",
     "statusCopied": "Enlace de la selección copiado. Envíalo a tus compañeros de viaje para que vean las mismas rutas.",
-    "statusSaved": "Estos viajes se guardaron en este navegador para que puedas volver a consultarlos cuando quieras.",
+    "statusSaved": "Viajes guardados en este navegador durante 90 días.",
     "statusFailed": "No se pudo copiar el enlace. Copia la dirección desde la barra de tu navegador.",
     "compareCount": "{count, plural, one {Comparar # viaje} other {Comparar # viajes}}",
     "showPrevious": "Mostrar viajes anteriores",
@@ -695,5 +696,19 @@
     "tryAgain": "Intentar de nuevo",
     "exploreTrips": "Explorar todos los viajes",
     "returnHome": "Volver al inicio"
+  },
+  "Privacy": {
+    "intro": "Puedes explorar el sitio sin crear una cuenta. No usamos cookies de visitantes, herramientas de análisis ni rastreadores publicitarios.",
+    "savedTitle": "Viajes guardados",
+    "saved": "Cuando guardas un viaje, este navegador conserva los identificadores de las rutas y una fecha de caducidad para tu próxima visita. Borramos la lista en la primera visita una vez transcurridos 90 días desde el último cambio. Puedes borrarla antes. Cualquiera que tenga un enlace compartido puede ver las rutas que incluye.",
+    "manage": "Gestionar viajes guardados",
+    "enquiryTitle": "Consultas",
+    "draft": "El borrador permanece en la memoria de esta pestaña hasta que la recargues o la cierres. Al abrir tu aplicación de correo, le pasas el borrador. Los enlaces a Gmail y Outlook solo rellenan nuestra dirección. Recibimos el mensaje únicamente si lo envías.",
+    "enquiry": "Nuestro equipo de Katmandú usa tu correo y mensaje en Nepal a través de Gmail de Google. Antes de reservar, realizamos las gestiones que nos pides, como preparar un presupuesto. Respondemos a otras consultas por nuestro interés legítimo en gestionar la correspondencia. Escribirnos es voluntario, pero necesitamos una vía para responderte. Si no reservas, eliminamos las consultas en un plazo de seis meses desde el último intercambio, salvo que la ley exija un plazo mayor.",
+    "requestsTitle": "Visitas al sitio",
+    "requests": "Nuestro proveedor de alojamiento trata tu dirección IP, datos del navegador y la URL solicitada por nuestro interés legítimo en ofrecer y proteger el sitio. Las búsquedas del catálogo y los filtros aparecen en las URL. Evita introducir datos personales. Guardamos los registros de acceso hasta siete días y las entradas relacionadas con incidentes de seguridad hasta su resolución.",
+    "rightsTitle": "Tus derechos",
+    "rights": "Escríbenos para solicitar el acceso, la rectificación, la supresión, la limitación o, cuando corresponda, la portabilidad de tus datos. Puedes oponerte al tratamiento basado en intereses legítimos y reclamar ante tu autoridad de protección de datos.",
+    "controller": "Responsable del tratamiento"
   }
 }

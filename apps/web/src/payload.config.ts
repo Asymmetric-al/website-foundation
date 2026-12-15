@@ -1,9 +1,11 @@
+import { once } from "node:events";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 
 import { sqliteAdapter } from "@payloadcms/db-sqlite";
 import { lexicalEditor, LinkFeature } from "@payloadcms/richtext-lexical";
 import { buildConfig } from "payload";
+import type { EmailAdapter } from "payload";
 
 import { Pages } from "./cms/collections/pages";
 import { Users } from "./cms/collections/users";
@@ -25,6 +27,22 @@ if (secret === undefined || secret.trim().length < 32) {
 
 const siteOrigin = getSiteOrigin();
 
+// Local review has no outbound mail. Never log a recipient or a reset link.
+const localReviewEmail: EmailAdapter<void> = () => ({
+  name: "local-review",
+  defaultFromAddress: "cms@localhost.invalid",
+  defaultFromName: "Frontier Treks local review",
+  sendEmail: async () => {
+    const ready = process.stdout.write(
+      "Local CMS email requested. No message was sent.\n"
+    );
+
+    if (!ready) {
+      await once(process.stdout, "drain");
+    }
+  },
+});
+
 const payloadLocales = siteLocales.map((code) => {
   const localeConfig = getLocaleConfig(code);
 
@@ -41,6 +59,7 @@ export default buildConfig({
     user: Users.slug,
     importMap: { baseDir: sourceRoot },
   },
+  email: siteOrigin === null ? localReviewEmail : undefined,
   csrf: siteOrigin === null ? [] : [siteOrigin],
   serverURL: siteOrigin ?? "",
   localization: {

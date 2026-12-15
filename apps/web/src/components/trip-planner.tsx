@@ -37,6 +37,7 @@ import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { getLocaleConfig, isSiteLocale } from "@/i18n/locales";
 import type { SiteLocale } from "@/i18n/locales";
+import { Link } from "@/i18n/navigation";
 import { contact } from "@/lib/contact";
 import { buildEmailLinks, buildEnquiryDraft } from "@/lib/enquiry";
 import type {
@@ -353,7 +354,7 @@ const DraftPreview = () => {
           value={message}
         />
       </div>
-      {(links.mailtoTooLong || links.webmailTooLong) && (
+      {links.mailtoTooLong && (
         <p className="draft-warning">{t("mailtoTooLong")}</p>
       )}
       <div className="detail-actions">
@@ -473,6 +474,7 @@ const EnquiryShell = ({
   const rawLocale = useLocale();
   const locale: SiteLocale = isSiteLocale(rawLocale) ? rawLocale : "en";
   const t = useTranslations("Planner");
+  const tCommon = useTranslations("Common");
   const localTemplates = useDraftTemplates();
   const hydrated = useHydrated();
   const isReady = ready && hydrated;
@@ -671,7 +673,19 @@ const EnquiryShell = ({
               <fieldset data-hydrating={hydrating} disabled={!isReady}>
                 <FieldGroup>{children}</FieldGroup>
               </fieldset>
-              <p>{t("nextStepNote")}</p>
+              <p>
+                {t("nextStepNote")}{" "}
+                <Link
+                  className="privacy-link"
+                  href="/privacy"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  prefetch={false}
+                >
+                  {tCommon("privacy")}{" "}
+                  <ExternalLink aria-hidden="true" size={14} />
+                </Link>
+              </p>
               <Button
                 className="cta cta-accent"
                 data-hydrating={hydrating}
@@ -712,17 +726,16 @@ const NameAndNotesFields = ({
   return (
     <>
       <Field>
-        <FieldLabel>{t("yourName")}</FieldLabel>
+        <FieldLabel>
+          {t("yourName")} <span>{t("optionalTag")}</span>
+        </FieldLabel>
         <DraftInput
           autoComplete="name"
           defaultValue={defaultName}
           dir="auto"
           maxLength={80}
           name="name"
-          pattern=".*\S.*"
-          required
         />
-        <RequiredTextFieldErrors />
       </Field>
       <Field>
         <FieldLabel>
@@ -777,7 +790,7 @@ const resolveTripDraftDefaults = (
     name: editedFields.has("name") ? (savedDraft?.fields.name ?? "") : "",
     notes: editedFields.has("notes")
       ? (savedDraft?.fields.notes ?? "")
-      : (notes ?? ""),
+      : [notes, savedDraft?.fields.searchIdea].filter(Boolean).join("\n"),
   };
 };
 
@@ -961,30 +974,29 @@ export const PartnerEnquiryForm = ({
       </Field>
       <div className="field-row">
         <Field>
-          <FieldLabel>{t("yourRole")}</FieldLabel>
+          <FieldLabel>
+            {t("yourRole")} <span>{t("optionalTag")}</span>
+          </FieldLabel>
           <DraftInput
             defaultValue={restored.role}
             dir="auto"
             maxLength={70}
             name="role"
-            pattern=".*\S.*"
+
             placeholder={t("yourRolePlaceholder")}
-            required
           />
-          <RequiredTextFieldErrors />
         </Field>
         <Field>
-          <FieldLabel>{t("country")}</FieldLabel>
+          <FieldLabel>
+            {t("country")} <span>{t("optionalTag")}</span>
+          </FieldLabel>
           <DraftInput
             autoComplete="country-name"
             defaultValue={restored.country}
             dir="auto"
             maxLength={60}
             name="country"
-            pattern=".*\S.*"
-            required
           />
-          <RequiredTextFieldErrors />
         </Field>
       </div>
       <NameAndNotesFields

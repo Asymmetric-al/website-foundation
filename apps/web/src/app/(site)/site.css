@@ -840,7 +840,7 @@ body:has(.hero) .wordmark:focus-visible,
   display: flex;
   flex: 1;
   flex-direction: column;
-  justify-content: space-between;
+  justify-content: flex-start;
 }
 .trip-card h3 {
   display: flex;
@@ -852,6 +852,7 @@ body:has(.hero) .wordmark:focus-visible,
 }
 
 .trip-card .trip-facts {
+  margin-top: auto;
   font-size: 0.88rem;
   color: var(--muted-foreground);
   row-gap: 0.65rem;
@@ -1555,6 +1556,20 @@ body:has(.hero) .wordmark:focus-visible,
   }
   .detail-intro {
     gap: 1.75rem;
+  }
+}
+@media (min-width: 681px) and (max-width: 960px) {
+  .trip-grid > article:nth-child(3):last-child {
+    grid-column: 1 / -1;
+  }
+  .trip-grid > article:nth-child(3):last-child .trip-card a {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: center;
+    gap: 1.25rem;
+  }
+  .trip-grid > article:nth-child(3):last-child .save-trip {
+    inset-inline-end: calc(50% + 1.5rem);
   }
 }
 @media (max-width: 680px) {

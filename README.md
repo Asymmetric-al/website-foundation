@@ -4,6 +4,8 @@ Multilingual website and embedded CMS for **Frontier Treks & Expedition Pvt. Ltd
 
 See the [build handoff](docs/build-handoff.md) for the Kathmandu pre-launch sign-off checklist covering native-speaker translation review, stand-in photography replacements, company registration and licence IDs, proposed pricing and policy terms, and seasonal cross-border permits.
 
+Read the [visitor privacy runbook](docs/privacy.md) before connecting a host or inbox. The localized `/privacy` notice covers saved trips and enquiries.
+
 ## Architecture & stack
 
 | Layer | Implementation |
@@ -12,7 +14,7 @@ See the [build handoff](docs/build-handoff.md) for the Kathmandu pre-launch sign
 | UI, RTL & typography | Tailwind CSS 4.3.5, `ui-sdk-nova` shadcn wrappers built on `@ui-sdk/react` 0.1.0-beta.25 (zero Radix, zero Base UI), logical CSS & script-isolated self-hosted `@fontsource-variable/*` subsets (`DM Sans`, `Newsreader`, `Onest`, `Lora`, `Noto Sans Arabic`, `Noto Naskh Arabic`; zero webfonts on `zh`) |
 | CMS & database | Payload 4.0.0-beta.14 with 11-locale field & status localization (`fallback: false`), SQLite (`@payloadcms/db-sqlite`), Lexical rich text with strict converter/URL allowlists, live CMS English-source hash freshness, and `VACUUM INTO` hot backups (`bun run cms:backup`) |
 | Quality gates | Ultracite (Oxlint + Oxfmt + anti-slop), TSRS + TypeScript 7.1, native Node 24 unit tests (`bun run test:unit`), `bun run i18n:verify`, Playwright + axe-core, 5-archetype multilingual Lighthouse, OKF bundle validator |
-| Security & SEO | Route-scoped CSP (`font-src 'self'`) and security headers, Payload CSRF/cookie/draft-oracle/cross-locale-query guards, 218 permanent redirects, 850 static/SSG routes and 858 reciprocal `hreflang` sitemap URLs under `SITE_INDEXABLE=true` |
+| Security & SEO | Route-scoped CSP (`font-src 'self'`) and security headers, Payload CSRF/cookie/draft-oracle/cross-locale-query guards, 218 permanent redirects, 861 static/SSG routes and 869 reciprocal `hreflang` sitemap URLs under `SITE_INDEXABLE=true` |
 
 ## Supported locales & URL contract
 
@@ -29,7 +31,8 @@ See the [build handoff](docs/build-handoff.md) for the Kathmandu pre-launch sign
 | `/regions/[region]` (+ `/{locale}/...`) | Twelve regional field guides across Nepal and cross-border Himalayan destinations |
 | `/discover/[slug]` (+ `/{locale}/...`) | Team, community work, travel partnerships, custom planning notes and Beyond Nepal guides |
 | `/saved` (+ `/{locale}/saved`) | Device-local shortlist comparison rail (canonical slugs shared across languages) with shareable `?trips=` links, keyboard navigation and Undo |
-| `/plan` (+ `/{locale}/plan`) | Client-side email draft builder with RAM-only draft retention across language switches (zero PII in browser storage/cookies), optional English-header or local-language draft mode, and UTF-8 `mailto:` / webmail handoff |
+| `/privacy` (+ `/{locale}/privacy`) | Data use, storage limits, managing saved trips and contacting the controller |
+| `/plan` (+ `/{locale}/plan`) | Client-side email draft builder with RAM-only draft retention across language switches (zero PII in browser storage/cookies), optional English-header or local-language draft mode, and UTF-8 `mailto:` or recipient-only webmail links |
 | `/credentials` (+ `/{locale}/credentials`) | Structured statutory registrations, government licences, industry affiliations, document slots and guide credentials |
 | `/policies` (+ `/{locale}/policies`) | Complete proposed pricing bands, deposits, cancellations, weather disruptions, insurance and evacuation policies |
 | `/pages/[slug]`, `/preview/[slug]` (+ `/{locale}/...`), `/admin` | Payload-managed 11-locale editorial articles (`/pages/about`, `/pages/travel-guide`), editor-only per-locale draft previews and local CMS admin |
@@ -75,7 +78,7 @@ python -B scripts/knowledge/check.py
 - **Translation workflow & collateral:** Run `bun run i18n:extract` after editing English source files, `bun run i18n:status` to inspect freshness and review status (`i18n/manifest.json`), `bun run i18n:export-pending` / `bun run i18n:import` for safe human-locked batch updates, `bun run i18n:verify` for strict key/ICU/CLDR-plural/fact validation across all 10 target languages, and `bun run collateral:export` to regenerate all 11 localized PDFs and OG share cards.
 - **CMS backup & recovery:** Run `bun run cms:backup create --out <path.sqlite>` for a live `VACUUM INTO` hot backup with SHA-256 checksum verification and `bun run cms:backup restore --in <path.sqlite>` to restore multilingual revisions atomically.
 - **Playwright & cross-browser motion:** On Linux CI, install browsers with `bun run test:install --with-deps`. `bun run test` boots a production server against a fresh local SQLite database and runs desktop and mobile Chromium checks (including WCAG 2.2 AA axe scans, Arabic RTL, script font isolation, payload transfer budgets, language switching, search/enquiry continuity, and security headers). To verify view transitions across Chromium, Firefox, WebKit and iPhone 13 profiles, install those browsers and run `MOTION_BROWSERS=all npx playwright test tests/transitions.spec.ts`.
-- **Route crawl, multilingual Lighthouse & CMS workflow:** With a production build serving on `http://127.0.0.1:3101`, run `bun run seo:routes http://127.0.0.1:3101` (crawling all 858 localized public routes, 11 PDFs/OGs/search indexes, 218 redirects, English-default lock, and no-JS fallback), `bun run seo:audit -- --multilingual http://127.0.0.1:3101/` (5 script archetypes), and `node apps/web/src/cms/verify.ts` (isolated migration up/down, 11-locale seed, draft/unpublish, REST hardening, live freshness, and hot backup/restore). Set `SITE_INDEXABLE=true` and `SITE_URL=https://...` against a disposable SQLite DB to verify 850 SSG routes, 858 reciprocal `hreflang` sitemap URLs, HSTS, `Secure` cookies, CSRF enforcement, and live HTTP REST hardening as run in [`.github/workflows/verify.yml`](.github/workflows/verify.yml).
+- **Route crawl, multilingual Lighthouse & CMS workflow:** With a production build serving on `http://127.0.0.1:3101`, run `bun run seo:routes http://127.0.0.1:3101` (crawling all 869 localized public routes, 11 PDFs/OGs/search indexes, 218 redirects, English-default lock, and no-JS fallback), `bun run seo:audit -- --multilingual http://127.0.0.1:3101/` (5 script archetypes), and `node apps/web/src/cms/verify.ts` (isolated migration up/down, 11-locale seed, draft/unpublish, REST hardening, live freshness, and hot backup/restore). Set `SITE_INDEXABLE=true` and `SITE_URL=https://...` against a disposable SQLite DB to verify 861 SSG routes, 869 reciprocal `hreflang` sitemap URLs, HSTS, `Secure` cookies, CSRF enforcement, and live HTTP REST hardening as run in [`.github/workflows/verify.yml`](.github/workflows/verify.yml).
 - **Pinned agent skills:** Inspect or verify optional upstream skill packages under `.agents/skills/` with `python scripts/skills/import.py list` and `python scripts/skills/import.py verify`.
 
 ## Documentation & registers
